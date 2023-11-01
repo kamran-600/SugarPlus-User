@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">SugarPlus App</string>
+    <string name="home">Home</string>
+    <string name="home_sel">HOME</string>
+    <string name="category">Categories</string>
+    <string name="category_sel">CATEGORIES</string>
+    <string name="account">Account</string>
+    <string name="account_sel">ACCOUNT</string>
+    <string name="bag">Bag</string>
+    <string name="bag_sel">BAG</string>
+    <string name="fav">Favourite</string>
+    <string name="fav_sel">FAVORITE</string>
+</resources>

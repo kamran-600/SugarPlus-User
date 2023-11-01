@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.SugarPlusApp" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="SplashScreenTheme" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/primary_pink</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/sugar_plus_splash</item>
+        <item name="windowSplashScreenAnimationDuration">800</item>
+        <item name="postSplashScreenTheme">@style/Theme.SugarPlusApp</item>
+        <item name="android:radius">0dp</item>
+    </style>
+
+</resources>
