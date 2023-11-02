@@ -1,13 +1,6 @@
 <resources>
-    <string name="app_name">SugarPlus App</string>
-    <string name="home">Home</string>
-    <string name="home_sel">HOME</string>
-    <string name="category">Categories</string>
-    <string name="category_sel">CATEGORIES</string>
-    <string name="account">Account</string>
-    <string name="account_sel">ACCOUNT</string>
-    <string name="bag">Bag</string>
-    <string name="bag_sel">BAG</string>
-    <string name="fav">Favourite</string>
-    <string name="fav_sel">FAVORITE</string>
+    <string name="app_name">sugerplus</string>
+    <string name="something_went_wrong">something_went_wrong\n</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

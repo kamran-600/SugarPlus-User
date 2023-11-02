@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".ui.home.AccountFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="90dp"
+        android:background="#FACFD3"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvCategories"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="15dp"
+            android:fontFamily="@font/raleway_bold"
+            android:text="App Settings"
+            android:textColor="@color/black"
+            android:textSize="20dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ScrollView
+        android:id="@+id/scroll_V"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fillViewport="true"
+        android:nestedScrollingEnabled="false"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/topLayout">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cclmain"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ttlay"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:background="#F2D3DC"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:id="@+id/tvSignupLogin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="36dp"
+                    android:layout_marginTop="22dp"
+                    android:background="@drawable/signuplogin_bg"
+                    android:fontFamily="@font/raleway_semibold"
+                    android:paddingHorizontal="80dp"
+                    android:paddingVertical="12dp"
+                    android:text="Signup/Login"
+                    android:textColor="@color/white"
+                    android:textSize="14dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/profile_bg"
+                    android:src="@drawable/user"
+                    app:layout_constraintBottom_toBottomOf="@+id/tvSignupLogin"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/tvSignupLogin"
+                    app:layout_constraintTop_toTopOf="@+id/tvSignupLogin" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/jbjhbh"
+                android:layout_width="match_parent"
+                android:layout_height="680dp"
+                android:layout_marginTop="80dp"
+                android:background="@drawable/profilelay_bg"
+                app:layout_constraintTop_toTopOf="@+id/ttlay">
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/lay_one"
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/profile_container_bg"
+                    android:elevation="5dp"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <TextView
+                        android:id="@+id/tvRateApp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="22dp"
+                        android:layout_marginBottom="15dp"
+                        android:drawableStart="@drawable/rate_app"
+                        android:drawablePadding="10dp"
+                        android:fontFamily="@font/raleway_medium"
+                        android:paddingBottom="12dp"
+                        android:text="Rate App"
+                        android:textColor="@color/black"
+                        android:textSize="13dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <View
+                        android:id="@+id/V1"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="25dp"
+                        android:background="#949494"
+                        app:layout_constraintTop_toBottomOf="@+id/tvRateApp" />
+
+                    <TextView
+                        android:id="@+id/tvShareApp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="15dp"
+                        android:drawableStart="@drawable/share_app"
+                        android:drawablePadding="10dp"
+                        android:fontFamily="@font/raleway_medium"
+                        android:paddingBottom="12dp"
+                        android:text="Share App"
+                        android:textColor="@color/black"
+                        android:textSize="13dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/V1" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/lay_two"
+                    android:layout_width="match_parent"
+                    android:layout_height="140dp"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/profile_container_bg"
+                    android:elevation="5dp"
+                    app:layout_constraintTop_toBottomOf="@+id/lay_one">
+
+                    <TextView
+                        android:id="@+id/tvTermConditions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="22dp"
+                        android:layout_marginBottom="15dp"
+                        android:drawableStart="@drawable/term_condition"
+                        android:drawableEnd="@drawable/forward"
+                        android:drawablePadding="10dp"
+                        android:fontFamily="@font/raleway_medium"
+                        android:paddingBottom="12dp"
+                        android:text="Term &amp; Conditions"
+                        android:textColor="@color/black"
+                        android:textSize="13dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <View
+                        android:id="@+id/V2"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="25dp"
+                        android:background="#949494"
+                        app:layout_constraintTop_toBottomOf="@+id/tvTermConditions" />
+
+                    <TextView
+                        android:id="@+id/tvPrivacyPolicy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="15dp"
+                        android:drawableStart="@drawable/privacy_policy"
+                        android:drawableEnd="@drawable/forward"
+                        android:drawablePadding="10dp"
+                        android:fontFamily="@font/raleway_medium"
+                        android:paddingBottom="12dp"
+                        android:text="Privacy Policy"
+                        android:textColor="@color/black"
+                        android:textSize="13dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/V2" />
+
+                    <View
+                        android:id="@+id/V3"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="25dp"
+                        android:background="#949494"
+                        app:layout_constraintTop_toBottomOf="@+id/tvPrivacyPolicy" />
+
+                    <TextView
+                        android:id="@+id/tvLegal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="15dp"
+                        android:drawableStart="@drawable/legal"
+                        android:drawableEnd="@drawable/forward"
+                        android:drawablePadding="10dp"
+                        android:fontFamily="@font/raleway_medium"
+                        android:paddingBottom="12dp"
+                        android:text="Legal"
+                        android:textColor="@color/black"
+                        android:textSize="13dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/V3" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/lay_three"
+                    android:layout_width="match_parent"
+                    android:layout_height="265dp"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/profile_container_bg"
+                    android:elevation="5dp"
+                    app:layout_constraintTop_toBottomOf="@+id/lay_two">
+
+                    <TextView
+                        android:id="@+id/tvHelp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="22dp"
+                        android:layout_marginBottom="15dp"
+                        android:drawableStart="@drawable/help"
+                        android:drawableEnd="@drawable/forward"
+                        android:drawablePadding="10dp"
+                        android:fontFamily="@font/raleway_medium"
+                        android:paddingBottom="12dp"
+                        android:text="Help"
+                        android:textColor="@color/black"
+                        android:textSize="13dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <View
+                        android:id="@+id/V4"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="25dp"
+                        android:background="#949494"
+                        app:layout_constraintTop_toBottomOf="@+id/tvHelp" />
+
+                    <TextView
+                        android:id="@+id/tvFAQs"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="15dp"
+                        android:drawableStart="@drawable/faq"
+                        android:drawableEnd="@drawable/forward"
+                        android:drawablePadding="10dp"
+                        android:fontFamily="@font/raleway_medium"
+                        android:paddingBottom="12dp"
+                        android:text="FAQ's"
+                        android:textColor="@color/black"
+                        android:textSize="13dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/V4" />
+
+                    <View
+                        android:id="@+id/V5"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="25dp"
+                        android:background="#949494"
+                        app:layout_constraintTop_toBottomOf="@+id/tvFAQs" />
+
+                    <TextView
+                        android:id="@+id/tvSupportChat"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="15dp"
+                        android:drawableStart="@drawable/support_chat"
+                        android:drawableEnd="@drawable/forward"
+                        android:drawablePadding="10dp"
+                        android:fontFamily="@font/raleway_medium"
+                        android:paddingBottom="12dp"
+                        android:text="Support Chat"
+                        android:textColor="@color/black"
+                        android:textSize="13dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/V5" />
+
+                    <View
+                        android:id="@+id/V6"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="25dp"
+                        android:background="#949494"
+                        app:layout_constraintTop_toBottomOf="@+id/tvSupportChat" />
+
+                    <TextView
+                        android:id="@+id/tvContactUs"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="15dp"
+                        android:drawableStart="@drawable/contact_us"
+                        android:drawableEnd="@drawable/forward"
+                        android:drawablePadding="10dp"
+                        android:fontFamily="@font/raleway_medium"
+                        android:paddingBottom="12dp"
+                        android:text="Contact Us"
+                        android:textColor="@color/black"
+                        android:textSize="13dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/V6" />
+
+                    <View
+                        android:id="@+id/V7"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="25dp"
+                        android:background="#949494"
+                        app:layout_constraintTop_toBottomOf="@+id/tvContactUs" />
+
+                    <TextView
+                        android:id="@+id/tvContactUsForm"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="15dp"
+                        android:drawableStart="@drawable/contact_us_form"
+                        android:drawableEnd="@drawable/forward"
+                        android:drawablePadding="10dp"
+                        android:fontFamily="@font/raleway_medium"
+                        android:paddingBottom="12dp"
+                        android:text="Contact Us Form"
+                        android:textColor="@color/black"
+                        android:textSize="13dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/V7" />
+
+                    <View
+                        android:id="@+id/V8"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="25dp"
+                        android:background="#949494"
+                        app:layout_constraintTop_toBottomOf="@+id/tvContactUsForm" />
+
+                    <TextView
+                        android:id="@+id/tvChangeLanguage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="15dp"
+                        android:drawableStart="@drawable/language_change"
+                        android:drawableEnd="@drawable/forward"
+                        android:drawablePadding="10dp"
+                        android:fontFamily="@font/raleway_medium"
+                        android:paddingBottom="12dp"
+                        android:text="Change Language"
+                        android:textColor="@color/black"
+                        android:textSize="13dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/V8" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            <!--  <EditText
+                  android:id="@+id/searchBox"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginStart="16dp"
+                  android:layout_marginTop="15dp"
+                  android:layout_marginEnd="16dp"
+                  android:background="@drawable/search_box_drawable"
+                  android:drawableStart="@drawable/search"
+                  android:drawablePadding="10dp"
+                  android:elevation="10dp"
+                  android:fontFamily="@font/"
+                  android:hint="Search Here"
+                  android:inputType="text"
+                  android:paddingVertical="12dp"
+                  android:paddingStart="12dp"
+                  android:textColorHint="#B8B8B8"
+                  android:textSize="12sp"
+                  app:layout_constraintEnd_toEndOf="parent"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintTop_toTopOf="parent" />
+
+
+              <androidx.recyclerview.widget.RecyclerView
+                  android:id="@+id/rvCategories"
+                  android:layout_width="100dp"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="5dp"
+                  android:orientation="vertical"
+                  android:layout_marginEnd="10dp"
+                  app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                  app:layout_constraintTop_toBottomOf="@id/searchBox"
+                  app:layout_constraintStart_toStartOf="parent"
+                  tools:listitem="@layout/category_item" />
+
+              <androidx.recyclerview.widget.RecyclerView
+                  android:id="@+id/rvSubcategories"
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_marginBottom="155dp"
+                  android:nestedScrollingEnabled="false"
+                  android:orientation="vertical"
+                  android:layout_marginStart="5dp"
+                  android:paddingBottom="5dp"
+                  app:layout_constraintEnd_toEndOf="@+id/searchBox"
+                  app:layout_constraintStart_toEndOf="@+id/rvCategories"
+                  app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                  app:layout_constraintTop_toBottomOf="@id/searchBox"
+                  tools:listitem="@layout/subcategies_item"
+                  app:spanCount="3" />
+
+  -->
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </ScrollView>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

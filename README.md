@@ -1,2 +1,0 @@
-# sugarplus-user-android
-

@@ -1,0 +1,81 @@
+package com.sugerplus.viewmodel
+
+import androidx.lifecycle.MutableLiveData
+import com.sugerplus.base.BaseViewModel
+import com.sugerplus.request.SubcategoryRequest
+import com.sugerplus.response.BannerResponse
+import com.sugerplus.response.CategoryListResponse
+import com.sugerplus.response.SubcategoryResponse
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
+import io.reactivex.schedulers.Schedulers
+
+
+open class M2ViewModel : BaseViewModel() {
+    lateinit var disposable: Disposable
+
+    var error = MutableLiveData<Throwable>()
+    var progress = MutableLiveData<Boolean>()
+
+
+
+
+    val bannerResponse = MutableLiveData<BannerResponse>()
+
+    fun banner_list() {
+        disposable = api.banner_list()
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                bannerResponse.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
+ val categoryListResponse = MutableLiveData<CategoryListResponse>()
+
+    fun category_list() {
+        disposable = api.category_list()
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                categoryListResponse.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
+    val subcategoryResponse = MutableLiveData<SubcategoryResponse>()
+
+    fun sub_category_list(model: SubcategoryRequest) {
+        disposable = api.sub_category_list(model)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                subcategoryResponse.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
+
+}
