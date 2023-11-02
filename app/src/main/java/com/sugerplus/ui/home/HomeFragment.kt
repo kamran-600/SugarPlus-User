@@ -95,8 +95,6 @@ class HomeFragment : Fragment(), View.OnClickListener {
         handler?.removeCallbacks(runnable)
     }
 
-
-
     private fun viewPagerPlusIndicator(bannerList: ArrayList<BannerResponse.Response>) {
         if (mBannerList.isEmpty()) {
             binding.dotsIndicator.visibility = View.GONE

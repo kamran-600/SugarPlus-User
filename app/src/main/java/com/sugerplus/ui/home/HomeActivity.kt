@@ -11,12 +11,12 @@ import androidx.fragment.app.Fragment
 import com.sugerplus.R
 import com.sugerplus.databinding.ActivityHomeBinding
 
-class HomeActivity : AppCompatActivity(){
+class HomeActivity : AppCompatActivity() {
     lateinit var binding: ActivityHomeBinding
-    var catId=""
+    var catId = ""
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding= ActivityHomeBinding.inflate(layoutInflater)
+        binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
         statusBarTransparentWithWhite()
         binding.bottomNavigationView.itemIconTintList = null
@@ -44,20 +44,21 @@ class HomeActivity : AppCompatActivity(){
                 }
 
                 R.id.menu_item2 -> {
-                    catId=""
-                   replaceFragment(CategoriesFragment())
+                    catId = ""
+                    replaceFragment(CategoriesFragment())
                 }
 
                 R.id.menu_item3 -> {
-                   // replaceFragment(MatchRequestFragment())
+                    // replaceFragment(MatchRequestFragment())
                 }
 
                 R.id.menu_item4 -> {
-                   // replaceFragment(MyRequestFragment())
+                    // replaceFragment(MyRequestFragment())
 
                 }
+
                 R.id.menu_item5 -> {
-                   replaceFragment(AccountFragment())
+                    replaceFragment(AccountFragment())
                 }
             }
             true
@@ -65,6 +66,7 @@ class HomeActivity : AppCompatActivity(){
 
 
     }
+
     fun replaceFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction().replace(R.id.framelHome, fragment).commit()
     }
@@ -80,7 +82,8 @@ class HomeActivity : AppCompatActivity(){
             }
         }
     }
-    fun moveToCat(){
+
+    fun moveToCat() {
         replaceFragment(CategoriesFragment())
     }
 
