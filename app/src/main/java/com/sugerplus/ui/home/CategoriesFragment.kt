@@ -42,6 +42,7 @@ class CategoriesFragment : Fragment(), View.OnClickListener {
         m2ViewModel.category_list()
 
 
+
     }
 
     override fun onResume() {

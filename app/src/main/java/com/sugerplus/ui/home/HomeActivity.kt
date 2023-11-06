@@ -10,6 +10,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.fragment.app.Fragment
 import com.sugerplus.R
 import com.sugerplus.databinding.ActivityHomeBinding
+import com.sugerplus.util.statusBarTransparentWithWhite
 
 class HomeActivity : AppCompatActivity() {
     lateinit var binding: ActivityHomeBinding
@@ -72,16 +73,6 @@ class HomeActivity : AppCompatActivity() {
     }
 
 
-    fun AppCompatActivity.statusBarTransparentWithWhite() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            window.apply {
-                clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-                addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-                decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                statusBarColor = Color.TRANSPARENT
-            }
-        }
-    }
 
     fun moveToCat() {
         replaceFragment(CategoriesFragment())
