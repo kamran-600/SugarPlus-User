@@ -48,22 +48,4 @@ object AppConstant {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

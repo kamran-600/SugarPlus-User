@@ -1,31 +1,27 @@
 package com.sugerplus.ui.home
 
-import android.graphics.Color
-import android.os.Build
-import androidx.appcompat.app.AppCompatActivity
-import android.os.Bundle
-import android.view.View
-import android.view.WindowManager
 import androidx.activity.OnBackPressedCallback
 import androidx.fragment.app.Fragment
 import com.sugerplus.R
+import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityHomeBinding
 import com.sugerplus.util.statusBarTransparentWithWhite
 
-class HomeActivity : AppCompatActivity() {
-    lateinit var binding: ActivityHomeBinding
+class HomeActivity : BaseActivity<ActivityHomeBinding>() {
     var catId = ""
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        binding = ActivityHomeBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+
+
+    override fun getViewBinding(): ActivityHomeBinding {
+        return ActivityHomeBinding.inflate(layoutInflater)
+    }
+
+    override fun initViews() {
         statusBarTransparentWithWhite()
         binding.bottomNavigationView.itemIconTintList = null
         replaceFragment(HomeFragment())
-        initView()
     }
 
-    private fun initView() {
+    override fun initControl() {
         onBackPressedDispatcher.addCallback(this,
             object : OnBackPressedCallback(true)/* lifecycle owner */ {
                 override fun handleOnBackPressed() {
@@ -35,9 +31,6 @@ class HomeActivity : AppCompatActivity() {
                         finish()
                 }
             })
-
-
-
         binding.bottomNavigationView.setOnNavigationItemSelectedListener {
             when (it.itemId) {
                 R.id.menu_item1 -> {
@@ -65,14 +58,15 @@ class HomeActivity : AppCompatActivity() {
             true
         }
 
-
     }
+
+    override fun observer() {
+    }
+
 
     fun replaceFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction().replace(R.id.framelHome, fragment).commit()
     }
-
-
 
     fun moveToCat() {
         replaceFragment(CategoriesFragment())

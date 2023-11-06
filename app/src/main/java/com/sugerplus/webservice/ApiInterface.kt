@@ -17,12 +17,10 @@ import retrofit2.http.POST
 interface ApiInterface {
 
     @GET(AppConstant.banner_list)
-    fun banner_list()
-            : Observable<BannerResponse>
+    fun banner_list(): Observable<BannerResponse>
 
     @GET(AppConstant.category_list)
-    fun category_list()
-            : Observable<CategoryListResponse>
+    fun category_list(): Observable<CategoryListResponse>
 
     @POST(AppConstant.sub_category_list)
     fun sub_category_list(

@@ -10,7 +10,6 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.fragment.app.Fragment
 
 
 fun myLog(string :String){
@@ -41,11 +40,7 @@ fun AppCompatActivity.fullScreen() {
 
 
 }
-fun Fragment.showToast(message: String) {
-    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
 
-
-}
 fun EditText.getValue():String =this.text.toString().trim()
 
 fun TextView.getValue():String =this.text.toString().trim()
@@ -106,32 +101,7 @@ fun AppCompatActivity.statusBarTransparentWithWhite2() {
     }
 }
 
-/*fun Fragment.statusBarTransparentWithWhite() {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-       activity!!. window.apply {
-            clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-            addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-            decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-            statusBarColor = Color.TRANSPARENT
-        }
-    }
-}*/
 
-
-
-
-/*fun AppCompatActivity.statusBarTransparent() {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-        window.apply {
-            statusBarColor = Color.TRANSPARENT
-            clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-            addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-            decorView.systemUiVisibility =
-                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
-        }
-    }
-
-}*/
 fun AppCompatActivity.statusBarTransparentWithWhitee() {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
         window.apply {

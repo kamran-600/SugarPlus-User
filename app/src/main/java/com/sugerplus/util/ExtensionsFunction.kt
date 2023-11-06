@@ -27,10 +27,6 @@ import com.sugerplus.model.ErrorBean
 
 //-----------------Define Your Extension function here: DeveloperDaya-------------------------------------//
 
-fun showToast(context: Context, msg: String) {
-    Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
-}
-
 
 fun AppCompatActivity.moveActivity(activity: Activity) {
     startActivity(Intent(this, activity::class.java))
@@ -64,12 +60,13 @@ fun displayErrorMessage(context: Context, exception: HttpException) {
             exception.response()!!.errorBody()!!.charStream(),
             ErrorBean::class.java
         )
-        showToast(context, errorBody.message)
+        context.showToast(errorBody.message)
 
     } catch (e: Exception) {
-        showToast(context, context.getString(R.string.something_went_wrong))
+        context.showToast(context.getString(R.string.something_went_wrong))
     }
 }
+
 
 fun setBitmapImage(img: ImageView, it: Bitmap) {
     img.setImageBitmap(it)
@@ -92,9 +89,6 @@ fun View.click(action: () -> Unit) {
         action.invoke()
     }
 }
-
-
-
 
 
 fun View.setAnim(context: Context, anim: Int) {

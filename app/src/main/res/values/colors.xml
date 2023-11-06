@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="black">#FF000000</color>
+    <color name="lightBlack">#F2000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="projectcolor">#CE5476</color>
     <color name="colorSelectedLabel">#CE5476</color>
     <color name="colorUnselectedLabel">#E18DA4</color>
+
+    <color name="lightPink">#FFE8EB</color>
+    <color name="lightGray">#ABA5A5</color>
+    <color name="maroon">#DD2C56</color>
+
+
+
 </resources>

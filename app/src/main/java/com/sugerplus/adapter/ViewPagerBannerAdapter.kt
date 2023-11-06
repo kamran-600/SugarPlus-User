@@ -29,15 +29,7 @@ class ViewPagerBannerAdapter(
         holder.itemView.apply {
             val mBannerImage = findViewById<ImageView>(R.id.ivSlider)
             Glide.with(this).load(bannerList[position].image).into(mBannerImage)
-           // Glide.with(this).load(bannerList[position].image?.get(0)).into(mBannerImage)
-/*
-            setOnClickListener {
-                it.context.startActivity(
-                    Intent(it.context, WebViewActivity::class.java)
-                        .putExtra("url", bannerList[position].link.toString())
-                )
-            }
-*/
+
         }
     }
 

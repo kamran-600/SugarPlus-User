@@ -36,9 +36,6 @@ class LatestItemAdapter(val context: Context, val data: ArrayList<CategoryListRe
                 onSelectt.onClick(data[position]._id.toString())
 
             }
-
-
-
         }
 
 

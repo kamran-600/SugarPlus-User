@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.sugerplus.R
 import com.sugerplus.databinding.CategoryItemBinding
-import com.sugerplus.databinding.LatestItemBinding
 import com.sugerplus.response.CategoryListResponse
 
 

@@ -19,8 +19,7 @@ class SplashActivity : AppCompatActivity() {
         binding=ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)
         window.setFlags(512,512)
-
-        Handler().postDelayed({
+        Handler(mainLooper).postDelayed({
             startActivity(Intent(this,HomeActivity::class.java))
             finish()
         }, SPLASH_TIME_OUT)
