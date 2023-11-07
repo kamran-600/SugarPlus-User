@@ -7,24 +7,38 @@
     android:background="@drawable/sign_up_bg"
     tools:context=".ui.auth.SignupActivity">
 
+    <TextView
+        android:id="@+id/tv_back"
+        android:textColor="@color/projectcolor"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_30sdp"
+        android:text="@string/back"
+        style="@style/_regular_16"
+        android:gravity="center_vertical"
+        app:drawableStartCompat="@drawable/back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:layout_editor_absoluteX="-28dp">
+        android:paddingBottom="@dimen/_20sdp"
+        app:layout_constraintTop_toBottomOf="@+id/tv_back">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/_20sdp"
+            android:layout_margin="@dimen/_16sdp"
             android:background="@drawable/bg_rec_10rp">
 
             <EditText
                 android:id="@+id/editTextText5"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginTop="4dp"
                 android:background="@drawable/rec_bg_10rsp"
                 android:ems="1"
                 android:hint="@string/enter_first_name"
@@ -38,8 +52,8 @@
             <EditText
                 android:id="@+id/editTextText4"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginTop="4dp"
                 android:background="@drawable/rec_bg_10rsp"
                 android:ems="1"
                 android:hint="@string/last_name"
@@ -53,8 +67,8 @@
             <EditText
                 android:id="@+id/editTextText3"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginTop="4dp"
                 android:background="@drawable/rec_bg_10rsp"
                 android:ems="1"
                 android:hint="@string/email_id"
@@ -68,8 +82,8 @@
             <EditText
                 android:id="@+id/editTextText2"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginTop="4dp"
                 android:background="@drawable/rec_bg_10rsp"
                 android:ems="1"
                 android:hint="@string/enter_password"
@@ -128,8 +142,8 @@
             <EditText
                 android:id="@+id/editTextText"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginTop="4dp"
                 android:background="@drawable/rec_bg_10rsp"
                 android:ems="1"
                 android:hint="@string/enter_confirm_password"
@@ -152,42 +166,47 @@
 
             <TextView
                 android:id="@+id/textView6"
+                style="@style/_regular"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="16dp"
                 android:text="@string/last_name"
                 app:layout_constraintStart_toStartOf="@+id/guideline2"
                 app:layout_constraintTop_toBottomOf="@+id/editTextText5" />
 
             <TextView
                 android:id="@+id/textView7"
+                style="@style/_regular"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="16dp"
                 android:text="@string/email_id"
                 app:layout_constraintStart_toStartOf="@+id/guideline2"
                 app:layout_constraintTop_toBottomOf="@+id/editTextText4" />
 
             <TextView
                 android:id="@+id/textView8"
+                style="@style/_regular"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="16dp"
                 android:text="@string/create_password"
                 app:layout_constraintStart_toStartOf="@+id/guideline2"
                 app:layout_constraintTop_toBottomOf="@+id/editTextText3" />
 
             <TextView
                 android:id="@+id/textView9"
+                style="@style/_regular"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="16dp"
                 android:text="@string/confirm_password"
                 app:layout_constraintStart_toStartOf="@+id/guideline2"
                 app:layout_constraintTop_toBottomOf="@+id/editTextText2" />
 
 
             <View
+                style="@style/_regular"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_20sdp"
                 android:layout_margin="@dimen/_300sdp"
@@ -198,18 +217,18 @@
                 android:id="@+id/textView10"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="16dp"
                 android:drawablePadding="@dimen/_8sdp"
                 android:gravity="center_vertical"
-                app:drawableStartCompat ="@drawable/ic_checked_true"
                 android:text="@string/terms_and_condition"
+                app:drawableStartCompat="@drawable/ic_checked_true"
                 app:layout_constraintEnd_toStartOf="@+id/guideline3"
                 app:layout_constraintStart_toStartOf="@+id/guideline2"
                 app:layout_constraintTop_toBottomOf="@+id/editTextText" />
 
             <include
+                android:id="@+id/included2"
                 layout="@layout/common_action_button"
-                android:id="@+id/button"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginTop="24dp"
@@ -235,12 +254,12 @@
                 style="@style/_regular"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="32dp"
+                android:layout_marginTop="24dp"
                 android:text="@string/or"
                 app:layout_constraintEnd_toStartOf="@+id/textView12"
                 app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintStart_toEndOf="@+id/view"
-                app:layout_constraintTop_toBottomOf="@+id/button" />
+                app:layout_constraintTop_toBottomOf="@+id/included2" />
 
             <View
                 android:id="@+id/textView12"
@@ -269,13 +288,14 @@
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
                 android:orientation="horizontal"
-                android:layout_marginTop="@dimen/_24sdp"
                 app:layout_constraintBottom_toBottomOf="parent"
-                android:layout_marginBottom="@dimen/_30sdp"
-                app:layout_constraintTop_toBottomOf="@+id/textView13"
                 app:layout_constraintEnd_toEndOf="@+id/guideline3"
-                app:layout_constraintStart_toStartOf="@+id/guideline2">
+                app:layout_constraintStart_toStartOf="@+id/guideline2"
+                app:layout_constraintTop_toBottomOf="@+id/textView13"
+                app:layout_constraintVertical_bias="0.04000002">
 
                 <ImageView
                     android:id="@+id/facebook"

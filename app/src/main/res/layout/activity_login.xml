@@ -8,22 +8,38 @@
     tools:context=".ui.auth.LoginActivity"
     android:background="@drawable/sign_up_bg">
 
+    <TextView
+        android:id="@+id/tv_back"
+        android:textColor="@color/projectcolor"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_30sdp"
+        android:text="@string/back"
+        style="@style/_regular_16"
+        android:gravity="center_vertical"
+        app:drawableStartCompat="@drawable/back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toTopOf="parent">
+        android:paddingBottom="@dimen/_20sdp"
+        app:layout_constraintTop_toBottomOf="@+id/tv_back">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/_20sdp"
+            android:layout_margin="@dimen/_16sdp"
             android:background="@drawable/bg_rec_10rp">
 
             <EditText
                 android:id="@+id/editTextText5"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginTop="4dp"
                 android:background="@drawable/rec_bg_10rsp"
                 android:ems="1"
                 android:hint="@string/enter_email_id"
@@ -82,11 +98,11 @@
             <EditText
                 android:id="@+id/editTextText"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginTop="4dp"
                 android:background="@drawable/rec_bg_10rsp"
                 android:ems="1"
-                android:hint="@string/enter_confirm_password"
+                android:hint="@string/enter_password"
                 android:inputType="textPassword"
                 android:padding="@dimen/_8sdp"
                 app:layout_constraintEnd_toStartOf="@+id/guideline3"
@@ -108,7 +124,7 @@
                 android:id="@+id/textView6"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="16dp"
                 android:text="@string/enter_password"
                 app:layout_constraintStart_toStartOf="@+id/guideline2"
                 app:layout_constraintTop_toBottomOf="@+id/editTextText5" />
@@ -122,27 +138,27 @@
                 app:layout_constraintTop_toBottomOf="@+id/editTextText" />
 
             <TextView
-                android:id="@+id/textView10"
+                android:id="@+id/tv_forgot"
+                style="@style/_regular"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                style="@style/_regular"
-                android:textColor="@color/maroon"
+                android:layout_marginTop="16dp"
                 android:drawablePadding="@dimen/_8sdp"
                 android:gravity="center_vertical"
                 android:text="@string/forget_password"
+                android:textColor="@color/maroon"
                 app:layout_constraintStart_toStartOf="@+id/guideline2"
                 app:layout_constraintTop_toBottomOf="@+id/editTextText" />
 
             <include
-                android:id="@+id/button"
+                android:id="@+id/included"
                 layout="@layout/common_action_button"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginTop="24dp"
                 app:layout_constraintEnd_toStartOf="@+id/guideline3"
                 app:layout_constraintStart_toStartOf="@+id/guideline2"
-                app:layout_constraintTop_toBottomOf="@+id/textView10" />
+                app:layout_constraintTop_toBottomOf="@+id/tv_forgot" />
 
             <View
                 android:id="@+id/view"
@@ -167,7 +183,7 @@
                 app:layout_constraintEnd_toStartOf="@+id/textView12"
                 app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintStart_toEndOf="@+id/view"
-                app:layout_constraintTop_toBottomOf="@+id/textView" />
+                app:layout_constraintTop_toBottomOf="@+id/tv_dnot_have_account" />
 
             <View
                 android:id="@+id/textView12"
@@ -222,7 +238,7 @@
             </LinearLayout>
 
             <TextView
-                android:id="@+id/textView"
+                android:id="@+id/tv_dnot_have_account"
                 style="@style/_regular"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -231,7 +247,7 @@
                 android:textColor="@color/maroon"
                 app:layout_constraintEnd_toStartOf="@+id/guideline3"
                 app:layout_constraintStart_toStartOf="@+id/guideline2"
-                app:layout_constraintTop_toBottomOf="@+id/button" />
+                app:layout_constraintTop_toBottomOf="@+id/included" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 

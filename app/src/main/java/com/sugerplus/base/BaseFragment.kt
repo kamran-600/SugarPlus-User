@@ -19,14 +19,14 @@ abstract class BaseFragment<T : ViewBinding> : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        binding = getViewBinding()
+        binding = getViewBinding(container)
+        return if (this::binding.isInitialized) binding.root else null
+    }
 
-        if (this::binding.isInitialized) {
-            initViews()
-            initControl()
-            observer()
-        }
-        return binding.root
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        initViews()
+        initControl()
+        observer()
     }
 
 
@@ -36,7 +36,7 @@ abstract class BaseFragment<T : ViewBinding> : Fragment() {
         sharedPreference = SharedPreferenceUtil.getInstance(requireActivity())
     }
 
-    abstract fun getViewBinding(): T
+    abstract fun getViewBinding(container: ViewGroup?): T
     abstract fun initViews()
     abstract fun initControl()
 

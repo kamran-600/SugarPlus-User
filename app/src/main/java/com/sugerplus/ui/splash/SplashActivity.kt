@@ -6,22 +6,34 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.Handler
 import com.sugerplus.R
+import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivitySplashBinding
+import com.sugerplus.ui.auth.LoginActivity
 import com.sugerplus.ui.home.HomeActivity
 
 @SuppressLint("CustomSplashScreen")
-class SplashActivity : AppCompatActivity() {
-    lateinit var binding: ActivitySplashBinding
+class SplashActivity : BaseActivity<ActivitySplashBinding>(){
     private val SPLASH_TIME_OUT = 2000L // 2 seconds
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        binding=ActivitySplashBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-        window.setFlags(512,512)
+
+
+    override fun getViewBinding(): ActivitySplashBinding {
+       return ActivitySplashBinding.inflate(layoutInflater)
+    }
+
+    override fun initViews() {
+        window.setFlags(512, 512)
         Handler(mainLooper).postDelayed({
-            startActivity(Intent(this,HomeActivity::class.java))
+            startActivity(Intent(this, LoginActivity::class.java))
             finish()
         }, SPLASH_TIME_OUT)
+    }
+
+    override fun initControl() {
+
+    }
+
+    override fun observer() {
+
     }
 }

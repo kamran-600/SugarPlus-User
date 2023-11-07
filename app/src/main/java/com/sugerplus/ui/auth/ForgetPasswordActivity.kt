@@ -13,9 +13,11 @@ class ForgetPasswordActivity : BaseActivity<ActivityForgetPasswordBinding>() {
         ActivityForgetPasswordBinding.inflate(layoutInflater)
 
     override fun initViews() {
+        binding.included.btnAction.text= getString(R.string.get_link)
     }
 
     override fun initControl() {
+        binding.tvBack.setOnClickListener { finish() }
     }
 
     override fun observer() {

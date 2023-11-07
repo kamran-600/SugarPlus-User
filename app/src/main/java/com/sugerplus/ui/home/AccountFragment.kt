@@ -1,14 +1,15 @@
 package com.sugerplus.ui.home
 
 import android.content.Intent
+import android.view.ViewGroup
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentAccountBinding
 import com.sugerplus.ui.auth.LoginActivity
 
 class AccountFragment : BaseFragment<FragmentAccountBinding>() {
 
-    override fun getViewBinding(): FragmentAccountBinding {
-        return FragmentAccountBinding.inflate(layoutInflater)
+    override fun getViewBinding(container: ViewGroup?): FragmentAccountBinding {
+        return FragmentAccountBinding.inflate(layoutInflater,container,false)
     }
 
     override fun initViews() {

@@ -28,12 +28,12 @@ import com.sugerplus.model.ErrorBean
 //-----------------Define Your Extension function here: DeveloperDaya-------------------------------------//
 
 
-fun AppCompatActivity.moveActivity(activity: Activity) {
-    startActivity(Intent(this, activity::class.java))
+fun <T> AppCompatActivity.moveActivity(activity: Class<T>) {
+    startActivity(Intent(this, activity))
 }
 
-fun AppCompatActivity.moveActivityF(activity: Activity) {
-    startActivity(Intent(this, activity::class.java))
+fun <T> AppCompatActivity.moveActivityF(activity: Class<T>)  {
+    startActivity(Intent(this, activity))
     finishAffinity()
 }
 

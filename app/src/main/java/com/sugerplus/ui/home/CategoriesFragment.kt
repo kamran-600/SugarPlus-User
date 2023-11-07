@@ -11,39 +11,33 @@ import com.sugerplus.adapter.CategoriesAdapter
 import com.sugerplus.adapter.LatestItemAdapter
 import com.sugerplus.adapter.SubcategoriesAdapter
 import com.sugerplus.adapter.selectCat
+import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentCategoriesBinding
 import com.sugerplus.databinding.FragmentHomeBinding
 import com.sugerplus.request.SubcategoryRequest
 import com.sugerplus.viewmodel.M2ViewModel
 
 
-class CategoriesFragment : Fragment(), View.OnClickListener {
-    lateinit var binding: FragmentCategoriesBinding
+class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>() {
     lateinit var m2ViewModel: M2ViewModel
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        binding = FragmentCategoriesBinding.inflate(layoutInflater, container, false)
-        return binding.root
+
+
+    override fun getViewBinding(container: ViewGroup?): FragmentCategoriesBinding {
+       return  FragmentCategoriesBinding.inflate(layoutInflater, container, false)
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        initview()
-        initcontrol()
-        observer()
-    }
-
-    private fun initview() {
+    override fun initViews() {
         m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         m2ViewModel.category_list()
 
+    }
 
+    override fun initControl() {
 
     }
+
+
 
     override fun onResume() {
         super.onResume()
@@ -55,7 +49,7 @@ class CategoriesFragment : Fragment(), View.OnClickListener {
 
     }
 
-    private fun observer() {
+    override fun observer() {
         m2ViewModel.categoryListResponse.observe(viewLifecycleOwner)
         {
 
@@ -85,9 +79,6 @@ class CategoriesFragment : Fragment(), View.OnClickListener {
 
     }
 
-    override fun onClick(v: View?) {
-
-    }
 
 
 }

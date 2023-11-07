@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.viewbinding.ViewBinding
 import com.sugerplus.util.SharedPreferenceUtil
+import com.sugerplus.util.statusBarTransparentWithWhite
 
 
 abstract class BaseActivity<T : ViewBinding> : AppCompatActivity() {
@@ -18,10 +19,13 @@ abstract class BaseActivity<T : ViewBinding> : AppCompatActivity() {
         sharedPreference = SharedPreferenceUtil.getInstance(this)
         binding = getViewBinding()
         if (this::binding.isInitialized) {
+            statusBarTransparentWithWhite()
             initViews()
             initControl()
             observer()
         }
+
+        setContentView(binding.root)
 
 
     }

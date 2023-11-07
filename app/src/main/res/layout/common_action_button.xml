@@ -4,11 +4,13 @@
     android:layout_height="@dimen/_40sdp"
     android:background="@drawable/add_bg"
     android:padding="@dimen/_8sdp"
+    android:id="@+id/main_layout"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <androidx.appcompat.widget.AppCompatButton
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/sign_up"
+        android:id="@+id/btn_action"
         android:textAllCaps="false"
         android:fontFamily="@font/raleway_regular"
         android:textColor="@color/white"
@@ -16,8 +18,10 @@
         android:background="@android:color/transparent"
         app:layout_constraintTop_toTopOf="parent" />
     <ProgressBar
-        android:layout_width="@dimen/_32sdp"
-        android:layout_height="@dimen/_32sdp"
+        android:visibility="gone"
+        android:id="@+id/progress_circular11"
+        android:layout_width="@dimen/_22sdp"
+        android:layout_height="@dimen/_22sdp"
         android:indeterminate="true"
         android:indeterminateTint="@color/white"
         app:layout_constraintStart_toStartOf="parent"

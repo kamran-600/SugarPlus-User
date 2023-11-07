@@ -10,7 +10,6 @@
     <color name="lightPink">#FFE8EB</color>
     <color name="lightGray">#ABA5A5</color>
     <color name="maroon">#DD2C56</color>
-
-
+    <color name="windowColor">#00000029</color>
 
 </resources>
