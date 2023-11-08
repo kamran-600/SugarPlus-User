@@ -53,6 +53,22 @@
     <string name="dollor_0">$0</string>
     <string name="dollor_1000">$1000</string>
     <string name="brand">Brand</string>
+    <string name="add_to_bag">Add To Bag</string>
+    <string name="buy_bow">Buy Now</string>
+    <string name="shade">Shade:</string>
+    <string name="selected_size">Selected Size: </string>
+    <string name="product_description">Product Description</string>
+    <string name="review">Review</string>
+    <string name="colour_family">Colour Family</string>
+    <string name="colour_shade_name">Colour Shade Name</string>
+    <string name="feature">Features</string>
+    <string name="finish">Finish</string>
+    <string name="similar_product">Similar Products</string>
+    <string name="best_seller">BESTSELLER</string>
+    <string name="product_name">Product Name</string>
+    <string name="under_development">Under Development</string>
+    <string name="product_details">Product Details</string>
+    <string name="specifications">Specifications</string>
 
     <array name="initial_slider_values">
         <item>2000</item>

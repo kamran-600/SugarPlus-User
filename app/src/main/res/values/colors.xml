@@ -8,8 +8,8 @@
     <color name="colorUnselectedLabel">#E18DA4</color>
 
     <color name="lightPink">#FFE8EB</color>
-    <color name="lightGray">#ABA5A5</color>
+    <color name="lightGray">#EDFAF8F8</color>
     <color name="maroon">#DD2C56</color>
-    <color name="windowColor">#00000029</color>
+    <color name="windowColor">#F8F8F8</color>
 
 </resources>

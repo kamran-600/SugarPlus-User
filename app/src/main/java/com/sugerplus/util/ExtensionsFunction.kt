@@ -32,9 +32,10 @@ fun <T> AppCompatActivity.moveActivity(activity: Class<T>) {
     startActivity(Intent(this, activity))
 }
 
-fun <T> AppCompatActivity.moveActivityF(activity: Class<T>)  {
-    startActivity(Intent(this, activity))
-    finishAffinity()
+fun <T> Activity.moveActivityF(activity: Class<T>): Intent {
+    val intent = Intent(this, activity)
+    startActivity(intent)
+    return intent
 }
 
 

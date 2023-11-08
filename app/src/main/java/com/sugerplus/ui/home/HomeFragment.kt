@@ -13,6 +13,7 @@ import com.sugerplus.adapter.ViewPagerBannerAdapter
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentHomeBinding
 import com.sugerplus.response.BannerResponse
+import com.sugerplus.response.ProductDetails
 import com.sugerplus.viewmodel.M2ViewModel
 
 
@@ -24,6 +25,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     var handler: Handler? = Handler()
     private var currentPageBannerTop = 0
     val DELAY_MS: Long = 3000
+    val list = ArrayList<ProductDetails>()
 
 
     override fun getViewBinding(container: ViewGroup?): FragmentHomeBinding {
@@ -35,7 +37,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         m2ViewModel.banner_list()
         m2ViewModel.category_list()
-        binding.rvCourseFeatured.adapter = RecommendationsItemAdapter()
+        binding.rvCourseFeatured.adapter = RecommendationsItemAdapter(list)
     }
 
     override fun initControl() {

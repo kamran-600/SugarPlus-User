@@ -1,30 +1,29 @@
 package com.sugerplus.ui.home
 
-import android.os.Bundle
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
+import android.content.Intent
 import android.view.ViewGroup
 import androidx.lifecycle.ViewModelProvider
-import com.sugerplus.R
 import com.sugerplus.adapter.CategoriesAdapter
-import com.sugerplus.adapter.LatestItemAdapter
 import com.sugerplus.adapter.SubcategoriesAdapter
 import com.sugerplus.adapter.selectCat
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentCategoriesBinding
-import com.sugerplus.databinding.FragmentHomeBinding
 import com.sugerplus.request.SubcategoryRequest
+import com.sugerplus.response.SubcategoriesDetails
+import com.sugerplus.ui.product.ProductListActivity
+import com.sugerplus.util.Enums
+import com.sugerplus.util.moveActivityF
 import com.sugerplus.viewmodel.M2ViewModel
 
 
-class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>() {
+class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
+    SubcategoriesAdapter.SubcategoriesListener {
     lateinit var m2ViewModel: M2ViewModel
-
-
+    var catId = ""
+    val subCatList = ArrayList<SubcategoriesDetails>()
 
     override fun getViewBinding(container: ViewGroup?): FragmentCategoriesBinding {
-       return  FragmentCategoriesBinding.inflate(layoutInflater, container, false)
+        return FragmentCategoriesBinding.inflate(layoutInflater, container, false)
     }
 
     override fun initViews() {
@@ -38,16 +37,12 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>() {
     }
 
 
-
     override fun onResume() {
         super.onResume()
         if (!(activity as HomeActivity).catId.isNullOrEmpty()) {
         }
     }
 
-    private fun initcontrol() {
-
-    }
 
     override fun observer() {
         m2ViewModel.categoryListResponse.observe(viewLifecycleOwner)
@@ -55,9 +50,15 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>() {
 
 
             if ((activity as HomeActivity).catId.isNullOrEmpty()) {
-                m2ViewModel.sub_category_list(model = SubcategoryRequest(category_id = it.response[0]._id))
+                catId = it.response?.get(0)?._id.toString()
+                m2ViewModel.sub_category_list(
+                    model = SubcategoryRequest(
+                        category_id = catId
+                    )
+                )
+
             } else {
-                it.response.find { it._id == (activity as HomeActivity).catId }?.selected = true
+                it.response?.find { it._id == (activity as HomeActivity).catId }?.selected = true
                 m2ViewModel.sub_category_list(model = SubcategoryRequest(category_id = (activity as HomeActivity).catId))
 
             }
@@ -67,18 +68,34 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>() {
                 object : selectCat {
                     override fun onSelectCat(id: String) {
                         m2ViewModel.sub_category_list(model = SubcategoryRequest(category_id = id))
+                        catId = id
+                        subCatList.clear()
                     }
 
                 })
         }
-        m2ViewModel.subcategoryResponse.observe(viewLifecycleOwner)
-        {
-            binding.rvSubcategories.adapter =
-                SubcategoriesAdapter(requireContext(), it.response ?: arrayListOf())
+        m2ViewModel.subcategoryResponse.observe(viewLifecycleOwner) {
+            it.response?.let { subCateList ->
+                val adapter = SubcategoriesAdapter(requireContext(), subCateList)
+                subCatList.addAll(subCateList)
+                binding.rvSubcategories.adapter = adapter
+                adapter.setListener(this@CategoriesFragment)
+            }
+
         }
 
     }
 
+    override fun onItemClick(position: Int) {
+        startActivity(
+            Intent(requireContext(), ProductListActivity::class.java)
+                .putExtra(Enums.category.toString(), catId)
+                .putExtra(Enums.sub_category.toString(), subCatList)
+        )
+
+
+
+    }
 
 
 }

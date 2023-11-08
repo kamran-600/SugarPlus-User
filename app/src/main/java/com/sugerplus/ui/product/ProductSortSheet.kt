@@ -1,24 +1,15 @@
 package com.sugerplus.ui.product
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import com.sugerplus.R
+import com.sugerplus.base.BaseBottomSheetFragment
+import com.sugerplus.databinding.FragmentProductSortSheetBinding
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
 private const val ARG_PARAM1 = "param1"
 private const val ARG_PARAM2 = "param2"
 
-/**
- * A simple [Fragment] subclass.
- * Use the [ProductSortSheet.newInstance] factory method to
- * create an instance of this fragment.
- */
-class ProductSortSheet : Fragment() {
-    // TODO: Rename and change types of parameters
+
+class ProductSortSheet : BaseBottomSheetFragment<FragmentProductSortSheetBinding>() {
     private var param1: String? = null
     private var param2: String? = null
 
@@ -30,24 +21,22 @@ class ProductSortSheet : Fragment() {
         }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_product_sort_sheet, container, false)
+
+    override fun getViewBinding(container: ViewGroup?): FragmentProductSortSheetBinding {
+        return FragmentProductSortSheetBinding.inflate(layoutInflater, container, false)
+    }
+
+    override fun initViews() {
+    }
+
+    override fun initControl() {
+    }
+
+    override fun observer() {
     }
 
     companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment ProductSortSheet.
-         */
-        // TODO: Rename and change types and number of parameters
+
         @JvmStatic
         fun newInstance(param1: String, param2: String) =
             ProductSortSheet().apply {

@@ -4,8 +4,10 @@ import androidx.lifecycle.MutableLiveData
 import com.sugerplus.base.BaseViewModel
 import com.sugerplus.request.SubcategoryRequest
 import com.sugerplus.response.BannerResponse
-import com.sugerplus.response.CategoryListResponse
-import com.sugerplus.response.SubcategoryResponse
+import com.sugerplus.response.CategoriesDetails
+import com.sugerplus.response.CommonRes
+import com.sugerplus.response.ProductDetails
+import com.sugerplus.response.SubcategoriesDetails
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
@@ -16,8 +18,6 @@ open class M2ViewModel : BaseViewModel() {
 
     var error = MutableLiveData<Throwable>()
     var progress = MutableLiveData<Boolean>()
-
-
 
 
     val bannerResponse = MutableLiveData<BannerResponse>()
@@ -39,7 +39,7 @@ open class M2ViewModel : BaseViewModel() {
                 })
     }
 
- val categoryListResponse = MutableLiveData<CategoryListResponse>()
+    val categoryListResponse = MutableLiveData<CommonRes<CategoriesDetails>>()
 
     fun category_list() {
         disposable = api.category_list()
@@ -58,7 +58,7 @@ open class M2ViewModel : BaseViewModel() {
                 })
     }
 
-    val subcategoryResponse = MutableLiveData<SubcategoryResponse>()
+    val subcategoryResponse = MutableLiveData<CommonRes<SubcategoriesDetails>>()
 
     fun sub_category_list(model: SubcategoryRequest) {
         disposable = api.sub_category_list(model)
@@ -77,5 +77,20 @@ open class M2ViewModel : BaseViewModel() {
                 })
     }
 
+    val productListResponse = MutableLiveData<CommonRes<ProductDetails>>()
+    fun getProductList(params: HashMap<Any?, Any?>) {
+        disposable = api.getProductList(params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                productListResponse.value = it
+            }, {
+                error.value = it
+            })
+    }
 
 }

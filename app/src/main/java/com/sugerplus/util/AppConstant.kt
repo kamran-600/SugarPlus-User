@@ -35,17 +35,10 @@ object AppConstant {
     const val EXTRA_MOBILE_NUMBER = "mobile_number"
     const val UP_DATE = "userupdate"
     const val SPLASH_TIME_OUT: Long = 3000
-
-
-
     const val BASE_URL = "http://3.29.249.35:3000/"
-
     const val banner_list = "api/user/banner_list"
     const val category_list = "api/user/category_list"
     const val sub_category_list = "api/user/sub_category_list"
-
-
-
-
+    const val product_list = "api/user/product_list "
 
 }

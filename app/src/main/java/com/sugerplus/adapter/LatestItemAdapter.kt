@@ -8,10 +8,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.sugerplus.R
 import com.sugerplus.databinding.LatestItemBinding
-import com.sugerplus.response.CategoryListResponse
+import com.sugerplus.response.CategoriesDetails
 
 
-class LatestItemAdapter(val context: Context, val data: ArrayList<CategoryListResponse.Response>,var onSelectt:onSelect) :
+class LatestItemAdapter(val context: Context, val data: ArrayList<CategoriesDetails>,var onSelectt:onSelect) :
     RecyclerView.Adapter<LatestItemAdapter.ViewHolder>() {
 
 
