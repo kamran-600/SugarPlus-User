@@ -3,21 +3,21 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="match_parent"
     android:background="@drawable/bg_sheet"
     android:paddingBottom="@dimen/_16sdp"
     tools:context=".ui.product.ProductFilterSheet">
 
 
     <TextView
-        android:id="@+id/textView19"
+        android:id="@+id/tvBack"
         style="@style/_regular_16"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="24dp"
         android:layout_marginTop="24dp"
         android:gravity="center_vertical"
-        android:padding="@dimen/_6sdp"
+        android:drawablePadding="@dimen/_4sdp"
         android:text="@string/back"
         android:textColor="@color/maroon"
         app:drawableStartCompat="@drawable/back"
@@ -30,7 +30,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/filter"
-        app:layout_constraintBaseline_toBaselineOf="@+id/textView19"
+        app:layout_constraintBaseline_toBaselineOf="@+id/tvBack"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
@@ -44,6 +44,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView20" />
 
+
     <com.google.android.material.slider.RangeSlider
         android:id="@+id/seekBar"
         android:layout_width="0dp"
@@ -53,6 +54,8 @@
         android:layout_marginEnd="8dp"
         android:valueFrom="0"
         android:valueTo="10000"
+        app:tickColorActive="@color/darkGreen"
+        app:thumbColor="@color/darkGreen"
         app:layout_constraintEnd_toStartOf="@+id/textView23"
         app:layout_constraintStart_toEndOf="@+id/textView22"
         app:layout_constraintTop_toBottomOf="@+id/textView21"
@@ -65,7 +68,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="@string/price_range"
-        app:layout_constraintStart_toStartOf="@+id/textView19"
+        app:layout_constraintStart_toStartOf="@+id/tvBack"
         app:layout_constraintTop_toBottomOf="@+id/view3" />
 
     <TextView
@@ -143,27 +146,31 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginEnd="24dp"
+        android:minHeight="@dimen/_20sdp"
+        android:orientation="vertical"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="@+id/textView25"
-        app:layout_constraintTop_toBottomOf="@+id/textView25" />
+        app:layout_constraintTop_toBottomOf="@+id/textView25"
+        tools:listitem="@layout/text_subcategory2" />
 
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/button"
+        android:id="@+id/btn_clear"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
         android:layout_marginEnd="8dp"
         android:background="@drawable/rec_8rbw"
         android:text="@string/clear_filter"
         android:textAllCaps="false"
         android:textColor="@color/maroon"
-        app:layout_constraintEnd_toStartOf="@+id/button2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/btn_apply"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="@+id/recyclerView2"
         app:layout_constraintTop_toBottomOf="@+id/recyclerView2" />
 
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/button2"
+        android:id="@+id/btn_apply"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
@@ -172,10 +179,10 @@
         android:text="@string/apply_filter"
         android:textAllCaps="false"
         android:textColor="@color/white"
-        app:layout_constraintBaseline_toBaselineOf="@+id/button"
+        app:layout_constraintBaseline_toBaselineOf="@+id/btn_clear"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/button" />
+        app:layout_constraintStart_toEndOf="@+id/btn_clear" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

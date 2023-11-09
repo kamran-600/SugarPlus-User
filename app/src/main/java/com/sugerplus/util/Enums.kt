@@ -6,5 +6,12 @@ enum class Enums {
     sort_by,
     max_price,
     discount_upto,
-    sub_category
+    sub_category,
+    sub_category_list,
+    id,
+    product_id,
+    first_name,
+    last_name,
+    email,
+    password
 }

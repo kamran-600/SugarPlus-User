@@ -7,6 +7,7 @@
     android:layout_marginStart="10dp"
     android:layout_marginTop="15dp"
     android:layout_marginBottom="5dp"
+    android:id="@+id/main_layout"
     android:background="@drawable/item_bg"
     android:elevation="5dp">
 
@@ -79,7 +80,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="13dp"
         android:layout_marginTop="5dp"
-        android:fontFamily="@font/raleway_semibold"
+        android:fontFamily="@font/montserrat_semi_bold"
         android:text="$40"
         android:textColor="@color/black"
         android:textSize="12dp"
@@ -91,7 +92,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="13dp"
-        android:fontFamily="@font/raleway_semibold"
+        android:fontFamily="@font/montserrat_semi_bold"
         android:text="$30"
         android:textColor="@color/projectcolor"
         android:textSize="12dp"

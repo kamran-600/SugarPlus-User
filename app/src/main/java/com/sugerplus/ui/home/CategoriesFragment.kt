@@ -1,6 +1,8 @@
 package com.sugerplus.ui.home
 
 import android.content.Intent
+import android.util.Log
+import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.ViewModelProvider
 import com.sugerplus.adapter.CategoriesAdapter
@@ -12,7 +14,6 @@ import com.sugerplus.request.SubcategoryRequest
 import com.sugerplus.response.SubcategoriesDetails
 import com.sugerplus.ui.product.ProductListActivity
 import com.sugerplus.util.Enums
-import com.sugerplus.util.moveActivityF
 import com.sugerplus.viewmodel.M2ViewModel
 
 
@@ -21,6 +22,7 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
     lateinit var m2ViewModel: M2ViewModel
     var catId = ""
     val subCatList = ArrayList<SubcategoriesDetails>()
+    val TAG = CategoriesFragment::class.java.simpleName
 
     override fun getViewBinding(container: ViewGroup?): FragmentCategoriesBinding {
         return FragmentCategoriesBinding.inflate(layoutInflater, container, false)
@@ -45,6 +47,13 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
 
 
     override fun observer() {
+        m2ViewModel.progress.observe(viewLifecycleOwner) {
+            if (it) binding.progressBar.visibility =
+                View.VISIBLE else binding.progressBar.visibility = View.INVISIBLE
+        }
+        m2ViewModel.error.observe(viewLifecycleOwner) {
+            Log.e(TAG, "observer: $it")
+        }
         m2ViewModel.categoryListResponse.observe(viewLifecycleOwner)
         {
 
@@ -87,12 +96,13 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
     }
 
     override fun onItemClick(position: Int) {
+        val subCatId = subCatList[position]._id
         startActivity(
             Intent(requireContext(), ProductListActivity::class.java)
                 .putExtra(Enums.category.toString(), catId)
-                .putExtra(Enums.sub_category.toString(), subCatList)
+                .putExtra(Enums.sub_category.toString(), subCatId)
+                .putExtra(Enums.sub_category_list.toString(), subCatList)
         )
-
 
 
     }

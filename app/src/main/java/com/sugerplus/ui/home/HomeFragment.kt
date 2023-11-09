@@ -37,7 +37,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         m2ViewModel.banner_list()
         m2ViewModel.category_list()
-        binding.rvCourseFeatured.adapter = RecommendationsItemAdapter(list)
+        binding.rvCourseFeatured.adapter = RecommendationsItemAdapter(requireContext(),list)
     }
 
     override fun initControl() {

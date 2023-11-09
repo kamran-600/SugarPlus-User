@@ -69,6 +69,14 @@
     <string name="under_development">Under Development</string>
     <string name="product_details">Product Details</string>
     <string name="specifications">Specifications</string>
+    <string name="plz_enter_first_name">Please enter first name</string>
+    <string name="plz_enter_last_name">Please enter last name</string>
+    <string name="plz_enter_email">Please enter email Address</string>
+    <string name="plz_enter_address">Please enter address</string>
+    <string name="plz_enter_password">Please enter password</string>
+    <string name="plz_enter_valid_password">Please enter password atleast 6 character</string>
+    <string name="plz_enter_confirm_password">Please enter confirm password</string>
+    <string name="match_password">Password and confirm password should be same</string>
 
     <array name="initial_slider_values">
         <item>2000</item>

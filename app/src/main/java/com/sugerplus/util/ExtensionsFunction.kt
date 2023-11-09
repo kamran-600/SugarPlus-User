@@ -32,11 +32,6 @@ fun <T> AppCompatActivity.moveActivity(activity: Class<T>) {
     startActivity(Intent(this, activity))
 }
 
-fun <T> Activity.moveActivityF(activity: Class<T>): Intent {
-    val intent = Intent(this, activity)
-    startActivity(intent)
-    return intent
-}
 
 
 fun AppCompatActivity.moveActivityWithData(msg: String, activity: Activity) {
@@ -89,6 +84,9 @@ fun View.click(action: () -> Unit) {
     this.setOnClickListener {
         action.invoke()
     }
+}
+fun Context.showToastMessage(message: String, duration: Int = Toast.LENGTH_SHORT) {
+    Toast.makeText(this, message, duration).show()
 }
 
 

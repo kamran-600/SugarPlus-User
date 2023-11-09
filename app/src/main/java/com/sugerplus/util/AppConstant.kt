@@ -39,6 +39,9 @@ object AppConstant {
     const val banner_list = "api/user/banner_list"
     const val category_list = "api/user/category_list"
     const val sub_category_list = "api/user/sub_category_list"
-    const val product_list = "api/user/product_list "
+    const val product_list = "api/user/product_list"
+    const val product_details = "api/user/product_detail"
+    const val signup = "api/user/signup"
+    const val login = "api/user/login"
 
 }

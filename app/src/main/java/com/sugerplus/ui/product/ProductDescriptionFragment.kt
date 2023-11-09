@@ -1,58 +1,62 @@
 package com.sugerplus.ui.product
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import com.sugerplus.R
+import androidx.lifecycle.ViewModelProvider
+import com.sugerplus.base.BaseFragment
+import com.sugerplus.databinding.FragmentProductDescriptionBinding
+import com.sugerplus.util.Enums
+import com.sugerplus.viewmodel.M2ViewModel
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
+
+private const val PRODUCT_ID = "product_id"
 private const val ARG_PARAM2 = "param2"
 
-/**
- * A simple [Fragment] subclass.
- * Use the [ProductDescriptionFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
-class ProductDescriptionFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
+
+class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBinding>() {
+    private var product_id: String? = null
     private var param2: String? = null
+    lateinit var viewModel: M2ViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
+            product_id = it.getString(PRODUCT_ID)
             param2 = it.getString(ARG_PARAM2)
         }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_product_description, container, false)
+    override fun getViewBinding(container: ViewGroup?): FragmentProductDescriptionBinding {
+        return FragmentProductDescriptionBinding.inflate(layoutInflater, container, false)
     }
 
+    override fun initViews() {
+        viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
+        val parms = HashMap<Any?, Any?>()
+        parms[Enums.product_id.toString()] = product_id
+        viewModel.getProductDetails(parms)
+    }
+
+    override fun initControl() {
+    }
+
+    override fun observer() {
+        viewModel.productDetailsRes.observe(this@ProductDescriptionFragment){
+           it.response?.let {
+               binding.tvColorFamily.text ="Nude"
+
+           }
+        }
+    }
+
+
     companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment ProductDescriptionFragment.
-         */
         // TODO: Rename and change types and number of parameters
         @JvmStatic
-        fun newInstance(param1: String, param2: String) =
+        fun newInstance(product_id: String, param2: String) =
             ProductDescriptionFragment().apply {
                 arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
+                    putString(PRODUCT_ID, product_id)
                     putString(ARG_PARAM2, param2)
                 }
             }

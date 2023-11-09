@@ -24,7 +24,7 @@ package com.sugerplus.response
       "updatedAt": "2023-11-04T04:11:13.143Z"
     }*/
 data class ProductDetails(
-    val id: String?,
+    val _id: String?,
     val category: String?,
     val sub_category: String?,
     val name: String?,
@@ -34,7 +34,7 @@ data class ProductDetails(
     val description: String?,
     val title_image: String?,
     val product_id: String?,
-    val specification: List<String>?,
-    val varient: List<String>?
+    val specification: ArrayList<Specification>?,
+    val varient: List<Varient>?
 
 )

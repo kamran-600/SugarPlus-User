@@ -1,31 +1,39 @@
 package com.sugerplus.ui.product
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import com.sugerplus.R
+import com.sugerplus.adapter.SubcategoryAdapter3
 import com.sugerplus.base.BaseBottomSheetFragment
 import com.sugerplus.databinding.FragmentProductFilterSheetBinding
+import com.sugerplus.response.SubcategoriesDetails
 
 
-private const val ARG_PARAM1 = "param1"
+private const val SUB_CAT = "sub_cate_list"
 private const val ARG_PARAM2 = "param2"
 
 
-class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBinding>() {
-    private var param1: String? = null
+class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBinding>(),
+    SubcategoryAdapter3.ItemClickListener {
+    private lateinit var subCatList: ArrayList<SubcategoriesDetails>
+    val list = ArrayList<SubcategoriesDetails>()
+    lateinit var listenerrr: FilterListener
     private var param2: String? = null
+    var subCatId = ""
+    var minPrice = 0
+    var maxPrice = 0
+    var discount = 0
+
+    fun setListener(ltt: FilterListener) {
+        listenerrr = ltt
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
+            subCatList = it.getSerializable(SUB_CAT) as ArrayList<SubcategoriesDetails>
             param2 = it.getString(ARG_PARAM2)
         }
     }
-
 
 
     override fun getViewBinding(container: ViewGroup?): FragmentProductFilterSheetBinding {
@@ -33,9 +41,29 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
     }
 
     override fun initViews() {
+
+        for (tt in subCatList.indices) {
+            if (tt > 1) {
+                list.add(subCatList[tt])
+            }
+        }
+        val subcategoriesAdapter = SubcategoryAdapter3(requireContext(), list)
+        subcategoriesAdapter.setListener(this@ProductFilterSheet)
+        binding.recyclerView2.adapter = subcategoriesAdapter
     }
 
     override fun initControl() {
+        binding.tvBack.setOnClickListener { dismiss() }
+
+        binding.btnClear.setOnClickListener {
+            listenerrr.onClearFilter()
+            dismiss()
+        }
+
+        binding.btnApply.setOnClickListener {
+            listenerrr.onApplyFilter(subCatId, minPrice, maxPrice, discount)
+            dismiss()
+        }
     }
 
     override fun observer() {
@@ -44,12 +72,26 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
     companion object {
 
         @JvmStatic
-        fun newInstance(param1: String, param2: String) =
+        fun newInstance(subCateList: ArrayList<SubcategoriesDetails>, param2: String) =
             ProductFilterSheet().apply {
                 arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
+                    putSerializable(SUB_CAT, subCateList)
                     putString(ARG_PARAM2, param2)
                 }
             }
+    }
+
+    interface FilterListener {
+        fun onClearFilter()
+        fun onApplyFilter(
+            subCatId: String,
+            minPrice: Int,
+            maxPrice: Int,
+            discount: Int,
+        )
+    }
+
+    override fun onItemClick(id: String) {
+        subCatId = id
     }
 }

@@ -36,7 +36,7 @@
             android:background="@drawable/bg_rec_10rp">
 
             <EditText
-                android:id="@+id/editTextText5"
+                android:id="@+id/edt_first_name"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginTop="4dp"
@@ -51,7 +51,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/textView5" />
 
             <EditText
-                android:id="@+id/editTextText4"
+                android:id="@+id/edt_last_name"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginTop="4dp"
@@ -66,7 +66,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/textView6" />
 
             <EditText
-                android:id="@+id/editTextText3"
+                android:id="@+id/edt_email"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginTop="4dp"
@@ -81,7 +81,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/textView7" />
 
             <EditText
-                android:id="@+id/editTextText2"
+                android:id="@+id/edt_password"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginTop="4dp"
@@ -141,7 +141,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/textView3" />
 
             <EditText
-                android:id="@+id/editTextText"
+                android:id="@+id/confirm_password"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginTop="4dp"
@@ -173,7 +173,7 @@
                 android:layout_marginTop="16dp"
                 android:text="@string/last_name"
                 app:layout_constraintStart_toStartOf="@+id/guideline2"
-                app:layout_constraintTop_toBottomOf="@+id/editTextText5" />
+                app:layout_constraintTop_toBottomOf="@+id/edt_first_name" />
 
             <TextView
                 android:id="@+id/textView7"
@@ -183,7 +183,7 @@
                 android:layout_marginTop="16dp"
                 android:text="@string/email_id"
                 app:layout_constraintStart_toStartOf="@+id/guideline2"
-                app:layout_constraintTop_toBottomOf="@+id/editTextText4" />
+                app:layout_constraintTop_toBottomOf="@+id/edt_last_name" />
 
             <TextView
                 android:id="@+id/textView8"
@@ -193,7 +193,7 @@
                 android:layout_marginTop="16dp"
                 android:text="@string/create_password"
                 app:layout_constraintStart_toStartOf="@+id/guideline2"
-                app:layout_constraintTop_toBottomOf="@+id/editTextText3" />
+                app:layout_constraintTop_toBottomOf="@+id/edt_email" />
 
             <TextView
                 android:id="@+id/textView9"
@@ -203,7 +203,7 @@
                 android:layout_marginTop="16dp"
                 android:text="@string/confirm_password"
                 app:layout_constraintStart_toStartOf="@+id/guideline2"
-                app:layout_constraintTop_toBottomOf="@+id/editTextText2" />
+                app:layout_constraintTop_toBottomOf="@+id/edt_password" />
 
 
             <View
@@ -212,7 +212,7 @@
                 android:layout_height="@dimen/_20sdp"
                 android:layout_margin="@dimen/_300sdp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/editTextText" />
+                app:layout_constraintTop_toBottomOf="@+id/confirm_password" />
 
             <TextView
                 android:id="@+id/textView10"
@@ -225,7 +225,7 @@
                 app:drawableStartCompat="@drawable/ic_checked_true"
                 app:layout_constraintEnd_toStartOf="@+id/guideline3"
                 app:layout_constraintStart_toStartOf="@+id/guideline2"
-                app:layout_constraintTop_toBottomOf="@+id/editTextText" />
+                app:layout_constraintTop_toBottomOf="@+id/confirm_password" />
 
             <include
                 android:id="@+id/included2"

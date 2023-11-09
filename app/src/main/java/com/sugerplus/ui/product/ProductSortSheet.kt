@@ -12,6 +12,7 @@ private const val ARG_PARAM2 = "param2"
 class ProductSortSheet : BaseBottomSheetFragment<FragmentProductSortSheetBinding>() {
     private var param1: String? = null
     private var param2: String? = null
+    private lateinit var listener122: SortListener
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -19,6 +20,10 @@ class ProductSortSheet : BaseBottomSheetFragment<FragmentProductSortSheetBinding
             param1 = it.getString(ARG_PARAM1)
             param2 = it.getString(ARG_PARAM2)
         }
+    }
+
+    fun setSortListener(lit: SortListener) {
+        this.listener122 = lit
     }
 
 
@@ -30,13 +35,42 @@ class ProductSortSheet : BaseBottomSheetFragment<FragmentProductSortSheetBinding
     }
 
     override fun initControl() {
+        binding.tvBack.setOnClickListener { dismiss() }
+        binding.productSortBy.setOnCheckedChangeListener { radioGroup, i ->
+            when (i) {
+                binding.rbHighLow.id -> {
+                    listener122.onItemClick(0)
+                }
+
+                binding.rbLowHigh.id -> {
+                    listener122.onItemClick(1)
+                }
+
+                binding.rbHighestRating.id -> {
+                    listener122.onItemClick(2)
+                }
+
+                binding.rbLowestRating.id -> {
+                    listener122.onItemClick(3)
+                }
+
+                binding.rbAZ.id -> {
+                    listener122.onItemClick(4)
+                }
+
+                binding.zA.id -> {
+                    listener122.onItemClick(5)
+                }
+            }
+        }
+
+
     }
 
     override fun observer() {
     }
 
     companion object {
-
         @JvmStatic
         fun newInstance(param1: String, param2: String) =
             ProductSortSheet().apply {
@@ -45,5 +79,9 @@ class ProductSortSheet : BaseBottomSheetFragment<FragmentProductSortSheetBinding
                     putString(ARG_PARAM2, param2)
                 }
             }
+    }
+
+    interface SortListener {
+        fun onItemClick(sort: Int)
     }
 }

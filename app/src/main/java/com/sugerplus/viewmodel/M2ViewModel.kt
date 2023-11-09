@@ -4,10 +4,12 @@ import androidx.lifecycle.MutableLiveData
 import com.sugerplus.base.BaseViewModel
 import com.sugerplus.request.SubcategoryRequest
 import com.sugerplus.response.BannerResponse
+import com.sugerplus.response.BaseReponse2
 import com.sugerplus.response.CategoriesDetails
 import com.sugerplus.response.CommonRes
 import com.sugerplus.response.ProductDetails
 import com.sugerplus.response.SubcategoriesDetails
+import com.sugerplus.response.UserDetails
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
@@ -88,6 +90,54 @@ open class M2ViewModel : BaseViewModel() {
                 progress.value = false
             }.subscribe({
                 productListResponse.value = it
+            }, {
+                error.value = it
+            })
+    }
+
+    val productDetailsRes = MutableLiveData<BaseReponse2<ProductDetails>>()
+    fun getProductDetails(params: HashMap<Any?, Any?>) {
+        disposable = api.getProductDetails(params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                productDetailsRes.value = it
+            }, {
+                error.value = it
+            })
+    }
+
+    val signupRes = MutableLiveData<BaseReponse2<UserDetails>>()
+    fun doSignup(params: HashMap<Any?, Any?>) {
+        disposable = api.doSignup(params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                signupRes.value = it
+            }, {
+                error.value = it
+            })
+    }
+
+    val loginRes = MutableLiveData<BaseReponse2<UserDetails>>()
+    fun doLogin(params: HashMap<Any?, Any?>) {
+        disposable = api.doLogin(params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                loginRes.value = it
             }, {
                 error.value = it
             })

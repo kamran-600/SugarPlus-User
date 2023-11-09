@@ -47,13 +47,13 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:text="@string/colour_family"
-        app:layout_constraintEnd_toStartOf="@+id/textView38"
+        app:layout_constraintEnd_toStartOf="@+id/tv_color_family"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="@+id/textView36"
         app:layout_constraintTop_toBottomOf="@+id/textView36" />
 
     <TextView
-        android:id="@+id/textView38"
+        android:id="@+id/tv_color_family"
         style="@style/_medium"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -71,21 +71,21 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:text="@string/colour_shade_name"
-        app:layout_constraintEnd_toStartOf="@+id/textView40"
+        app:layout_constraintEnd_toStartOf="@+id/tv_shade"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="@+id/textView37"
-        app:layout_constraintTop_toBottomOf="@+id/textView38" />
+        app:layout_constraintTop_toBottomOf="@+id/tv_color_family" />
 
     <TextView
-        android:id="@+id/textView40"
+        android:id="@+id/tv_shade"
         style="@style/_medium"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="@+id/textView38"
+        app:layout_constraintEnd_toEndOf="@+id/tv_color_family"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toEndOf="@+id/textView39"
         app:layout_constraintTop_toTopOf="@+id/textView39"
-        tools:text="14 oh my coco" />
+        android:text="14 oh my coco" />
 
     <TextView
         android:id="@+id/textView41"
@@ -94,21 +94,21 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:text="@string/feature"
-        app:layout_constraintEnd_toStartOf="@+id/textView42"
+        app:layout_constraintEnd_toStartOf="@+id/tv_feature"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="@+id/textView39"
-        app:layout_constraintTop_toBottomOf="@+id/textView40" />
+        app:layout_constraintTop_toBottomOf="@+id/tv_shade" />
 
     <TextView
-        android:id="@+id/textView42"
+        android:id="@+id/tv_feature"
         style="@style/_medium"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="@+id/textView40"
+        app:layout_constraintEnd_toEndOf="@+id/tv_shade"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toEndOf="@+id/textView41"
         app:layout_constraintTop_toTopOf="@+id/textView41"
-        tools:text="Transfer Proof" />
+        android:text="Transfer Proof" />
 
     <TextView
         android:id="@+id/textView43"
@@ -117,21 +117,21 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:text="@string/finish"
-        app:layout_constraintEnd_toStartOf="@+id/textView44"
+        app:layout_constraintEnd_toStartOf="@+id/tv_finish"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="@+id/textView41"
-        app:layout_constraintTop_toBottomOf="@+id/textView42" />
+        app:layout_constraintTop_toBottomOf="@+id/tv_feature" />
 
     <TextView
-        android:id="@+id/textView44"
+        android:id="@+id/tv_finish"
         style="@style/_medium"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="@+id/textView42"
+        app:layout_constraintEnd_toEndOf="@+id/tv_feature"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toEndOf="@+id/textView43"
         app:layout_constraintTop_toTopOf="@+id/textView43"
-        tools:text="Matte" />
+        android:text="Matte" />
 
     <TextView
         android:id="@+id/textView45"
@@ -149,7 +149,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-        app:layout_constraintEnd_toEndOf="@+id/textView44"
+        app:layout_constraintEnd_toEndOf="@+id/tv_finish"
         app:layout_constraintStart_toStartOf="@+id/textView45"
         app:layout_constraintTop_toBottomOf="@+id/textView45"
         app:spanCount="2"
@@ -163,5 +163,5 @@
         android:background="@color/windowColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView44" />
+        app:layout_constraintTop_toBottomOf="@+id/tv_finish" />
 </androidx.constraintlayout.widget.ConstraintLayout>

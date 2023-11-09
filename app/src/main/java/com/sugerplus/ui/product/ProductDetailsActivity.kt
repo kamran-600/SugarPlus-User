@@ -1,27 +1,99 @@
 package com.sugerplus.ui.product
 
-import androidx.appcompat.app.AppCompatActivity
-import android.os.Bundle
-import com.sugerplus.R
+import android.util.Log
+import android.view.View
+import androidx.lifecycle.ViewModelProvider
+import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
+import com.bumptech.glide.Glide
+import com.google.android.material.tabs.TabLayout
+import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
+import com.sugerplus.adapter.ProductImagesAdapter
+import com.sugerplus.adapter.ProductSizeAdapter
+import com.sugerplus.adapter.ProductViewPagerAdapter
+import com.sugerplus.adapter.ShadeColorAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityProductDetailsBinding
+import com.sugerplus.util.Enums
+import com.sugerplus.viewmodel.M2ViewModel
+
 
 class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_product_details)
-    }
+    lateinit var viewModel: M2ViewModel
+    val TAG = ProductDetailsActivity::class.java.simpleName
+
 
     override fun getViewBinding(): ActivityProductDetailsBinding {
         return ActivityProductDetailsBinding.inflate(layoutInflater)
     }
 
     override fun initViews() {
+        val product_id = intent.getStringExtra(Enums.id.toString()).toString()
+        viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
+        val params = HashMap<Any?, Any?>()
+        params[Enums.product_id.toString()] = product_id
+        viewModel.getProductDetails(params)
+        val descriptionFragment = ProductDescriptionFragment.newInstance(product_id, "")
+        val reviewFragment = ProductReviewFragment.newInstance("", "uutu")
+        binding.tableLayout.addTab(binding.tableLayout.newTab().setText("Product Description"));
+        binding.tableLayout.addTab(binding.tableLayout.newTab().setText("Review"));
+        val viewPagerAdapter = ProductViewPagerAdapter(this)
+        viewPagerAdapter.addFragment(descriptionFragment)
+        viewPagerAdapter.addFragment(reviewFragment)
+        binding.viewPager2.adapter = viewPagerAdapter
+
+        binding.tableLayout.addOnTabSelectedListener(object : OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab) {
+                binding.viewPager2.currentItem = tab.position
+            }
+
+            override fun onTabUnselected(tab: TabLayout.Tab) {}
+            override fun onTabReselected(tab: TabLayout.Tab) {}
+        })
+
+        binding.viewPager2.registerOnPageChangeCallback(object : OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) {
+                binding.tableLayout.selectTab(binding.tableLayout.getTabAt(position))
+            }
+        })
+        val shadeAdapter = ShadeColorAdapter(this@ProductDetailsActivity)
+        binding.rvShadeColor.adapter = shadeAdapter
+
+        val imagesAdapter = ProductImagesAdapter(this@ProductDetailsActivity)
+        binding.rvImage.adapter = imagesAdapter
+
+        val sizeAdapter = ProductSizeAdapter(this@ProductDetailsActivity)
+        binding.rvSize.adapter = sizeAdapter
     }
 
+
     override fun initControl() {
+        binding.tvBack.setOnClickListener {
+            finish()
+        }
     }
 
     override fun observer() {
+        viewModel.progress.observe(this@ProductDetailsActivity) {
+            if (it) binding.progressCircular.visibility =
+                View.VISIBLE else binding.progressCircular.visibility = View.INVISIBLE
+        }
+
+        viewModel.error.observe(this@ProductDetailsActivity) {
+            Log.e(TAG, "observer: $it")
+        }
+
+        viewModel.productDetailsRes.observe(this@ProductDetailsActivity) {
+            try {
+                it.response?.let { product ->
+                    Glide.with(this@ProductDetailsActivity).load(product.title_image)
+                        .into(binding.imageView6)
+                    binding.tvName.text = product.name.toString()
+                    binding.tvDescription.text = product.description.toString()
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+
+        }
     }
 }
