@@ -3,11 +3,16 @@ package com.sugerplus.adapter
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.sugerplus.R
 import com.sugerplus.databinding.ItemviewSizeBinding
+import com.sugerplus.response.Size1
 
-class ProductSizeAdapter(val context: Context) :
+class ProductSizeAdapter(val context: Context, val list: List<Size1>) :
     RecyclerView.Adapter<ProductSizeAdapter.MyViewHolder>() {
+    var selectedPos = -1
+
     inner class MyViewHolder(val binding: ItemviewSizeBinding) :
         RecyclerView.ViewHolder(binding.root)
 
@@ -17,10 +22,23 @@ class ProductSizeAdapter(val context: Context) :
     }
 
     override fun getItemCount(): Int {
-        return 2
+        return list.size
     }
 
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
+        holder.binding.apply {
+            textView20.text = list[position].size
+            if (selectedPos == position) {
+                textView20.background = ContextCompat.getDrawable(context, R.drawable.profile_bg)
+            } else {
+                textView20.background = ContextCompat.getDrawable(context, R.drawable.profile_bg2)
+
+            }
+            textView20.setOnClickListener {
+                selectedPos = holder.absoluteAdapterPosition
+                notifyDataSetChanged()
+            }
+        }
 
     }
 

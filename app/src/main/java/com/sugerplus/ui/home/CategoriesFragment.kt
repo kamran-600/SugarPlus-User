@@ -108,4 +108,13 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
     }
 
 
+    override fun onPause() {
+        super.onPause()
+        /*m2ViewModel.disposable?.let {
+            if (it.isDisposed) it.dispose()
+        }*/
+    }
+
+
+
 }

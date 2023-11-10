@@ -1,32 +1,36 @@
 package com.sugerplus.ui.splash
 
 import android.annotation.SuppressLint
-import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
-import android.os.Bundle
-import android.os.Handler
+import android.net.Uri
 import com.sugerplus.R
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivitySplashBinding
-import com.sugerplus.ui.auth.LoginActivity
 import com.sugerplus.ui.home.HomeActivity
 import com.sugerplus.util.moveActivity
 
+
 @SuppressLint("CustomSplashScreen")
 class SplashActivity : BaseActivity<ActivitySplashBinding>() {
-    private val SPLASH_TIME_OUT = 2000L // 2 seconds
-
-
     override fun getViewBinding(): ActivitySplashBinding {
         return ActivitySplashBinding.inflate(layoutInflater)
     }
 
     override fun initViews() {
-        window.setFlags(512, 512)
-        Handler(mainLooper).postDelayed({
+
+        try {
+            val video =
+                Uri.parse("android.resource://" + packageName + "/" + R.raw.splash_video)
+            binding.videoView.setVideoURI(video)
+            binding.videoView.setOnCompletionListener {
+                moveActivity(HomeActivity::class.java)
+                finish()
+            }
+            binding.videoView.start()
+        } catch (ex: Exception) {
             moveActivity(HomeActivity::class.java)
             finish()
-        }, SPLASH_TIME_OUT)
+        }
+
     }
 
     override fun initControl() {

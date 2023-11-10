@@ -6,6 +6,7 @@ import com.sugerplus.adapter.SubcategoryAdapter3
 import com.sugerplus.base.BaseBottomSheetFragment
 import com.sugerplus.databinding.FragmentProductFilterSheetBinding
 import com.sugerplus.response.SubcategoriesDetails
+import kotlin.math.max
 
 
 private const val SUB_CAT = "sub_cate_list"
@@ -18,10 +19,10 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
     val list = ArrayList<SubcategoriesDetails>()
     lateinit var listenerrr: FilterListener
     private var param2: String? = null
-    var subCatId = ""
-    var minPrice = 0
-    var maxPrice = 0
-    var discount = 0
+    private var subCatId = ""
+    private var minPrice = 0
+    private var maxPrice = 0
+    private var discount = 0
 
     fun setListener(ltt: FilterListener) {
         listenerrr = ltt
@@ -63,6 +64,32 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
         binding.btnApply.setOnClickListener {
             listenerrr.onApplyFilter(subCatId, minPrice, maxPrice, discount)
             dismiss()
+        }
+
+        binding.seekBar.addOnChangeListener { slider, value, fromUser ->
+            val values = binding.seekBar.values
+            minPrice = values[0].toInt()
+            maxPrice = values[1].toInt()
+        }
+
+        binding.radioGroup.setOnCheckedChangeListener { radioGroup, i ->
+            when (i) {
+                binding.rb20.id -> {
+                    discount = 20
+                }
+
+                binding.rb30.id -> {
+                    discount = 30
+                }
+
+                binding.rb40.id -> {
+                    discount = 40
+                }
+
+                binding.rb50.id -> {
+                    discount = 40
+                }
+            }
         }
     }
 

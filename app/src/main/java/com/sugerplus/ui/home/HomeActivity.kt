@@ -74,4 +74,6 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
         replaceFragment(categoriesFragment)
     }
 
+
+
 }

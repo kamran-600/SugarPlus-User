@@ -28,6 +28,7 @@ data class ProductDetails(
     val category: String?,
     val sub_category: String?,
     val name: String?,
+    val subtitle: String?,
     val mrp: Double?,
     val selling_price: Double?,
     val discount: String?,

@@ -34,32 +34,16 @@ fun <T> AppCompatActivity.moveActivity(activity: Class<T>) {
 
 
 
-fun AppCompatActivity.moveActivityWithData(msg: String, activity: Activity) {
-    startActivity(
-        Intent(this, activity::class.java)
-            .putExtra("key1", msg)
-    )
-}
-
-
-/*
-fun AppCompatActivity.showToastConnection() {
-    Toast.makeText(this, getText(R.string.please_enable_connections), Toast.LENGTH_LONG)
-        .show()
-}
-*/
-
-
 fun displayErrorMessage(context: Context, exception: HttpException) {
     try {
         val errorBody = Gson().fromJson(
             exception.response()!!.errorBody()!!.charStream(),
             ErrorBean::class.java
         )
-        context.showToast(errorBody.message)
+        context.showToastMessage(errorBody.message)
 
     } catch (e: Exception) {
-        context.showToast(context.getString(R.string.something_went_wrong))
+        context.showToastMessage(context.getString(R.string.something_went_wrong))
     }
 }
 
@@ -73,18 +57,8 @@ fun setUriImage(img: ImageView, it: Uri) {
 }
 
 
-fun View.onClickMove(activity: Activity) {
-    this.setOnClickListener {
-        context.startActivity(Intent(this.context, activity::class.java))
-    }
-}
 
 
-fun View.click(action: () -> Unit) {
-    this.setOnClickListener {
-        action.invoke()
-    }
-}
 fun Context.showToastMessage(message: String, duration: Int = Toast.LENGTH_SHORT) {
     Toast.makeText(this, message, duration).show()
 }

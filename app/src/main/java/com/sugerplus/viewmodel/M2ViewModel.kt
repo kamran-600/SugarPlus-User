@@ -1,7 +1,7 @@
 package com.sugerplus.viewmodel
 
 import androidx.lifecycle.MutableLiveData
-import com.sugerplus.base.BaseViewModel
+import androidx.lifecycle.ViewModel
 import com.sugerplus.request.SubcategoryRequest
 import com.sugerplus.response.BannerResponse
 import com.sugerplus.response.BaseReponse2
@@ -10,16 +10,22 @@ import com.sugerplus.response.CommonRes
 import com.sugerplus.response.ProductDetails
 import com.sugerplus.response.SubcategoriesDetails
 import com.sugerplus.response.UserDetails
+import com.sugerplus.webservice.ApiInterface
+import com.sugerplus.webservice.Retrofit
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 
 
-open class M2ViewModel : BaseViewModel() {
+open class M2ViewModel : ViewModel(){
     lateinit var disposable: Disposable
+    val api : ApiInterface by lazy {
+        Retrofit.createBaseApiService()
+    }
 
     var error = MutableLiveData<Throwable>()
     var progress = MutableLiveData<Boolean>()
+
 
 
     val bannerResponse = MutableLiveData<BannerResponse>()

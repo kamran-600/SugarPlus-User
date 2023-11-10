@@ -43,7 +43,9 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
     override fun observer() {
         viewModel.productDetailsRes.observe(this@ProductDescriptionFragment){
            it.response?.let {
-               binding.tvColorFamily.text ="Nude"
+               binding.tvDescription.text =it.description
+               binding.tvColorFamily.text = it.varient?.first()?.shade
+
 
            }
         }

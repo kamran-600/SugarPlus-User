@@ -1,10 +1,14 @@
 package com.sugerplus.adapter
 
 import android.content.Context
+import android.graphics.drawable.Drawable
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.sugerplus.R
 import com.sugerplus.databinding.ItemviewShadeColorBinding
+
 
 class ShadeColorAdapter(val context: Context) :
     RecyclerView.Adapter<ShadeColorAdapter.MyViewHolder>() {
@@ -17,10 +21,15 @@ class ShadeColorAdapter(val context: Context) :
     }
 
     override fun getItemCount(): Int {
-        return 3
+        return 1
     }
 
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
+        val drawable = ContextCompat.getDrawable(context,R.drawable.circle_color)
+        holder.binding.apply {
+
+
+        }
     }
 
 

@@ -58,11 +58,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>() {
         val shadeAdapter = ShadeColorAdapter(this@ProductDetailsActivity)
         binding.rvShadeColor.adapter = shadeAdapter
 
-        val imagesAdapter = ProductImagesAdapter(this@ProductDetailsActivity)
-        binding.rvImage.adapter = imagesAdapter
 
-        val sizeAdapter = ProductSizeAdapter(this@ProductDetailsActivity)
-        binding.rvSize.adapter = sizeAdapter
     }
 
 
@@ -88,7 +84,27 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>() {
                     Glide.with(this@ProductDetailsActivity).load(product.title_image)
                         .into(binding.imageView6)
                     binding.tvName.text = product.name.toString()
-                    binding.tvDescription.text = product.description.toString()
+                    binding.tvSubtitle.text = product.subtitle.toString()
+                    binding.tvShade.text = product.varient?.first()?.shade
+                    binding.tvSelingPrice.text = "$${product.selling_price}"
+                    binding.tvMrp.text = "$${product.mrp}"
+                    binding.tvDiscount.text = "${product.discount}% OFF"
+                    binding
+                    val imagesAdapter = product.varient?.first()?.images?.let { it1 ->
+                        ProductImagesAdapter(
+                            this@ProductDetailsActivity,
+                            it1
+                        )
+                    }
+                    binding.rvImage.adapter = imagesAdapter
+
+                    val sizeAdapter = product.varient?.first()?.size?.let { it1 ->
+                        ProductSizeAdapter(
+                            this@ProductDetailsActivity,
+                            it1
+                        )
+                    }
+                    binding.rvSize.adapter = sizeAdapter
                 }
             } catch (e: Exception) {
                 e.printStackTrace()

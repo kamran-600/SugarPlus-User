@@ -42,8 +42,9 @@ class RecommendationsItemAdapter(val context: Context, val list: ArrayList<Produ
         holder.binding.apply {
             Glide.with(context).load(list[position].title_image).into(imglatestItem)
             tvProductname.text = list[position].name ?: ""
-            tvpriceFour.text = "$${list[position].selling_price.toString()}"
-            tvLorem.text = list[position].description
+            tvpriceFour.text = "$${list[position].mrp.toString()}"
+            tvSelingPrice.text = "$${list[position].selling_price.toString()}"
+            tvLorem.text = list[position].subtitle
             mainLayout.setOnClickListener {
                 list[position]._id?.let { it1 ->
                   listener22.onProductItemClick(it1)

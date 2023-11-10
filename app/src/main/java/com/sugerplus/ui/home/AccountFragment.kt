@@ -1,24 +1,51 @@
 package com.sugerplus.ui.home
 
 import android.content.Intent
+import android.util.Log
+import android.view.View
 import android.view.ViewGroup
+import com.google.gson.Gson
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentAccountBinding
+import com.sugerplus.response.UserDetails
 import com.sugerplus.ui.auth.LoginActivity
 
 class AccountFragment : BaseFragment<FragmentAccountBinding>() {
+    var TAG = AccountFragment::class.java.simpleName
 
     override fun getViewBinding(container: ViewGroup?): FragmentAccountBinding {
-        return FragmentAccountBinding.inflate(layoutInflater,container,false)
+        return FragmentAccountBinding.inflate(layoutInflater, container, false)
     }
 
     override fun initViews() {
+        if (sharedPreference.isLogin) {
+            binding.constraintLayout1.visibility = View.GONE
+            binding.userLayout.visibility = View.VISIBLE
+            var userJson = sharedPreference.userDetails
+            userJson?.let {
+                if (it.isNotEmpty()) {
+                    val userDetails: UserDetails = Gson().fromJson(it, UserDetails::class.java)
+                    binding.tvEmail.text = userDetails.email
+                    binding.tvName.text = "Hey \n${userDetails.first_name} ${userDetails.last_name}"
+                }
+            }
+        } else {
+            binding.constraintLayout1.visibility = View.VISIBLE
+            binding.userLayout.visibility = View.GONE
+
+
+        }
     }
 
     override fun initControl() {
         binding.tvSignupLogin.setOnClickListener {
             startActivity(Intent(requireContext(), LoginActivity::class.java))
-
+            requireActivity().finish()
+        }
+        binding.logout.setOnClickListener {
+            sharedPreference.clearPreferences()
+            startActivity(Intent(requireContext(), HomeActivity::class.java))
+            requireActivity().finishAffinity()
         }
     }
 

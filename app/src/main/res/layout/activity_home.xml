@@ -19,11 +19,15 @@
         android:id="@+id/bottomNavigationView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        app:elevation="5dp"
         app:menu="@menu/bottom_navigation_menu"
         style="@style/AppBottomNavigationStyle"
         android:background="@drawable/bottom_nav_bg"
+        app:itemTextColor="@color/bottomnav_item_color_state"
+        app:itemIconTint="@drawable/bottom_nav_icon_color_selector"
         app:labelVisibilityMode="labeled"
-        app:itemTextColor="@color/maroon"
+        app:itemTextAppearanceActive="@style/BottomNavigationView.Active"
+        app:itemTextAppearanceInactive="@style/BottomNavigationView"
         app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

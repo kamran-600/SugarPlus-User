@@ -37,7 +37,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         m2ViewModel.banner_list()
         m2ViewModel.category_list()
-        binding.rvCourseFeatured.adapter = RecommendationsItemAdapter(requireContext(),list)
+        binding.rvCourseFeatured.adapter = RecommendationsItemAdapter(requireContext(), list)
     }
 
     override fun initControl() {
@@ -75,6 +75,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
     override fun onPause() {
         super.onPause()
+       /* m2ViewModel.disposable?.let {
+            if (it.isDisposed) {
+                it.dispose()
+            }
+        }*/
         handler?.removeCallbacks(runnable)
     }
 

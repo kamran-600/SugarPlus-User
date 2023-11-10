@@ -1,11 +1,15 @@
 package com.sugerplus.ui.auth
 
+import android.util.Log
 import android.util.Patterns
 import androidx.lifecycle.ViewModelProvider
+import com.google.gson.Gson
 import com.sugerplus.R
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivitySignupBinding
 import com.sugerplus.ui.home.HomeActivity
+import com.sugerplus.ui.splash.SplashActivity
+import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.moveActivity
 import com.sugerplus.util.showToastMessage
@@ -13,6 +17,7 @@ import com.sugerplus.viewmodel.M2ViewModel
 
 class SignupActivity : BaseActivity<ActivitySignupBinding>() {
     private lateinit var viewModel: M2ViewModel
+    val TAG = SplashActivity::class.java.simpleName
 
     override fun getViewBinding(): ActivitySignupBinding {
         return ActivitySignupBinding.inflate(layoutInflater)
@@ -25,12 +30,24 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
 
     override fun initControl() {
         binding.tvBack.setOnClickListener { finish() }
-        binding.included2.btnAction.setOnClickListener {signup()}
+        binding.included2.btnAction.setOnClickListener { signup() }
     }
 
     override fun observer() {
+        viewModel.progress.observe(this@SignupActivity) {
+            CommonUtils.commonActionButton(binding.included2, it)
+        }
+        viewModel.error.observe(this@SignupActivity) {
+            Log.e(TAG, "observer: ")
+        }
         viewModel.signupRes.observe(this@SignupActivity) {
-            it.response?.let { moveActivity(HomeActivity::class.java) }
+            it.response?.let {
+                val jsonString = Gson().toJson(it)
+                moveActivity(HomeActivity::class.java)
+                sharedPreference.isLogin = true
+                sharedPreference.userDetails = jsonString
+
+            }
         }
 
     }
@@ -45,22 +62,28 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
             showToastMessage(getString(R.string.plz_enter_first_name))
         } else if (lastNeme.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_last_name))
-        } else if (Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+        } else if (email.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_email))
+        } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            showToastMessage(getString(R.string.plz_enter_valid_email))
         } else if (password.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_password))
         } else if (password.length < 6) {
             showToastMessage(getString(R.string.plz_enter_valid_password))
         } else if (confirmPassword.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_confirm_password))
-        } else if (confirmPassword == password) {
+        } else if (confirmPassword != password) {
             showToastMessage(getString(R.string.match_password))
         } else {
             val params = HashMap<Any?, Any?>()
             params[Enums.first_name.toString()] = firstName
             params[Enums.last_name.toString()] = lastNeme
             params[Enums.email.toString()] = email
-            params[Enums.password.toString()] = params
+            params[Enums.password.toString()] = password
+            params[Enums.latitude.toString()] = "28.3444"
+            params[Enums.longitude.toString()] = "77.4354"
+            params[Enums.device_token.toString()] = "uhiruiur"
+            params[Enums.confirm_password.toString()] = confirmPassword
             viewModel.doSignup(params)
         }
 

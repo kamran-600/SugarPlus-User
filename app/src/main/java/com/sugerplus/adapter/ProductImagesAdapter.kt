@@ -3,11 +3,15 @@ package com.sugerplus.adapter
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
+import com.sugerplus.R
 import com.sugerplus.databinding.ProductImageItemBinding
 
-class ProductImagesAdapter(val context: Context) :
+class ProductImagesAdapter(val context: Context, val list: List<String>) :
     RecyclerView.Adapter<ProductImagesAdapter.MyViewHolder>() {
+    var selectedPosition = -1
 
     inner class MyViewHolder(val binding: ProductImageItemBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -18,10 +22,25 @@ class ProductImagesAdapter(val context: Context) :
     }
 
     override fun getItemCount(): Int {
-        return 2
+        return list.size
     }
 
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
+        holder.binding.apply {
+            if (selectedPosition == position) {
+                mainLayout.background = ContextCompat.getDrawable(context, R.drawable.rec_8rbw)
+            } else {
+                mainLayout.background = ContextCompat.getDrawable(context, R.drawable.rec_8rb)
+            }
+
+            Glide.with(context).load(list[position]).into(imageView9)
+
+            mainLayout.setOnClickListener {
+                selectedPosition = holder.bindingAdapterPosition
+                notifyDataSetChanged()
+            }
+        }
+
     }
 
 

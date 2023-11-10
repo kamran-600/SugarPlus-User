@@ -5,6 +5,4 @@
         android:color="#CE5476"/>
     <solid android:color="@color/white"/>
     <corners android:radius="360dp"/>
-
-
 </shape>

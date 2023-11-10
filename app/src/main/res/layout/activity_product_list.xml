@@ -136,7 +136,6 @@
         android:layout_height="0dp"
         android:background="@color/white"
         android:elevation="1dp"
-        android:padding="@dimen/_8sdp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
@@ -147,7 +146,7 @@
             android:id="@+id/linearLayout2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="-10dp"
+            android:layout_marginEnd="-20dp"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -156,7 +155,7 @@
 
             <TextView
                 android:id="@+id/textView16"
-                style="@style/_semi_bold"
+                style="@style/_semi_bold_16"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/filter"
@@ -184,10 +183,9 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constraint_sort_by"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/_45sdp"
         android:background="@color/white"
-        android:elevation="1dp"
-        android:padding="@dimen/_10sdp"
+        android:elevation="4dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/constraint_filter"
         app:layout_constraintHorizontal_bias="0.5"
@@ -216,7 +214,7 @@
 
             <TextView
                 android:id="@+id/textView14"
-                style="@style/_semi_bold"
+                style="@style/_semi_bold_16"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/sort_by"
@@ -232,10 +230,10 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <View
-        android:layout_width="2dp"
+        android:layout_width="4dp"
         android:layout_height="0dp"
-        android:layout_marginVertical="@dimen/_10sdp"
-        android:background="@color/lightGray"
+        android:layout_marginVertical="@dimen/_11sdp"
+        android:background="@color/dark_grey"
         app:layout_constraintBottom_toBottomOf="@+id/constraint_filter"
         app:layout_constraintStart_toEndOf="@+id/constraint_sort_by"
         app:layout_constraintTop_toTopOf="@+id/constraint_filter" />

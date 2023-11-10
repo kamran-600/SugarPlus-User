@@ -13,5 +13,9 @@ enum class Enums {
     first_name,
     last_name,
     email,
-    password
+    password,
+    latitude,
+    longitude,
+    device_token,
+    confirm_password
 }

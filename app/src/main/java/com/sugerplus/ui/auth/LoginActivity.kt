@@ -1,10 +1,13 @@
 package com.sugerplus.ui.auth
 
+import android.util.Log
 import androidx.lifecycle.ViewModelProvider
+import com.google.gson.Gson
 import com.sugerplus.R
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityLoginBinding
 import com.sugerplus.ui.home.HomeActivity
+import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.moveActivity
 import com.sugerplus.util.showToastMessage
@@ -12,6 +15,7 @@ import com.sugerplus.viewmodel.M2ViewModel
 
 class LoginActivity : BaseActivity<ActivityLoginBinding>() {
     private lateinit var viewModel: M2ViewModel
+    private val TAG = LoginActivity::class.java.simpleName
 
     override fun getViewBinding(): ActivityLoginBinding {
         return ActivityLoginBinding.inflate(layoutInflater)
@@ -42,14 +46,30 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
         } else {
             val params = HashMap<Any?, Any?>()
             params[Enums.email.toString()] = email
-            params[Enums.password.toString()] = params
+            params[Enums.password.toString()] = password
+            params[Enums.latitude.toString()] = "28.2233"
+            params[Enums.longitude.toString()] = "77.23243"
+            params[Enums.device_token.toString()] = "hruihi"
             viewModel.doLogin(params)
         }
     }
 
     override fun observer() {
+        viewModel.progress.observe(this@LoginActivity) {
+            CommonUtils.commonActionButton(binding.included, it)
+        }
+        viewModel.error.observe(this@LoginActivity) {
+            Log.e(TAG, "observer: ")
+        }
         viewModel.loginRes.observe(this@LoginActivity) {
-            it.response?.let { moveActivity(HomeActivity::class.java) }
+            it.response?.let {
+                val jsonString = Gson().toJson(it)
+                moveActivity(HomeActivity::class.java)
+                sharedPreference.userDetails = jsonString
+                sharedPreference.isLogin = true
+                finish()
+            }
+
         }
 
     }
