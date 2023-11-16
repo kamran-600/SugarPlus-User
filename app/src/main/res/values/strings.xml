@@ -80,6 +80,8 @@
     <string name="match_password">Password and Confirm Password should be same</string>
     <string name="edit">Edit</string>
     <string name="log_out">Log out</string>
+    <string name="your_id_is_blocked">Your Id has been blocked</string>
+    <string name="user_does_not_exit">User does not exist</string>
 
     <array name="initial_slider_values">
         <item>2000</item>

@@ -14,6 +14,7 @@ import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentHomeBinding
 import com.sugerplus.response.BannerResponse
 import com.sugerplus.response.ProductDetails
+import com.sugerplus.util.CommonUtils
 import com.sugerplus.viewmodel.M2ViewModel
 
 
@@ -34,9 +35,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
 
     override fun initViews() {
+        val token = sharedPreference.accessToken
         m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
-        m2ViewModel.banner_list()
-        m2ViewModel.category_list()
+        m2ViewModel.banner_list(token)
+        m2ViewModel.category_list(token)
+
         binding.rvCourseFeatured.adapter = RecommendationsItemAdapter(requireContext(), list)
     }
 
@@ -45,14 +48,25 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
 
     override fun observer() {
-        m2ViewModel.bannerResponse.observe(viewLifecycleOwner)
-        {
+
+        m2ViewModel.error.observe(requireActivity()){
+            if (it.message?.trim()=="HTTP 405 Method Not Allowed"){
+                CommonUtils.logoutUser(requireContext())
+            }
+
+        }
+
+        m2ViewModel.progress.observe(requireActivity()){
+            if (it) binding.progressBar11.visibility = View.VISIBLE else binding.progressBar11.visibility=View.INVISIBLE
+
+        }
+        m2ViewModel.bannerResponse.observe(viewLifecycleOwner) {
 
             if (it.response.isEmpty()) {
                 binding.bannerImage.visibility = View.GONE
             }
 
-            mBannerList.addAll(it.response!!)
+            mBannerList.addAll(it.response)
             viewPagerPlusIndicator(it.response)
 
         }
@@ -75,11 +89,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
     override fun onPause() {
         super.onPause()
-       /* m2ViewModel.disposable?.let {
-            if (it.isDisposed) {
-                it.dispose()
-            }
-        }*/
         handler?.removeCallbacks(runnable)
     }
 
@@ -91,6 +100,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             adapter = ViewPagerBannerAdapter(requireContext(), bannerList)
             binding.bannerImage.adapter = adapter
         }
+
         binding.dotsIndicator.setViewPager2(binding.bannerImage)
         numPages = adapter.itemCount
         val dots = arrayOfNulls<ImageView>(numPages)
@@ -101,6 +111,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             )
             params.setMargins(8, 0, 8, 0)
         }
+
+
         binding.bannerImage.registerOnPageChangeCallback(object :
             ViewPager2.OnPageChangeCallback() {
             override fun onPageScrolled(

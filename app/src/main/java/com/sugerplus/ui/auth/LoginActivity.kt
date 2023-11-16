@@ -6,12 +6,14 @@ import com.google.gson.Gson
 import com.sugerplus.R
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityLoginBinding
+import com.sugerplus.model.ErrorModel
 import com.sugerplus.ui.home.HomeActivity
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.moveActivity
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
+import retrofit2.adapter.rxjava2.HttpException
 
 class LoginActivity : BaseActivity<ActivityLoginBinding>() {
     private lateinit var viewModel: M2ViewModel
@@ -59,15 +61,36 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
             CommonUtils.commonActionButton(binding.included, it)
         }
         viewModel.error.observe(this@LoginActivity) {
-            Log.e(TAG, "observer: ")
+            val string = Gson().toJson(it)
+            val errorModel:ErrorModel? = Gson().fromJson(string,ErrorModel::class.java)
+            errorModel?.let {
+                if (it.code==405){
+                    showToastMessage(getString(R.string.your_id_is_blocked))
+                }else if (it.code ==400){
+                    showToastMessage(getString(R.string.user_does_not_exit))
+                }else{
+                    showToastMessage(it.message?:"")
+                }
+            }
+
         }
         viewModel.loginRes.observe(this@LoginActivity) {
             it.response?.let {
                 val jsonString = Gson().toJson(it)
-                moveActivity(HomeActivity::class.java)
-                sharedPreference.userDetails = jsonString
-                sharedPreference.isLogin = true
-                finish()
+                if (it.status ==0){
+                    moveActivity(HomeActivity::class.java)
+                    sharedPreference.userDetails = jsonString
+                    sharedPreference.accessToken = it.access_token?:""
+                    sharedPreference.isLogin = true
+                    finish()
+                }
+                else{
+                    showToastMessage(getString(R.string.your_id_is_blocked))
+                }
+
+            } ?: kotlin.run {
+                it.message?.let { it1 -> showToastMessage(it1) }
+
             }
 
         }

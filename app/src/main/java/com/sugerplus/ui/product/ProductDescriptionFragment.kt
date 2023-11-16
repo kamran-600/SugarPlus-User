@@ -17,6 +17,7 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
     private var product_id: String? = null
     private var param2: String? = null
     lateinit var viewModel: M2ViewModel
+    var token:String=""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,10 +32,11 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
     }
 
     override fun initViews() {
+        token = sharedPreference.accessToken
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         val parms = HashMap<Any?, Any?>()
         parms[Enums.product_id.toString()] = product_id
-        viewModel.getProductDetails(parms)
+        viewModel.getProductDetails(token =token, parms)
     }
 
     override fun initControl() {

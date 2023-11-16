@@ -38,15 +38,21 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
             CommonUtils.commonActionButton(binding.included2, it)
         }
         viewModel.error.observe(this@SignupActivity) {
-            Log.e(TAG, "observer: ")
+            if (it.message?.trim()=="HTTP 400 Bad Request"){
+                showToastMessage("This email is already exist , Please use another Email ID.")
+            }
+
         }
         viewModel.signupRes.observe(this@SignupActivity) {
+
+
+            Log.e(TAG, "laxman: ${it.message}" )
             it.response?.let {
                 val jsonString = Gson().toJson(it)
                 moveActivity(HomeActivity::class.java)
                 sharedPreference.isLogin = true
                 sharedPreference.userDetails = jsonString
-
+                sharedPreference.accessToken = it.access_token?:""
             }
         }
 

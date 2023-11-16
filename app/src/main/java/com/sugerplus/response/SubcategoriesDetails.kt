@@ -12,5 +12,6 @@ data class SubcategoriesDetails(
     val is_delete: Int?,
     val name: String?,
     val status: Int?,
-    val updatedAt: String?
+    val updatedAt: String?,
+    var isSelected:Boolean = false
 ) : Serializable

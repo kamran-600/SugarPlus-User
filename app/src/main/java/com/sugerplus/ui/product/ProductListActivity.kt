@@ -12,7 +12,6 @@ import com.sugerplus.response.SubcategoriesDetails
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.viewmodel.M2ViewModel
-import kotlin.math.min
 
 class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
     SubcategoriesAdapter2.ItemClickListener, ProductSortSheet.SortListener,
@@ -29,6 +28,8 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
     var minPrice = 0
     var maxPrice = 0
     var sortBy = 0
+    var banner=false
+    var token :String=""
 
 
     override fun getViewBinding(): ActivityProductListBinding {
@@ -37,25 +38,35 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
 
     override fun initViews() {
         catId = intent.getStringExtra(Enums.category.toString()).toString()
-        subCatId = intent.getStringExtra(Enums.sub_category.toString()).toString()
-        Log.e(TAG, "initViews: $catId $subCatId")
+        banner = intent.getBooleanExtra(Enums.banner.toString(),false)
+        m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
+
         subCatList.add(0, SubcategoriesDetails("", "", "", "", "", "", 0, "All Product", 0, ""))
-        val list =
-            intent.getSerializableExtra(Enums.sub_category_list.toString()) as ArrayList<SubcategoriesDetails>?
-        list?.let {
-            subCatList.addAll(list)
-            val subcategoriesAdapter =
-                SubcategoriesAdapter2(this@ProductListActivity, subCatList, subCatId)
-            subcategoriesAdapter.setListener(this@ProductListActivity)
-            binding.rvSubcategories.adapter = subcategoriesAdapter
+
+
+        if (banner){
+            m2ViewModel.sub_category_list(token,catId)
+        }else{
+            subCatId = intent.getStringExtra(Enums.sub_category.toString()).toString()
+            val list =
+                intent.getSerializableExtra(Enums.sub_category_list.toString()) as ArrayList<SubcategoriesDetails>?
+            list?.let {
+                subCatList.addAll(list)
+                val subcategoriesAdapter =
+                    SubcategoriesAdapter2(this@ProductListActivity, subCatList, subCatId)
+                subcategoriesAdapter.setListener(this@ProductListActivity)
+                binding.rvSubcategories.adapter = subcategoriesAdapter
+
+            }
+            filterSheet = ProductFilterSheet.newInstance(subCatList, "hffhh")
+            filterSheet.setListener(this@ProductListActivity)
+
+
 
         }
-        filterSheet = ProductFilterSheet.newInstance(subCatList, "hffhh")
-        m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         getProductListApi()
 
         sortSheet.setSortListener(this@ProductListActivity)
-        filterSheet.setListener(this@ProductListActivity)
 
     }
 
@@ -67,8 +78,10 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
         params[Enums.sort_by.toString()] = sortBy
         params[Enums.min_price] = minPrice
         params[Enums.sub_category] = subCatId
-        m2ViewModel.getProductList(params)
+        m2ViewModel.getProductList(token,params)
     }
+
+
 
     override fun initControl() {
         binding.constraintSortBy.setOnClickListener {
@@ -90,6 +103,9 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
         }
 
         m2ViewModel.error.observe(this@ProductListActivity) {
+            if (it.message?.trim()=="HTTP 405 Method Not Allowed"){
+                CommonUtils.logoutUser(this)
+            }
             Log.e(TAG, "observer: $it")
         }
         m2ViewModel.productListResponse.observe(this@ProductListActivity) {
@@ -101,6 +117,13 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
             } ?: kotlin.run {
                 Log.e(TAG, "No Data")
             }
+        }
+
+        m2ViewModel.subcategoryResponse.observe(this@ProductListActivity){
+            it?.response.let {
+                filterSheet = ProductFilterSheet.newInstance(it!!, "hffhh")
+                filterSheet.setListener(this@ProductListActivity)
+                subCatList.addAll(it)}
         }
     }
 

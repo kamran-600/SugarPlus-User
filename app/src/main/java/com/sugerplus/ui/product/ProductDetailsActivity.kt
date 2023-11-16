@@ -13,13 +13,15 @@ import com.sugerplus.adapter.ProductViewPagerAdapter
 import com.sugerplus.adapter.ShadeColorAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityProductDetailsBinding
+import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.viewmodel.M2ViewModel
 
 
-class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>() {
+class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),ProductImagesAdapter.ImageClickListener {
     lateinit var viewModel: M2ViewModel
     val TAG = ProductDetailsActivity::class.java.simpleName
+    var token:String =""
 
 
     override fun getViewBinding(): ActivityProductDetailsBinding {
@@ -31,7 +33,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         val params = HashMap<Any?, Any?>()
         params[Enums.product_id.toString()] = product_id
-        viewModel.getProductDetails(params)
+        viewModel.getProductDetails(token,params)
         val descriptionFragment = ProductDescriptionFragment.newInstance(product_id, "")
         val reviewFragment = ProductReviewFragment.newInstance("", "uutu")
         binding.tableLayout.addTab(binding.tableLayout.newTab().setText("Product Description"));
@@ -75,6 +77,9 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>() {
         }
 
         viewModel.error.observe(this@ProductDetailsActivity) {
+            if (it.message?.trim()=="HTTP 405 Method Not Allowed"){
+                CommonUtils.logoutUser(this)
+            }
             Log.e(TAG, "observer: $it")
         }
 
@@ -96,6 +101,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>() {
                             it1
                         )
                     }
+                    imagesAdapter?.setListener(this@ProductDetailsActivity)
                     binding.rvImage.adapter = imagesAdapter
 
                     val sizeAdapter = product.varient?.first()?.size?.let { it1 ->
@@ -111,5 +117,10 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>() {
             }
 
         }
+    }
+
+    override fun onItemClickListener(image: String) {
+        Glide.with(this@ProductDetailsActivity).load(image)
+            .into(binding.imageView6)
     }
 }

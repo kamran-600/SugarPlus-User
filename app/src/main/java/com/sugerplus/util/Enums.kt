@@ -17,5 +17,7 @@ enum class Enums {
     latitude,
     longitude,
     device_token,
-    confirm_password
+    confirm_password,
+    banner,
+    category_id,
 }
