@@ -1,6 +1,7 @@
 package com.sugerplus.ui.product
 
 import android.os.Bundle
+import android.util.Log
 import android.view.ViewGroup
 import com.sugerplus.adapter.SubcategoryAdapter3
 import com.sugerplus.base.BaseBottomSheetFragment
@@ -64,6 +65,7 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
             val values = binding.seekBar.values
             minPrice = values[0].toInt()
             maxPrice = values[1].toInt()
+            Log.e("TAG", "initControl: ${minPrice} ${maxPrice}")
         }
 
         binding.radioGroup.setOnCheckedChangeListener { radioGroup, i ->

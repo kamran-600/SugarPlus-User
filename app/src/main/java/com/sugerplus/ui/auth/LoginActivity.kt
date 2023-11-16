@@ -1,6 +1,4 @@
 package com.sugerplus.ui.auth
-
-import android.util.Log
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.Gson
 import com.sugerplus.R
@@ -13,7 +11,6 @@ import com.sugerplus.util.Enums
 import com.sugerplus.util.moveActivity
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
-import retrofit2.adapter.rxjava2.HttpException
 
 class LoginActivity : BaseActivity<ActivityLoginBinding>() {
     private lateinit var viewModel: M2ViewModel
@@ -66,7 +63,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
             errorModel?.let {
                 if (it.code==405){
                     showToastMessage(getString(R.string.your_id_is_blocked))
-                }else if (it.code ==400){
+                }else if (it.code==400){
                     showToastMessage(getString(R.string.user_does_not_exit))
                 }else{
                     showToastMessage(it.message?:"")
