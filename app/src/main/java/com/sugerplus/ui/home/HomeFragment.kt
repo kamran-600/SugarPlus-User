@@ -1,5 +1,6 @@
 package com.sugerplus.ui.home
 
+import android.content.Intent
 import android.os.Handler
 import android.view.View
 import android.view.ViewGroup
@@ -14,7 +15,9 @@ import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentHomeBinding
 import com.sugerplus.response.BannerResponse
 import com.sugerplus.response.ProductDetails
+import com.sugerplus.ui.product.SearchProductActivity
 import com.sugerplus.util.CommonUtils
+import com.sugerplus.util.Enums
 import com.sugerplus.viewmodel.M2ViewModel
 
 
@@ -40,10 +43,14 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         m2ViewModel.banner_list(token)
         m2ViewModel.category_list(token)
 
-        binding.rvCourseFeatured.adapter = RecommendationsItemAdapter(requireContext(), list)
+        binding.rvCourseFeatured.adapter = RecommendationsItemAdapter(requireContext(), list,Enums.product.toString())
     }
 
     override fun initControl() {
+        binding.searchBox.setOnClickListener {
+         if (sharedPreference.isLogin)
+            startActivity(Intent(requireContext(),SearchProductActivity::class.java))
+        }
     }
 
 

@@ -60,13 +60,13 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
 
     private fun signup() {
         val firstName = binding.edtFirstName.text.toString()
-        val lastNeme = binding.edtLastName.text.toString()
+        val lastName = binding.edtLastName.text.toString()
         val email = binding.edtEmail.text.toString()
         val password = binding.edtPassword.text.toString().trim()
         val confirmPassword = binding.confirmPassword.text.toString().trim()
         if (firstName.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_first_name))
-        } else if (lastNeme.isEmpty()) {
+        } else if (lastName.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_last_name))
         } else if (email.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_email))
@@ -83,7 +83,7 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
         } else {
             val params = HashMap<Any?, Any?>()
             params[Enums.first_name.toString()] = firstName
-            params[Enums.last_name.toString()] = lastNeme
+            params[Enums.last_name.toString()] = lastName
             params[Enums.email.toString()] = email
             params[Enums.password.toString()] = password
             params[Enums.latitude.toString()] = "28.3444"

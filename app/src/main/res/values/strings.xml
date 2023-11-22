@@ -8,12 +8,18 @@
     <string name="first_name">First Name</string>
     <string name="last_name">Last Name</string>
     <string name="email_id">Email Id</string>
+    <string name="mobile_number">Mobile Number</string>
+    <string name="first_name2">First Name*</string>
+    <string name="last_name2">Last Name*</string>
+    <string name="email_id2">Email Id*</string>
+    <string name="mobile_number2">Mobile Number*</string>
     <string name="create_password">Create Password</string>
     <string name="confirm_password">Confirm Password</string>
     <string name="enter_first_name">Enter first name</string>
     <string name="enter_last_name">Enter last name</string>
     <string name="enter_email_id">Enter email id</string>
     <string name="enter_password">Enter password</string>
+    <string name="enter_mobile_number">Enter Mobile Number</string>
     <string name="enter_confirm_password">Enter confirm password</string>
     <string name="social_media_login"> Social Media Log In</string>
     <string name="or">OR</string>
@@ -50,8 +56,8 @@
     <string name="upto_40">Upto 40%</string>
     <string name="upto_30">Upto 30%</string>
     <string name="upto_20">Upto 20%</string>
-    <string name="dollor_0">$0</string>
-    <string name="dollor_1000">$10000</string>
+    <string name="dollor_0">$10</string>
+    <string name="dollor_1000">$1000</string>
     <string name="brand">Brand</string>
     <string name="add_to_bag">Add To Bag</string>
     <string name="buy_bow">Buy Now</string>
@@ -75,6 +81,8 @@
     <string name="plz_enter_valid_email">Please enter valid Email Address</string>
     <string name="plz_enter_address">Please enter address</string>
     <string name="plz_enter_password">Please enter Password</string>
+    <string name="plz_enter_mobile_number">Please enter Mobile Number</string>
+    <string name="plz_enter_valid_mobile_number">Please enter Mobile Number atleast 6 character</string>
     <string name="plz_enter_valid_password">Please enter Password atleast 6 character</string>
     <string name="plz_enter_confirm_password">Please enter Confirm Password</string>
     <string name="match_password">Password and Confirm Password should be same</string>
@@ -82,10 +90,19 @@
     <string name="log_out">Log out</string>
     <string name="your_id_is_blocked">Your Id has been blocked</string>
     <string name="user_does_not_exit">Invalid Credential</string>
+    <string name="my_profile">My Profile</string>
+    <string name="save">Save</string>
+    <string name="favorites">Favorites</string>
+    <string name="search_product">Search Product</string>
+    <string name="recommended_suggestions">Recommended Suggestions</string>
+    <string name="recent_search">Recent Search</string>
+    <string name="clear">Clear</string>
+
+
 
     <array name="initial_slider_values">
-        <item>2000</item>
-        <item>3500</item>
+        <item>200</item>
+        <item>350</item>
     </array>
 
 </resources>

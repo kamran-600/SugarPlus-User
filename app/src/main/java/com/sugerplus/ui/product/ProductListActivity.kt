@@ -29,7 +29,7 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
     var maxPrice = 0
     var sortBy = 0
     var banner=false
-    var token :String=""
+
 
 
     override fun getViewBinding(): ActivityProductListBinding {
@@ -45,7 +45,7 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
 
 
         if (banner){
-            m2ViewModel.sub_category_list(token,catId)
+            m2ViewModel.sub_category_list(sharedPreference.accessToken,catId)
         }else{
             subCatId = intent.getStringExtra(Enums.sub_category.toString()).toString()
             val list =
@@ -78,7 +78,7 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
         params[Enums.sort_by.toString()] = sortBy
         params[Enums.min_price] = minPrice
         params[Enums.sub_category] = subCatId
-        m2ViewModel.getProductList(token,params)
+        m2ViewModel.getProductList(sharedPreference.accessToken,params)
     }
 
 
@@ -110,7 +110,7 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
         }
         m2ViewModel.productListResponse.observe(this@ProductListActivity) {
             it.response?.let { item ->
-                adapter = RecommendationsItemAdapter(this@ProductListActivity, item)
+                adapter = RecommendationsItemAdapter(this@ProductListActivity, item, Enums.product.toString())
                 adapter.setListener(this@ProductListActivity)
                 binding.productList.adapter = adapter
                 adapter.notifyDataSetChanged()
@@ -170,4 +170,12 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
                 .putExtra(Enums.id.toString(), id)
         )
     }
+
+    override fun onFavoriteClick(id: String) {
+        val params =HashMap<Any?,Any?>()
+        params[Enums.product_id.toString()] =id
+        m2ViewModel.addRemoveFavorite(sharedPreference.accessToken,params)
+    }
+
+
 }

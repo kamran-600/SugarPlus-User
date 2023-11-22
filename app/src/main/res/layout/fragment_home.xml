@@ -25,7 +25,7 @@
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
         android:layout_height="150dp"
-        android:background="#FACFD3"
+        android:background="@color/lightPink"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -40,7 +40,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/sugar_plus_logo" />
 
-        <EditText
+        <TextView
             android:id="@+id/searchBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -48,12 +48,10 @@
             android:layout_marginTop="15dp"
             android:layout_marginEnd="16dp"
             android:background="@drawable/search_box_drawable"
-            android:drawableStart="@drawable/search"
+            app:drawableStartCompat="@drawable/search"
             android:drawablePadding="10dp"
-            android:elevation="10dp"
-            android:fontFamily="@font/"
-            android:hint="Search Here"
-            android:inputType="text"
+            android:elevation="2dp"
+            android:hint="@string/search_here"
             android:paddingVertical="12dp"
             android:paddingStart="12dp"
             android:textColorHint="#B8B8B8"

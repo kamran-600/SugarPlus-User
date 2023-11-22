@@ -12,6 +12,7 @@ import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentCategoriesBinding
 import com.sugerplus.response.SubcategoriesDetails
 import com.sugerplus.ui.product.ProductListActivity
+import com.sugerplus.ui.product.SearchProductActivity
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.viewmodel.M2ViewModel
@@ -37,6 +38,10 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
     }
 
     override fun initControl() {
+        binding.searchBox.setOnClickListener {
+        if (sharedPreference.isLogin)
+            startActivity(Intent(requireContext(),SearchProductActivity::class.java))
+        }
 
     }
 

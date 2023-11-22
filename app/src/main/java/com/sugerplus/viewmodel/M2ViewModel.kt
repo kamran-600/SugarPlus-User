@@ -4,11 +4,14 @@ import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.sugerplus.request.SubcategoryRequest
+import com.sugerplus.response.AddRemoveFavoriteRes
 import com.sugerplus.response.BannerResponse
 import com.sugerplus.response.BaseReponse2
 import com.sugerplus.response.CategoriesDetails
 import com.sugerplus.response.CommonRes
+import com.sugerplus.response.ProductData
 import com.sugerplus.response.ProductDetails
+import com.sugerplus.response.RecentSearch
 import com.sugerplus.response.SubcategoriesDetails
 import com.sugerplus.response.UserDetails
 import com.sugerplus.util.Enums
@@ -161,4 +164,142 @@ open class M2ViewModel : ViewModel(){
             })
     }
 
+    val forgetRes = MutableLiveData<BaseReponse2<UserDetails>>()
+    fun forgetPassword(params: HashMap<Any?, Any?>){
+        disposable = api.forgotPassword(params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                     forgetRes.value =it
+            },{
+              error.value = it
+            })
+
+    }
+
+
+    val updateRes = MutableLiveData<BaseReponse2<UserDetails>>()
+    fun doUpdate(params: HashMap<Any?, Any?>){
+        disposable = api.doUpdate(params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                forgetRes.value =it
+            },{
+                error.value = it
+            })
+
+    }
+    val addFavoritesRes = MutableLiveData<BaseReponse2<AddRemoveFavoriteRes>>()
+    fun addRemoveFavorite(token:String,params:HashMap<Any?,Any?>){
+        disposable = api.addRemoveFavorite(token,params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                addFavoritesRes.value =it
+            },{
+                error.value = it
+            })
+
+    }
+
+
+
+    val favoriteListRes= MutableLiveData<CommonRes<ProductDetails>>()
+    fun favoriteList(token:String){
+        disposable = api.favoriteList(token)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                favoriteListRes.value =it
+            },{
+                error.value = it
+            })
+
+    }
+
+    val searchRes= MutableLiveData<BaseReponse2<ProductData>>()
+    fun search(token:String, params: HashMap<Any?, Any?>){
+        disposable = api.search(token,params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                searchRes.value =it
+            },{
+                error.value = it
+            })
+
+    }
+
+
+    val recentSearchRes= MutableLiveData<CommonRes<RecentSearch>>()
+    fun recentSearchList(token:String){
+        disposable = api.searchList(token)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                recentSearchRes.value =it
+            },{
+                error.value = it
+            })
+
+    }
+
+    val clearRecentSearch= MutableLiveData<CommonRes<RecentSearch>>()
+    fun clearRecentSearch(token:String){
+        disposable = api.searchClear(token)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                clearRecentSearch.value =it
+            },{
+                error.value = it
+            })
+
+    }
+
+    val deleteRecentSearch= MutableLiveData<BaseReponse2<RecentSearch>>()
+    fun deleteRecentSearch(token:String,params: HashMap<Any?, Any?>){
+        disposable = api.searchDelete(token,params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                deleteRecentSearch.value =it
+            },{
+                error.value = it
+            })
+
+    }
 }

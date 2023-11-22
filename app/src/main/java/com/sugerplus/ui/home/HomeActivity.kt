@@ -10,6 +10,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
     val homeFragment = HomeFragment()
     val accountFragment = AccountFragment()
     val categoriesFragment = CategoriesFragment()
+    val favoriteProductFragment=FavoriteProductFragment.newInstance("ff","hiehh")
 
     override fun getViewBinding(): ActivityHomeBinding {
         return ActivityHomeBinding.inflate(layoutInflater)
@@ -43,7 +44,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
                 }
 
                 R.id.menu_item3 -> {
-                    // replaceFragment(MatchRequestFragment())
+                     replaceFragment(favoriteProductFragment)
                 }
 
                 R.id.menu_item4 -> {

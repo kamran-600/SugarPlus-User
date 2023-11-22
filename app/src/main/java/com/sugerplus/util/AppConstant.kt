@@ -43,5 +43,15 @@ object AppConstant {
     const val product_details = "api/user/product_detail"
     const val signup = "api/user/signup"
     const val login = "api/user/login"
+    const val forgot_password = "api/user/forget_password"
+    const val update_profile = "api/user/update"
+    const val add_favorites_product = "api/user/add_remove_from_favourites"
+    const val remove_favorites_product = "api/user/add_remove_from_favourites"
+    const val favorites_product_list= "api/user/favourite_product_list"
+    const val search= "api/user/search"
+    const val resent_search_list= "api/user/resent_search_list"
+    const val delete_resent_search= "api/user/delete_resent_search"
+    const val clear_resent_search= "api/user/clear_resent_search"
+    const val notify_product= "api/user/notify_product"
 
 }
