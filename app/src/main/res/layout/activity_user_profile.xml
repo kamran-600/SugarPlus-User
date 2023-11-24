@@ -41,15 +41,17 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView2" />
 
-    <ImageView
-        android:id="@+id/imageView10"
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/img_profile"
         android:layout_width="@dimen/_80sdp"
         android:layout_height="@dimen/_80sdp"
         android:layout_marginTop="32dp"
+        app:civ_border_width="1.5dp"
+        app:civ_border_color="#E1007F"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/view2"
-        app:srcCompat="@drawable/user" />
+        android:src="@drawable/user" />
 
 
     <androidx.constraintlayout.widget.Guideline
@@ -96,20 +98,45 @@
         app:layout_constraintStart_toStartOf="@+id/guideline2"
         app:layout_constraintTop_toBottomOf="@+id/textView6" />
 
-    <EditText
-        android:id="@+id/edt_mobile_number"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/edt_mobile_number1"
         android:layout_width="0dp"
         android:layout_height="@dimen/_40sdp"
         android:layout_marginTop="4dp"
         android:background="@drawable/rec_bg_10rsp"
-        android:ems="1"
-        android:hint="@string/enter_mobile_number"
-        android:inputType="number"
-        android:padding="@dimen/_8sdp"
         app:layout_constraintEnd_toStartOf="@+id/guideline3"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="@+id/guideline2"
-        app:layout_constraintTop_toBottomOf="@+id/textView7" />
+        app:layout_constraintTop_toBottomOf="@+id/textView7" >
+
+        <com.hbb20.CountryCodePicker
+            android:id="@+id/country_picker"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:ccp_showFlag="true"
+            app:ccp_showNameCode="false"
+            android:layout_marginStart="@dimen/_6sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+        <EditText
+            android:id="@+id/edt_mobile_number"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            app:layout_constraintStart_toEndOf="@+id/country_picker"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:padding="@dimen/_8sdp"
+            android:ems="1"
+            android:hint="@string/enter_mobile_number"
+            android:inputType="number"
+            android:background="@android:color/transparent"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
 
     <EditText
         android:id="@+id/edt_email"
@@ -135,7 +162,7 @@
         android:layout_marginTop="24dp"
         android:text="@string/first_name2"
         app:layout_constraintStart_toStartOf="@+id/guideline2"
-        app:layout_constraintTop_toBottomOf="@+id/imageView10" />
+        app:layout_constraintTop_toBottomOf="@+id/img_profile" />
 
     <TextView
         android:id="@+id/textView6"
@@ -163,9 +190,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="@string/email_id2"
+        android:text="@string/email_address"
         app:layout_constraintStart_toStartOf="@+id/guideline2"
-        app:layout_constraintTop_toBottomOf="@+id/edt_mobile_number" />
+        app:layout_constraintTop_toBottomOf="@+id/edt_mobile_number1" />
 
 
     <include
@@ -179,6 +206,26 @@
         app:layout_constraintStart_toStartOf="@+id/guideline2"
         app:layout_constraintTop_toBottomOf="@+id/edt_email"
         app:layout_constraintVertical_bias="1.0" />
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/img_choose"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        app:civ_border_width="1dp"
+        android:background="@color/white"
+        android:layout_marginEnd="-6dp"
+        app:civ_border_color="#CE5476"
+        app:layout_constraintBottom_toBottomOf="@+id/img_profile"
+        app:layout_constraintEnd_toEndOf="@+id/img_profile"
+        android:src="@drawable/ic_baseline_add_24" />
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <include android:id="@+id/included_sheet"
+            layout="@layout/image_picker_sheet"/>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
 
 

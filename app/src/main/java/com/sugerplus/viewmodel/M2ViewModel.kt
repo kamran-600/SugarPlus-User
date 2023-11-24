@@ -3,12 +3,11 @@ package com.sugerplus.viewmodel
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.sugerplus.request.SubcategoryRequest
 import com.sugerplus.response.AddRemoveFavoriteRes
-import com.sugerplus.response.BannerResponse
 import com.sugerplus.response.BaseReponse2
 import com.sugerplus.response.CategoriesDetails
 import com.sugerplus.response.CommonRes
+import com.sugerplus.response.HomePageRes
 import com.sugerplus.response.ProductData
 import com.sugerplus.response.ProductDetails
 import com.sugerplus.response.RecentSearch
@@ -20,7 +19,7 @@ import com.sugerplus.webservice.Retrofit
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
-import kotlin.math.log
+import okhttp3.MultipartBody
 
 
 open class M2ViewModel : ViewModel(){
@@ -34,10 +33,9 @@ open class M2ViewModel : ViewModel(){
 
 
 
-    val bannerResponse = MutableLiveData<BannerResponse>()
-
-    fun banner_list(token:String) {
-        disposable = api.banner_list(token)
+    val homePageRes = MutableLiveData<BaseReponse2<HomePageRes>>()
+    fun homePage(token:String) {
+        disposable = api.homePage(token)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -46,7 +44,7 @@ open class M2ViewModel : ViewModel(){
                 progress.value = false
             }
             .subscribe({
-                bannerResponse.value = it
+                homePageRes.value = it
             },
                 {
                     error.value = it
@@ -54,7 +52,7 @@ open class M2ViewModel : ViewModel(){
             )
     }
 
-    val categoryListResponse = MutableLiveData<CommonRes<CategoriesDetails>>()
+    val categoryListResponse = MutableLiveData<CommonRes<SubcategoriesDetails>>()
 
     fun category_list(token: String) {
         disposable = api.category_list(token)
@@ -183,8 +181,8 @@ open class M2ViewModel : ViewModel(){
 
 
     val updateRes = MutableLiveData<BaseReponse2<UserDetails>>()
-    fun doUpdate(params: HashMap<Any?, Any?>){
-        disposable = api.doUpdate(params)
+    fun doUpdate(token: String,params: HashMap<Any?, Any?>){
+        disposable = api.doUpdate(token,params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -302,4 +300,38 @@ open class M2ViewModel : ViewModel(){
             })
 
     }
+
+    val notifyRes= MutableLiveData<BaseReponse2<RecentSearch>>()
+    fun notifyProduct(token:String,params: HashMap<Any?, Any?>){
+        disposable = api.notifyProduct(token,params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                notifyRes.value =it
+            },{
+                error.value = it
+            })
+    }
+
+    val uploadImageRes= MutableLiveData<BaseReponse2<String>>()
+    fun uploadImage(token:String,image: MultipartBody.Part){
+        disposable = api.uploadImage(token,image)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                uploadImageRes.value =it
+            },{
+                error.value = it
+            })
+    }
+
+
 }

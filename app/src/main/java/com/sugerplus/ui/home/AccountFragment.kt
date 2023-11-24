@@ -4,11 +4,13 @@ import android.content.Intent
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
+import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentAccountBinding
 import com.sugerplus.response.UserDetails
 import com.sugerplus.ui.auth.LoginActivity
+import com.sugerplus.ui.auth.UserProfileActivity
 
 class AccountFragment : BaseFragment<FragmentAccountBinding>() {
     var TAG = AccountFragment::class.java.simpleName
@@ -22,6 +24,10 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
             binding.constraintLayout1.visibility = View.GONE
             binding.userLayout.visibility = View.VISIBLE
             var userJson = sharedPreference.userDetails
+            if (sharedPreference.profile_image.isNotEmpty()){
+                Glide.with(requireContext()).load(sharedPreference.profile_image).into(binding.imgProfile)
+
+            }
             userJson?.let {
                 if (it.isNotEmpty()) {
                     val userDetails: UserDetails = Gson().fromJson(it, UserDetails::class.java)
@@ -32,8 +38,6 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
         } else {
             binding.constraintLayout1.visibility = View.VISIBLE
             binding.userLayout.visibility = View.GONE
-
-
         }
     }
 
@@ -46,6 +50,9 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
             sharedPreference.clearPreferences()
             startActivity(Intent(requireContext(), HomeActivity::class.java))
             requireActivity().finishAffinity()
+        }
+        binding.tvEdit.setOnClickListener {
+            startActivity(Intent(requireContext(),UserProfileActivity::class.java))
         }
     }
 

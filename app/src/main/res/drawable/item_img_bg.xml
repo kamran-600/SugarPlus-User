@@ -3,5 +3,4 @@
     <solid android:color="#A29D9E"/>
     <corners android:topRightRadius="6dp"
         android:topLeftRadius="6dp"/>
-
 </shape>

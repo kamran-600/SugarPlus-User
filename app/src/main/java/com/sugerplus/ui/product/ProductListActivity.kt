@@ -11,6 +11,7 @@ import com.sugerplus.databinding.ActivityProductListBinding
 import com.sugerplus.response.SubcategoriesDetails
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
+import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 
 class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
@@ -21,14 +22,13 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
     lateinit var adapter: RecommendationsItemAdapter
     private val sortSheet = ProductSortSheet.newInstance("gg", "")
     private lateinit var filterSheet: ProductFilterSheet
-    var subCatList = ArrayList<SubcategoriesDetails>()
     var catId = ""
     var subCatId = ""
     var disUpto = 0
     var minPrice = 0
     var maxPrice = 0
     var sortBy = 0
-    var banner=false
+    var redirected_from =""
 
 
 
@@ -38,29 +38,30 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
 
     override fun initViews() {
         catId = intent.getStringExtra(Enums.category.toString()).toString()
-        banner = intent.getBooleanExtra(Enums.banner.toString(),false)
+        redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
         m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
 
-        subCatList.add(0, SubcategoriesDetails("", "", "", "", "", "", 0, "All Product", 0, ""))
-
-
-        if (banner){
+        if (redirected_from ==Enums.banner.toString()){
             m2ViewModel.sub_category_list(sharedPreference.accessToken,catId)
-        }else{
+        }else if (redirected_from ==Enums.rocommendation.toString()){
+            m2ViewModel.category_list(sharedPreference.accessToken)
+        } else{
             subCatId = intent.getStringExtra(Enums.sub_category.toString()).toString()
             val list =
                 intent.getSerializableExtra(Enums.sub_category_list.toString()) as ArrayList<SubcategoriesDetails>?
             list?.let {
+                val subCatList = ArrayList<SubcategoriesDetails>()
+                subCatList.add(0, SubcategoriesDetails("", "", "", "", "", "", 0, "All Product", 0, ""))
+
                 subCatList.addAll(list)
                 val subcategoriesAdapter =
                     SubcategoriesAdapter2(this@ProductListActivity, subCatList, subCatId)
                 subcategoriesAdapter.setListener(this@ProductListActivity)
                 binding.rvSubcategories.adapter = subcategoriesAdapter
+                filterSheet = ProductFilterSheet.newInstance(it, "hffhh")
+                filterSheet.setListener(this@ProductListActivity)
 
             }
-            filterSheet = ProductFilterSheet.newInstance(subCatList, "hffhh")
-            filterSheet.setListener(this@ProductListActivity)
-
 
 
         }
@@ -93,7 +94,15 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
             CommonUtils.removeFragment(supportFragmentManager, TAG)
             filterSheet.show(supportFragmentManager, TAG)
         }
-        binding.tvBack.setOnClickListener { finish() }
+        binding.edtSearch.setOnClickListener {
+            startActivity(Intent(this,SearchProductActivity::class.java))
+       /* if (sharedPreference.isLogin)
+            startActivity(Intent(this,SearchProductActivity::class.java))
+            else showToastMessage("Please login first")*/
+        }
+        binding.tvBack.setOnClickListener {
+            finish()
+        }
     }
 
     override fun observer() {
@@ -120,17 +129,41 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
         }
 
         m2ViewModel.subcategoryResponse.observe(this@ProductListActivity){
-            it?.response.let {
-                filterSheet = ProductFilterSheet.newInstance(it!!, "hffhh")
+            it?.response?.let {
+                val subCatList = ArrayList<SubcategoriesDetails>()
+                subCatList.add(0, SubcategoriesDetails("", "", "", "", "", "", 0, "All Product", 0, ""))
+                subCatList.addAll(it)
+                val subcategoriesAdapter =
+                    SubcategoriesAdapter2(this@ProductListActivity, subCatList, subCatId)
+                subcategoriesAdapter.setListener(this@ProductListActivity)
+                binding.rvSubcategories.adapter = subcategoriesAdapter
+                filterSheet = ProductFilterSheet.newInstance(it, "hffhh")
                 filterSheet.setListener(this@ProductListActivity)
-                subCatList.addAll(it)}
+            }
+        }
+
+        m2ViewModel.notifyRes.observe(this){
+           showToastMessage(it.message?:"")
+        }
+
+        m2ViewModel.categoryListResponse.observe(this){
+            it?.response?.let {
+                val subCatList = ArrayList<SubcategoriesDetails>()
+                subCatList.add(0, SubcategoriesDetails("", "", "", "", "", "", 0, "All Product", 0, ""))
+                subCatList.addAll(it)
+                val subcategoriesAdapter = SubcategoriesAdapter2(this@ProductListActivity, subCatList, subCatId)
+                subcategoriesAdapter.setListener(this@ProductListActivity)
+                binding.rvSubcategories.adapter = subcategoriesAdapter
+                filterSheet = ProductFilterSheet.newInstance(it, "hffhh")
+                filterSheet.setListener(this@ProductListActivity)
+            }
         }
     }
 
     override fun onItemClick(subCatId1: String) {
         this.subCatId = subCatId1
         if (subCatId1.isEmpty()) {
-            catId = ""
+           // catId = ""
             subCatId = ""
             disUpto = 0
             minPrice = 0
@@ -146,7 +179,7 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
     }
 
     override fun onClearFilter() {
-        catId = ""
+      //  catId = ""
         subCatId = ""
         disUpto = 0
         minPrice = 0
@@ -164,18 +197,27 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
     }
 
     override fun onProductItemClick(id: String) {
-        Log.e(TAG, "onProductItemClick: $id", )
         startActivity(
             Intent(this@ProductListActivity, ProductDetailsActivity::class.java)
                 .putExtra(Enums.id.toString(), id)
         )
     }
 
-    override fun onFavoriteClick(id: String) {
+    override fun onFavoriteClick(id: String,position: Int) {
         val params =HashMap<Any?,Any?>()
         params[Enums.product_id.toString()] =id
         m2ViewModel.addRemoveFavorite(sharedPreference.accessToken,params)
     }
+
+    override fun onNotifyProduct(id: String) {
+        val params = HashMap<Any?,Any?>()
+        params[Enums.product_id.toString()] = id
+        params[Enums.email.toString()] = sharedPreference.email_id
+        params[Enums.device_token.toString()] = sharedPreference.deviceToken
+        m2ViewModel.notifyProduct(sharedPreference.accessToken,params)
+    }
+
+
 
 
 }

@@ -34,11 +34,11 @@ class SubcategoryAdapter3(val context: Context, val lis: ArrayList<Subcategories
 
     override fun onBindViewHolder(holder: SubcategoryAdapter3.MyViewHolder, position: Int) {
         holder.binding.apply {
-          if (position ==0){
+         /* if (position ==0){
               mainLayout.visibility =View.GONE
-          } else  mainLayout.visibility =View.VISIBLE
+          } else  mainLayout.visibility =View.VISIBLE*/
 
-            if (lis[position].isSelected){
+            if (lis[position].isSelected == true){
                 checked.setImageDrawable(ContextCompat.getDrawable(context, R.drawable.radio_btn_active))
             }else{
                 checked.setImageDrawable(ContextCompat.getDrawable(context, R.drawable.radio_btn_inactive))

@@ -2,10 +2,10 @@ package com.sugerplus.webservice
 
 
 import com.sugerplus.response.AddRemoveFavoriteRes
-import com.sugerplus.response.BannerResponse
 import com.sugerplus.response.BaseReponse2
 import com.sugerplus.response.CategoriesDetails
 import com.sugerplus.response.CommonRes
+import com.sugerplus.response.HomePageRes
 import com.sugerplus.response.ProductData
 import com.sugerplus.response.ProductDetails
 import com.sugerplus.response.RecentSearch
@@ -13,11 +13,14 @@ import com.sugerplus.response.SubcategoriesDetails
 import com.sugerplus.response.UserDetails
 import com.sugerplus.util.AppConstant
 import io.reactivex.Observable
+import okhttp3.MultipartBody
 import retrofit2.http.Body
 
 import retrofit2.http.GET
 import retrofit2.http.Header
+import retrofit2.http.Multipart
 import retrofit2.http.POST
+import retrofit2.http.Part
 
 
 interface ApiInterface {
@@ -38,18 +41,26 @@ interface ApiInterface {
 
     @POST(AppConstant.update_profile)
     fun doUpdate(
+        @Header("access_token") access_token:String,
         @Body params: HashMap<Any?, Any?>
     ): Observable<BaseReponse2<UserDetails>>
 
-    @GET(AppConstant.banner_list)
-    fun banner_list(
+    @Multipart
+    @POST(AppConstant.upload_image)
+    fun uploadImage(
         @Header("access_token") access_token:String,
-    ): Observable<BannerResponse>
+        @Part upload_file: MultipartBody.Part,
+    ): Observable<BaseReponse2<String>>
+
+    @GET(AppConstant.home_page)
+    fun homePage(
+        @Header("access_token") access_token:String,
+    ): Observable<BaseReponse2<HomePageRes>>
 
     @GET(AppConstant.category_list)
     fun category_list(
         @Header("access_token") access_token:String,
-    ): Observable<CommonRes<CategoriesDetails>>
+    ): Observable<CommonRes<SubcategoriesDetails>>
 
     @POST(AppConstant.sub_category_list)
     fun sub_category_list(
@@ -105,6 +116,11 @@ interface ApiInterface {
     ): Observable<BaseReponse2<RecentSearch>>
 
 
+    @POST(AppConstant.notify_product)
+    fun notifyProduct(
+        @Header("access_token") access_token:String,
+        @Body params: HashMap<Any?, Any?>
+    ): Observable<BaseReponse2<RecentSearch>>
 }
 
 

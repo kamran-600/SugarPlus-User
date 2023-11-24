@@ -53,6 +53,10 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
                 sharedPreference.isLogin = true
                 sharedPreference.userDetails = jsonString
                 sharedPreference.accessToken = it.access_token?:""
+                sharedPreference.firstName = it.first_name?:""
+                sharedPreference.lastName = it.last_name?:""
+                sharedPreference.email_id = it.email?:""
+                sharedPreference.mobileNumber = it.mobile_number?:""
             }
         }
 

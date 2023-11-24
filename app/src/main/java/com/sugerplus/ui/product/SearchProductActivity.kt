@@ -1,6 +1,7 @@
 package com.sugerplus.ui.product
 
 
+import android.content.Intent
 import android.util.Log
 import android.view.View
 import android.view.inputmethod.EditorInfo
@@ -17,7 +18,7 @@ import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 
 
-class SearchProductActivity : BaseActivity<ActivitySearchProductBinding>(),RecentSearchAdapter.RecentItemClickListener{
+class SearchProductActivity : BaseActivity<ActivitySearchProductBinding>(),RecentSearchAdapter.RecentItemClickListener,SearchProductAdapter.SearchItemClickListener{
     lateinit var viewModel: M2ViewModel
     private lateinit var adapter: SearchProductAdapter
     val TAG = SearchProductAdapter::class.java.simpleName
@@ -35,6 +36,8 @@ class SearchProductActivity : BaseActivity<ActivitySearchProductBinding>(),Recen
         layoutManager.justifyContent = JustifyContent.FLEX_START
         binding.rvRecentSearch.layoutManager = layoutManager
         viewModel.recentSearchList(sharedPreference.accessToken)
+        binding.textView27.visibility= View.GONE
+
 
     }
 
@@ -71,9 +74,15 @@ class SearchProductActivity : BaseActivity<ActivitySearchProductBinding>(),Recen
         }
         viewModel.searchRes.observe(this){
             it.response?.product_data?.let {
-                adapter =  SearchProductAdapter(this, it)
-                binding.rvSearch.adapter = adapter
-                adapter.notifyDataSetChanged()
+                if (it.isNotEmpty()){
+                    binding.textView27.visibility =View.VISIBLE
+                    adapter =  SearchProductAdapter(this, it)
+                    adapter.setListener(this)
+                    binding.rvSearch.adapter = adapter
+                    adapter.notifyDataSetChanged()
+
+                }
+
             }
 
         }
@@ -97,7 +106,10 @@ class SearchProductActivity : BaseActivity<ActivitySearchProductBinding>(),Recen
 
     }
 
-    override fun onItemClick(position: Int) {
+    override fun onItemClick(text: String) {
+        val params = HashMap<Any?,Any?>()
+        params[Enums.search_text.toString()]= text
+        viewModel.search(sharedPreference.accessToken,params)
 
     }
 
@@ -105,5 +117,12 @@ class SearchProductActivity : BaseActivity<ActivitySearchProductBinding>(),Recen
         val params = HashMap<Any?,Any?>()
         params[Enums._id.toString()] = id
         viewModel.deleteRecentSearch(sharedPreference.accessToken, params)
+
+        viewModel.recentSearchList(sharedPreference.accessToken)
+    }
+
+    override fun onSearchItemClick(id: String) {
+      startActivity(Intent(this,ProductDetailsActivity::class.java)
+          .putExtra(Enums.id.toString(),id))
     }
 }

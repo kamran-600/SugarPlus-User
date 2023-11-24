@@ -5,11 +5,13 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.core.content.contentValuesOf
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.squareup.picasso.Picasso
 import com.sugerplus.R
 import com.sugerplus.databinding.RecomendationItemBinding
 import com.sugerplus.response.ProductDetails
@@ -42,10 +44,10 @@ class RecommendationsItemAdapter(val context: Context, val list: ArrayList<Produ
 
     @SuppressLint("ResourceAsColor")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        Log.e("TAG", "onBindViewHolder: ${list.size}")
 
         holder.binding.apply {
-            Glide.with(context).load(list[position].title_image).into(imglatestItem)
+            //Picasso.get().load(list[position].title_image).into(imglatestItem)
+            Glide.with(context).load(list[position].title_image).placeholder(R.drawable.item_img_bg).into(imglatestItem)
             tvProductname.text = list[position].name ?: ""
             tvpriceFour.text = "$${list[position].mrp.toString()}"
             tvSelingPrice.text = "$${list[position].selling_price.toString()}"
@@ -56,20 +58,46 @@ class RecommendationsItemAdapter(val context: Context, val list: ArrayList<Produ
                 }
             }
 
-            favorite.setOnClickListener{
-                list[position]._id?.let {
-                        it1 -> listener22.onFavoriteClick(it1)
-                }
-            }
+
 
             if (type ==Enums.favorites.toString()){
                favorite.setImageDrawable(ContextCompat.getDrawable(context,R.drawable.ic_delete))
+                favorite.setOnClickListener{
+                    list[position]._id?.let {
+                            it1 -> listener22.onFavoriteClick(it1,holder.absoluteAdapterPosition)
+                    }
+                }
             }else{
                if (list[position].is_favourite == true) {
                    favorite.setImageDrawable(ContextCompat.getDrawable(context,R.drawable.ic_heart_favorites_on))
                }else{
                    favorite.setImageDrawable(ContextCompat.getDrawable(context,R.drawable.ic_heart_off))
                }
+                favorite.setOnClickListener{
+                    if (list[position].is_favourite == true) {
+                        favorite.setImageDrawable(ContextCompat.getDrawable(context,R.drawable.ic_heart_off))
+                        list[position].is_favourite=false
+                    }else{
+                        favorite.setImageDrawable(ContextCompat.getDrawable(context,R.drawable.ic_heart_favorites_on))
+                        list[position].is_favourite=true
+                    }
+                    list[position]._id?.let {
+                            it1 -> listener22.onFavoriteClick(it1,holder.absoluteAdapterPosition)
+                    }
+                }
+            }
+
+            if (list[position].is_available==true){
+                tvAdd.background = ContextCompat.getDrawable(context,R.drawable.add_bg)
+                tvAdd.text = context.getString(R.string.add)
+                tvAdd.setTextColor(context.getColor(R.color.white))
+                tvUnavailable.visibility=View.INVISIBLE
+            }else{
+                tvAdd.background = ContextCompat.getDrawable(context,R.drawable.bg_notify2)
+                tvAdd.text = context.getString(R.string.notify)
+                tvAdd.setTextColor(context.getColor(R.color.red))
+                tvUnavailable.visibility=View.VISIBLE
+                tvAdd.setOnClickListener { listener22.onNotifyProduct(list[position]._id?:"") }
             }
 
         }
@@ -83,7 +111,8 @@ class RecommendationsItemAdapter(val context: Context, val list: ArrayList<Produ
 
     interface ProductItemClickListener {
         fun onProductItemClick(id: String)
-        fun onFavoriteClick(id:String)
+        fun onFavoriteClick(id:String,position: Int)
+        fun onNotifyProduct(id:String)
     }
 
 }

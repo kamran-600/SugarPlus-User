@@ -76,10 +76,11 @@
     <ScrollView
         android:id="@+id/scroll_V"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
         android:fillViewport="true"
         android:nestedScrollingEnabled="false"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/topLayout">
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -150,7 +151,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="15dp"
                 android:fontFamily="@font/raleway_bold"
-                android:text="Recommendations"
+                android:text="@string/recommendations"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_16sdp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -164,7 +165,7 @@
                 android:layout_marginEnd="16dp"
                 android:fontFamily="@font/raleway_semibold"
                 android:gravity="center_vertical"
-                android:text="View All"
+                android:text="@string/view_all"
                 android:textColor="#DE0E61"
                 android:textSize="@dimen/_12sdp"
                 app:layout_constraintBottom_toBottomOf="@+id/tvRecommendations"
@@ -174,17 +175,17 @@
                 android:id="@+id/rv_course_featured"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="155dp"
-                android:nestedScrollingEnabled="false"
-                android:orientation="vertical"
                 android:layout_marginHorizontal="10dp"
+                android:layout_marginTop="16dp"
+                android:nestedScrollingEnabled="false"
+                android:orientation="horizontal"
                 android:paddingBottom="5dp"
-                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="@+id/tvRecommendations"
                 app:layout_constraintTop_toBottomOf="@id/tvRecommendations"
-                tools:listitem="@layout/recomendation_item"
-                app:spanCount="2" />
+                app:layout_constraintVertical_bias="0.0"
+                tools:listitem="@layout/recomendation_item" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>

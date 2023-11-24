@@ -39,8 +39,10 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
 
     override fun initControl() {
         binding.searchBox.setOnClickListener {
-        if (sharedPreference.isLogin)
             startActivity(Intent(requireContext(),SearchProductActivity::class.java))
+       /* if (sharedPreference.isLogin)
+            startActivity(Intent(requireContext(),SearchProductActivity::class.java))
+            else requireContext().showToastMessage("Please login first")*/
         }
 
     }
@@ -73,7 +75,7 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
                 m2ViewModel.sub_category_list(token,catId)
 
             } else {
-                it.response?.find { it._id == (activity as HomeActivity).catId }?.selected = true
+                it.response?.find { it._id == (activity as HomeActivity).catId }?.isSelected = true
                 m2ViewModel.sub_category_list(token,(activity as HomeActivity).catId)
 
             }
@@ -108,6 +110,7 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
                 .putExtra(Enums.category.toString(), catId)
                 .putExtra(Enums.sub_category.toString(), subCatId)
                 .putExtra(Enums.sub_category_list.toString(), subCatList)
+                .putExtra(Enums.redirected_from.toString(), Enums.category.toString())
         )
 
 

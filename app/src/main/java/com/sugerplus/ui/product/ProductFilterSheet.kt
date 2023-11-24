@@ -16,7 +16,7 @@ private const val ARG_PARAM2 = "param2"
 class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBinding>(),
     SubcategoryAdapter3.ItemClickListener {
     private lateinit var subCatList: ArrayList<SubcategoriesDetails>
-    lateinit var listenerrr: FilterListener
+    private lateinit var listenerrr: FilterListener
     private var param2: String? = null
     private var subCatId = ""
     private var minPrice = 0
@@ -53,6 +53,7 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
 
         binding.btnClear.setOnClickListener {
             listenerrr.onClearFilter()
+            binding.radioGroup.clearCheck()
             dismiss()
         }
 

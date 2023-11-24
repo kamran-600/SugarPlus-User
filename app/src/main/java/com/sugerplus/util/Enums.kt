@@ -23,5 +23,10 @@ enum class Enums {
     category_id,
     favorites,
     product,
-    search_text
+    search_text,
+    mobile_number,
+    country_code,
+    profile_image,
+    redirected_from,
+    rocommendation
 }

@@ -10,11 +10,12 @@ import com.bumptech.glide.Glide
 import com.sugerplus.R
 import com.sugerplus.databinding.CategoryItemBinding
 import com.sugerplus.response.CategoriesDetails
+import com.sugerplus.response.SubcategoriesDetails
 
 
 class CategoriesAdapter(
     val context: Context,
-    val data: ArrayList<CategoriesDetails>,
+    val data: ArrayList<SubcategoriesDetails>,
     var selectCat: selectCat
 ) : RecyclerView.Adapter<CategoriesAdapter.ViewHolder>() {
 
@@ -37,9 +38,9 @@ class CategoriesAdapter(
 
             if (selected == -1) {
 
-                if (data[position].selected == true) {
+                if (data[position].isSelected == true) {
                     selectedView.isVisible = true
-                } else if (data.filter { it.selected == true }.isNullOrEmpty()) {
+                } else if (data.filter { it.isSelected == true }.isNullOrEmpty()) {
                     if (position == 0)
                         selectedView.isVisible = true
                 }
@@ -47,7 +48,7 @@ class CategoriesAdapter(
                 selectedView.isVisible = position == selected
             mainl.setOnClickListener {
                 selected = position
-                data[position].selected = true
+                data[position].isSelected = true
 
                 selectCat.onSelectCat(data[position]._id.toString())
 

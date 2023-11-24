@@ -29,6 +29,7 @@ data class UserDetails (
     val first_name:String?,
     val last_name:String?,
     val email:String?,
+    val mobile_number:String?,
     val profile_image:String?,
     val device_token:String?,
     val latitude:Double?,

@@ -28,7 +28,7 @@ class RecentSearchAdapter(val context: Context,val list: ArrayList<RecentSearch>
         holder.binding.apply {
             tvName.text = list[position].text
             mainLayout.setOnClickListener {
-                listener.onItemClick(holder.absoluteAdapterPosition)
+                listener.onItemClick(list[holder.absoluteAdapterPosition].text?:"")
             }
             imgDelete.setOnClickListener {
                 listener.onItemDelete(holder.absoluteAdapterPosition,list[position]._id?:"")
@@ -37,7 +37,7 @@ class RecentSearchAdapter(val context: Context,val list: ArrayList<RecentSearch>
     }
 
     interface RecentItemClickListener{
-        fun onItemClick(position: Int)
+        fun onItemClick(text: String)
         fun onItemDelete(position: Int,id:String)
     }
 }

@@ -2,25 +2,27 @@ package com.sugerplus.adapter
 
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import android.view.LayoutInflater
+import android.view.PixelCopy
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.squareup.picasso.Picasso
 import com.sugerplus.R
 import com.sugerplus.databinding.ItemSliderBinding
-import com.sugerplus.response.BannerResponse
+import com.sugerplus.response.BannerData
 import com.sugerplus.ui.product.ProductListActivity
 import com.sugerplus.util.Enums
 
 
 class ViewPagerBannerAdapter(
-    var context: Context, var bannerList: ArrayList<BannerResponse.Response>
+    var context: Context, var bannerList: ArrayList<BannerData>
 ) : RecyclerView.Adapter<ViewPagerBannerAdapter.ViewHolder>() {
    inner class ViewHolder(val binding: ItemSliderBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding =ItemSliderBinding.inflate(LayoutInflater.from(context),parent,false)
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_slider, parent, false)
         return ViewHolder(binding)
     }
 
@@ -31,11 +33,12 @@ class ViewPagerBannerAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
         holder.binding.apply {
-            Glide.with(context).load(bannerList[position].image).into(ivSlider)
+            Log.e("Image", "onBindViewHolder:${bannerList} ")
+            Picasso.get().load(bannerList[position].image).placeholder(R.drawable.header_banner).into(ivSlider)
             mainLayout.setOnClickListener {
                 context.startActivity(Intent(context,ProductListActivity::class.java)
                     .putExtra(Enums.category.toString(),bannerList[position].category)
-                    .putExtra(Enums.banner.toString(), true))
+                    .putExtra(Enums.redirected_from.toString(), Enums.banner.toString()))
 
             }
         }
