@@ -8,8 +8,9 @@
     android:background="@drawable/sugar_plus_splash"
     tools:context=".ui.splash.SplashActivity">
 
-    <VideoView
+    <ImageView
         android:id="@+id/video_view"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        android:src="@drawable/sugar_plus_splash" />
 </androidx.constraintlayout.widget.ConstraintLayout>
