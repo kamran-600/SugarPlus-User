@@ -189,7 +189,7 @@ open class M2ViewModel : ViewModel() {
             }.doOnTerminate {
                 progress.value = false
             }.subscribe({
-                forgetRes.value = it
+                updateRes.value = it
             }, {
                 error.value = it
             })

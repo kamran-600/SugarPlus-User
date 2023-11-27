@@ -90,6 +90,7 @@
     <string name="plz_enter_confirm_password">Please enter Confirm Password</string>
     <string name="match_password">Password and Confirm Password should be same</string>
     <string name="plz_upload_profile_image">Please upload profile image</string>
+    <string name="pl_double_click">Please click double on back button for exit</string>
     <string name="edit">Edit</string>
     <string name="log_out">Log out</string>
     <string name="your_id_is_blocked">Your Id has been blocked</string>

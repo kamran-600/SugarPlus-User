@@ -69,7 +69,7 @@ object ErrorUtil {
     }
 
 
-    fun displayError(context: Context, exception: HttpException) {
+  private  fun displayError(context: Context, exception: HttpException) {
         Log.i(TAG, "displayError()")
         try {
             val errorBody = getGsonInstance().fromJson(

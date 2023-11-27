@@ -46,8 +46,15 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(), RecommendationsItemAda
 
     override fun initViews() {
         m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
+    }
+
+    override fun onResume() {
+        super.onResume()
         m2ViewModel.homePage(sharedPreference.accessToken)
         binding.rvCourseFeatured.adapter = RecommendationsItemAdapter(requireContext(), list, Enums.product.toString())
+
+
+
     }
 
     override fun initControl() {
@@ -202,6 +209,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(), RecommendationsItemAda
         params[Enums.device_token.toString()] = sharedPreference.deviceToken
         m2ViewModel.notifyProduct(sharedPreference.accessToken,params)
     }
+
+
 
 
 }

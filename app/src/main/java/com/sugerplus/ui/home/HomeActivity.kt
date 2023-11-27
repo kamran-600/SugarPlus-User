@@ -4,13 +4,16 @@ import androidx.fragment.app.Fragment
 import com.sugerplus.R
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityHomeBinding
+import com.sugerplus.util.showToastMessage
+import java.util.logging.Handler
 
 class HomeActivity : BaseActivity<ActivityHomeBinding>() {
     var catId = ""
-    val homeFragment = HomeFragment()
-    val accountFragment = AccountFragment()
-    val categoriesFragment = CategoriesFragment()
-    val favoriteProductFragment=FavoriteProductFragment.newInstance("ff","hiehh")
+    private val homeFragment = HomeFragment()
+    private val accountFragment = AccountFragment()
+    private val categoriesFragment = CategoriesFragment()
+    private val favoriteProductFragment = FavoriteProductFragment.newInstance("ff", "hiehh")
+    private var doubleClick = false
 
     override fun getViewBinding(): ActivityHomeBinding {
         return ActivityHomeBinding.inflate(layoutInflater)
@@ -26,9 +29,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
               this,
               object : OnBackPressedCallback(true)*//* lifecycle owner *//* {
                 override fun handleOnBackPressed() {
-                    if ((supportFragmentManager.findFragmentById(R.id.framelHome) is HomeFragment)) {
-                        //  (supportFragmentManager.findFragmentById(R.id.framelHome) as HomeFragment).remove()
-                    } else finish()
+
                 }
             })*/
 
@@ -44,7 +45,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
                 }
 
                 R.id.menu_item3 -> {
-                     replaceFragment(favoriteProductFragment)
+                    replaceFragment(favoriteProductFragment)
                 }
 
                 R.id.menu_item4 -> {
@@ -71,10 +72,31 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
             .commitAllowingStateLoss()
     }
 
-    fun moveToCat() {
-        replaceFragment(categoriesFragment)
-    }
+    override fun onBackPressed() {
+        if (doubleClick) {
+            finish()
+        } else {
+            var fragment = supportFragmentManager.findFragmentById(R.id.framelHome)
+            when (fragment) {
+                is CategoriesFragment -> {
+                    replaceFragment(homeFragment)
+                }
 
+                is AccountFragment -> {
+                    replaceFragment(homeFragment)
+                }
+
+                is FavoriteProductFragment -> {
+                    replaceFragment(homeFragment)
+                }
+            }
+            android.os.Handler(mainLooper).postDelayed({
+                doubleClick = true
+            }, 2000)
+            showToastMessage(getString(R.string.pl_double_click))
+        }
+
+    }
 
 
 }

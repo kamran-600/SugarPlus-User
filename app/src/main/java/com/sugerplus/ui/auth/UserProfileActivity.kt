@@ -23,6 +23,7 @@ import com.sugerplus.databinding.ActivityUserProfileBinding
 import com.sugerplus.util.AppConstant
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
+import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.FilePath
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
@@ -44,6 +45,7 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
     var image: MultipartBody.Part? = null
     private var isImageLoading = false
     private var profile_image = ""
+    private  var mobileNumber=""
 
     override fun getViewBinding(): ActivityUserProfileBinding {
         return ActivityUserProfileBinding.inflate(layoutInflater)
@@ -219,6 +221,7 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
 
         viewModel.error.observe(this) {
             Log.e(TAG, "observer: ")
+            ErrorUtil.handlerGeneralError(this,it)
         }
 
         viewModel.updateRes.observe(this) {
@@ -230,6 +233,7 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
                 sharedPreference.email_id = it.email ?: ""
                 sharedPreference.profile_image = it.profile_image ?: ""
                 profile_image = it.profile_image ?: ""
+                finish()
             }
         }
 
@@ -241,7 +245,6 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
                 sharedPreference.email_id = it.email ?: ""
                 sharedPreference.profile_image = it.profile_image ?: ""
                 profile_image = it.profile_image ?: ""
-
                 binding.edtFirstName.setText(it.first_name ?: "")
                 binding.edtLastName.setText(it.last_name ?: "")
                 binding.edtEmail.setText(it.email ?: "")
