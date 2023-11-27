@@ -22,7 +22,8 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
     private var minPrice = 0
     private var maxPrice = 0
     private var discount = 0
-    lateinit var   subcategoriesAdapter:SubcategoryAdapter3
+    private var mSelectedPosition = -1
+    private lateinit var   subcategoriesAdapter:SubcategoryAdapter3
 
     fun setListener(ltt: FilterListener) {
         listenerrr = ltt
@@ -42,16 +43,17 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
     }
 
     override fun initViews() {
-
         subcategoriesAdapter = SubcategoryAdapter3(requireContext(), subCatList)
         subcategoriesAdapter.setListener(this@ProductFilterSheet)
         binding.recyclerView2.adapter = subcategoriesAdapter
+        subcategoriesAdapter.notifyDataSetChanged()
     }
 
     override fun initControl() {
         binding.tvBack.setOnClickListener { dismiss() }
 
         binding.btnClear.setOnClickListener {
+            subcategoriesAdapter.clearSelectedItem(mSelectedPosition)
             listenerrr.onClearFilter()
             binding.radioGroup.clearCheck()
             dismiss()
@@ -115,8 +117,9 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
         )
     }
 
-    override fun onItemClick(id: String) {
+    override fun onItemClick(id: String, selectedPosition:Int) {
         subCatId = id
+        mSelectedPosition = selectedPosition
        // binding.recyclerView2.post { subcategoriesAdapter.notifyDataSetChanged() }
         // subcategoriesAdapter.notifyDataSetChanged()
     }

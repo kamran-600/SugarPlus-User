@@ -37,11 +37,13 @@ import java.util.Objects
 
 class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
 
-    private lateinit var viewModel :M2ViewModel
-    private val TAG :String = UserProfileActivity::class.java.simpleName
-    private lateinit var imageSheet:BottomSheetBehavior<View>
+    private lateinit var viewModel: M2ViewModel
+    private val TAG: String = UserProfileActivity::class.java.simpleName
+    private lateinit var imageSheet: BottomSheetBehavior<View>
     var mCurrentPhotoPath: String? = null
     var image: MultipartBody.Part? = null
+    private var isImageLoading = false
+    private var profile_image = ""
 
     override fun getViewBinding(): ActivityUserProfileBinding {
         return ActivityUserProfileBinding.inflate(layoutInflater)
@@ -49,20 +51,32 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
 
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
+        viewModel.getProfile(sharedPreference.accessToken)
         binding.included2.btnAction.text = getString(R.string.save)
-        binding.edtFirstName.setText(sharedPreference.firstName)
-        binding.edtLastName.setText(sharedPreference.lastName)
-        binding.edtEmail.setText(sharedPreference.email_id)
-        binding.edtMobileNumber.setText(sharedPreference.mobileNumber)
-        Glide.with(this).load(sharedPreference.profile_image).placeholder(R.drawable.user).into(binding.imgProfile)
-        imageSheet =BottomSheetBehavior.from(binding.includedSheet.mainLayout)
-       hideSheet()
+        imageSheet = BottomSheetBehavior.from(binding.includedSheet.mainLayout)
 
-        if (!checkCameraGalleryPermission()){
-            if (Build.VERSION.SDK_INT>=Build.VERSION_CODES.TIRAMISU){
-                ActivityCompat.requestPermissions(this, arrayOf(android.Manifest.permission.CAMERA,android.Manifest.permission.READ_MEDIA_IMAGES),200)
-            }else {
-                ActivityCompat.requestPermissions(this, arrayOf(android.Manifest.permission.CAMERA,android.Manifest.permission.READ_EXTERNAL_STORAGE,android.Manifest.permission.WRITE_EXTERNAL_STORAGE),200)
+        hideSheet()
+
+        if (!checkCameraGalleryPermission()) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf(
+                        android.Manifest.permission.CAMERA,
+                        android.Manifest.permission.READ_MEDIA_IMAGES
+                    ),
+                    200
+                )
+            } else {
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf(
+                        android.Manifest.permission.CAMERA,
+                        android.Manifest.permission.READ_EXTERNAL_STORAGE,
+                        android.Manifest.permission.WRITE_EXTERNAL_STORAGE
+                    ),
+                    200
+                )
             }
         }
 
@@ -103,7 +117,7 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
                 // Continue only if the File was successfully created
                 if (photoFile != null) {
                     val photoURI = FileProvider.getUriForFile(
-                       this,
+                        this,
                         getString(R.string.file_provider_name),
                         photoFile
                     )
@@ -113,6 +127,7 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
                         AppConstant.REQUEST_CAMERA_IMAGE_CODE
                     )
                 }
+                hideSheet()
             }
 
         }
@@ -125,7 +140,7 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
             intent.action = Intent.ACTION_PICK
             startActivityForResult(
                 Intent.createChooser(intent, "Select Picture"),
-               AppConstant.REQUEST_GALLERY_IMAGE_CODE
+                AppConstant.REQUEST_GALLERY_IMAGE_CODE
             )
             hideSheet()
 
@@ -139,11 +154,11 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
 
     @SuppressLint("SimpleDateFormat")
     @Throws(IOException::class)
-  private  fun createImageFile(): File {
+    private fun createImageFile(): File {
         // Create an image file name
         val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss").format(Date())
         val imageFileName = "JPEG_" + timeStamp + "_"
-        val storageDir =getExternalFilesDir(Environment.DIRECTORY_PICTURES)
+        val storageDir = getExternalFilesDir(Environment.DIRECTORY_PICTURES)
         val image = File.createTempFile(
             imageFileName,  /* prefix */
             ".jpg",         /* suffix */
@@ -154,15 +169,15 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
     }
 
 
-    private fun hideSheet(){
+    private fun hideSheet() {
         imageSheet.apply {
-            isHideable =true
-            setPeekHeight(0,true)
-            state=BottomSheetBehavior.STATE_HIDDEN
+            isHideable = true
+            setPeekHeight(0, true)
+            state = BottomSheetBehavior.STATE_HIDDEN
         }
     }
 
-    private fun doUpdate(){
+    private fun doUpdate() {
         val firstName = binding.edtFirstName.text.toString()
         val lastName = binding.edtLastName.text.toString()
         val email = binding.edtEmail.text.toString()
@@ -177,60 +192,105 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
             showToastMessage(getString(R.string.plz_enter_valid_email))
         } else if (mobileNumber.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_mobile_number))
-        } else if (mobileNumber.length <7 || mobileNumber.length>13) {
+        } else if (mobileNumber.length < 7 || mobileNumber.length > 13) {
             showToastMessage(getString(R.string.plz_enter_valid_mobile_number))
-        }  else {
+        } else if (profile_image.isEmpty()) {
+            showToastMessage(getString(R.string.plz_upload_profile_image))
+        } else {
             val params = HashMap<Any?, Any?>()
             params[Enums.first_name.toString()] = firstName
             params[Enums.last_name.toString()] = lastName
             params[Enums.mobile_number.toString()] = mobileNumber
             params[Enums.country_code.toString()] = "+91"
-            params[Enums.profile_image.toString()] = "https://picsum.photos/seed/picsum/200/300"
-            viewModel.doUpdate(sharedPreference.accessToken,params)
+            params[Enums.profile_image.toString()] = profile_image
+            viewModel.doUpdate(sharedPreference.accessToken, params)
         }
     }
 
     override fun observer() {
 
-        viewModel.progress.observe(this){
-            CommonUtils.commonActionButton(binding.included2,it)
+        viewModel.progress.observe(this) {
+            if (isImageLoading) {
+                if (it) binding.progressImage.visibility = View.VISIBLE
+                else binding.progressImage.visibility = View.GONE
+            } else
+                CommonUtils.commonActionButton(binding.included2, it)
         }
 
-        viewModel.error.observe(this){
-            Log.e(TAG, "observer: ", )
+        viewModel.error.observe(this) {
+            Log.e(TAG, "observer: ")
         }
 
-        viewModel.updateRes.observe(this){
-            showToastMessage(it.message?:"Update Success")
-           it.response?.let {
-               sharedPreference.mobileNumber = it.mobile_number?:""
-               sharedPreference.firstName = it.first_name?:""
-               sharedPreference.lastName = it.last_name?:""
-               sharedPreference.email_id = it.email?:""
-               sharedPreference.profile_image = it.profile_image?:""
-           }
+        viewModel.updateRes.observe(this) {
+            showToastMessage(it.message ?: "Update Success")
+            it.response?.let {
+                sharedPreference.mobileNumber = it.mobile_number ?: ""
+                sharedPreference.firstName = it.first_name ?: ""
+                sharedPreference.lastName = it.last_name ?: ""
+                sharedPreference.email_id = it.email ?: ""
+                sharedPreference.profile_image = it.profile_image ?: ""
+                profile_image = it.profile_image ?: ""
+            }
         }
 
-        viewModel.uploadImageRes.observe(this){
+        viewModel.getProfileRes.observe(this) {
+            it.response?.let {
+                sharedPreference.mobileNumber = it.mobile_number ?: ""
+                sharedPreference.firstName = it.first_name ?: ""
+                sharedPreference.lastName = it.last_name ?: ""
+                sharedPreference.email_id = it.email ?: ""
+                sharedPreference.profile_image = it.profile_image ?: ""
+                profile_image = it.profile_image ?: ""
+
+                binding.edtFirstName.setText(it.first_name ?: "")
+                binding.edtLastName.setText(it.last_name ?: "")
+                binding.edtEmail.setText(it.email ?: "")
+                binding.edtMobileNumber.setText(it.mobile_number ?: "")
+                profile_image = sharedPreference.profile_image
+                Glide.with(this).load(it.profile_image ?: "").placeholder(R.drawable.user)
+                    .into(binding.imgProfile)
+            }
+        }
+
+        viewModel.uploadImageRes.observe(this) {
             it.response?.let {
                 sharedPreference.profile_image = it
+                profile_image = it
             }
         }
 
     }
 
-   private fun checkCameraGalleryPermission():Boolean{
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU){
-            if(ContextCompat.checkSelfPermission(this,android.Manifest.permission.CAMERA)!=PackageManager.PERMISSION_GRANTED)
+    private fun checkCameraGalleryPermission(): Boolean {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(
+                    this,
+                    android.Manifest.permission.CAMERA
+                ) != PackageManager.PERMISSION_GRANTED
+            )
                 false
-            else ContextCompat.checkSelfPermission(this, android.Manifest.permission.READ_MEDIA_IMAGES) == PackageManager.PERMISSION_GRANTED
+            else ContextCompat.checkSelfPermission(
+                this,
+                android.Manifest.permission.READ_MEDIA_IMAGES
+            ) == PackageManager.PERMISSION_GRANTED
 
-        }else {
-            if(ContextCompat.checkSelfPermission(this,android.Manifest.permission.CAMERA) !=PackageManager.PERMISSION_GRANTED)
+        } else {
+            if (ContextCompat.checkSelfPermission(
+                    this,
+                    android.Manifest.permission.CAMERA
+                ) != PackageManager.PERMISSION_GRANTED
+            )
                 false
-            else if (ContextCompat.checkSelfPermission(this,android.Manifest.permission.READ_EXTERNAL_STORAGE) !=PackageManager.PERMISSION_GRANTED)
+            else if (ContextCompat.checkSelfPermission(
+                    this,
+                    android.Manifest.permission.READ_EXTERNAL_STORAGE
+                ) != PackageManager.PERMISSION_GRANTED
+            )
                 false
-            else ContextCompat.checkSelfPermission(this,android.Manifest.permission.WRITE_EXTERNAL_STORAGE)==PackageManager.PERMISSION_GRANTED
+            else ContextCompat.checkSelfPermission(
+                this,
+                android.Manifest.permission.WRITE_EXTERNAL_STORAGE
+            ) == PackageManager.PERMISSION_GRANTED
         }
     }
 
@@ -253,34 +313,40 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
                     AppConstant.REQUEST_CAMERA_IMAGE_CODE -> {
                         val imageFile = File(mCurrentPhotoPath)
                         val imageUri = Uri.fromFile(imageFile)
+                        binding.imgProfile.setImageURI(imageUri)
                         val requestFile: RequestBody = imageFile.getRequestBody()
-                       val  image = MultipartBody.Part.createFormData(
+                        val image = MultipartBody.Part.createFormData(
                             "upload_file",
                             imageFile.name,
                             requestFile
                         )
-                        binding.imgProfile.setImageURI(imageUri)
-                        viewModel.uploadImage(sharedPreference.accessToken,image)
+
+                        isImageLoading = true
+                        viewModel.uploadImage(sharedPreference.accessToken, image)
                     }
-                   AppConstant.REQUEST_GALLERY_IMAGE_CODE -> {
+
+                    AppConstant.REQUEST_GALLERY_IMAGE_CODE -> {
                         val selectedImage = data!!.data
                         try {
                             val imgPath = FilePath.getPath(this, selectedImage!!)
                             val destination = File(imgPath!!)
                             val imageUri = Uri.fromFile(destination)
+                            Log.e(TAG, "onActivityResult: $imageUri")
                             binding.imgProfile.setImageURI(imageUri)
                             val requestFile: RequestBody = destination.getRequestBody()
-                           val image = MultipartBody.Part.createFormData(
+                            val image = MultipartBody.Part.createFormData(
                                 "upload_file",
                                 destination.name,
                                 requestFile
                             )
+                            isImageLoading = true
                             viewModel.uploadImage(sharedPreference.accessToken, image)
                         } catch (e: Exception) {
                             e.printStackTrace()
                         }
                     }
-                    else ->{
+
+                    else -> {
                         showToastMessage("try again")
                     }
                 }
@@ -289,7 +355,6 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
             }
         }
     }
-
 
 
 }

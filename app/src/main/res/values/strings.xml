@@ -76,6 +76,7 @@
     <string name="product_name">Product Name</string>
     <string name="under_development">Under Development</string>
     <string name="product_details">Product Details</string>
+    <string name="no_product">No Product Available</string>
     <string name="specifications">Specifications</string>
     <string name="plz_enter_first_name">Please enter First Name</string>
     <string name="plz_enter_last_name">Please enter Last Name</string>
@@ -88,6 +89,7 @@
     <string name="plz_enter_valid_password">Please enter Password atleast 6 character</string>
     <string name="plz_enter_confirm_password">Please enter Confirm Password</string>
     <string name="match_password">Password and Confirm Password should be same</string>
+    <string name="plz_upload_profile_image">Please upload profile image</string>
     <string name="edit">Edit</string>
     <string name="log_out">Log out</string>
     <string name="your_id_is_blocked">Your Id has been blocked</string>

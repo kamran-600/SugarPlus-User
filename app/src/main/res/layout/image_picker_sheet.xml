@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:id="@+id/main_layout"
+    android:elevation="@dimen/_10sdp"
     android:background="@drawable/bg_sheet"
     app:layout_behavior="@string/bottom_sheet_behavior"
     android:padding="@dimen/_20sdp">
@@ -16,6 +17,8 @@
         android:layout_height="wrap_content"
         android:text="@string/choose_option"
         android:gravity="center"
+        android:textColor="@color/projectcolor"
+        style="@style/_regular_16"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -35,6 +38,7 @@
         android:layout_marginTop="8dp"
         android:gravity="center"
         android:text="@string/camera"
+        style="@style/_regular_16"
         app:layout_constraintTop_toBottomOf="@+id/view6"
         tools:layout_editor_absoluteX="26dp" />
     <View
@@ -52,6 +56,7 @@
         android:layout_marginTop="8dp"
         android:gravity="center"
         android:text="@string/gallery"
+        style="@style/_regular_16"
         app:layout_constraintTop_toBottomOf="@+id/view7"
         tools:layout_editor_absoluteX="136dp" />
 
@@ -71,6 +76,7 @@
         android:layout_marginTop="8dp"
         android:gravity="center"
         android:text="@string/cancel"
+        style="@style/_regular_16"
         app:layout_constraintTop_toBottomOf="@+id/view8"
         tools:layout_editor_absoluteX="156dp" />
 

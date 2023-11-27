@@ -45,6 +45,11 @@ interface ApiInterface {
         @Body params: HashMap<Any?, Any?>
     ): Observable<BaseReponse2<UserDetails>>
 
+    @GET(AppConstant.profile)
+    fun getProfile(
+        @Header("access_token") access_token:String,
+    ): Observable<BaseReponse2<UserDetails>>
+
     @Multipart
     @POST(AppConstant.upload_image)
     fun uploadImage(

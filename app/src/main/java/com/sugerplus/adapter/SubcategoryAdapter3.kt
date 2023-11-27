@@ -14,7 +14,7 @@ import com.sugerplus.response.SubcategoriesDetails
 class SubcategoryAdapter3(val context: Context, val lis: ArrayList<SubcategoriesDetails>) :
     RecyclerView.Adapter<SubcategoryAdapter3.MyViewHolder>() {
     private var selectedPosition = -1
-    private var previousPosition =-1
+    private var previousPosition = -1
     lateinit var listenerewee: ItemClickListener
 
     inner class MyViewHolder(val binding: TextSubcategory2Binding) :
@@ -22,6 +22,14 @@ class SubcategoryAdapter3(val context: Context, val lis: ArrayList<Subcategories
 
     fun setListener(liee: ItemClickListener) {
         listenerewee = liee
+    }
+
+    fun clearSelectedItem(selectedPosition: Int) {
+        this.selectedPosition = selectedPosition
+        lis[selectedPosition].isSelected = false
+        notifyItemChanged(selectedPosition)
+
+
     }
 
     override fun onCreateViewHolder(
@@ -34,29 +42,39 @@ class SubcategoryAdapter3(val context: Context, val lis: ArrayList<Subcategories
 
     override fun onBindViewHolder(holder: SubcategoryAdapter3.MyViewHolder, position: Int) {
         holder.binding.apply {
-         /* if (position ==0){
-              mainLayout.visibility =View.GONE
-          } else  mainLayout.visibility =View.VISIBLE*/
+            /* if (position ==0){
+                 mainLayout.visibility =View.GONE
+             } else  mainLayout.visibility =View.VISIBLE*/
 
-            if (lis[position].isSelected == true){
-                checked.setImageDrawable(ContextCompat.getDrawable(context, R.drawable.radio_btn_active))
-            }else{
-                checked.setImageDrawable(ContextCompat.getDrawable(context, R.drawable.radio_btn_inactive))
+            if (lis[position].isSelected == true) {
+                checked.setImageDrawable(
+                    ContextCompat.getDrawable(
+                        context,
+                        R.drawable.radio_btn_active
+                    )
+                )
+            } else {
+                checked.setImageDrawable(
+                    ContextCompat.getDrawable(
+                        context,
+                        R.drawable.radio_btn_inactive
+                    )
+                )
             }
 
             subCat.text = lis[position].name ?: ""
             mainLayout.setOnClickListener {
                 selectedPosition = holder.absoluteAdapterPosition
-                if (previousPosition==-1){
-                   previousPosition = selectedPosition
-                }else{
+                if (previousPosition == -1) {
+                    previousPosition = selectedPosition
+                } else {
                     lis[previousPosition].isSelected = false
                     notifyItemChanged(previousPosition)
                     previousPosition = selectedPosition
                 }
                 lis[position].isSelected = true
                 notifyItemChanged(selectedPosition)
-                lis[position]._id?.let { it1 -> listenerewee.onItemClick(it1) }
+                lis[position]._id?.let { it1 -> listenerewee.onItemClick(it1, holder.absoluteAdapterPosition) }
             }
         }
 
@@ -64,13 +82,11 @@ class SubcategoryAdapter3(val context: Context, val lis: ArrayList<Subcategories
     }
 
 
-
-
     override fun getItemCount(): Int {
         return lis.size
     }
 
     interface ItemClickListener {
-        fun onItemClick(id: String)
+        fun onItemClick(id: String, selectedPosition:Int)
     }
 }

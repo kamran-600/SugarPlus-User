@@ -28,5 +28,5 @@ enum class Enums {
     country_code,
     profile_image,
     redirected_from,
-    rocommendation
+    recommendation
 }

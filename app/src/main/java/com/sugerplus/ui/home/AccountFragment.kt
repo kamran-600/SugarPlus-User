@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
+import com.sugerplus.R
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentAccountBinding
 import com.sugerplus.response.UserDetails
@@ -25,7 +26,7 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
             binding.userLayout.visibility = View.VISIBLE
             var userJson = sharedPreference.userDetails
             if (sharedPreference.profile_image.isNotEmpty()){
-                Glide.with(requireContext()).load(sharedPreference.profile_image).into(binding.imgProfile)
+                Glide.with(requireContext()).load(sharedPreference.profile_image).placeholder(R.drawable.user).into(binding.imgProfile)
 
             }
             userJson?.let {
@@ -57,6 +58,14 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
     }
 
     override fun observer() {
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (sharedPreference.profile_image.isNotEmpty()){
+            Glide.with(requireContext()).load(sharedPreference.profile_image).placeholder(R.drawable.user).into(binding.imgProfile)
+
+        }
     }
 
 

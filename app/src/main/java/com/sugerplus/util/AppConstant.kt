@@ -46,6 +46,7 @@ object AppConstant {
     const val login = "api/user/login"
     const val forgot_password = "api/user/forget_password"
     const val update_profile = "api/user/edit_profile"
+    const val profile = "api/user/get_profile_data"
     const val add_favorites_product = "api/user/add_remove_from_favourites"
     const val remove_favorites_product = "api/user/add_remove_from_favourites"
     const val favorites_product_list= "api/user/favourite_product_list"

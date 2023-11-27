@@ -60,7 +60,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(), RecommendationsItemAda
         binding.tvView2.setOnClickListener {
             startActivity(Intent(requireContext(),ProductListActivity::class.java)
                 .putExtra(Enums.category.toString(),"")
-                .putExtra(Enums.redirected_from.toString(),Enums.rocommendation.toString()))
+                .putExtra(Enums.redirected_from.toString(),Enums.recommendation.toString()))
         }
     }
 

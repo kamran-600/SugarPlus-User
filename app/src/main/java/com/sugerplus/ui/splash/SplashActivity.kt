@@ -1,7 +1,9 @@
 package com.sugerplus.ui.splash
 
 import android.annotation.SuppressLint
+import android.net.Uri
 import android.os.Handler
+import com.sugerplus.R
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivitySplashBinding
 import com.sugerplus.ui.home.HomeActivity
@@ -17,11 +19,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     override fun initViews() {
 
-        Handler(mainLooper).postDelayed({
-            moveActivity(HomeActivity::class.java)
-            finish()
-        },2000)
-/*
+
         try {
             val video =
                 Uri.parse("android.resource://" + packageName + "/" + R.raw.splashv_video)
@@ -34,7 +32,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         } catch (ex: Exception) {
             moveActivity(HomeActivity::class.java)
             finish()
-        }*/
+        }
 
     }
 
