@@ -39,27 +39,27 @@ class ProductSortSheet : BaseBottomSheetFragment<FragmentProductSortSheetBinding
         binding.productSortBy.setOnCheckedChangeListener { radioGroup, i ->
             when (i) {
                 binding.rbHighLow.id -> {
-                    listener122.onItemClick(0)
-                }
-
-                binding.rbLowHigh.id -> {
                     listener122.onItemClick(1)
                 }
 
-                binding.rbHighestRating.id -> {
+                binding.rbLowHigh.id -> {
                     listener122.onItemClick(2)
                 }
 
-                binding.rbLowestRating.id -> {
+                binding.rbHighestRating.id -> {
                     listener122.onItemClick(3)
                 }
 
-                binding.rbAZ.id -> {
+                binding.rbLowestRating.id -> {
                     listener122.onItemClick(4)
                 }
 
-                binding.zA.id -> {
+                binding.rbAZ.id -> {
                     listener122.onItemClick(5)
+                }
+
+                binding.zA.id -> {
+                    listener122.onItemClick(6)
                 }
             }
         }

@@ -1,8 +1,12 @@
 package com.sugerplus.ui.product
 
+import android.content.Intent
 import android.os.Bundle
+import android.text.Html
 import android.view.ViewGroup
 import androidx.lifecycle.ViewModelProvider
+import com.sugerplus.adapter.RecommendationsItemAdapter
+import com.sugerplus.adapter.SpecificationAdapter
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentProductDescriptionBinding
 import com.sugerplus.util.Enums
@@ -13,10 +17,11 @@ private const val PRODUCT_ID = "product_id"
 private const val ARG_PARAM2 = "param2"
 
 
-class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBinding>() {
+class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBinding>(),RecommendationsItemAdapter.ProductItemClickListener {
     private var product_id: String? = null
     private var param2: String? = null
     lateinit var viewModel: M2ViewModel
+    var token:String=""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,10 +36,11 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
     }
 
     override fun initViews() {
+        token = sharedPreference.accessToken
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         val parms = HashMap<Any?, Any?>()
         parms[Enums.product_id.toString()] = product_id
-        viewModel.getProductDetails(parms)
+        viewModel.getProductDetails(token =token, parms)
     }
 
     override fun initControl() {
@@ -43,10 +49,19 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
     override fun observer() {
         viewModel.productDetailsRes.observe(this@ProductDescriptionFragment){
            it.response?.let {
-               binding.tvDescription.text =it.description
-               binding.tvColorFamily.text = it.varient?.first()?.shade
+               binding.tvDescription.text =Html.fromHtml(it.description,Html.FROM_HTML_MODE_COMPACT)
+               it.specification?.let {
+                   val adapter= SpecificationAdapter(requireContext(), it)
+                   binding.rvSpecification.adapter= adapter
+                   adapter.notifyDataSetChanged()
+               }
 
-
+               it.similar_product_list?.let {
+                 val adapter = RecommendationsItemAdapter(requireContext(),it, Enums.product.toString())
+                   adapter.setListener(this)
+                 binding.rvSimilar.adapter = adapter
+                 adapter.notifyDataSetChanged()
+               }
            }
         }
     }
@@ -62,5 +77,29 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
                     putString(ARG_PARAM2, param2)
                 }
             }
+    }
+
+    override fun onProductItemClick(id: String) {
+        startActivity(
+            Intent(requireContext(), ProductDetailsActivity::class.java)
+                .putExtra(Enums.id.toString(), id)
+        )
+
+    }
+
+    override fun onFavoriteClick(id: String, position: Int) {
+        val params =HashMap<Any?,Any?>()
+        params[Enums.product_id.toString()] =id
+        viewModel.addRemoveFavorite(sharedPreference.accessToken,params)
+
+    }
+
+    override fun onNotifyProduct(id: String) {
+        val params = HashMap<Any?,Any?>()
+        params[Enums.product_id.toString()] = id
+        params[Enums.email.toString()] = sharedPreference.email_id
+        params[Enums.device_token.toString()] = sharedPreference.deviceToken
+        viewModel.notifyProduct(sharedPreference.accessToken,params)
+
     }
 }

@@ -58,17 +58,15 @@
         app:layout_constraintStart_toStartOf="@+id/guideline4"
         app:layout_constraintTop_toBottomOf="@+id/textView2" />
 
-    <EditText
-        android:id="@+id/editTextText6"
+    <TextView
+        android:id="@+id/edt_search"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:background="@android:color/transparent"
-        android:drawableStart="@drawable/search"
+        app:drawableStartCompat="@drawable/search"
         android:drawablePadding="6dp"
-        android:ems="10"
         android:gravity="center_vertical"
         android:hint="@string/search_here"
-        android:inputType="text"
         android:padding="@dimen/_8sdp"
         app:layout_constraintEnd_toStartOf="@+id/guideline5"
         app:layout_constraintStart_toStartOf="@+id/guideline4"
@@ -83,7 +81,7 @@
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintEnd_toStartOf="@+id/guideline5"
         app:layout_constraintStart_toStartOf="@+id/guideline4"
-        app:layout_constraintTop_toBottomOf="@+id/editTextText6"
+        app:layout_constraintTop_toBottomOf="@+id/edt_search"
         tools:listitem="@layout/text_subcatogary" />
 
     <androidx.constraintlayout.widget.ConstraintLayout

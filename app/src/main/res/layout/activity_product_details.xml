@@ -115,6 +115,7 @@
                 android:background="@drawable/bg_sheet"
                 android:elevation="@dimen/_10sdp"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/rv_image">
 
@@ -157,8 +158,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
-                    android:text="$30"
                     android:background="@drawable/discount_cut_line2"
+                    android:text="$30"
                     android:textColor="@color/dark_grey"
                     app:layout_constraintBaseline_toBaselineOf="@+id/tv_seling_price"
                     app:layout_constraintStart_toEndOf="@+id/tv_seling_price" />
@@ -248,24 +249,26 @@
                 <androidx.viewpager2.widget.ViewPager2
                     android:id="@+id/view_pager2"
                     android:layout_width="0dp"
-                    android:layout_height="@dimen/_300sdp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/_260sdp"
                     android:layout_marginTop="1dp"
                     app:layout_constraintEnd_toEndOf="@+id/tableLayout"
                     app:layout_constraintStart_toStartOf="@+id/tableLayout"
-                    app:layout_constraintTop_toBottomOf="@+id/tableLayout" />
+                    app:layout_constraintTop_toBottomOf="@+id/tableLayout"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
 
                 <TextView
                     android:id="@+id/textView18"
+                    style="@style/_regular"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="20dp"
-                    android:text="4.5"
-                    android:gravity="center_vertical"
+                    android:background="@drawable/rec_bg_20rp"
                     android:drawablePadding="8dp"
-                    style="@style/_regular"
+                    android:gravity="center_vertical"
                     android:paddingHorizontal="6dp"
                     android:paddingVertical="4dp"
-                    android:background="@drawable/rec_bg_20rp"
+                    android:text="4.5"
                     app:drawableStartCompat="@drawable/rating_star_pink"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/tv_name" />

@@ -5,13 +5,13 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
+import com.squareup.picasso.Picasso
 import com.sugerplus.R
 import com.sugerplus.databinding.LatestItemBinding
-import com.sugerplus.response.CategoriesDetails
+import com.sugerplus.response.ProductDetails
 
 
-class LatestItemAdapter(val context: Context, val data: ArrayList<CategoriesDetails>,var onSelectt:onSelect) :
+class LatestItemAdapter(val context: Context, val data: ArrayList<ProductDetails>,var onSelectt:onSelect) :
     RecyclerView.Adapter<LatestItemAdapter.ViewHolder>() {
 
 
@@ -29,15 +29,15 @@ class LatestItemAdapter(val context: Context, val data: ArrayList<CategoriesDeta
     @SuppressLint("ResourceAsColor")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.binding.apply {
-            tvName.text = data[position]!!.name.toString()
-            Glide.with(context).load(data[position]?.image.toString())
-                .placeholder(R.drawable.header_banner).into(imglatestItem)
+            tvName.text = data[position].name.toString()
+            data[position].title_image?.let {
+                Picasso.get().load(it).placeholder(R.drawable.header_banner).into(imglatestItem)
+            }
             bhbjk.setOnClickListener {
                 onSelectt.onClick(data[position]._id.toString())
 
             }
         }
-
 
     }
 
@@ -48,8 +48,7 @@ class LatestItemAdapter(val context: Context, val data: ArrayList<CategoriesDeta
     }
 
     interface onSelect {
-fun onClick(id:String)
-
+       fun onClick(id:String)
     }
 
 }

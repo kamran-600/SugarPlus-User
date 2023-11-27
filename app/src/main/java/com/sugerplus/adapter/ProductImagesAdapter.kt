@@ -11,10 +11,15 @@ import com.sugerplus.databinding.ProductImageItemBinding
 
 class ProductImagesAdapter(val context: Context, val list: List<String>) :
     RecyclerView.Adapter<ProductImagesAdapter.MyViewHolder>() {
-    var selectedPosition = -1
+    var selectedPosition = 0
+    lateinit var listenerrrr: ImageClickListener
 
     inner class MyViewHolder(val binding: ProductImageItemBinding) :
         RecyclerView.ViewHolder(binding.root)
+    fun setListener(ltt :ImageClickListener){
+        listenerrrr =ltt
+    }
+
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
         val binding = ProductImageItemBinding.inflate(LayoutInflater.from(context), parent, false)
@@ -37,11 +42,15 @@ class ProductImagesAdapter(val context: Context, val list: List<String>) :
 
             mainLayout.setOnClickListener {
                 selectedPosition = holder.bindingAdapterPosition
+                listenerrrr.onItemClickListener(list[position])
                 notifyDataSetChanged()
             }
         }
 
     }
 
+    interface ImageClickListener{
+        fun onItemClickListener(image:String)
+    }
 
 }

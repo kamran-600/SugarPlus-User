@@ -10,9 +10,10 @@ import com.sugerplus.adapter.SubcategoriesAdapter
 import com.sugerplus.adapter.selectCat
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentCategoriesBinding
-import com.sugerplus.request.SubcategoryRequest
 import com.sugerplus.response.SubcategoriesDetails
 import com.sugerplus.ui.product.ProductListActivity
+import com.sugerplus.ui.product.SearchProductActivity
+import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.viewmodel.M2ViewModel
 
@@ -23,18 +24,26 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
     var catId = ""
     val subCatList = ArrayList<SubcategoriesDetails>()
     val TAG = CategoriesFragment::class.java.simpleName
+    var token:String=""
 
     override fun getViewBinding(container: ViewGroup?): FragmentCategoriesBinding {
         return FragmentCategoriesBinding.inflate(layoutInflater, container, false)
     }
 
     override fun initViews() {
+        token = sharedPreference.accessToken
         m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
-        m2ViewModel.category_list()
+        m2ViewModel.category_list(token)
 
     }
 
     override fun initControl() {
+        binding.searchBox.setOnClickListener {
+            startActivity(Intent(requireContext(),SearchProductActivity::class.java))
+       /* if (sharedPreference.isLogin)
+            startActivity(Intent(requireContext(),SearchProductActivity::class.java))
+            else requireContext().showToastMessage("Please login first")*/
+        }
 
     }
 
@@ -52,6 +61,9 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
                 View.VISIBLE else binding.progressBar.visibility = View.INVISIBLE
         }
         m2ViewModel.error.observe(viewLifecycleOwner) {
+            if (it.message?.trim()=="HTTP 405 Method Not Allowed"){
+                CommonUtils.logoutUser(requireContext())
+            }
             Log.e(TAG, "observer: $it")
         }
         m2ViewModel.categoryListResponse.observe(viewLifecycleOwner)
@@ -60,15 +72,11 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
 
             if ((activity as HomeActivity).catId.isNullOrEmpty()) {
                 catId = it.response?.get(0)?._id.toString()
-                m2ViewModel.sub_category_list(
-                    model = SubcategoryRequest(
-                        category_id = catId
-                    )
-                )
+                m2ViewModel.sub_category_list(token,catId)
 
             } else {
-                it.response?.find { it._id == (activity as HomeActivity).catId }?.selected = true
-                m2ViewModel.sub_category_list(model = SubcategoryRequest(category_id = (activity as HomeActivity).catId))
+                it.response?.find { it._id == (activity as HomeActivity).catId }?.isSelected = true
+                m2ViewModel.sub_category_list(token,(activity as HomeActivity).catId)
 
             }
             binding.rvCategories.adapter = CategoriesAdapter(
@@ -76,7 +84,7 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
                 it.response ?: arrayListOf(),
                 object : selectCat {
                     override fun onSelectCat(id: String) {
-                        m2ViewModel.sub_category_list(model = SubcategoryRequest(category_id = id))
+                        m2ViewModel.sub_category_list(token,id)
                         catId = id
                         subCatList.clear()
                     }
@@ -102,6 +110,7 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
                 .putExtra(Enums.category.toString(), catId)
                 .putExtra(Enums.sub_category.toString(), subCatId)
                 .putExtra(Enums.sub_category_list.toString(), subCatList)
+                .putExtra(Enums.redirected_from.toString(), Enums.category.toString())
         )
 
 

@@ -2,14 +2,19 @@ package com.sugerplus.adapter
 
 import android.content.Context
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.sugerplus.R
 import com.sugerplus.databinding.TextSubcategory2Binding
 import com.sugerplus.response.SubcategoriesDetails
+
 
 class SubcategoryAdapter3(val context: Context, val lis: ArrayList<SubcategoriesDetails>) :
     RecyclerView.Adapter<SubcategoryAdapter3.MyViewHolder>() {
     private var selectedPosition = -1
+    private var previousPosition =-1
     lateinit var listenerewee: ItemClickListener
 
     inner class MyViewHolder(val binding: TextSubcategory2Binding) :
@@ -29,17 +34,37 @@ class SubcategoryAdapter3(val context: Context, val lis: ArrayList<Subcategories
 
     override fun onBindViewHolder(holder: SubcategoryAdapter3.MyViewHolder, position: Int) {
         holder.binding.apply {
+         /* if (position ==0){
+              mainLayout.visibility =View.GONE
+          } else  mainLayout.visibility =View.VISIBLE*/
+
+            if (lis[position].isSelected == true){
+                checked.setImageDrawable(ContextCompat.getDrawable(context, R.drawable.radio_btn_active))
+            }else{
+                checked.setImageDrawable(ContextCompat.getDrawable(context, R.drawable.radio_btn_inactive))
+            }
+
             subCat.text = lis[position].name ?: ""
-            subCat.isChecked = selectedPosition == position
             mainLayout.setOnClickListener {
                 selectedPosition = holder.absoluteAdapterPosition
+                if (previousPosition==-1){
+                   previousPosition = selectedPosition
+                }else{
+                    lis[previousPosition].isSelected = false
+                    notifyItemChanged(previousPosition)
+                    previousPosition = selectedPosition
+                }
+                lis[position].isSelected = true
+                notifyItemChanged(selectedPosition)
                 lis[position]._id?.let { it1 -> listenerewee.onItemClick(it1) }
-                notifyDataSetChanged()
             }
         }
 
 
     }
+
+
+
 
     override fun getItemCount(): Int {
         return lis.size

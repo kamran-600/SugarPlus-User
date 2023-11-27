@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_layout"
     android:layout_width="150dp"
-    android:layout_height="200dp"
+    android:layout_height="wrap_content"
     android:layout_marginStart="10dp"
-    android:layout_marginTop="15dp"
-    android:layout_marginBottom="5dp"
+    android:layout_marginEnd="16dp"
+    android:paddingBottom="@dimen/_10sdp"
+    android:layout_marginBottom="@dimen/_10sdp"
     android:background="@drawable/item_bg"
     android:elevation="2dp">
 
@@ -18,9 +20,9 @@
         android:layout_marginTop="5dp"
         android:elevation="5dp"
         android:fontFamily="@font/raleway_regular"
-        android:text="BESTSELLER"
+        android:text="@string/best_seller"
         android:textColor="@color/black"
-        android:textSize="8dp"
+        android:textSize="11sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -28,36 +30,50 @@
         android:id="@+id/tvRating"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
         android:layout_marginEnd="10dp"
-        android:background="@drawable/item_bg"
+        android:background="@drawable/item_bg2"
         app:drawableStartCompat="@drawable/user_rating_yellow"
-        android:drawablePadding="5dp"
-        android:elevation="5dp"
+        android:drawablePadding="3dp"
+        android:elevation="3dp"
         android:fontFamily="@font/raleway_regular"
-        android:paddingHorizontal="4dp"
+        android:paddingHorizontal="6dp"
         android:paddingVertical="2dp"
         android:text="4.5"
         android:gravity="center_vertical"
         android:textColor="@color/black"
-        android:textSize="8dp"
+        android:textSize="8sp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="@+id/TVBESTSELLER"
+        app:layout_constraintBottom_toBottomOf="@+id/TVBESTSELLER"/>
 
+    <TextView
+        android:visibility="invisible"
+        tools:visibility="visible"
+        android:id="@+id/tv_unavailable"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:elevation="@dimen/_4sdp"
+        style="@style/_semi_bold_16"
+        android:textColor="@color/red"
+        app:layout_constraintStart_toStartOf="@+id/imglatestItem1"
+        app:layout_constraintEnd_toEndOf="@+id/imglatestItem1"
+        app:layout_constraintTop_toTopOf="@+id/imglatestItem1"
+        app:layout_constraintBottom_toBottomOf="@+id/imglatestItem1"
+        android:text="@string/unavailable" />
 
     <androidx.cardview.widget.CardView
         android:id="@+id/imglatestItem1"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:layout_height="110dp"
         android:elevation="-2dp"
         app:cardCornerRadius="6dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <androidx.appcompat.widget.AppCompatImageView
+        <ImageView
             android:id="@+id/imglatestItem"
-            android:layout_width="150dp"
-            android:layout_height="100dp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
             android:background="@drawable/item_img_bg"
             android:scaleType="fitXY" />
 
@@ -68,12 +84,13 @@
         android:id="@+id/tvProductname"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
+        android:layout_marginStart="8dp"
         android:layout_marginTop="5dp"
         android:fontFamily="@font/raleway_semibold"
-        android:text="Product Name"
+        android:maxLines="1"
+        android:text="@string/product_name"
         android:textColor="@color/black"
-        android:textSize="12dp"
+        android:textSize="12sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imglatestItem1" />
 
@@ -81,27 +98,25 @@
         android:id="@+id/tvLorem"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="13dp"
         android:layout_marginTop="5dp"
         android:fontFamily="@font/raleway_regular"
-        android:text="Lorem ipsum"
+        android:text="@string/search_here"
         android:textColor="@color/black"
         android:textSize="8dp"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/tvProductname"
         app:layout_constraintTop_toBottomOf="@+id/tvProductname" />
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvpriceFour"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="13dp"
         android:layout_marginTop="5dp"
         android:background="@drawable/discount_cut_line"
         android:fontFamily="@font/montserrat_semi_bold"
         android:text="$40"
         android:textColor="@color/black"
-        android:textSize="12dp"
-        app:layout_constraintStart_toStartOf="parent"
+        android:textSize="12sp"
+        app:layout_constraintStart_toStartOf="@+id/tvLorem"
         app:layout_constraintTop_toBottomOf="@+id/tvLorem" />
 
     <androidx.appcompat.widget.AppCompatTextView
@@ -112,36 +127,40 @@
         android:fontFamily="@font/montserrat_semi_bold"
         android:text="$30"
         android:textColor="@color/projectcolor"
-        android:textSize="12dp"
+        android:textSize="12sp"
         app:layout_constraintBottom_toBottomOf="@+id/tvpriceFour"
         app:layout_constraintStart_toEndOf="@+id/tvpriceFour"
         app:layout_constraintTop_toTopOf="@+id/tvpriceFour" />
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvAdd"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="13dp"
+        android:layout_marginStart="8dp"
         android:layout_marginTop="8dp"
+        android:layout_marginEnd="4dp"
         android:background="@drawable/add_bg"
         android:fontFamily="@font/raleway_semibold"
         android:paddingHorizontal="35dp"
         android:paddingVertical="5dp"
-        android:text="Add"
+        android:text="@string/add"
+        android:gravity="center"
         android:textColor="@color/white"
-        android:textSize="12dp"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/favorite"
+        app:layout_constraintHorizontal_bias="0.54"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvpriceFour" />
 
     <androidx.appcompat.widget.AppCompatImageView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:background="@drawable/wishlist_bg"
-        android:padding="5dp"
-        android:src="@drawable/wishlist_active"
+        android:id="@+id/favorite"
+        android:layout_width="25dp"
+        android:layout_height="0dp"
+        android:layout_marginEnd="5dp"
+        android:src="@drawable/ic_heart_off"
         app:layout_constraintBottom_toBottomOf="@+id/tvAdd"
-        app:layout_constraintStart_toEndOf="@+id/tvAdd"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/tvAdd" />
 
 

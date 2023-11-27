@@ -1,20 +1,25 @@
 package com.sugerplus.viewmodel
 
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.sugerplus.request.SubcategoryRequest
-import com.sugerplus.response.BannerResponse
+import com.sugerplus.response.AddRemoveFavoriteRes
 import com.sugerplus.response.BaseReponse2
 import com.sugerplus.response.CategoriesDetails
 import com.sugerplus.response.CommonRes
+import com.sugerplus.response.HomePageRes
+import com.sugerplus.response.ProductData
 import com.sugerplus.response.ProductDetails
+import com.sugerplus.response.RecentSearch
 import com.sugerplus.response.SubcategoriesDetails
 import com.sugerplus.response.UserDetails
+import com.sugerplus.util.Enums
 import com.sugerplus.webservice.ApiInterface
 import com.sugerplus.webservice.Retrofit
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
+import okhttp3.MultipartBody
 
 
 open class M2ViewModel : ViewModel(){
@@ -28,10 +33,9 @@ open class M2ViewModel : ViewModel(){
 
 
 
-    val bannerResponse = MutableLiveData<BannerResponse>()
-
-    fun banner_list() {
-        disposable = api.banner_list()
+    val homePageRes = MutableLiveData<BaseReponse2<HomePageRes>>()
+    fun homePage(token:String) {
+        disposable = api.homePage(token)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -40,17 +44,18 @@ open class M2ViewModel : ViewModel(){
                 progress.value = false
             }
             .subscribe({
-                bannerResponse.value = it
+                homePageRes.value = it
             },
                 {
                     error.value = it
-                })
+                }
+            )
     }
 
-    val categoryListResponse = MutableLiveData<CommonRes<CategoriesDetails>>()
+    val categoryListResponse = MutableLiveData<CommonRes<SubcategoriesDetails>>()
 
-    fun category_list() {
-        disposable = api.category_list()
+    fun category_list(token: String) {
+        disposable = api.category_list(token)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -58,18 +63,25 @@ open class M2ViewModel : ViewModel(){
             }.doOnTerminate {
                 progress.value = false
             }
-            .subscribe({
-                categoryListResponse.value = it
-            },
+            .subscribe(
+                {
+                    categoryListResponse.value = it
+                },
                 {
                     error.value = it
-                })
+                },{
+                    Log.e("TAG", "category_list: ")
+                }
+
+            )
     }
 
     val subcategoryResponse = MutableLiveData<CommonRes<SubcategoriesDetails>>()
 
-    fun sub_category_list(model: SubcategoryRequest) {
-        disposable = api.sub_category_list(model)
+    fun sub_category_list(token: String,catId:String ) {
+        val params =HashMap<Any?,Any?>()
+        params[Enums.category_id.toString()] = catId
+        disposable = api.sub_category_list(access_token =token, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -82,12 +94,13 @@ open class M2ViewModel : ViewModel(){
             },
                 {
                     error.value = it
-                })
+                }
+            )
     }
 
     val productListResponse = MutableLiveData<CommonRes<ProductDetails>>()
-    fun getProductList(params: HashMap<Any?, Any?>) {
-        disposable = api.getProductList(params)
+    fun getProductList(token: String,params: HashMap<Any?, Any?>) {
+        disposable = api.getProductList(token,params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -102,8 +115,8 @@ open class M2ViewModel : ViewModel(){
     }
 
     val productDetailsRes = MutableLiveData<BaseReponse2<ProductDetails>>()
-    fun getProductDetails(params: HashMap<Any?, Any?>) {
-        disposable = api.getProductDetails(params)
+    fun getProductDetails(token: String,params: HashMap<Any?, Any?>) {
+        disposable = api.getProductDetails(token,params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -148,5 +161,177 @@ open class M2ViewModel : ViewModel(){
                 error.value = it
             })
     }
+
+    val forgetRes = MutableLiveData<BaseReponse2<UserDetails>>()
+    fun forgetPassword(params: HashMap<Any?, Any?>){
+        disposable = api.forgotPassword(params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                     forgetRes.value =it
+            },{
+              error.value = it
+            })
+
+    }
+
+
+    val updateRes = MutableLiveData<BaseReponse2<UserDetails>>()
+    fun doUpdate(token: String,params: HashMap<Any?, Any?>){
+        disposable = api.doUpdate(token,params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                forgetRes.value =it
+            },{
+                error.value = it
+            })
+
+    }
+    val addFavoritesRes = MutableLiveData<BaseReponse2<AddRemoveFavoriteRes>>()
+    fun addRemoveFavorite(token:String,params:HashMap<Any?,Any?>){
+        disposable = api.addRemoveFavorite(token,params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                addFavoritesRes.value =it
+            },{
+                error.value = it
+            })
+
+    }
+
+
+
+    val favoriteListRes= MutableLiveData<CommonRes<ProductDetails>>()
+    fun favoriteList(token:String){
+        disposable = api.favoriteList(token)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                favoriteListRes.value =it
+            },{
+                error.value = it
+            })
+
+    }
+
+    val searchRes= MutableLiveData<BaseReponse2<ProductData>>()
+    fun search(token:String, params: HashMap<Any?, Any?>){
+        disposable = api.search(token,params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                searchRes.value =it
+            },{
+                error.value = it
+            })
+
+    }
+
+
+    val recentSearchRes= MutableLiveData<CommonRes<RecentSearch>>()
+    fun recentSearchList(token:String){
+        disposable = api.searchList(token)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                recentSearchRes.value =it
+            },{
+                error.value = it
+            })
+
+    }
+
+    val clearRecentSearch= MutableLiveData<CommonRes<RecentSearch>>()
+    fun clearRecentSearch(token:String){
+        disposable = api.searchClear(token)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                clearRecentSearch.value =it
+            },{
+                error.value = it
+            })
+
+    }
+
+    val deleteRecentSearch= MutableLiveData<BaseReponse2<RecentSearch>>()
+    fun deleteRecentSearch(token:String,params: HashMap<Any?, Any?>){
+        disposable = api.searchDelete(token,params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                deleteRecentSearch.value =it
+            },{
+                error.value = it
+            })
+
+    }
+
+    val notifyRes= MutableLiveData<BaseReponse2<RecentSearch>>()
+    fun notifyProduct(token:String,params: HashMap<Any?, Any?>){
+        disposable = api.notifyProduct(token,params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                notifyRes.value =it
+            },{
+                error.value = it
+            })
+    }
+
+    val uploadImageRes= MutableLiveData<BaseReponse2<String>>()
+    fun uploadImage(token:String,image: MultipartBody.Part){
+        disposable = api.uploadImage(token,image)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value =true
+            }.doOnTerminate {
+                progress.value=false
+            }.subscribe({
+                uploadImageRes.value =it
+            },{
+                error.value = it
+            })
+    }
+
 
 }

@@ -38,15 +38,25 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
             CommonUtils.commonActionButton(binding.included2, it)
         }
         viewModel.error.observe(this@SignupActivity) {
-            Log.e(TAG, "observer: ")
+            if (it.message?.trim()=="HTTP 400 Bad Request"){
+                showToastMessage("This email is already exist , Please use another Email ID.")
+            }
+
         }
         viewModel.signupRes.observe(this@SignupActivity) {
+
+
+            Log.e(TAG, "laxman: ${it.message}" )
             it.response?.let {
                 val jsonString = Gson().toJson(it)
                 moveActivity(HomeActivity::class.java)
                 sharedPreference.isLogin = true
                 sharedPreference.userDetails = jsonString
-
+                sharedPreference.accessToken = it.access_token?:""
+                sharedPreference.firstName = it.first_name?:""
+                sharedPreference.lastName = it.last_name?:""
+                sharedPreference.email_id = it.email?:""
+                sharedPreference.mobileNumber = it.mobile_number?:""
             }
         }
 
@@ -54,13 +64,13 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
 
     private fun signup() {
         val firstName = binding.edtFirstName.text.toString()
-        val lastNeme = binding.edtLastName.text.toString()
+        val lastName = binding.edtLastName.text.toString()
         val email = binding.edtEmail.text.toString()
         val password = binding.edtPassword.text.toString().trim()
         val confirmPassword = binding.confirmPassword.text.toString().trim()
         if (firstName.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_first_name))
-        } else if (lastNeme.isEmpty()) {
+        } else if (lastName.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_last_name))
         } else if (email.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_email))
@@ -77,7 +87,7 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
         } else {
             val params = HashMap<Any?, Any?>()
             params[Enums.first_name.toString()] = firstName
-            params[Enums.last_name.toString()] = lastNeme
+            params[Enums.last_name.toString()] = lastName
             params[Enums.email.toString()] = email
             params[Enums.password.toString()] = password
             params[Enums.latitude.toString()] = "28.3444"

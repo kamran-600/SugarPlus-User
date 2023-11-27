@@ -1,12 +1,12 @@
 package com.sugerplus.ui.product
 
 import android.os.Bundle
+import android.util.Log
 import android.view.ViewGroup
 import com.sugerplus.adapter.SubcategoryAdapter3
 import com.sugerplus.base.BaseBottomSheetFragment
 import com.sugerplus.databinding.FragmentProductFilterSheetBinding
 import com.sugerplus.response.SubcategoriesDetails
-import kotlin.math.max
 
 
 private const val SUB_CAT = "sub_cate_list"
@@ -16,13 +16,13 @@ private const val ARG_PARAM2 = "param2"
 class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBinding>(),
     SubcategoryAdapter3.ItemClickListener {
     private lateinit var subCatList: ArrayList<SubcategoriesDetails>
-    val list = ArrayList<SubcategoriesDetails>()
-    lateinit var listenerrr: FilterListener
+    private lateinit var listenerrr: FilterListener
     private var param2: String? = null
     private var subCatId = ""
     private var minPrice = 0
     private var maxPrice = 0
     private var discount = 0
+    lateinit var   subcategoriesAdapter:SubcategoryAdapter3
 
     fun setListener(ltt: FilterListener) {
         listenerrr = ltt
@@ -43,12 +43,7 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
 
     override fun initViews() {
 
-        for (tt in subCatList.indices) {
-            if (tt > 1) {
-                list.add(subCatList[tt])
-            }
-        }
-        val subcategoriesAdapter = SubcategoryAdapter3(requireContext(), list)
+        subcategoriesAdapter = SubcategoryAdapter3(requireContext(), subCatList)
         subcategoriesAdapter.setListener(this@ProductFilterSheet)
         binding.recyclerView2.adapter = subcategoriesAdapter
     }
@@ -58,6 +53,7 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
 
         binding.btnClear.setOnClickListener {
             listenerrr.onClearFilter()
+            binding.radioGroup.clearCheck()
             dismiss()
         }
 
@@ -70,6 +66,7 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
             val values = binding.seekBar.values
             minPrice = values[0].toInt()
             maxPrice = values[1].toInt()
+            Log.e("TAG", "initControl: ${minPrice} ${maxPrice}")
         }
 
         binding.radioGroup.setOnCheckedChangeListener { radioGroup, i ->
@@ -120,5 +117,7 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
 
     override fun onItemClick(id: String) {
         subCatId = id
+       // binding.recyclerView2.post { subcategoriesAdapter.notifyDataSetChanged() }
+        // subcategoriesAdapter.notifyDataSetChanged()
     }
 }

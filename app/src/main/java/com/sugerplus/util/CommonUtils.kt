@@ -1,9 +1,13 @@
 package com.sugerplus.util
 
+import android.content.Context
+import android.content.Intent
 import android.view.View
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
+import com.sugerplus.R
 import com.sugerplus.databinding.CommonActionButtonBinding
+import com.sugerplus.ui.auth.LoginActivity
 
 object CommonUtils {
     fun removeFragment(fragmentManager: FragmentManager, tag: String) {
@@ -23,5 +27,15 @@ object CommonUtils {
             binding.btnAction.visibility= View.VISIBLE
         }
 
+
+    }
+
+    fun logoutUser(context:Context){
+        context.showToastMessage(context.getString(R.string.your_id_is_blocked))
+        SharedPreferenceUtil.getInstance(context).clearPreferences()
+        context.startActivity(Intent(context, LoginActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 }

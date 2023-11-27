@@ -34,8 +34,12 @@ data class ProductDetails(
     val discount: String?,
     val description: String?,
     val title_image: String?,
+    val image: String?,
     val product_id: String?,
     val specification: ArrayList<Specification>?,
-    val varient: List<Varient>?
+    val similar_product_list: ArrayList<ProductDetails>?,
+    val varient: List<Varient>?,
+    var is_favourite:Boolean? = false,
+    var is_available:Boolean? = true
 
 )

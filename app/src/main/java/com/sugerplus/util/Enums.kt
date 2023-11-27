@@ -9,6 +9,7 @@ enum class Enums {
     sub_category,
     sub_category_list,
     id,
+    _id,
     product_id,
     first_name,
     last_name,
@@ -17,5 +18,15 @@ enum class Enums {
     latitude,
     longitude,
     device_token,
-    confirm_password
+    confirm_password,
+    banner,
+    category_id,
+    favorites,
+    product,
+    search_text,
+    mobile_number,
+    country_code,
+    profile_image,
+    redirected_from,
+    rocommendation
 }

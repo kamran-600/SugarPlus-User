@@ -1,5 +1,6 @@
 package com.sugerplus.ui.home
 
+import android.content.Intent
 import android.os.Handler
 import android.view.View
 import android.view.ViewGroup
@@ -12,20 +13,30 @@ import com.sugerplus.adapter.RecommendationsItemAdapter
 import com.sugerplus.adapter.ViewPagerBannerAdapter
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentHomeBinding
-import com.sugerplus.response.BannerResponse
+import com.sugerplus.response.BannerData
 import com.sugerplus.response.ProductDetails
+import com.sugerplus.ui.product.ProductDetailsActivity
+import com.sugerplus.ui.product.ProductListActivity
+import com.sugerplus.ui.product.SearchProductActivity
+import com.sugerplus.util.CommonUtils
+import com.sugerplus.util.Enums
+import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
+import java.text.FieldPosition
 
 
-class HomeFragment : BaseFragment<FragmentHomeBinding>() {
+class HomeFragment : BaseFragment<FragmentHomeBinding>(), RecommendationsItemAdapter.ProductItemClickListener {
     lateinit var m2ViewModel: M2ViewModel
-    private var mBannerList = ArrayList<BannerResponse.Response>()
+    private var mBannerList = ArrayList<BannerData>()
     private lateinit var adapter: ViewPagerBannerAdapter
     private var numPages = 0
     var handler: Handler? = Handler()
     private var currentPageBannerTop = 0
     val DELAY_MS: Long = 3000
+    val TAG = HomeFragment::class.java.simpleName
     val list = ArrayList<ProductDetails>()
+
+
 
 
     override fun getViewBinding(container: ViewGroup?): FragmentHomeBinding {
@@ -35,62 +46,94 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
     override fun initViews() {
         m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
-        m2ViewModel.banner_list()
-        m2ViewModel.category_list()
-        binding.rvCourseFeatured.adapter = RecommendationsItemAdapter(requireContext(), list)
+        m2ViewModel.homePage(sharedPreference.accessToken)
+        binding.rvCourseFeatured.adapter = RecommendationsItemAdapter(requireContext(), list, Enums.product.toString())
     }
 
     override fun initControl() {
+        binding.searchBox.setOnClickListener {
+            startActivity(Intent(requireContext(),SearchProductActivity::class.java))
+       /*  if (sharedPreference.isLogin)
+            startActivity(Intent(requireContext(),SearchProductActivity::class.java))
+            else requireContext().showToastMessage("Please login first")*/
+        }
+        binding.tvView2.setOnClickListener {
+            startActivity(Intent(requireContext(),ProductListActivity::class.java)
+                .putExtra(Enums.category.toString(),"")
+                .putExtra(Enums.redirected_from.toString(),Enums.rocommendation.toString()))
+        }
     }
 
 
     override fun observer() {
-        m2ViewModel.bannerResponse.observe(viewLifecycleOwner)
-        {
-
-            if (it.response.isEmpty()) {
-                binding.bannerImage.visibility = View.GONE
+        m2ViewModel.error.observe(requireActivity()){
+            if (it.message?.trim()=="HTTP 405 Method Not Allowed"){
+                CommonUtils.logoutUser(requireContext())
             }
 
-            mBannerList.addAll(it.response!!)
-            viewPagerPlusIndicator(it.response)
-
         }
-        m2ViewModel.categoryListResponse.observe(viewLifecycleOwner) {
-            binding.rvCourse.adapter = LatestItemAdapter(
-                requireContext(),
-                it.response ?: arrayListOf(),
-                object : LatestItemAdapter.onSelect {
-                    override fun onClick(id: String) {
-                        (activity as HomeActivity).catId = id
-                        (activity as HomeActivity).moveToCat()
-                    }
 
-                })
-
+        m2ViewModel.progress.observe(requireActivity()){
+            if (it) binding.progressBar11.visibility = View.VISIBLE else binding.progressBar11.visibility=View.INVISIBLE
         }
+
+        m2ViewModel.homePageRes.observe(this){
+            it.response?.banner_list?.let {
+                mBannerList.addAll(it)
+                viewPagerPlusIndicator(it)
+
+            }
+
+            it.response?.latest_product_list?.let {
+                binding.rvCourse.adapter = LatestItemAdapter(
+                    requireContext(),
+                    it,
+                    object : LatestItemAdapter.onSelect {
+                        override fun onClick(id: String) {
+                          /*  (activity as HomeActivity).catId = id
+                            (activity as HomeActivity).moveToCat()*/
+                            startActivity(
+                                Intent(requireContext(), ProductDetailsActivity::class.java)
+                                    .putExtra(Enums.id.toString(), id)
+                            )
+                        }
+
+                    })
+            }
+
+
+            it.response?.recommendations?.let {
+                val adapter = RecommendationsItemAdapter(requireContext(), it,Enums.product.toString())
+                adapter.setListener(this)
+                binding.rvCourseFeatured.adapter = adapter
+                adapter.notifyDataSetChanged()
+
+            }
+        }
+
+
+        m2ViewModel.notifyRes.observe(this){
+            requireContext().showToastMessage(it.message?:"")
+        }
+
 
     }
 
 
     override fun onPause() {
         super.onPause()
-       /* m2ViewModel.disposable?.let {
-            if (it.isDisposed) {
-                it.dispose()
-            }
-        }*/
         handler?.removeCallbacks(runnable)
     }
 
 
-    private fun viewPagerPlusIndicator(bannerList: ArrayList<BannerResponse.Response>) {
+    private fun viewPagerPlusIndicator(bannerList: ArrayList<BannerData>) {
         if (mBannerList.isEmpty()) {
             binding.dotsIndicator.visibility = View.GONE
         } else {
             adapter = ViewPagerBannerAdapter(requireContext(), bannerList)
             binding.bannerImage.adapter = adapter
         }
+
         binding.dotsIndicator.setViewPager2(binding.bannerImage)
         numPages = adapter.itemCount
         val dots = arrayOfNulls<ImageView>(numPages)
@@ -101,6 +144,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             )
             params.setMargins(8, 0, 8, 0)
         }
+
+
         binding.bannerImage.registerOnPageChangeCallback(object :
             ViewPager2.OnPageChangeCallback() {
             override fun onPageScrolled(
@@ -125,18 +170,37 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
     internal var runnable: Runnable = object : Runnable {
         override fun run() {
-            if (binding.bannerImage != null) {
-                if (binding.bannerImage.currentItem < mBannerList.size - 1) {
-                    currentPageBannerTop++
-                    binding.bannerImage.currentItem = currentPageBannerTop
-                } else {
-                    currentPageBannerTop = 0
-                    binding.bannerImage.currentItem = currentPageBannerTop
-                }
-                handler?.postDelayed(this, DELAY_MS)
+            if (binding.bannerImage.currentItem < mBannerList.size - 1) {
+                currentPageBannerTop++
+                binding.bannerImage.currentItem = currentPageBannerTop
+            } else {
+                currentPageBannerTop = 0
+                binding.bannerImage.currentItem = currentPageBannerTop
             }
+            handler?.postDelayed(this, DELAY_MS)
 
         }
+    }
+
+    override fun onProductItemClick(id: String) {
+        startActivity(
+            Intent(requireContext(), ProductDetailsActivity::class.java)
+                .putExtra(Enums.id.toString(), id)
+        )
+    }
+
+    override fun onFavoriteClick(id: String,position: Int) {
+        val params =HashMap<Any?,Any?>()
+        params[Enums.product_id.toString()] =id
+        m2ViewModel.addRemoveFavorite(sharedPreference.accessToken,params)
+    }
+
+    override fun onNotifyProduct(id: String) {
+        val params = HashMap<Any?,Any?>()
+        params[Enums.product_id.toString()] = id
+        params[Enums.email.toString()] = sharedPreference.email_id
+        params[Enums.device_token.toString()] = sharedPreference.deviceToken
+        m2ViewModel.notifyProduct(sharedPreference.accessToken,params)
     }
 
 

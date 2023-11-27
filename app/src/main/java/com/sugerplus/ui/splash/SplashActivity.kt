@@ -24,7 +24,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 /*
         try {
             val video =
-                Uri.parse("android.resource://" + packageName + "/" + R.raw.splash_video)
+                Uri.parse("android.resource://" + packageName + "/" + R.raw.splashv_video)
             binding.videoView.setVideoURI(video)
             binding.videoView.setOnCompletionListener {
                 moveActivity(HomeActivity::class.java)

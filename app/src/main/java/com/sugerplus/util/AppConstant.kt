@@ -21,7 +21,7 @@ object AppConstant {
     val RESEND: String = "resend"
 
     const val REQUEST_CAMERA_IMAGE_CODE = 102
-    const val REQUEST_GALLERY_eIMAGE_CODE = 103
+    const val REQUEST_GALLERY_IMAGE_CODE = 103
 
     const val EMAIL_PATTERN =
         "^[_A-Za-z0-9-]+(\\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)\$"
@@ -37,11 +37,23 @@ object AppConstant {
     const val SPLASH_TIME_OUT: Long = 3000
     const val BASE_URL = "http://3.29.249.35:3000/"
     const val banner_list = "api/user/banner_list"
+    const val home_page = "api/user/home_page"
     const val category_list = "api/user/category_list"
     const val sub_category_list = "api/user/sub_category_list"
     const val product_list = "api/user/product_list"
     const val product_details = "api/user/product_detail"
     const val signup = "api/user/signup"
     const val login = "api/user/login"
+    const val forgot_password = "api/user/forget_password"
+    const val update_profile = "api/user/edit_profile"
+    const val add_favorites_product = "api/user/add_remove_from_favourites"
+    const val remove_favorites_product = "api/user/add_remove_from_favourites"
+    const val favorites_product_list= "api/user/favourite_product_list"
+    const val search= "api/user/search"
+    const val resent_search_list= "api/user/resent_search_list"
+    const val delete_resent_search= "api/user/delete_resent_search"
+    const val clear_resent_search= "api/user/clear_resent_search"
+    const val notify_product= "api/user/notify_product"
+    const val upload_image= "api/user/upload_image"
 
 }
