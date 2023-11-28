@@ -23,31 +23,37 @@ object ErrorUtil {
             //For Display Toast
 
             is ConnectException -> Toast.makeText(
-                    context,
-                    "Network Error PLease Try Later ",
-                    Toast.LENGTH_SHORT
+                context,
+                "Network Error PLease Try Later ",
+                Toast.LENGTH_SHORT
             ).show()
+
             is SocketTimeoutException -> Toast.makeText(
-                    context,
-                    "Connection Lost PLease Try Later",
-                    Toast.LENGTH_SHORT
+                context,
+                "Connection Lost PLease Try Later",
+                Toast.LENGTH_SHORT
             ).show()
+
             is UnknownHostException, is InternalError -> Toast.makeText(
-                    context,
-                    "Server Error PLease Try Later",
-                    Toast.LENGTH_SHORT
+                context,
+                "Server Error PLease Try Later",
+                Toast.LENGTH_SHORT
             ).show()
 
             is HttpException -> {
                 try {
                     when (throwable.code()) {
-                      401   -> {
+                        401 -> {
                             //Logout
-                            displayError(context,throwable)
-                          Toast.makeText(
-                              context, "token has been expired",
-                              Toast.LENGTH_LONG
-                          ).show()
+                            displayError(context, throwable)
+                            Toast.makeText(
+                                context, "token has been expired",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+
+                        405 -> {
+                            CommonUtils.logoutUser(context)
                         }
 
                         else -> {
@@ -58,10 +64,11 @@ object ErrorUtil {
                     Log.e("error", exception.toString())
                 }
             }
+
             else -> {
                 Toast.makeText(
-                        context, "something_went_wrong",
-                        Toast.LENGTH_LONG
+                    context, "something_went_wrong",
+                    Toast.LENGTH_LONG
                 ).show()
             }
 
@@ -69,27 +76,20 @@ object ErrorUtil {
     }
 
 
-  private  fun displayError(context: Context, exception: HttpException) {
+    private fun displayError(context: Context, exception: HttpException) {
         Log.i(TAG, "displayError()")
         try {
             val errorBody = getGsonInstance().fromJson(
-                    exception.response()!!.errorBody()?.charStream(),
-                    ErrorBean::class.java
+                exception.response()!!.errorBody()?.charStream(),
+                ErrorBean::class.java
             )
-/*
-            if (errorBody.message=="Account does not verified"){
-                if (context is SignInActivity){
-                    (context as SignInActivity).verify()
-                }
-            }
-*/
             Toast.makeText(context, errorBody.message, Toast.LENGTH_SHORT).show()
 
         } catch (e: Exception) {
             Log.e("MyExceptions", e.message!!)
             Toast.makeText(
-                    context, "error_exception",
-                    Toast.LENGTH_SHORT
+                context, "error_exception",
+                Toast.LENGTH_SHORT
             ).show()
         }
     }

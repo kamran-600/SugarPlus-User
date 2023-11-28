@@ -88,8 +88,4 @@ dependencies {
     annotationProcessor 'com.github.bumptech.glide:compiler:4.14.2'
     implementation 'com.hbb20:ccp:2.7.0'
 
-
-
-
-
 }

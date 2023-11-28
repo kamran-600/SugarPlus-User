@@ -13,10 +13,13 @@
     <string name="last_name2">Last Name*</string>
     <string name="email_id2">Email Id*</string>
     <string name="email_address">Email Address*</string>
+    <string name="locality">Locality/ Town</string>
     <string name="mobile_number2">Mobile Number*</string>
+    <string name="address_house">Address (House No, Building, Street area)</string>
     <string name="create_password">Create Password</string>
     <string name="confirm_password">Confirm Password</string>
     <string name="enter_first_name">Enter first name</string>
+    <string name="enter_name">Enter Name</string>
     <string name="enter_last_name">Enter last name</string>
     <string name="enter_email_id">Enter email id</string>
     <string name="enter_password">Enter password</string>
@@ -83,6 +86,7 @@
     <string name="plz_enter_email">Please enter Email Address</string>
     <string name="plz_enter_valid_email">Please enter valid Email Address</string>
     <string name="plz_enter_address">Please enter address</string>
+    <string name="enter_address">Enter address</string>
     <string name="plz_enter_password">Please enter Password</string>
     <string name="plz_enter_mobile_number">Please enter Mobile Number</string>
     <string name="plz_enter_valid_mobile_number">Please enter Mobile Number atleast 6 character</string>
@@ -111,7 +115,29 @@
     <string name="gallery">Gallery</string>
     <string name="cancel">Cancel</string>
     <string name="file_provider_name">com.sugerplus</string>
-
+    <string name="bag">Bag</string>
+    <string name="address">Address</string>
+    <string name="payment">Payment</string>
+    <string name="delivery_address">Delivery Address</string>
+    <string name="change_address">Change Address</string>
+    <string name="add_address">Add Address</string>
+    <string name="billing_address">Billing Address</string>
+    <string name="same_as_delivery_address">Same as Delivery Address</string>
+    <string name="apply_promocode">Apply Promocode</string>
+    <string name="add_wish_quote">Add WiSh Quote</string>
+    <string name="payment_details">Payment Details</string>
+    <string name="total_MRP">Total MRP</string>
+    <string name="discount_on_MPR">Discount on MPR</string>
+    <string name="coupon_discount">Coupon Discount</string>
+    <string name="total_amount">Total Amount</string>
+    <string name="place_Order">Place Order</string>
+    <string name="apply">Apply</string>
+    <string name="name">Name</string>
+    <string name="city">City</string>
+    <string name="state">State</string>
+    <string name="work">Work</string>
+    <string name="home">Home</string>
+    <string name="address_type">Address Type</string>
 
 
     <array name="initial_slider_values">

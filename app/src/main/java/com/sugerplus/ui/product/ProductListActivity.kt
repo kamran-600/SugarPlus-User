@@ -11,6 +11,7 @@ import com.sugerplus.databinding.ActivityProductListBinding
 import com.sugerplus.response.SubcategoriesDetails
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
+import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 
@@ -126,6 +127,8 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
         m2ViewModel.error.observe(this@ProductListActivity) {
             if (it.message?.trim() == "HTTP 405 Method Not Allowed") {
                 CommonUtils.logoutUser(this)
+            }else{
+                ErrorUtil.handlerGeneralError(this,it)
             }
             Log.e(TAG, "observer: $it")
         }
@@ -211,10 +214,11 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
     }
 
     override fun onItemClick(subCatId1: String) {
-        this.subCatId = subCatId1
         if (redirected_from == Enums.recommendation.toString()) {
             catId = subCatId1
-            subCatId = ""
+            this.subCatId = ""
+        } else {
+            this.subCatId = subCatId1
         }
         if (subCatId1 == "dev1234413l123") {
             catId = ""
@@ -246,8 +250,9 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
         if (redirected_from == Enums.recommendation.toString()) {
             catId = subCatId1
             subCatId = ""
+        } else {
+            subCatId = subCatId1
         }
-        subCatId = subCatId1
         minPrice = minPrice1
         maxPrice = maxPrice1
         disUpto = discount
