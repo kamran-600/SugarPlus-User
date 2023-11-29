@@ -21,10 +21,9 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
     }
 
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
-        TODO("Not yet implemented")
     }
 
     override fun getItemCount(): Int {
-        TODO("Not yet implemented")
+        return 3
     }
 }

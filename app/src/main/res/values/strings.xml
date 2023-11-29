@@ -124,6 +124,7 @@
     <string name="billing_address">Billing Address</string>
     <string name="same_as_delivery_address">Same as Delivery Address</string>
     <string name="apply_promocode">Apply Promocode</string>
+    <string name="enter_promocode">Enter Promocode</string>
     <string name="add_wish_quote">Add WiSh Quote</string>
     <string name="payment_details">Payment Details</string>
     <string name="total_MRP">Total MRP</string>
@@ -138,6 +139,8 @@
     <string name="work">Work</string>
     <string name="home">Home</string>
     <string name="address_type">Address Type</string>
+    <string name="items">Items</string>
+    <string name="t_continue">Continue</string>
 
 
     <array name="initial_slider_values">
