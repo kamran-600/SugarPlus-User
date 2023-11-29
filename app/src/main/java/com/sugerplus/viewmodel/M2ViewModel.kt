@@ -349,4 +349,63 @@ open class M2ViewModel : ViewModel() {
     }
 
 
+    val cartResponse = MutableLiveData<BaseReponse2<RecentSearch>>()
+    fun getCartItem(token: String) {
+        disposable = api.getCart(token)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                cartResponse.value = it
+            }, {
+                error.value = it
+            })
+    }
+
+    val addToCartRes = MutableLiveData<BaseReponse2<RecentSearch>>()
+    fun addToCart(token: String, params: HashMap<Any?, Any?>) {
+        disposable = api.addToCart(token, params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ addToCartRes.value = it }, { error.value = it })
+    }
+
+    val incrementRes = MutableLiveData<BaseReponse2<RecentSearch>>()
+    fun incrementCartItem(token: String, params: HashMap<Any?, Any?>) {
+        disposable = api.incrementCartItem(token, params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ incrementRes.value = it }, { error.value = it })
+    }
+
+    val decrementRes = MutableLiveData<BaseReponse2<RecentSearch>>()
+    fun decrementCartItem(token: String, params: HashMap<Any?, Any?>) {
+        disposable = api.decreaseCartItem(token, params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ decrementRes.value = it }, { error.value = it })
+    }
+
+    val deleteCartRes = MutableLiveData<BaseReponse2<RecentSearch>>()
+    fun deleteCartItem(token: String, params: HashMap<Any?, Any?>) {
+        disposable = api.deleteCartItem(token, params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ deleteCartRes.value = it }, { error.value = it })
+    }
+
+
+
+
 }

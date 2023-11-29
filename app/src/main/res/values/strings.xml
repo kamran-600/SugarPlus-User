@@ -141,6 +141,11 @@
     <string name="address_type">Address Type</string>
     <string name="items">Items</string>
     <string name="t_continue">Continue</string>
+    <string name="promocode">Promocode</string>
+    <string name="applicable_coupons">Applicable Coupons</string>
+    <string name="from">From:</string>
+    <string name="to">To:</string>
+    <string name="message">Message:</string>
 
 
     <array name="initial_slider_values">

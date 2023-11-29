@@ -16,6 +16,7 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
     override fun initViews() {
         binding.includedrrr.btnAction.text = getString(R.string.t_continue)
         binding.includedrrr.mainLayout.setOnClickListener {
+            moveActivity(PaymentActivity::class.java)
         }
 
     }

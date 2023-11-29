@@ -41,91 +41,123 @@ interface ApiInterface {
 
     @POST(AppConstant.update_profile)
     fun doUpdate(
-        @Header("access_token") access_token:String,
+        @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>
     ): Observable<BaseReponse2<UserDetails>>
 
     @GET(AppConstant.profile)
     fun getProfile(
-        @Header("access_token") access_token:String,
+        @Header("access_token") access_token: String,
     ): Observable<BaseReponse2<UserDetails>>
 
     @Multipart
     @POST(AppConstant.upload_image)
     fun uploadImage(
-        @Header("access_token") access_token:String,
+        @Header("access_token") access_token: String,
         @Part upload_file: MultipartBody.Part,
     ): Observable<BaseReponse2<String>>
 
     @GET(AppConstant.home_page)
     fun homePage(
-        @Header("access_token") access_token:String,
+        @Header("access_token") access_token: String,
     ): Observable<BaseReponse2<HomePageRes>>
 
     @GET(AppConstant.category_list)
     fun category_list(
-        @Header("access_token") access_token:String,
+        @Header("access_token") access_token: String,
     ): Observable<CommonRes<SubcategoriesDetails>>
 
     @POST(AppConstant.sub_category_list)
     fun sub_category_list(
-        @Header("access_token") access_token:String,
+        @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>
     ): Observable<CommonRes<SubcategoriesDetails>>
 
 
     @POST(AppConstant.product_list)
     fun getProductList(
-        @Header("access_token") access_token:String,
+        @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>
     ): Observable<CommonRes<ProductDetails>>
 
     @POST(AppConstant.product_details)
     fun getProductDetails(
-        @Header("access_token") access_token:String,
+        @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>
     ): Observable<BaseReponse2<ProductDetails>>
 
     @POST(AppConstant.add_favorites_product)
     fun addRemoveFavorite(
-        @Header("access_token") access_token:String,
+        @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>
     ): Observable<BaseReponse2<AddRemoveFavoriteRes>>
 
 
     @GET(AppConstant.favorites_product_list)
     fun favoriteList(
-        @Header("access_token") access_token:String,
+        @Header("access_token") access_token: String,
     ): Observable<CommonRes<ProductDetails>>
 
     @POST(AppConstant.search)
     fun search(
-        @Header("access_token") access_token:String,
+        @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>
     ): Observable<BaseReponse2<ProductData>>
 
     @GET(AppConstant.resent_search_list)
     fun searchList(
-        @Header("access_token") access_token:String,
+        @Header("access_token") access_token: String,
     ): Observable<CommonRes<RecentSearch>>
 
     @GET(AppConstant.clear_resent_search)
     fun searchClear(
-        @Header("access_token") access_token:String,
+        @Header("access_token") access_token: String,
     ): Observable<CommonRes<RecentSearch>>
 
     @POST(AppConstant.delete_resent_search)
     fun searchDelete(
-        @Header("access_token") access_token:String,
+        @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>
     ): Observable<BaseReponse2<RecentSearch>>
 
 
     @POST(AppConstant.notify_product)
     fun notifyProduct(
-        @Header("access_token") access_token:String,
+        @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>
     ): Observable<BaseReponse2<RecentSearch>>
+
+
+    @GET(AppConstant.cart)
+    fun getCart(
+        @Header("access_token") access_token: String,
+    ): Observable<BaseReponse2<RecentSearch>>
+
+    @POST(AppConstant.add_to_cart)
+    fun addToCart(
+        @Header("access_token") access_token: String,
+        @Body params: HashMap<Any?, Any?>
+    ): Observable<BaseReponse2<RecentSearch>>
+
+    @POST(AppConstant.increase_cart_Item)
+    fun incrementCartItem(
+        @Header("access_token") access_token: String,
+        @Body params: HashMap<Any?, Any?>
+    ): Observable<BaseReponse2<RecentSearch>>
+
+    @POST(AppConstant.decrease_cart_Item)
+    fun decreaseCartItem(
+        @Header("access_token") access_token: String,
+        @Body params: HashMap<Any?, Any?>
+    ): Observable<BaseReponse2<RecentSearch>>
+
+    @POST(AppConstant.clear_cart)
+    fun deleteCartItem(
+        @Header("access_token") access_token: String,
+        @Body params: HashMap<Any?, Any?>
+    ): Observable<BaseReponse2<RecentSearch>>
+
+
 }
 
 

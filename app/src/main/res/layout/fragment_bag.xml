@@ -342,11 +342,12 @@
                         <androidx.appcompat.widget.AppCompatButton
                             android:id="@+id/button"
                             android:layout_width="wrap_content"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_height="@dimen/_30sdp"
                             android:layout_marginStart="10dp"
                             android:layout_marginTop="4dp"
                             android:layout_marginBottom="4dp"
                             android:text="@string/apply"
+                            android:textAllCaps="false"
                             android:textColor="@color/white"
                             android:background="@drawable/add_bg"
                             app:layout_constraintBottom_toBottomOf="parent"
@@ -409,7 +410,7 @@
                             android:id="@+id/textView56"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="TextView"
+                            android:text="@string/from"
                             app:layout_constraintBottom_toTopOf="@+id/textView57"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
@@ -419,7 +420,7 @@
                             android:id="@+id/textView57"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="TextView"
+                            android:text="@string/to"
                             app:layout_constraintBottom_toTopOf="@+id/textView58"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@+id/textView56" />
@@ -428,7 +429,7 @@
                             android:id="@+id/textView58"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="TextView"
+                            android:text="@string/message"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@+id/textView57" />
@@ -437,7 +438,7 @@
                             android:id="@+id/textView59"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="TextView"
+                            android:text="Ria Sharma"
                             app:layout_constraintBottom_toTopOf="@+id/textView60"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
@@ -447,7 +448,7 @@
                             android:id="@+id/textView60"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="TextView"
+                            android:text="John Sharma"
                             app:layout_constraintBottom_toTopOf="@+id/textView61"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toBottomOf="@+id/textView59" />
@@ -456,7 +457,7 @@
                             android:id="@+id/textView61"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="TextView"
+                            android:text="Wish You A Happy Birthday"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toBottomOf="@+id/textView60" />
@@ -516,7 +517,9 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="16dp"
-                        android:text="TextView"
+                        android:text="$100"
+                        style="@style/_medium"
+                        android:textColor="@color/projectcolor"
                         app:layout_constraintBottom_toTopOf="@+id/textView67"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="@+id/textView63"
@@ -526,7 +529,8 @@
                         android:id="@+id/textView67"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="TextView"
+                        android:text="$10"
+                        style="@style/_mon_regular"
                         app:layout_constraintBottom_toTopOf="@+id/textView68"
                         app:layout_constraintEnd_toEndOf="@+id/textView66"
                         app:layout_constraintTop_toBottomOf="@+id/textView66" />
@@ -535,7 +539,8 @@
                         android:id="@+id/textView68"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="TextView"
+                        android:text="$10"
+                        style="@style/_mon_regular"
                         app:layout_constraintBottom_toBottomOf="@+id/textView65"
                         app:layout_constraintEnd_toEndOf="@+id/textView67"
                         app:layout_constraintTop_toBottomOf="@+id/textView67" />
@@ -555,19 +560,22 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
                         android:layout_marginTop="8dp"
+                        android:layout_marginBottom="8dp"
                         android:text="@string/total_amount"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/view11" />
 
                     <TextView
                         android:id="@+id/textView70"
+                        style="@style/_mont_medium"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
                         android:layout_marginEnd="16dp"
-                        android:text="TextView"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/view11" />
+                        android:text="$80"
+                        android:textColor="@color/projectcolor"
+                        app:layout_constraintBaseline_toBaselineOf="@+id/textView69"
+                        app:layout_constraintEnd_toEndOf="parent" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <androidx.constraintlayout.widget.ConstraintLayout

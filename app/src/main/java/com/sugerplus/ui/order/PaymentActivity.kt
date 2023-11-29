@@ -1,12 +1,20 @@
 package com.sugerplus.ui.order
 
-import androidx.appcompat.app.AppCompatActivity
-import android.os.Bundle
-import com.sugerplus.R
+import com.sugerplus.base.BaseActivity
+import com.sugerplus.databinding.ActivityPaymentBinding
 
-class PaymentActivity : AppCompatActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_payment)
+class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
+
+    override fun getViewBinding(): ActivityPaymentBinding {
+        return ActivityPaymentBinding.inflate(layoutInflater)
+    }
+
+    override fun initViews() {
+    }
+
+    override fun initControl() {
+    }
+
+    override fun observer() {
     }
 }

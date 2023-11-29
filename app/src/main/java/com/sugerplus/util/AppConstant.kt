@@ -56,5 +56,10 @@ object AppConstant {
     const val clear_resent_search= "api/user/clear_resent_search"
     const val notify_product= "api/user/notify_product"
     const val upload_image= "api/user/upload_image"
+    const val cart= "api/user/get_cart_data"
+    const val add_to_cart= "api/user/add_to_cart"
+    const val increase_cart_Item= "api/user/increase_cart_Item"
+    const val decrease_cart_Item= "api/user/decrease_cart_Item"
+    const val clear_cart= "api/user/clear_cart"
 
 }
