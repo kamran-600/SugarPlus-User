@@ -47,7 +47,7 @@ object ErrorUtil {
                             //Logout
                             displayError(context, throwable)
                             Toast.makeText(
-                                context, "token has been expired",
+                                context, "Token has been expired",
                                 Toast.LENGTH_LONG
                             ).show()
                         }

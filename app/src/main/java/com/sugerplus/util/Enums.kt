@@ -28,5 +28,17 @@ enum class Enums {
     country_code,
     profile_image,
     redirected_from,
-    recommendation
+    recommendation,
+    size,
+    varient_id,
+    minus,
+    plus,
+    cart_id,
+    change,
+    addAddress,
+    address,
+    city,
+    state,
+    locality,
+    address_type
 }

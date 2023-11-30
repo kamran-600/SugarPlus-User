@@ -8,6 +8,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.lifecycle.ViewModelProvider
 import androidx.viewpager2.widget.ViewPager2
+import com.sugerplus.R
 import com.sugerplus.adapter.LatestItemAdapter
 import com.sugerplus.adapter.RecommendationsItemAdapter
 import com.sugerplus.adapter.ViewPagerBannerAdapter
@@ -15,17 +16,20 @@ import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentHomeBinding
 import com.sugerplus.response.BannerData
 import com.sugerplus.response.ProductDetails
+import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.ui.product.ProductDetailsActivity
 import com.sugerplus.ui.product.ProductListActivity
 import com.sugerplus.ui.product.SearchProductActivity
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
+import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 import java.text.FieldPosition
 
 
-class HomeFragment : BaseFragment<FragmentHomeBinding>(), RecommendationsItemAdapter.ProductItemClickListener {
+class HomeFragment : BaseFragment<FragmentHomeBinding>(),
+    RecommendationsItemAdapter.ProductItemClickListener {
     lateinit var m2ViewModel: M2ViewModel
     private var mBannerList = ArrayList<BannerData>()
     private lateinit var adapter: ViewPagerBannerAdapter
@@ -35,8 +39,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(), RecommendationsItemAda
     val DELAY_MS: Long = 3000
     val TAG = HomeFragment::class.java.simpleName
     val list = ArrayList<ProductDetails>()
-
-
+    private val messageDialog: MessageDialog by lazy {
+        MessageDialog.newInstance(
+            Enums.recommendation.toString(),
+            requireContext().getString(R.string.login_first)
+        )
+    }
 
 
     override fun getViewBinding(container: ViewGroup?): FragmentHomeBinding {
@@ -51,40 +59,45 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(), RecommendationsItemAda
     override fun onResume() {
         super.onResume()
         m2ViewModel.homePage(sharedPreference.accessToken)
-        binding.rvCourseFeatured.adapter = RecommendationsItemAdapter(requireContext(), list, Enums.product.toString())
-
+        binding.rvCourseFeatured.adapter =
+            RecommendationsItemAdapter(requireContext(), list, Enums.product.toString())
 
 
     }
 
     override fun initControl() {
         binding.searchBox.setOnClickListener {
-            startActivity(Intent(requireContext(),SearchProductActivity::class.java))
-       /*  if (sharedPreference.isLogin)
-            startActivity(Intent(requireContext(),SearchProductActivity::class.java))
-            else requireContext().showToastMessage("Please login first")*/
+            startActivity(Intent(requireContext(), SearchProductActivity::class.java))
+            /*  if (sharedPreference.isLogin)
+                 startActivity(Intent(requireContext(),SearchProductActivity::class.java))
+                 else requireContext().showToastMessage("Please login first")*/
         }
         binding.tvView2.setOnClickListener {
-            startActivity(Intent(requireContext(),ProductListActivity::class.java)
-                .putExtra(Enums.category.toString(),"")
-                .putExtra(Enums.redirected_from.toString(),Enums.recommendation.toString()))
+            startActivity(
+                Intent(requireContext(), ProductListActivity::class.java)
+                    .putExtra(Enums.category.toString(), "")
+                    .putExtra(Enums.redirected_from.toString(), Enums.recommendation.toString())
+            )
         }
     }
 
 
     override fun observer() {
-        m2ViewModel.error.observe(requireActivity()){
-            if (it.message?.trim()=="HTTP 405 Method Not Allowed"){
+        m2ViewModel.error.observe(requireActivity()) {
+            ErrorUtil.handlerGeneralError(requireContext(), it)
+
+            if (it.message?.trim() == "HTTP 405 Method Not Allowed") {
                 CommonUtils.logoutUser(requireContext())
             }
 
         }
 
-        m2ViewModel.progress.observe(requireActivity()){
-            if (it) binding.progressBar11.visibility = View.VISIBLE else binding.progressBar11.visibility=View.INVISIBLE
+        m2ViewModel.progress.observe(requireActivity()) {
+            if (it) binding.progressBar11.visibility =
+                View.VISIBLE else binding.progressBar11.visibility = View.INVISIBLE
         }
 
-        m2ViewModel.homePageRes.observe(this){
+        m2ViewModel.homePageRes.observe(this) {
             it.response?.banner_list?.let {
                 mBannerList.addAll(it)
                 viewPagerPlusIndicator(it)
@@ -97,8 +110,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(), RecommendationsItemAda
                     it,
                     object : LatestItemAdapter.onSelect {
                         override fun onClick(id: String) {
-                          /*  (activity as HomeActivity).catId = id
-                            (activity as HomeActivity).moveToCat()*/
+                            /*  (activity as HomeActivity).catId = id
+                              (activity as HomeActivity).moveToCat()*/
                             startActivity(
                                 Intent(requireContext(), ProductDetailsActivity::class.java)
                                     .putExtra(Enums.id.toString(), id)
@@ -110,7 +123,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(), RecommendationsItemAda
 
 
             it.response?.recommendations?.let {
-                val adapter = RecommendationsItemAdapter(requireContext(), it,Enums.product.toString())
+                val adapter =
+                    RecommendationsItemAdapter(requireContext(), it, Enums.product.toString())
                 adapter.setListener(this)
                 binding.rvCourseFeatured.adapter = adapter
                 adapter.notifyDataSetChanged()
@@ -119,8 +133,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(), RecommendationsItemAda
         }
 
 
-        m2ViewModel.notifyRes.observe(this){
-            requireContext().showToastMessage(it.message?:"")
+        m2ViewModel.notifyRes.observe(this) {
+            requireContext().showToastMessage(it.message ?: "")
         }
 
 
@@ -196,21 +210,24 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(), RecommendationsItemAda
         )
     }
 
-    override fun onFavoriteClick(id: String,position: Int) {
-        val params =HashMap<Any?,Any?>()
-        params[Enums.product_id.toString()] =id
-        m2ViewModel.addRemoveFavorite(sharedPreference.accessToken,params)
+    override fun onFavoriteClick(id: String, position: Int) {
+        val params = HashMap<Any?, Any?>()
+        params[Enums.product_id.toString()] = id
+        m2ViewModel.addRemoveFavorite(sharedPreference.accessToken, params)
     }
 
     override fun onNotifyProduct(id: String) {
-        val params = HashMap<Any?,Any?>()
+        val params = HashMap<Any?, Any?>()
         params[Enums.product_id.toString()] = id
         params[Enums.email.toString()] = sharedPreference.email_id
         params[Enums.device_token.toString()] = sharedPreference.deviceToken
-        m2ViewModel.notifyProduct(sharedPreference.accessToken,params)
+        m2ViewModel.notifyProduct(sharedPreference.accessToken, params)
     }
 
-
+    override fun showMessage() {
+        CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
+        messageDialog.show(requireActivity().supportFragmentManager, TAG)
+    }
 
 
 }

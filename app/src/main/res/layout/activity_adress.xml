@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.auth.UserProfileActivity">
+    tools:context=".ui.address.AddressActivity">
 
     <TextView
         android:id="@+id/tv_back"
@@ -56,7 +56,7 @@
         app:layout_constraintGuide_end="16dp" />
 
     <EditText
-        android:id="@+id/edt_first_name"
+        android:id="@+id/edt_name"
         android:layout_width="0dp"
         android:layout_height="@dimen/_40sdp"
         android:layout_marginTop="4dp"
@@ -71,7 +71,7 @@
         app:layout_constraintTop_toBottomOf="@+id/textView5" />
 
     <EditText
-        android:id="@+id/edt_last_name"
+        android:id="@+id/edt_mobile"
         android:layout_width="0dp"
         android:layout_height="@dimen/_40sdp"
         android:layout_marginTop="4dp"
@@ -86,7 +86,7 @@
         app:layout_constraintTop_toBottomOf="@+id/textView6" />
 
     <EditText
-        android:id="@+id/edt_mobile_number1"
+        android:id="@+id/edt_address"
         android:layout_width="0dp"
         android:layout_height="@dimen/_40sdp"
         android:background="@drawable/rec_bg_10rsp"
@@ -104,7 +104,7 @@
 
 
     <EditText
-        android:id="@+id/edt_email"
+        android:id="@+id/edt_locality"
         android:layout_width="0dp"
         android:layout_height="@dimen/_40sdp"
         android:layout_marginTop="4dp"
@@ -138,7 +138,7 @@
         android:layout_marginTop="16dp"
         android:text="@string/mobile_number"
         app:layout_constraintStart_toStartOf="@+id/guideline2"
-        app:layout_constraintTop_toBottomOf="@+id/edt_first_name" />
+        app:layout_constraintTop_toBottomOf="@+id/edt_name" />
 
     <TextView
         android:id="@+id/textView7"
@@ -148,7 +148,7 @@
         android:layout_marginTop="16dp"
         android:text="@string/address_house"
         app:layout_constraintStart_toStartOf="@+id/guideline2"
-        app:layout_constraintTop_toBottomOf="@+id/edt_last_name" />
+        app:layout_constraintTop_toBottomOf="@+id/edt_mobile" />
 
     <TextView
         android:id="@+id/textView8"
@@ -158,7 +158,7 @@
         android:layout_marginTop="16dp"
         android:text="@string/locality"
         app:layout_constraintStart_toStartOf="@+id/guideline2"
-        app:layout_constraintTop_toBottomOf="@+id/edt_mobile_number1" />
+        app:layout_constraintTop_toBottomOf="@+id/edt_address" />
 
 
     <include
@@ -170,7 +170,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/guideline3"
         app:layout_constraintStart_toStartOf="@+id/guideline2"
-        app:layout_constraintTop_toBottomOf="@+id/edt_email"
+        app:layout_constraintTop_toBottomOf="@+id/edt_locality"
         app:layout_constraintVertical_bias="1.0" />
 
     <TextView
@@ -184,7 +184,7 @@
         app:layout_constraintEnd_toStartOf="@+id/textView72"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="@+id/guideline2"
-        app:layout_constraintTop_toBottomOf="@+id/edt_email" />
+        app:layout_constraintTop_toBottomOf="@+id/edt_locality" />
 
     <TextView
         android:id="@+id/textView72"
@@ -199,7 +199,7 @@
         app:layout_constraintStart_toEndOf="@+id/textView71" />
 
     <EditText
-        android:id="@+id/editTextText2"
+        android:id="@+id/edt_city"
         android:layout_width="0dp"
         android:layout_height="@dimen/_40sdp"
         android:layout_marginTop="8dp"
@@ -209,13 +209,13 @@
         android:hint="@string/city"
         android:inputType="text"
         android:padding="@dimen/_8sdp"
-        app:layout_constraintEnd_toStartOf="@+id/editTextText3"
+        app:layout_constraintEnd_toStartOf="@+id/edt_state"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="@+id/guideline2"
         app:layout_constraintTop_toBottomOf="@+id/textView71" />
 
     <EditText
-        android:id="@+id/editTextText3"
+        android:id="@+id/edt_state"
         android:layout_width="0dp"
         android:layout_height="@dimen/_40sdp"
         android:layout_marginStart="8dp"
@@ -224,10 +224,10 @@
         android:hint="@string/state"
         android:inputType="text"
         android:padding="@dimen/_8sdp"
-        app:layout_constraintBaseline_toBaselineOf="@+id/editTextText2"
+        app:layout_constraintBaseline_toBaselineOf="@+id/edt_city"
         app:layout_constraintEnd_toStartOf="@+id/guideline3"
         app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/editTextText2" />
+        app:layout_constraintStart_toEndOf="@+id/edt_city" />
 
     <TextView
         android:id="@+id/textView73"
@@ -237,7 +237,7 @@
         android:layout_marginTop="16dp"
         android:text="@string/address_type"
         app:layout_constraintStart_toStartOf="@+id/guideline2"
-        app:layout_constraintTop_toBottomOf="@+id/editTextText2" />
+        app:layout_constraintTop_toBottomOf="@+id/edt_city" />
 
     <RadioGroup
         android:layout_width="wrap_content"
@@ -247,7 +247,7 @@
         app:layout_constraintTop_toBottomOf="@+id/textView73">
 
         <RadioButton
-            android:id="@+id/radioButton"
+            android:id="@+id/rdb_home"
             style="@style/_regular"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -255,7 +255,7 @@
             android:text="@string/home" />
 
         <RadioButton
-            android:id="@+id/radioButton2"
+            android:id="@+id/rdb_work"
             style="@style/_regular"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

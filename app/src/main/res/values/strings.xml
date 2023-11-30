@@ -38,6 +38,7 @@
     <string name="to_reset_password">To Rest your password please enter your registered email id</string>
     <string name="get_link">Get Link</string>
     <string name="login">Login</string>
+    <string name="login_first">Please login first to access complete features of sugar plus</string>
     <string name="product_list">Product List</string>
     <string name="search_here">Search Here</string>
     <string name="all_product">All Product</string>
@@ -86,6 +87,9 @@
     <string name="plz_enter_email">Please enter Email Address</string>
     <string name="plz_enter_valid_email">Please enter valid Email Address</string>
     <string name="plz_enter_address">Please enter address</string>
+    <string name="plz_enter_city">Please enter city</string>
+    <string name="plz_enter_state">Please enter state</string>
+    <string name="plz_enter_name">Please enter name</string>
     <string name="enter_address">Enter address</string>
     <string name="plz_enter_password">Please enter Password</string>
     <string name="plz_enter_mobile_number">Please enter Mobile Number</string>
@@ -146,6 +150,7 @@
     <string name="from">From:</string>
     <string name="to">To:</string>
     <string name="message">Message:</string>
+    <string name="sign_login">Signup/Login</string>
 
 
     <array name="initial_slider_values">

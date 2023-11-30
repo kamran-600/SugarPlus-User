@@ -2,13 +2,16 @@ package com.sugerplus.ui.home
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.ViewModelProvider
 import com.sugerplus.R
 import com.sugerplus.adapter.CartAdapter
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentBagBinding
+import com.sugerplus.ui.address.AddressListActivity
 import com.sugerplus.ui.order.OrderDetailsActivity
+import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
 import com.sugerplus.viewmodel.M2ViewModel
 
@@ -16,7 +19,7 @@ private const val ARG_PARAM1 = "param1"
 private const val ARG_PARAM2 = "param2"
 
 
-class BagFragment : BaseFragment<FragmentBagBinding>() {
+class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener {
     private var param1: String? = null
     private var param2: String? = null
     private lateinit var cartAdapter: CartAdapter
@@ -37,7 +40,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>() {
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         cartAdapter = CartAdapter(requireContext())
-        binding.rvCart.adapter = cartAdapter
+
         binding.included122.btnAction.text = getString(R.string.place_Order)
         binding.included122.mainLayout.setOnClickListener {
             startActivity(Intent(requireContext(), OrderDetailsActivity::class.java))
@@ -46,17 +49,36 @@ class BagFragment : BaseFragment<FragmentBagBinding>() {
     }
 
     override fun initControl() {
+        binding.tvAddAddress.setOnClickListener {
+            startActivity(
+                Intent(requireContext(), AddressListActivity::class.java)
+                    .putExtra(Enums.redirected_from.toString(), Enums.change.toString())
+            )
+        }
+        binding.tvChangeAddress.setOnClickListener {
+            startActivity(
+                Intent(requireContext(), AddressListActivity::class.java)
+                    .putExtra(Enums.redirected_from.toString(), Enums.addAddress.toString())
+            )
+
+        }
     }
 
     override fun observer() {
-        viewModel.progress.observe(this){
+        viewModel.progress.observe(this) {
+            if (it) binding.progressBar1231.visibility = View.VISIBLE
+            else binding.progressBar1231.visibility = View.INVISIBLE
 
         }
-        viewModel.error.observe(this){
-            ErrorUtil.handlerGeneralError(requireContext(),it)
+        viewModel.error.observe(this) {
+            ErrorUtil.handlerGeneralError(requireContext(), it)
         }
-        viewModel.cartResponse.observe(this){
-
+        viewModel.cartResponse.observe(this) {
+            it.response?.cartData?.let {
+                cartAdapter.setData(it)
+                cartAdapter.setListener(this)
+                binding.rvCart.adapter = cartAdapter
+            }
         }
     }
 
@@ -71,4 +93,26 @@ class BagFragment : BaseFragment<FragmentBagBinding>() {
                 }
             }
     }
+
+    override fun onDeleteClick(position: Int, cartId: String) {
+        val params = HashMap<Any?, Any?>()
+        params[Enums.cart_id.toString()] = cartId
+        viewModel.deleteCartItem(sharedPreference.accessToken, params)
+        cartAdapter.deleteItem(position)
+    }
+
+    override fun minusPlusClick(position: Int, quantity: Int, type: String, cartId: String) {
+        cartAdapter.updateCount(position, quantity)
+        if (type == Enums.plus.toString()) {
+            val params = HashMap<Any?, Any?>()
+            params[Enums.cart_id.toString()] = cartId
+            viewModel.incrementCartItem(sharedPreference.accessToken, params)
+        } else {
+            val params = HashMap<Any?, Any?>()
+            params[Enums.cart_id.toString()] = cartId
+            viewModel.decrementCartItem(sharedPreference.accessToken, params)
+        }
+    }
+
+
 }

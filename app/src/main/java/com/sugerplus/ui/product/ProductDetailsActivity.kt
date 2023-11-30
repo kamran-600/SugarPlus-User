@@ -15,17 +15,25 @@ import com.sugerplus.adapter.ProductViewPagerAdapter
 import com.sugerplus.adapter.ShadeColorAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityProductDetailsBinding
+import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
+import com.sugerplus.util.ErrorUtil
+import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 
 
 class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
-    ProductImagesAdapter.ImageClickListener {
+    ProductImagesAdapter.ImageClickListener, ProductSizeAdapter.SizeClickListener {
     lateinit var viewModel: M2ViewModel
     private val TAG = ProductDetailsActivity::class.java.simpleName
     private var isFavorite = false
     private var product_id = ""
+    private var size: String = ""
+    private var varient_id: String = ""
+    private val messageDialog: MessageDialog by lazy {
+        MessageDialog.newInstance(Enums.recommendation.toString(), getString(R.string.login_first))
+    }
 
 
     override fun getViewBinding(): ActivityProductDetailsBinding {
@@ -33,16 +41,17 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
     }
 
     override fun initViews() {
-
         product_id = intent.getStringExtra(Enums.id.toString()).toString()
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         val params = HashMap<Any?, Any?>()
         params[Enums.product_id.toString()] = product_id
         viewModel.getProductDetails(sharedPreference.accessToken, params)
+
+        // todo  viewpager
         val descriptionFragment = ProductDescriptionFragment.newInstance(product_id, "")
         val reviewFragment = ProductReviewFragment.newInstance("", "uutu")
-        binding.tableLayout.addTab(binding.tableLayout.newTab().setText("Product Description"));
-        binding.tableLayout.addTab(binding.tableLayout.newTab().setText("Review"));
+        binding.tableLayout.addTab(binding.tableLayout.newTab().setText("Product Description"))
+        binding.tableLayout.addTab(binding.tableLayout.newTab().setText("Review"))
         val viewPagerAdapter = ProductViewPagerAdapter(this)
         viewPagerAdapter.addFragment(descriptionFragment)
         viewPagerAdapter.addFragment(reviewFragment)
@@ -61,9 +70,19 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                 binding.tableLayout.selectTab(binding.tableLayout.getTabAt(position))
             }
         })
+
+
+        // todo shade color adapter
         val shadeAdapter = ShadeColorAdapter(this@ProductDetailsActivity)
         binding.rvShadeColor.adapter = shadeAdapter
 
+        binding.btnAddToBag.setOnClickListener {
+            val params1 = HashMap<Any?, Any?>()
+            params1[Enums.product_id] = product_id
+            params1[Enums.size] = size
+            params1[Enums.varient_id] = varient_id
+            viewModel.addToCart(sharedPreference.accessToken, params1)
+        }
 
     }
 
@@ -74,6 +93,11 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         }
 
         binding.imgFavorite.setOnClickListener {
+            if (sharedPreference.accessToken.isEmpty()) {
+                CommonUtils.removeFragment(supportFragmentManager, TAG)
+                messageDialog.show(supportFragmentManager, TAG)
+                return@setOnClickListener
+            }
             val params = HashMap<Any?, Any?>()
             params[Enums.product_id.toString()] = product_id
             viewModel.addRemoveFavorite(sharedPreference.accessToken, params)
@@ -105,10 +129,11 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         }
 
         viewModel.error.observe(this@ProductDetailsActivity) {
-            if (it.message?.trim() == "HTTP 405 Method Not Allowed") {
+            ErrorUtil.handlerGeneralError(this, it)
+            /*if (it.message?.trim() == "HTTP 405 Method Not Allowed") {
                 CommonUtils.logoutUser(this)
             }
-            Log.e(TAG, "observer: $it")
+            Log.e(TAG, "observer: $it")*/
         }
 
         viewModel.productDetailsRes.observe(this@ProductDetailsActivity) {
@@ -147,16 +172,16 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                     }
                     imagesAdapter?.setListener(this@ProductDetailsActivity)
                     binding.rvImage.adapter = imagesAdapter
-
-                    val sizeAdapter = product.varient?.first()?.size?.let { it1 ->
+                    varient_id = product.varient?.first()?._id ?: ""
+                    val sizeAdapter = product.varient?.first()?.size?.let { size1 ->
+                        size = size1.first().size ?: ""
                         ProductSizeAdapter(
                             this@ProductDetailsActivity,
-                            it1
+                            size1
                         )
                     }
+                    sizeAdapter?.setListener(this@ProductDetailsActivity)
                     binding.rvSize.adapter = sizeAdapter
-
-
 
                     Glide.with(this@ProductDetailsActivity).load(product.title_image)
                         .into(binding.imageView6)
@@ -166,10 +191,18 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
             }
 
         }
+
+        viewModel.addToCartRes.observe(this) {
+            showToastMessage(it.message ?: "Added successfully")
+        }
     }
 
     override fun onItemClickListener(image: String) {
         Glide.with(this@ProductDetailsActivity).load(image)
             .into(binding.imageView6)
+    }
+
+    override fun onSizeClick(size: String) {
+        this.size = size
     }
 }

@@ -61,5 +61,10 @@ object AppConstant {
     const val increase_cart_Item= "api/user/increase_cart_Item"
     const val decrease_cart_Item= "api/user/decrease_cart_Item"
     const val clear_cart= "api/user/clear_cart"
+    const val add_address= "api/user/add_address"
+    const val edit_address= "api/user/edit_address"
+    const val get_address= "api/user/get_address"
+    const val delete_address= "api/user/get_address"
+    const val make_address_primary= "api/user/make_address_primary"
 
 }

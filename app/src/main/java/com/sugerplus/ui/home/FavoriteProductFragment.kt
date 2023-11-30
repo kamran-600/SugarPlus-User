@@ -6,12 +6,16 @@ import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.ViewModelProvider
+import com.sugerplus.R
 import com.sugerplus.adapter.RecommendationsItemAdapter
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentFavoriteProductBinding
 import com.sugerplus.response.ProductDetails
+import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.ui.product.ProductDetailsActivity
+import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
+import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 
@@ -19,14 +23,21 @@ private const val ARG_PARAM1 = "param1"
 private const val ARG_PARAM2 = "param2"
 
 
-class FavoriteProductFragment :BaseFragment<FragmentFavoriteProductBinding>(),RecommendationsItemAdapter.ProductItemClickListener{
+class FavoriteProductFragment : BaseFragment<FragmentFavoriteProductBinding>(),
+    RecommendationsItemAdapter.ProductItemClickListener {
     private var param1: String? = null
     private var param2: String? = null
     private lateinit var viewModel: M2ViewModel
     lateinit var list: ArrayList<ProductDetails>
     lateinit var adapter: RecommendationsItemAdapter
+    private val messageDialog: MessageDialog by lazy {
+        MessageDialog.newInstance(
+            Enums.recommendation.toString(),
+            requireContext().getString(R.string.login_first)
+        )
+    }
 
-    val TAG =FavoriteProductFragment::class.java.simpleName
+    val TAG = FavoriteProductFragment::class.java.simpleName
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,7 +48,7 @@ class FavoriteProductFragment :BaseFragment<FragmentFavoriteProductBinding>(),Re
     }
 
     override fun getViewBinding(container: ViewGroup?): FragmentFavoriteProductBinding {
-        return FragmentFavoriteProductBinding.inflate(layoutInflater,container,false)
+        return FragmentFavoriteProductBinding.inflate(layoutInflater, container, false)
     }
 
     override fun initViews() {
@@ -50,18 +61,20 @@ class FavoriteProductFragment :BaseFragment<FragmentFavoriteProductBinding>(),Re
     }
 
     override fun observer() {
-        viewModel.progress.observe(this){
+        viewModel.progress.observe(this) {
             if (it) binding.progressBar11.visibility = View.VISIBLE
             else binding.progressBar11.visibility = View.INVISIBLE
         }
 
-        viewModel.error.observe(this){
-            Log.e(TAG, "observer: ${it}" )
+        viewModel.error.observe(this) {
+            ErrorUtil.handlerGeneralError(requireContext(), it)
+            Log.e(TAG, "observer: ${it}")
         }
-        viewModel.favoriteListRes.observe(this){
+        viewModel.favoriteListRes.observe(this) {
             it.response?.let { item ->
                 list = item
-                adapter = RecommendationsItemAdapter(requireContext(), item,Enums.favorites.toString())
+                adapter =
+                    RecommendationsItemAdapter(requireContext(), item, Enums.favorites.toString())
                 adapter.setListener(this)
                 binding.rvFavorite.adapter = adapter
                 adapter.notifyDataSetChanged()
@@ -70,11 +83,10 @@ class FavoriteProductFragment :BaseFragment<FragmentFavoriteProductBinding>(),Re
             }
         }
 
-        viewModel.notifyRes.observe(this){
-            requireContext().showToastMessage(it.message?:"")
+        viewModel.notifyRes.observe(this) {
+            requireContext().showToastMessage(it.message ?: "")
         }
     }
-
 
 
     companion object {
@@ -97,11 +109,11 @@ class FavoriteProductFragment :BaseFragment<FragmentFavoriteProductBinding>(),Re
 
     }
 
-    override fun onFavoriteClick(id: String,position:Int) {
-        val params = HashMap<Any?,Any?>()
-        params[Enums.product_id.toString()]=id
-        viewModel.addRemoveFavorite(sharedPreference.accessToken,params)
-        if (this::list.isInitialized){
+    override fun onFavoriteClick(id: String, position: Int) {
+        val params = HashMap<Any?, Any?>()
+        params[Enums.product_id.toString()] = id
+        viewModel.addRemoveFavorite(sharedPreference.accessToken, params)
+        if (this::list.isInitialized) {
             list.removeAt(position)
             adapter.notifyDataSetChanged()
         }
@@ -109,12 +121,17 @@ class FavoriteProductFragment :BaseFragment<FragmentFavoriteProductBinding>(),Re
     }
 
     override fun onNotifyProduct(id: String) {
-        val params = HashMap<Any?,Any?>()
+        val params = HashMap<Any?, Any?>()
         params[Enums.product_id.toString()] = id
         params[Enums.email.toString()] = sharedPreference.email_id
         params[Enums.device_token.toString()] = sharedPreference.deviceToken
-        viewModel.notifyProduct(sharedPreference.accessToken,params)
+        viewModel.notifyProduct(sharedPreference.accessToken, params)
 
+    }
+
+    override fun showMessage() {
+        CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
+        messageDialog.show(requireActivity().supportFragmentManager, TAG)
     }
 
 

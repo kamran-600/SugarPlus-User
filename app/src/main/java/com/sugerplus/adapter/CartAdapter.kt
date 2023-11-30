@@ -4,11 +4,35 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.sugerplus.databinding.ItemviewCartBinding
+import com.sugerplus.response.CartData
+import com.sugerplus.util.Enums
 
 class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyViewHolder>() {
     inner class MyViewHolder(val binding: ItemviewCartBinding) :
         RecyclerView.ViewHolder(binding.root)
+
+    lateinit var cartListener: CartListener
+    private val cartList = ArrayList<CartData>()
+
+    fun setListener(listt: CartListener) {
+        cartListener = listt
+    }
+
+    fun updateCount(position: Int, quantity: Int) {
+        cartList[position].quantity = quantity
+        notifyItemChanged(position)
+    }
+
+    fun setData(list: List<CartData>) {
+        cartList.addAll(list)
+        notifyItemRangeChanged(0, list.size)
+    }
+
+    fun deleteItem(position: Int) {
+        notifyItemRemoved(position)
+    }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
         return MyViewHolder(
@@ -21,9 +45,59 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
     }
 
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
+        holder.binding.apply {
+            val item = cartList[position]
+            val mrp = "$${item.quantity?.let { item.product_id?.mrp?.times(it) }}"
+            val selling_price =
+                "$${item.quantity?.let { item.product_id?.selling_price?.times(it) }}"
+            tvProductName.text = item.product_id?.name
+            tvSubTitle.text = item.product_id?.subtitle
+            tvMrp.text = mrp
+            tvCount.text = item.quantity.toString()
+            tvSellingPrice.text = selling_price
+            tvSubDiscount.text = "Discount ${item.product_id?.discount} %"
+            Glide.with(context).load(item.varient_id?.image).into(imageView10)
+
+            tvMinus.setOnClickListener {
+                val selectedPos = holder.absoluteAdapterPosition
+                var quantity = cartList[selectedPos].quantity ?: 0
+                if (quantity > 1) {
+                    quantity--
+                }
+                cartListener.minusPlusClick(
+                    position,
+                    quantity,
+                    Enums.minus.toString(),
+                    cartList[selectedPos]._id ?: ""
+                )
+
+            }
+            tvPlus.setOnClickListener {
+                val selectedPos = holder.absoluteAdapterPosition
+                var quantity = cartList[selectedPos].quantity ?: 0
+                quantity++
+                cartListener.minusPlusClick(
+                    position,
+                    quantity,
+                    Enums.plus.toString(),
+                    cartList[selectedPos]._id ?: ""
+                )
+            }
+
+            imDelete.setOnClickListener {
+                val selectedPos = holder.absoluteAdapterPosition
+                var id = cartList[selectedPos]._id ?: ""
+                cartListener.onDeleteClick(selectedPos, id)
+            }
+        }
     }
 
     override fun getItemCount(): Int {
-        return 3
+        return cartList.size
+    }
+
+    interface CartListener {
+        fun onDeleteClick(position: Int, cartId: String)
+        fun minusPlusClick(position: Int, quantity: Int, type: String, cartId: String)
     }
 }

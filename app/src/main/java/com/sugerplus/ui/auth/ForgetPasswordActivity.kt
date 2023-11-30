@@ -8,6 +8,7 @@ import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityForgetPasswordBinding
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
+import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 
@@ -42,7 +43,7 @@ class ForgetPasswordActivity : BaseActivity<ActivityForgetPasswordBinding>() {
 
     override fun observer() {
         viewModel.error.observe(this){
-            Log.e(TAG, "observer: ${it}" )
+            ErrorUtil.handlerGeneralError(this, it)
         }
         viewModel.progress.observe(this){
             if (it) CommonUtils.commonActionButton(binding.included,true)

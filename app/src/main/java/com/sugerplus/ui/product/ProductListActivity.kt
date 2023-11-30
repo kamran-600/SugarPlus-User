@@ -4,11 +4,13 @@ import android.content.Intent
 import android.util.Log
 import android.view.View
 import androidx.lifecycle.ViewModelProvider
+import com.sugerplus.R
 import com.sugerplus.adapter.RecommendationsItemAdapter
 import com.sugerplus.adapter.SubcategoriesAdapter2
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityProductListBinding
 import com.sugerplus.response.SubcategoriesDetails
+import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
@@ -30,6 +32,9 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
     private var maxPrice = 0
     private var sortBy = 0
     private var redirected_from = ""
+    private val messageDialog: MessageDialog by lazy {
+        MessageDialog.newInstance(Enums.recommendation.toString(), getString(R.string.login_first))
+    }
 
 
     override fun getViewBinding(): ActivityProductListBinding {
@@ -125,12 +130,7 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
         }
 
         m2ViewModel.error.observe(this@ProductListActivity) {
-            if (it.message?.trim() == "HTTP 405 Method Not Allowed") {
-                CommonUtils.logoutUser(this)
-            }else{
-                ErrorUtil.handlerGeneralError(this,it)
-            }
-            Log.e(TAG, "observer: $it")
+            ErrorUtil.handlerGeneralError(this, it)
         }
         m2ViewModel.productListResponse.observe(this@ProductListActivity) {
             it.response?.let { item ->
@@ -280,5 +280,9 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
         m2ViewModel.notifyProduct(sharedPreference.accessToken, params)
     }
 
+    override fun showMessage() {
+        CommonUtils.removeFragment(supportFragmentManager, TAG)
+        messageDialog.show(supportFragmentManager, TAG)
+    }
 
 }

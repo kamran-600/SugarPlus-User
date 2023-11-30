@@ -14,6 +14,7 @@ import com.sugerplus.adapter.SearchProductAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivitySearchProductBinding
 import com.sugerplus.util.Enums
+import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 
@@ -70,7 +71,7 @@ class SearchProductActivity : BaseActivity<ActivitySearchProductBinding>(),Recen
             else binding.progressBar23323.visibility =View.INVISIBLE
         }
         viewModel.error.observe(this){
-            Log.e(TAG, "observer: ${it}")
+            ErrorUtil.handlerGeneralError(this,it)
         }
         viewModel.searchRes.observe(this){
             it.response?.product_data?.let {

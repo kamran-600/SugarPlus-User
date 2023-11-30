@@ -1,8 +1,11 @@
 package com.sugerplus.webservice
 
 
+import com.sugerplus.response.AddRemoveCartRes
 import com.sugerplus.response.AddRemoveFavoriteRes
+import com.sugerplus.response.AddToCartData
 import com.sugerplus.response.BaseReponse2
+import com.sugerplus.response.CartRes
 import com.sugerplus.response.CategoriesDetails
 import com.sugerplus.response.CommonRes
 import com.sugerplus.response.HomePageRes
@@ -13,6 +16,7 @@ import com.sugerplus.response.SubcategoriesDetails
 import com.sugerplus.response.UserDetails
 import com.sugerplus.util.AppConstant
 import io.reactivex.Observable
+import io.reactivex.internal.operators.observable.ObservableError
 import okhttp3.MultipartBody
 import retrofit2.http.Body
 
@@ -131,28 +135,50 @@ interface ApiInterface {
     @GET(AppConstant.cart)
     fun getCart(
         @Header("access_token") access_token: String,
-    ): Observable<BaseReponse2<RecentSearch>>
+    ): Observable<BaseReponse2<CartRes>>
 
     @POST(AppConstant.add_to_cart)
     fun addToCart(
         @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>
-    ): Observable<BaseReponse2<RecentSearch>>
+    ): Observable<BaseReponse2<AddToCartData>>
 
     @POST(AppConstant.increase_cart_Item)
     fun incrementCartItem(
         @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>
-    ): Observable<BaseReponse2<RecentSearch>>
+    ): Observable<BaseReponse2<AddRemoveCartRes>>
 
     @POST(AppConstant.decrease_cart_Item)
     fun decreaseCartItem(
         @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>
-    ): Observable<BaseReponse2<RecentSearch>>
+    ): Observable<BaseReponse2<AddRemoveCartRes>>
 
     @POST(AppConstant.clear_cart)
     fun deleteCartItem(
+        @Header("access_token") access_token: String,
+        @Body params: HashMap<Any?, Any?>
+    ): Observable<BaseReponse2<RecentSearch>>
+
+    @POST(AppConstant.add_address)
+    fun addAddress(
+        @Header("access_token") access_token: String,
+        @Body params: HashMap<Any?, Any?>
+    ): Observable<BaseReponse2<RecentSearch>>
+
+    @GET(AppConstant.get_address)
+    fun getAddress(
+        @Header("access_token") access_token: String,
+    ): Observable<BaseReponse2<RecentSearch>>
+
+    @POST(AppConstant.edit_address)
+    fun editAddress(
+        @Header("access_token") access_token: String
+    ): Observable<BaseReponse2<RecentSearch>>
+
+    @POST(AppConstant.delete_address)
+    fun deleteAddress(
         @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>
     ): Observable<BaseReponse2<RecentSearch>>

@@ -3,6 +3,7 @@ package com.sugerplus.adapter
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -13,21 +14,29 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.squareup.picasso.Picasso
 import com.sugerplus.R
+import com.sugerplus.databinding.FragmentMessageDialogBinding
 import com.sugerplus.databinding.RecomendationItemBinding
 import com.sugerplus.response.ProductDetails
+import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.ui.product.ProductDetailsActivity
 import com.sugerplus.util.Enums
+import com.sugerplus.util.SharedPreferenceUtil
+import com.sugerplus.util.showToastMessage
 import kotlin.reflect.typeOf
 
 
-class RecommendationsItemAdapter(val context: Context, val list: ArrayList<ProductDetails>,val type:String) :
+class RecommendationsItemAdapter(
+    val context: Context,
+    val list: ArrayList<ProductDetails>,
+    val type: String
+) :
     RecyclerView.Adapter<RecommendationsItemAdapter.ViewHolder>() {
     private lateinit var listener22: ProductItemClickListener
+    private lateinit var messageDialog: MessageDialog
 
 
     inner class ViewHolder(val binding: RecomendationItemBinding) :
         RecyclerView.ViewHolder(binding.root)
-
 
 
     fun setListener(list: ProductItemClickListener) {
@@ -47,57 +56,82 @@ class RecommendationsItemAdapter(val context: Context, val list: ArrayList<Produ
 
         holder.binding.apply {
             //Picasso.get().load(list[position].title_image).into(imglatestItem)
-            Glide.with(context).load(list[position].title_image).placeholder(R.drawable.item_img_bg).into(imglatestItem)
+            Glide.with(context).load(list[position].title_image).placeholder(R.drawable.item_img_bg)
+                .into(imglatestItem)
             tvProductname.text = list[position].name ?: ""
             tvpriceFour.text = "$${list[position].mrp.toString()}"
             tvSelingPrice.text = "$${list[position].selling_price.toString()}"
             tvLorem.text = list[position].subtitle
             mainLayout.setOnClickListener {
                 list[position]._id?.let { it1 ->
-                  listener22.onProductItemClick(it1)
+                    listener22.onProductItemClick(it1)
                 }
             }
 
 
 
-            if (type ==Enums.favorites.toString()){
-               favorite.setImageDrawable(ContextCompat.getDrawable(context,R.drawable.ic_delete))
-                favorite.setOnClickListener{
-                    list[position]._id?.let {
-                            it1 -> listener22.onFavoriteClick(it1,holder.absoluteAdapterPosition)
+            if (type == Enums.favorites.toString()) {
+                favorite.setImageDrawable(ContextCompat.getDrawable(context, R.drawable.ic_delete))
+                favorite.setOnClickListener {
+                    list[position]._id?.let { it1 ->
+                        listener22.onFavoriteClick(it1, holder.absoluteAdapterPosition)
                     }
                 }
-            }else{
-               if (list[position].is_favourite == true) {
-                   favorite.setImageDrawable(ContextCompat.getDrawable(context,R.drawable.ic_heart_favorites_on))
-               }else{
-                   favorite.setImageDrawable(ContextCompat.getDrawable(context,R.drawable.ic_heart_off))
-               }
-                favorite.setOnClickListener{
+            } else {
+                if (list[position].is_favourite == true) {
+                    favorite.setImageDrawable(
+                        ContextCompat.getDrawable(
+                            context,
+                            R.drawable.ic_heart_favorites_on
+                        )
+                    )
+                } else {
+                    favorite.setImageDrawable(
+                        ContextCompat.getDrawable(
+                            context,
+                            R.drawable.ic_heart_off
+                        )
+                    )
+                }
+                favorite.setOnClickListener {
+                    if (SharedPreferenceUtil.getInstance(context).accessToken.isEmpty()) {
+                        listener22.showMessage()
+                        return@setOnClickListener
+                    }
                     if (list[position].is_favourite == true) {
-                        favorite.setImageDrawable(ContextCompat.getDrawable(context,R.drawable.ic_heart_off))
-                        list[position].is_favourite=false
-                    }else{
-                        favorite.setImageDrawable(ContextCompat.getDrawable(context,R.drawable.ic_heart_favorites_on))
-                        list[position].is_favourite=true
+                        favorite.setImageDrawable(
+                            ContextCompat.getDrawable(
+                                context,
+                                R.drawable.ic_heart_off
+                            )
+                        )
+                        list[position].is_favourite = false
+                    } else {
+                        favorite.setImageDrawable(
+                            ContextCompat.getDrawable(
+                                context,
+                                R.drawable.ic_heart_favorites_on
+                            )
+                        )
+                        list[position].is_favourite = true
                     }
-                    list[position]._id?.let {
-                            it1 -> listener22.onFavoriteClick(it1,holder.absoluteAdapterPosition)
+                    list[position]._id?.let { it1 ->
+                        listener22.onFavoriteClick(it1, holder.absoluteAdapterPosition)
                     }
                 }
             }
 
-            if (list[position].is_available==true){
-                tvAdd.background = ContextCompat.getDrawable(context,R.drawable.add_bg)
+            if (list[position].is_available == true) {
+                tvAdd.background = ContextCompat.getDrawable(context, R.drawable.add_bg)
                 tvAdd.text = context.getString(R.string.add)
                 tvAdd.setTextColor(context.getColor(R.color.white))
-                tvUnavailable.visibility=View.INVISIBLE
-            }else{
-                tvAdd.background = ContextCompat.getDrawable(context,R.drawable.bg_notify2)
+                tvUnavailable.visibility = View.INVISIBLE
+            } else {
+                tvAdd.background = ContextCompat.getDrawable(context, R.drawable.bg_notify2)
                 tvAdd.text = context.getString(R.string.notify)
                 tvAdd.setTextColor(context.getColor(R.color.red))
-                tvUnavailable.visibility=View.VISIBLE
-                tvAdd.setOnClickListener { listener22.onNotifyProduct(list[position]._id?:"") }
+                tvUnavailable.visibility = View.VISIBLE
+                tvAdd.setOnClickListener { listener22.onNotifyProduct(list[position]._id ?: "") }
             }
 
         }
@@ -111,8 +145,9 @@ class RecommendationsItemAdapter(val context: Context, val list: ArrayList<Produ
 
     interface ProductItemClickListener {
         fun onProductItemClick(id: String)
-        fun onFavoriteClick(id:String,position: Int)
-        fun onNotifyProduct(id:String)
+        fun onFavoriteClick(id: String, position: Int)
+        fun onNotifyProduct(id: String)
+        fun showMessage()
     }
 
 }

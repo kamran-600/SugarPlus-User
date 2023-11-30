@@ -11,6 +11,7 @@ import com.sugerplus.ui.home.HomeActivity
 import com.sugerplus.ui.splash.SplashActivity
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
+import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.moveActivity
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
@@ -38,6 +39,8 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
             CommonUtils.commonActionButton(binding.included2, it)
         }
         viewModel.error.observe(this@SignupActivity) {
+            ErrorUtil.handlerGeneralError(this, it)
+
             if (it.message?.trim()=="HTTP 400 Bad Request"){
                 showToastMessage("This email is already exist , Please use another Email ID.")
             }

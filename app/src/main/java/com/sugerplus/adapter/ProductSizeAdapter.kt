@@ -11,7 +11,13 @@ import com.sugerplus.response.Size1
 
 class ProductSizeAdapter(val context: Context, val list: List<Size1>) :
     RecyclerView.Adapter<ProductSizeAdapter.MyViewHolder>() {
-    var selectedPos = -1
+    private var selectedPos = 0
+
+    private lateinit var listenerSize: SizeClickListener
+
+    fun setListener(lis_size:SizeClickListener){
+       listenerSize = lis_size
+    }
 
     inner class MyViewHolder(val binding: ItemviewSizeBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -36,10 +42,15 @@ class ProductSizeAdapter(val context: Context, val list: List<Size1>) :
             }
             textView20.setOnClickListener {
                 selectedPos = holder.absoluteAdapterPosition
+                listenerSize.onSizeClick(list[selectedPos].size?:"")
                 notifyDataSetChanged()
             }
         }
 
+    }
+
+    interface SizeClickListener {
+        fun onSizeClick(size: String)
     }
 
 }

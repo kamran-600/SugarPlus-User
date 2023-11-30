@@ -220,7 +220,6 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
         }
 
         viewModel.error.observe(this) {
-            Log.e(TAG, "observer: ")
             ErrorUtil.handlerGeneralError(this,it)
         }
 

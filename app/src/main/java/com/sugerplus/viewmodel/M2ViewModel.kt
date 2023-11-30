@@ -3,8 +3,12 @@ package com.sugerplus.viewmodel
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.sugerplus.response.AddRemoveCartRes
 import com.sugerplus.response.AddRemoveFavoriteRes
+import com.sugerplus.response.AddToCartData
 import com.sugerplus.response.BaseReponse2
+import com.sugerplus.response.CartData
+import com.sugerplus.response.CartRes
 import com.sugerplus.response.CategoriesDetails
 import com.sugerplus.response.CommonRes
 import com.sugerplus.response.HomePageRes
@@ -349,7 +353,7 @@ open class M2ViewModel : ViewModel() {
     }
 
 
-    val cartResponse = MutableLiveData<BaseReponse2<RecentSearch>>()
+    val cartResponse = MutableLiveData<BaseReponse2<CartRes>>()
     fun getCartItem(token: String) {
         disposable = api.getCart(token)
             .subscribeOn(Schedulers.io())
@@ -365,7 +369,7 @@ open class M2ViewModel : ViewModel() {
             })
     }
 
-    val addToCartRes = MutableLiveData<BaseReponse2<RecentSearch>>()
+    val addToCartRes = MutableLiveData<BaseReponse2<AddToCartData>>()
     fun addToCart(token: String, params: HashMap<Any?, Any?>) {
         disposable = api.addToCart(token, params)
             .subscribeOn(Schedulers.io())
@@ -375,7 +379,7 @@ open class M2ViewModel : ViewModel() {
             .subscribe({ addToCartRes.value = it }, { error.value = it })
     }
 
-    val incrementRes = MutableLiveData<BaseReponse2<RecentSearch>>()
+    val incrementRes = MutableLiveData<BaseReponse2<AddRemoveCartRes>>()
     fun incrementCartItem(token: String, params: HashMap<Any?, Any?>) {
         disposable = api.incrementCartItem(token, params)
             .subscribeOn(Schedulers.io())
@@ -385,7 +389,7 @@ open class M2ViewModel : ViewModel() {
             .subscribe({ incrementRes.value = it }, { error.value = it })
     }
 
-    val decrementRes = MutableLiveData<BaseReponse2<RecentSearch>>()
+    val decrementRes = MutableLiveData<BaseReponse2<AddRemoveCartRes>>()
     fun decrementCartItem(token: String, params: HashMap<Any?, Any?>) {
         disposable = api.decreaseCartItem(token, params)
             .subscribeOn(Schedulers.io())
