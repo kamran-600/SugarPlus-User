@@ -409,6 +409,26 @@ open class M2ViewModel : ViewModel() {
             .subscribe({ deleteCartRes.value = it }, { error.value = it })
     }
 
+    val addAddressRes = MutableLiveData<BaseReponse2<RecentSearch>>()
+    fun addAddress(token: String, params: HashMap<Any?, Any?>) {
+        disposable = api.addAddress(token, params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ addAddressRes.value = it }, { error.value = it })
+    }
+
+    val getAddressListRes = MutableLiveData<BaseReponse2<RecentSearch>>()
+    fun getAddress(token: String) {
+        disposable = api.getAddress(token)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ getAddressListRes.value = it }, { error.value = it })
+    }
+
 
 
 

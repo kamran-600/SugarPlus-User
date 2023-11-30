@@ -8,12 +8,12 @@
     <style name="Theme.Sugerplus" parent="Base.Theme.Sugerplus" />
 
     <style name="_regular">
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">15sp</item>
         <item name="android:fontFamily">@font/raleway_regular</item>
         <item name="android:textColor">@color/black</item>
     </style>
     <style name="_mon_regular">
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">15sp</item>
         <item name="android:fontFamily">@font/montserrat_regular</item>
         <item name="android:textColor">@color/black</item>
     </style>
@@ -23,7 +23,7 @@
         <item name="android:textColor">@color/black</item>
     </style>
     <style name="_regular_12">
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">12sp</item>
         <item name="android:fontFamily">@font/raleway_regular</item>
         <item name="android:textColor">@color/black</item>
     </style>

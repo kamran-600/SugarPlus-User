@@ -87,6 +87,7 @@
     <string name="plz_enter_email">Please enter Email Address</string>
     <string name="plz_enter_valid_email">Please enter valid Email Address</string>
     <string name="plz_enter_address">Please enter address</string>
+    <string name="plz_enter_locality">Please enter locality or town</string>
     <string name="plz_enter_city">Please enter city</string>
     <string name="plz_enter_state">Please enter state</string>
     <string name="plz_enter_name">Please enter name</string>
