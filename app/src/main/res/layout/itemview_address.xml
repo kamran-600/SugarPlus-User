@@ -6,11 +6,11 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp">
+    android:layout_marginBottom="@dimen/_6sdp">
 
 
     <CheckBox
-        android:id="@+id/checkBox"
+        android:id="@+id/checkBox_primary"
         android:layout_width="@dimen/_24sdp"
         android:layout_height="wrap_content"
         app:layout_constraintStart_toStartOf="parent"
@@ -23,7 +23,7 @@
         android:background="@drawable/rec_bg_10rsp"
         android:padding="@dimen/_6sdp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/checkBox"
+        app:layout_constraintStart_toEndOf="@+id/checkBox_primary"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
@@ -35,7 +35,7 @@
             app:srcCompat="@drawable/ic_home_bg_pnk" />
 
         <TextView
-            android:id="@+id/textView40"
+            android:id="@+id/tv_name"
             style="@style/_semi_bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -45,38 +45,41 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
-            android:id="@+id/textView41"
+            android:id="@+id/tv_mobile"
             style="@style/_mon_regular"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="+91 9965656565"
-            app:layout_constraintStart_toStartOf="@+id/textView40"
-            app:layout_constraintTop_toBottomOf="@+id/textView40" />
+            app:layout_constraintStart_toStartOf="@+id/tv_name"
+            app:layout_constraintTop_toBottomOf="@+id/tv_name" />
 
         <TextView
-            android:id="@+id/textView42"
+            android:id="@+id/tv_complete_address"
             style="@style/_regular_12"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="Noida, ABC Society, House No 32 201304"
-            app:layout_constraintStart_toStartOf="@+id/textView41"
-            app:layout_constraintTop_toBottomOf="@+id/textView41" />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/tv_mobile"
+            app:layout_constraintTop_toBottomOf="@+id/tv_mobile" />
 
         <ImageView
-            android:id="@+id/imageView12"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/_12sdp"
-            app:layout_constraintEnd_toStartOf="@+id/imageView13"
+            android:id="@+id/img_edit"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"
+            android:layout_marginEnd="8dp"
+            android:padding="@dimen/_5sdp"
+            app:layout_constraintEnd_toStartOf="@+id/img_delete"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_edit_add" />
 
         <ImageView
-            android:id="@+id/imageView13"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:id="@+id/img_delete"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"
+            android:padding="@dimen/_5sdp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_delete_add" />

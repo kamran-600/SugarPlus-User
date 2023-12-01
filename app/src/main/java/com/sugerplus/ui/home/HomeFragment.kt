@@ -2,6 +2,7 @@ package com.sugerplus.ui.home
 
 import android.content.Intent
 import android.os.Handler
+import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
@@ -34,7 +35,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
     private var mBannerList = ArrayList<BannerData>()
     private lateinit var adapter: ViewPagerBannerAdapter
     private var numPages = 0
-    var handler: Handler? = Handler()
+    var handler: Handler? = Handler(Looper.getMainLooper())
     private var currentPageBannerTop = 0
     val DELAY_MS: Long = 3000
     val TAG = HomeFragment::class.java.simpleName
@@ -85,11 +86,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
     override fun observer() {
         m2ViewModel.error.observe(requireActivity()) {
             ErrorUtil.handlerGeneralError(requireContext(), it)
-
-            if (it.message?.trim() == "HTTP 405 Method Not Allowed") {
-                CommonUtils.logoutUser(requireContext())
-            }
-
         }
 
         m2ViewModel.progress.observe(requireActivity()) {
@@ -150,6 +146,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
     private fun viewPagerPlusIndicator(bannerList: ArrayList<BannerData>) {
         if (mBannerList.isEmpty()) {
             binding.dotsIndicator.visibility = View.GONE
+            return
         } else {
             adapter = ViewPagerBannerAdapter(requireContext(), bannerList)
             binding.bannerImage.adapter = adapter

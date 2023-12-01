@@ -6,11 +6,13 @@ import androidx.lifecycle.ViewModel
 import com.sugerplus.response.AddRemoveCartRes
 import com.sugerplus.response.AddRemoveFavoriteRes
 import com.sugerplus.response.AddToCartData
+import com.sugerplus.response.AddressData
 import com.sugerplus.response.BaseReponse2
 import com.sugerplus.response.CartData
 import com.sugerplus.response.CartRes
 import com.sugerplus.response.CategoriesDetails
 import com.sugerplus.response.CommonRes
+import com.sugerplus.response.CouponData
 import com.sugerplus.response.HomePageRes
 import com.sugerplus.response.ProductData
 import com.sugerplus.response.ProductDetails
@@ -409,7 +411,7 @@ open class M2ViewModel : ViewModel() {
             .subscribe({ deleteCartRes.value = it }, { error.value = it })
     }
 
-    val addAddressRes = MutableLiveData<BaseReponse2<RecentSearch>>()
+    val addAddressRes = MutableLiveData<BaseReponse2<AddressData>>()
     fun addAddress(token: String, params: HashMap<Any?, Any?>) {
         disposable = api.addAddress(token, params)
             .subscribeOn(Schedulers.io())
@@ -419,7 +421,7 @@ open class M2ViewModel : ViewModel() {
             .subscribe({ addAddressRes.value = it }, { error.value = it })
     }
 
-    val getAddressListRes = MutableLiveData<BaseReponse2<RecentSearch>>()
+    val getAddressListRes = MutableLiveData<CommonRes<AddressData>>()
     fun getAddress(token: String) {
         disposable = api.getAddress(token)
             .subscribeOn(Schedulers.io())
@@ -427,6 +429,37 @@ open class M2ViewModel : ViewModel() {
             .doOnSubscribe { progress.value = true }
             .doOnTerminate { progress.value = false }
             .subscribe({ getAddressListRes.value = it }, { error.value = it })
+    }
+
+    val deleteAddressRes = MutableLiveData<BaseReponse2<AddressData>>()
+    fun deleteAddress(token: String,params: HashMap<Any?, Any?>) {
+        disposable = api.deleteAddress(token,params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ deleteAddressRes.value = it }, { error.value = it })
+    }
+
+
+    val makePrimaryRes = MutableLiveData<BaseReponse2<AddressData>>()
+    fun makePrimary(token: String,params: HashMap<Any?, Any?>) {
+        disposable = api.makePrimary(token,params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ makePrimaryRes.value = it }, { error.value = it })
+    }
+
+    val getCouponRes = MutableLiveData<CommonRes<CouponData>>()
+    fun getCoupon(token: String,params: HashMap<Any?, Any?>) {
+        disposable = api.getCoupon(token,params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ getCouponRes.value = it }, { error.value = it })
     }
 
 

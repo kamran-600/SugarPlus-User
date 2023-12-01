@@ -67,7 +67,7 @@ object ErrorUtil {
 
             else -> {
                 Toast.makeText(
-                    context, "something_went_wrong",
+                    context, "something went wrong",
                     Toast.LENGTH_LONG
                 ).show()
             }

@@ -7,9 +7,11 @@ import android.view.ViewGroup
 import androidx.viewbinding.ViewBinding
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.sugerplus.R
+import com.sugerplus.util.SharedPreferenceUtil
 
 abstract class BaseBottomSheetFragment<T : ViewBinding> : BottomSheetDialogFragment() {
     lateinit var binding: T
+    lateinit var sharedPreference: SharedPreferenceUtil
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -21,6 +23,7 @@ abstract class BaseBottomSheetFragment<T : ViewBinding> : BottomSheetDialogFragm
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        sharedPreference= SharedPreferenceUtil.getInstance(requireContext())
         if (this::binding.isInitialized) {
             initViews()
             initControl()

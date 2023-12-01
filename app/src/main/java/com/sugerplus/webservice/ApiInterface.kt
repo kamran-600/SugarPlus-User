@@ -4,10 +4,12 @@ package com.sugerplus.webservice
 import com.sugerplus.response.AddRemoveCartRes
 import com.sugerplus.response.AddRemoveFavoriteRes
 import com.sugerplus.response.AddToCartData
+import com.sugerplus.response.AddressData
 import com.sugerplus.response.BaseReponse2
 import com.sugerplus.response.CartRes
 import com.sugerplus.response.CategoriesDetails
 import com.sugerplus.response.CommonRes
+import com.sugerplus.response.CouponData
 import com.sugerplus.response.HomePageRes
 import com.sugerplus.response.ProductData
 import com.sugerplus.response.ProductDetails
@@ -19,6 +21,8 @@ import io.reactivex.Observable
 import io.reactivex.internal.operators.observable.ObservableError
 import okhttp3.MultipartBody
 import retrofit2.http.Body
+import retrofit2.http.Field
+import retrofit2.http.FormUrlEncoded
 
 import retrofit2.http.GET
 import retrofit2.http.Header
@@ -165,23 +169,36 @@ interface ApiInterface {
     fun addAddress(
         @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>
-    ): Observable<BaseReponse2<RecentSearch>>
+    ): Observable<BaseReponse2<AddressData>>
 
     @GET(AppConstant.get_address)
     fun getAddress(
         @Header("access_token") access_token: String,
-    ): Observable<BaseReponse2<RecentSearch>>
+    ): Observable<CommonRes<AddressData>>
 
     @POST(AppConstant.edit_address)
     fun editAddress(
         @Header("access_token") access_token: String
-    ): Observable<BaseReponse2<RecentSearch>>
+    ): Observable<BaseReponse2<AddressData>>
 
     @POST(AppConstant.delete_address)
     fun deleteAddress(
         @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>
-    ): Observable<BaseReponse2<RecentSearch>>
+    ): Observable<BaseReponse2<AddressData>>
+
+
+    @POST(AppConstant.make_address_primary)
+    fun makePrimary(
+        @Header("access_token") access_token: String,
+        @Body params: HashMap<Any?, Any?>
+    ): Observable<BaseReponse2<AddressData>>
+
+    @POST(AppConstant.promocode_list)
+    fun getCoupon(
+        @Header("access_token") access_token: String,
+        @Body params: HashMap<Any?, Any?>,
+    ): Observable<CommonRes<CouponData>>
 
 
 }

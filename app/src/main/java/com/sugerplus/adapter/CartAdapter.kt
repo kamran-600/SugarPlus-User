@@ -27,7 +27,12 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
 
     fun setData(list: List<CartData>) {
         cartList.addAll(list)
-        notifyItemRangeChanged(0, list.size)
+        notifyItemRangeChanged(0, cartList.size)
+    }
+
+    fun clearData() {
+        cartList.clear()
+        notifyItemRangeChanged(0, cartList.size)
     }
 
     fun deleteItem(position: Int) {

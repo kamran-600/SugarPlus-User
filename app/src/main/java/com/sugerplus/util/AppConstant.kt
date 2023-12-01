@@ -66,5 +66,6 @@ object AppConstant {
     const val get_address= "api/user/get_address"
     const val delete_address= "api/user/get_address"
     const val make_address_primary= "api/user/make_address_primary"
+    const val promocode_list= "api/user/promocode_list"
 
 }

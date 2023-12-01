@@ -1,12 +1,11 @@
 package com.sugerplus.ui.address
 
-import androidx.appcompat.app.AppCompatActivity
-import android.os.Bundle
-import android.view.View
 import androidx.lifecycle.ViewModelProvider
+import com.google.gson.Gson
 import com.sugerplus.R
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityAdressBinding
+import com.sugerplus.response.AddressData
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
@@ -15,6 +14,7 @@ import com.sugerplus.viewmodel.M2ViewModel
 
 class AddressActivity : BaseActivity<ActivityAdressBinding>() {
     private lateinit var viewModel: M2ViewModel
+    private var address_type = 1
 
     override fun getViewBinding(): ActivityAdressBinding {
         return ActivityAdressBinding.inflate(layoutInflater)
@@ -23,6 +23,34 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         binding.included2.btnAction.text = getString(R.string.add_address)
+
+        val redirected_from = intent.getStringExtra(Enums.redirected_from.toString())
+        if (redirected_from == Enums.edit.toString()) {
+            val address = intent.getStringExtra(Enums.address.toString())
+            val data = Gson().fromJson(address, AddressData::class.java)
+
+            binding.edtName.setText(data?.name ?: "")
+            binding.edtMobile.setText(data?.mobile_number ?: "")
+            binding.edtAddress.setText(data?.address ?: "")
+            binding.edtLocality.setText(data?.locality ?: "")
+            binding.edtCity.setText(data?.city ?: "")
+            binding.edtState.setText(data?.state ?: "")
+
+            if (data.address_type == 1) {
+                binding.rdbHome.isChecked = true
+            } else {
+                binding.rdbWork.isChecked = true
+            }
+
+        }
+
+        binding.radioGroup2.setOnCheckedChangeListener { radioGroup, i ->
+            if (binding.rdbHome.isChecked) {
+                address_type = 1
+            } else {
+                address_type = 0
+            }
+        }
 
     }
 
@@ -35,12 +63,12 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
     }
 
     private fun addAddressApi() {
-        val name = binding.edtName.text.toString().trim()
-        val mobile = binding.edtMobile.text.toString().trim()
-        val address = binding.edtAddress.text.toString().trim()
-        val locality = binding.edtLocality.text.toString().trim()
-        val city = binding.edtCity.text.toString().trim()
-        val state = binding.edtState.text.toString().trim()
+        val name = binding.edtName.text
+        val mobile = binding.edtMobile.text
+        val address = binding.edtAddress.text
+        val locality = binding.edtLocality.text
+        val city = binding.edtCity.text
+        val state = binding.edtState.text
 
         if (name.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_name))

@@ -4,13 +4,17 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import com.sugerplus.R
 import com.sugerplus.adapter.CartAdapter
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentBagBinding
+import com.sugerplus.response.AddressData
 import com.sugerplus.ui.address.AddressListActivity
+import com.sugerplus.ui.order.OrderCouponSheet
 import com.sugerplus.ui.order.OrderDetailsActivity
+import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
 import com.sugerplus.viewmodel.M2ViewModel
@@ -24,6 +28,10 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
     private var param2: String? = null
     private lateinit var cartAdapter: CartAdapter
     lateinit var viewModel: M2ViewModel
+    lateinit var addressData: AddressData
+    private var billingAddress = true
+    private lateinit var orderCouponSheet: OrderCouponSheet
+    private val TAG = BagFragment::class.java.simpleName
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,9 +50,13 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         cartAdapter = CartAdapter(requireContext())
 
         binding.included122.btnAction.text = getString(R.string.place_Order)
-        binding.included122.mainLayout.setOnClickListener {
-            startActivity(Intent(requireContext(), OrderDetailsActivity::class.java))
-        }
+
+        orderCouponSheet = OrderCouponSheet.newInstance("ttt")
+
+    }
+
+    override fun onResume() {
+        super.onResume()
         viewModel.getCartItem(sharedPreference.accessToken)
     }
 
@@ -62,6 +74,41 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             )
 
         }
+        val checkedDrawable =
+            ContextCompat.getDrawable(requireContext(), R.drawable.ic_checked_true)
+        val uncheckedDrawable =
+            ContextCompat.getDrawable(requireContext(), R.drawable.ic_checked_false)
+        binding.tvBillingAddress.setOnClickListener {
+            if (billingAddress) {
+                binding.layoutAddress1.visibility = View.VISIBLE
+                binding.tvBillingAddress.setCompoundDrawablesRelativeWithIntrinsicBounds(
+                    uncheckedDrawable,
+                    null,
+                    null,
+                    null
+                )
+                billingAddress = false
+            } else {
+                binding.tvBillingAddress.setCompoundDrawablesRelativeWithIntrinsicBounds(
+                    checkedDrawable,
+                    null,
+                    null,
+                    null
+                )
+                billingAddress = true
+
+                binding.layoutAddress1.visibility = View.GONE
+            }
+        }
+
+        binding.included122.mainLayout.setOnClickListener {
+            startActivity(Intent(requireContext(), OrderDetailsActivity::class.java))
+        }
+
+        binding.btnApply.setOnClickListener {
+            CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
+            orderCouponSheet.show(requireActivity().supportFragmentManager, TAG)
+        }
     }
 
     override fun observer() {
@@ -75,9 +122,36 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         }
         viewModel.cartResponse.observe(this) {
             it.response?.cartData?.let {
+                cartAdapter.clearData()
                 cartAdapter.setData(it)
                 cartAdapter.setListener(this)
                 binding.rvCart.adapter = cartAdapter
+            }
+
+            it.response?.primaryAddress?.let { address ->
+                addressData = address
+                val completeAddress =
+                    "${address.address},${address.locality}, ${address.city},${address.state}"
+                binding.tvName.text = address.name ?: ""
+                binding.tvMobile.text = address.mobile_number ?: ""
+                binding.tvCompleteAddress.text = completeAddress
+                if (address.address_type == 1) {
+                    binding.imageView7.setImageDrawable(
+                        ContextCompat.getDrawable(
+                            requireContext(),
+                            R.drawable.ic_home_bg_pnk
+                        )
+                    )
+                } else {
+                    binding.imageView7.setImageDrawable(
+                        ContextCompat.getDrawable(
+                            requireContext(),
+                            R.drawable.ic_work_addr
+                        )
+                    )
+                }
+            } ?: kotlin.run {
+                binding.layoutAddress.visibility = View.INVISIBLE
             }
         }
     }
