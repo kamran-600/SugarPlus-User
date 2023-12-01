@@ -36,6 +36,7 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
     }
 
     fun deleteItem(position: Int) {
+        cartList.removeAt(position)
         notifyItemRemoved(position)
     }
 

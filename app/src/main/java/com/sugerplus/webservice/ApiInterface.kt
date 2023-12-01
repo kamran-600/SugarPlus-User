@@ -1,6 +1,7 @@
 package com.sugerplus.webservice
 
 
+import com.sugerplus.model.PlaceOrderModel
 import com.sugerplus.response.AddRemoveCartRes
 import com.sugerplus.response.AddRemoveFavoriteRes
 import com.sugerplus.response.AddToCartData
@@ -163,7 +164,7 @@ interface ApiInterface {
     fun deleteCartItem(
         @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>
-    ): Observable<BaseReponse2<RecentSearch>>
+    ): Observable<BaseReponse2<AddRemoveCartRes>>
 
     @POST(AppConstant.add_address)
     fun addAddress(
@@ -178,7 +179,8 @@ interface ApiInterface {
 
     @POST(AppConstant.edit_address)
     fun editAddress(
-        @Header("access_token") access_token: String
+        @Header("access_token") access_token: String,
+        @Body params: HashMap<Any?, Any?>
     ): Observable<BaseReponse2<AddressData>>
 
     @POST(AppConstant.delete_address)
@@ -198,6 +200,12 @@ interface ApiInterface {
     fun getCoupon(
         @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>,
+    ): Observable<CommonRes<CouponData>>
+
+    @POST(AppConstant.place_order)
+    fun placeOrder(
+        @Header("access_token") access_token: String,
+        @Body params: PlaceOrderModel,
     ): Observable<CommonRes<CouponData>>
 
 

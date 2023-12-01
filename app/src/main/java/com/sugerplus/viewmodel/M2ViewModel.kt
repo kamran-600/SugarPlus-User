@@ -3,6 +3,7 @@ package com.sugerplus.viewmodel
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.sugerplus.model.PlaceOrderModel
 import com.sugerplus.response.AddRemoveCartRes
 import com.sugerplus.response.AddRemoveFavoriteRes
 import com.sugerplus.response.AddToCartData
@@ -401,7 +402,7 @@ open class M2ViewModel : ViewModel() {
             .subscribe({ decrementRes.value = it }, { error.value = it })
     }
 
-    val deleteCartRes = MutableLiveData<BaseReponse2<RecentSearch>>()
+    val deleteCartRes = MutableLiveData<BaseReponse2<AddRemoveCartRes>>()
     fun deleteCartItem(token: String, params: HashMap<Any?, Any?>) {
         disposable = api.deleteCartItem(token, params)
             .subscribeOn(Schedulers.io())
@@ -419,6 +420,15 @@ open class M2ViewModel : ViewModel() {
             .doOnSubscribe { progress.value = true }
             .doOnTerminate { progress.value = false }
             .subscribe({ addAddressRes.value = it }, { error.value = it })
+    }
+    val editAddressRes = MutableLiveData<BaseReponse2<AddressData>>()
+    fun editAddress(token: String, params: HashMap<Any?, Any?>) {
+        disposable = api.editAddress(token, params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ editAddressRes.value = it }, { error.value = it })
     }
 
     val getAddressListRes = MutableLiveData<CommonRes<AddressData>>()
@@ -461,6 +471,17 @@ open class M2ViewModel : ViewModel() {
             .doOnTerminate { progress.value = false }
             .subscribe({ getCouponRes.value = it }, { error.value = it })
     }
+
+    val placeOrderRes = MutableLiveData<CommonRes<CouponData>>()
+    fun placeOrder(token: String,params:PlaceOrderModel) {
+        disposable = api.placeOrder(token,params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ placeOrderRes.value = it }, { error.value = it })
+    }
+
 
 
 

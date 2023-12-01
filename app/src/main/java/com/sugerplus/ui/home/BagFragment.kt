@@ -6,12 +6,16 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
+import com.google.gson.Gson
 import com.sugerplus.R
 import com.sugerplus.adapter.CartAdapter
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentBagBinding
+import com.sugerplus.model.PlaceOrderModel
+import com.sugerplus.model.WishQuote
 import com.sugerplus.response.AddressData
 import com.sugerplus.ui.address.AddressListActivity
+import com.sugerplus.ui.order.AddWishQuoteSheet
 import com.sugerplus.ui.order.OrderCouponSheet
 import com.sugerplus.ui.order.OrderDetailsActivity
 import com.sugerplus.util.CommonUtils
@@ -23,7 +27,8 @@ private const val ARG_PARAM1 = "param1"
 private const val ARG_PARAM2 = "param2"
 
 
-class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener {
+class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener,
+    AddWishQuoteSheet.AddWishListener {
     private var param1: String? = null
     private var param2: String? = null
     private lateinit var cartAdapter: CartAdapter
@@ -32,6 +37,12 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
     private var billingAddress = true
     private lateinit var orderCouponSheet: OrderCouponSheet
     private val TAG = BagFragment::class.java.simpleName
+    var delivery_address = ""
+    var billing_address = ""
+    var promocode_id = ""
+    val addWishQuoteSheet: AddWishQuoteSheet by lazy {
+        AddWishQuoteSheet.newInstance("gugrueg", "")
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -101,13 +112,41 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             }
         }
 
-        binding.included122.mainLayout.setOnClickListener {
-            startActivity(Intent(requireContext(), OrderDetailsActivity::class.java))
+        binding.included122.btnAction.setOnClickListener {
+            val total_amount = ""
+            val coupon_discount = ""
+            val total_mrp = ""
+            val discount_on_mrp = ""
+            val wishQuote = WishQuote("Laxman", "Rama", "Hello Rama")
+            val place_order = Gson().toJson(
+                PlaceOrderModel(
+                    delivery_address,
+                    billing_address,
+                    promocode_id,
+                    wishQuote,
+                    "0",
+                    total_amount,
+                    coupon_discount,
+                    total_mrp,
+                    discount_on_mrp
+                )
+            )
+
+            startActivity(
+                Intent(requireContext(), OrderDetailsActivity::class.java)
+                    .putExtra(Enums.place_order.toString(), place_order)
+            )
         }
 
         binding.btnApply.setOnClickListener {
             CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
             orderCouponSheet.show(requireActivity().supportFragmentManager, TAG)
+        }
+
+        binding.tvAddWish.setOnClickListener {
+            CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
+            addWishQuoteSheet.setListener(this)
+            addWishQuoteSheet.show(requireActivity().supportFragmentManager, TAG)
         }
     }
 
@@ -115,7 +154,6 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         viewModel.progress.observe(this) {
             if (it) binding.progressBar1231.visibility = View.VISIBLE
             else binding.progressBar1231.visibility = View.INVISIBLE
-
         }
         viewModel.error.observe(this) {
             ErrorUtil.handlerGeneralError(requireContext(), it)
@@ -153,6 +191,44 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             } ?: kotlin.run {
                 binding.layoutAddress.visibility = View.INVISIBLE
             }
+
+            it.response?.paymentDetails?.let {
+                binding.totalMrp.text = "$${it.totalMrp}"
+                binding.tvDiscount.text = "$${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "$${it.couponDiscount}"
+                binding.totalFinally.text = "$${it.totalAmount}"
+            }
+        }
+
+
+        viewModel.incrementRes.observe(this) {
+            it.response?.paymentDetails?.let {
+                binding.totalMrp.text = "$${it.totalMrp}"
+                binding.tvDiscount.text = "$${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "$${it.couponDiscount}"
+                binding.totalFinally.text = "$${it.totalAmount}"
+            }
+        }
+
+        viewModel.decrementRes.observe(this) {
+            it.response?.paymentDetails?.let {
+                binding.totalMrp.text = "$${it.totalMrp}"
+                binding.tvDiscount.text = "$${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "$${it.couponDiscount}"
+                binding.totalFinally.text = "$${it.totalAmount}"
+            }
+        }
+
+        viewModel.deleteCartRes.observe(this) {
+            it.response?.paymentDetails?.let {
+                binding.totalMrp.text = "$${it.totalMrp}"
+                binding.tvDiscount.text = "$${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "$${it.couponDiscount}"
+                binding.totalFinally.text = "$${it.totalAmount}"
+            }
+        }
+
+        viewModel.placeOrderRes.observe(this) {
         }
     }
 
@@ -170,7 +246,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
 
     override fun onDeleteClick(position: Int, cartId: String) {
         val params = HashMap<Any?, Any?>()
-        params[Enums.cart_id.toString()] = cartId
+        params[Enums._id.toString()] = cartId
         viewModel.deleteCartItem(sharedPreference.accessToken, params)
         cartAdapter.deleteItem(position)
     }
@@ -186,6 +262,13 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             params[Enums.cart_id.toString()] = cartId
             viewModel.decrementCartItem(sharedPreference.accessToken, params)
         }
+    }
+
+    override fun onSubmit(from: String, to: String, message: String) {
+        binding.wishLayout.visibility = View.VISIBLE
+        binding.tvFrom.text = from
+        binding.tvTo.text = to
+        binding.tvMessage.text = message
     }
 
 

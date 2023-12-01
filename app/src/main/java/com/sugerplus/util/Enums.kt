@@ -41,5 +41,7 @@ enum class Enums {
     state,
     locality,
     address_type,
-    edit
+    edit,
+    data,
+    place_order
 }

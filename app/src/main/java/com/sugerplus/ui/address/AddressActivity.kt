@@ -15,6 +15,8 @@ import com.sugerplus.viewmodel.M2ViewModel
 class AddressActivity : BaseActivity<ActivityAdressBinding>() {
     private lateinit var viewModel: M2ViewModel
     private var address_type = 1
+    private var redirected_from = ""
+    private var _id = ""
 
     override fun getViewBinding(): ActivityAdressBinding {
         return ActivityAdressBinding.inflate(layoutInflater)
@@ -24,17 +26,17 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         binding.included2.btnAction.text = getString(R.string.add_address)
 
-        val redirected_from = intent.getStringExtra(Enums.redirected_from.toString())
+        redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
         if (redirected_from == Enums.edit.toString()) {
             val address = intent.getStringExtra(Enums.address.toString())
             val data = Gson().fromJson(address, AddressData::class.java)
-
             binding.edtName.setText(data?.name ?: "")
             binding.edtMobile.setText(data?.mobile_number ?: "")
             binding.edtAddress.setText(data?.address ?: "")
             binding.edtLocality.setText(data?.locality ?: "")
             binding.edtCity.setText(data?.city ?: "")
             binding.edtState.setText(data?.state ?: "")
+            _id = data._id ?: ""
 
             if (data.address_type == 1) {
                 binding.rdbHome.isChecked = true
@@ -92,8 +94,11 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
             params[Enums.locality.toString()] = locality
             params[Enums.city.toString()] = city
             params[Enums.state.toString()] = state
-            params[Enums.address_type.toString()] = 0
-            viewModel.addAddress(sharedPreference.accessToken, params)
+            params[Enums.address_type.toString()] = address_type
+            if (redirected_from == Enums.edit.toString()) {
+                params[Enums._id.toString()] = _id
+                viewModel.editAddress(sharedPreference.accessToken, params)
+            } else viewModel.addAddress(sharedPreference.accessToken, params)
 
         }
     }
@@ -106,6 +111,10 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
             CommonUtils.commonActionButton(binding.included2, it)
         }
         viewModel.addAddressRes.observe(this) {
+            showToastMessage(it.message ?: "")
+            finish()
+        }
+        viewModel.editAddressRes.observe(this) {
             showToastMessage(it.message ?: "")
             finish()
         }

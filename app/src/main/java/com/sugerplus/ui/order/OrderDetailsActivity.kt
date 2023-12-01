@@ -2,28 +2,79 @@ package com.sugerplus.ui.order
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.view.View
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.ViewModelProvider
 import com.sugerplus.R
+import com.sugerplus.adapter.ProductOrderAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityOrderDetailsBinding
+import com.sugerplus.ui.address.AddressListActivity
+import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.moveActivity
+import com.sugerplus.viewmodel.M2ViewModel
 
 class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
+    lateinit var viewModel: M2ViewModel
+    lateinit var cartAdapter: ProductOrderAdapter
 
     override fun getViewBinding(): ActivityOrderDetailsBinding {
         return ActivityOrderDetailsBinding.inflate(layoutInflater)
     }
 
     override fun initViews() {
+        viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         binding.includedrrr.btnAction.text = getString(R.string.t_continue)
-        binding.includedrrr.mainLayout.setOnClickListener {
-            moveActivity(PaymentActivity::class.java)
-        }
 
+
+        cartAdapter = ProductOrderAdapter(this)
+        viewModel.getCartItem(sharedPreference.accessToken)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.getCartItem(sharedPreference.accessToken)
     }
 
     override fun initControl() {
+        binding.tvBack.setOnClickListener { finish() }
+
+        binding.tvChangeAddress.setOnClickListener {
+            moveActivity(AddressListActivity::class.java)
+        }
+        binding.includedrrr.btnAction.setOnClickListener {
+            moveActivity(PaymentActivity::class.java)
+        }
     }
 
     override fun observer() {
+        viewModel.progress.observe(this) {
+            if (it) binding.progressBar1233.visibility = View.VISIBLE
+            else binding.progressBar1233.visibility = View.INVISIBLE
+        }
+        viewModel.error.observe(this) {
+            ErrorUtil.handlerGeneralError(this, it)
+        }
+
+        viewModel.cartResponse.observe(this) {
+            it.response?.cartData?.let {
+                cartAdapter.clearData()
+                cartAdapter.setData(it)
+                binding.rvCart22.adapter = cartAdapter
+            }
+
+            it.response?.primaryAddress?.let { address ->
+                val completeAddress =
+                    "${address.address},${address.locality}, ${address.city},${address.state}"
+                binding.tvName.text = address.name ?: ""
+                binding.tvMobile.text = address.mobile_number ?: ""
+                binding.tvAddress.text = completeAddress
+            }
+            it.response?.paymentDetails?.let {
+
+            }
+
+        }
+
     }
 }

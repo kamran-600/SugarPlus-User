@@ -61,7 +61,7 @@ class OrderCouponSheet : BaseBottomSheetFragment<FragmentOrderCouponSheetBinding
 
         viewModel.getCouponRes.observe(this) {
             it.response?.let {
-                adapter.clearData()
+               // adapter.clearData()
                 adapter.setData(it)
                 binding.rvCoupon.adapter = adapter
             }

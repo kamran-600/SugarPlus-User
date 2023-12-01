@@ -4,10 +4,23 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.sugerplus.databinding.ItemviewProductOrderBinding
+import com.sugerplus.response.CartData
 
 class ProductOrderAdapter(val context: Context) :
     RecyclerView.Adapter<ProductOrderAdapter.MyViewHolder>() {
+    private val cartList = ArrayList<CartData>()
+
+    fun setData(list: List<CartData>) {
+        cartList.addAll(list)
+        notifyItemRangeChanged(0, cartList.size)
+    }
+
+    fun clearData() {
+        cartList.clear()
+        notifyItemRangeChanged(0, cartList.size)
+    }
 
     inner class MyViewHolder(val binding: ItemviewProductOrderBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -23,10 +36,22 @@ class ProductOrderAdapter(val context: Context) :
     }
 
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
-        TODO("Not yet implemented")
+        holder.binding.apply {
+            val item = cartList[position]
+            val mrp = "$${item.quantity?.let { item.product_id?.mrp?.times(it) }}"
+            val selling_price =
+                "$${item.quantity?.let { item.product_id?.selling_price?.times(it) }}"
+            tvProductName.text = item.product_id?.name
+            tvSubTitle.text = item.product_id?.subtitle
+            tvMrp.text = mrp
+            tvSellingPrice.text = selling_price
+            tvSubDiscount.text = "Discount ${item.product_id?.discount} %"
+            Glide.with(context).load(item.varient_id?.image).into(imageView10)
+        }
+
     }
 
     override fun getItemCount(): Int {
-        TODO("Not yet implemented")
+        return cartList.size
     }
 }

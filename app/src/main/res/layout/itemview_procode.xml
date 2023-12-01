@@ -30,12 +30,12 @@
 
     <TextView
         android:id="@+id/tv_name"
-        android:layout_width="wrap_content"
+        style="@style/_regular_12"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        style="@style/_regular_12"
-        android:textColor="#7B7B7B"
         android:text="Use code Fdh84784d % get 30% cashback up to $ 10 on the transaction"
+        android:textColor="#7B7B7B"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tv_discount" />
@@ -45,7 +45,6 @@
         style="@style/_semi_bold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="32dp"
         android:layout_marginTop="24dp"
         android:background="@drawable/bg_coupon"
         android:paddingHorizontal="@dimen/_12sdp"
@@ -59,7 +58,6 @@
         style="@style/_regular"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/_30sdp"
-        android:layout_marginEnd="32dp"
         android:background="@drawable/add_bg"
         android:text="@string/apply"
         android:textAllCaps="false"

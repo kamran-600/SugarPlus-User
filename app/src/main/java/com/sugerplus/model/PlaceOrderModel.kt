@@ -1,0 +1,28 @@
+package com.sugerplus.model
+
+/*{
+    "delivery_address":"",
+    "billing_address":"",
+    "promocode_id":"",
+    "wish_quote":{
+        "from":"",
+        "to":"",
+        "message":""
+    },
+    "tax":"",
+    "total_amount":"",
+    "coupon_discount":"",
+    "total_mrp":"",
+    "discount_on_mrp":""
+}*/
+class PlaceOrderModel (
+    val delivery_address:String,
+    val billing_address:String,
+    val promocode_id:String,
+    val wish_quote:WishQuote,
+    val tax:String,
+    val total_amount:String,
+    val coupon_discount:String,
+    val total_mrp:String,
+    val discount_on_mrp:String,
+)

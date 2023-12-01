@@ -20,6 +20,8 @@
     <string name="confirm_password">Confirm Password</string>
     <string name="enter_first_name">Enter first name</string>
     <string name="enter_name">Enter Name</string>
+    <string name="enter_sender_name">Enter Sender Name</string>
+    <string name="enter_receiver_name">Enter Receiver Name</string>
     <string name="enter_last_name">Enter last name</string>
     <string name="enter_email_id">Enter email id</string>
     <string name="enter_password">Enter password</string>
@@ -123,6 +125,7 @@
     <string name="bag">Bag</string>
     <string name="address">Address</string>
     <string name="payment">Payment</string>
+    <string name="pay_now">Pay Now</string>
     <string name="delivery_address">Delivery Address</string>
     <string name="change_address">Change Address</string>
     <string name="add_address">Add Address</string>
@@ -151,7 +154,12 @@
     <string name="from">From:</string>
     <string name="to">To:</string>
     <string name="message">Message:</string>
+    <string name="message2">Write Message here....</string>
     <string name="sign_login">Signup/Login</string>
+    <string name="submit">Submit</string>
+    <string name="plz_enter_send_name">Please enter sender name</string>
+    <string name="plz_enter_receiver_name">Please enter receiver name</string>
+    <string name="plz_write_something">Please write something…</string>
 
 
     <array name="initial_slider_values">
