@@ -27,10 +27,15 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
+
+
+    }
+
+    override fun onResume() {
+        super.onResume()
         viewModel.getAddress(sharedPreference.accessToken)
         adapter = AddressListAdapter(this)
         adapter.setRedirectedFrom(redirected_from)
-
     }
 
     override fun onBillingAddress(data: AddressData) {

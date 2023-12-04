@@ -83,8 +83,6 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         binding.rvShadeColor.adapter = variantAdapter
 
 
-
-
         binding.btnAddToBag.setOnClickListener {
             val params1 = HashMap<Any?, Any?>()
             params1[Enums.product_id] = product_id
@@ -183,7 +181,10 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
 
                     binding.tvName.text = product.name.toString()
                     binding.tvSubtitle.text = product.subtitle.toString()
+
                     binding.tvShade.text = product.varient?.first()?.shade
+                    binding.tvShade.setTextColor(Color.parseColor(product.varient?.first()?.color))
+
                     binding.tvSelingPrice.text = "$${product.selling_price}"
                     binding.tvMrp.text = "$${product.mrp}"
                     binding.tvDiscount.text = "${product.discount}% OFF"
@@ -192,19 +193,18 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                         variantAdapter.setData(it1)
                         variantAdapter.setListener(this)
                         it1.first().size?.let { it2 ->
+                            size = it2.size.toString()
                             val sizeAdapter = ProductSizeAdapter(this@ProductDetailsActivity)
                             sizeAdapter.setData(it2)
                             sizeAdapter.setListener(this@ProductDetailsActivity)
                             binding.rvSize.adapter = sizeAdapter
-
-
                         }
                     }
 
-                    val imagesAdapter = product.varient?.first()?.images?.let { it1 ->
+                    val imagesAdapter = product.varient?.let { it1 ->
                         ProductImagesAdapter(
                             this@ProductDetailsActivity,
-                            it1
+                            getModify(it1)
                         )
                     }
                     imagesAdapter?.setListener(this@ProductDetailsActivity)
@@ -225,26 +225,38 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         }
     }
 
+    private fun getModify(it1: List<Varient>): List<String> {
+        val lis = ArrayList<String>()
+        it1.forEach {
+            lis.add(it.image ?: "")
+        }
+        return lis
+    }
+
     override fun onItemClickListener(image: String) {
         Glide.with(this@ProductDetailsActivity).load(image)
             .into(binding.imageView6)
     }
 
 
-    override fun onSizeClick(size: String) {
-        this.size = size
+    override fun onSizeClick(sizeX: String) {
+        size = sizeX
     }
 
     override fun onVariantClick(variant: Varient) {
+
+        varient_id = variant._id ?: ""
         binding.tvShade.text = variant.shade
+        size = variant.size?.first()?.size.toString()
         binding.tvShade.setTextColor(Color.parseColor(variant.color))
+        Log.e(TAG, "onVariantClick: ${variant.shade}")
         val sizeAdapter = ProductSizeAdapter(this@ProductDetailsActivity)
         sizeAdapter.setListener(this@ProductDetailsActivity)
         variant.size?.let {
             sizeAdapter.setData(it)
-
         }
         binding.rvSize.adapter = sizeAdapter
+        Glide.with(this).load(variant.image.toString()).into(binding.imageView6)
 
     }
 }

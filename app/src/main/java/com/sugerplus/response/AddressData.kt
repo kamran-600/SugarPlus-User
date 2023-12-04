@@ -1,4 +1,7 @@
 package com.sugerplus.response
+
+import java.io.Serializable
+
 data class AddressData (
     val _id:String?,
     val user:String?,
@@ -10,5 +13,4 @@ data class AddressData (
     val state:String?,
     var is_primary:Int?,
     val address_type:Int?,
-
-)
+):Serializable

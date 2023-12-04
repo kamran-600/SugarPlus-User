@@ -1,5 +1,7 @@
 package com.sugerplus.ui.address
 
+import android.util.Log
+import android.widget.TextView
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.Gson
 import com.sugerplus.R
@@ -17,6 +19,7 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
     private var address_type = 1
     private var redirected_from = ""
     private var _id = ""
+    private var TAG = AddressActivity::class.java.simpleName
 
     override fun getViewBinding(): ActivityAdressBinding {
         return ActivityAdressBinding.inflate(layoutInflater)
@@ -30,12 +33,12 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
         if (redirected_from == Enums.edit.toString()) {
             val address = intent.getStringExtra(Enums.address.toString())
             val data = Gson().fromJson(address, AddressData::class.java)
-            binding.edtName.setText(data?.name ?: "")
-            binding.edtMobile.setText(data?.mobile_number ?: "")
-            binding.edtAddress.setText(data?.address ?: "")
-            binding.edtLocality.setText(data?.locality ?: "")
-            binding.edtCity.setText(data?.city ?: "")
-            binding.edtState.setText(data?.state ?: "")
+            binding.edtName.setText(data?.name ?: "", TextView.BufferType.EDITABLE)
+            binding.edtMobile.setText(data?.mobile_number ?: "", TextView.BufferType.EDITABLE)
+            binding.edtAddress.setText(data?.address ?: "", TextView.BufferType.EDITABLE)
+            binding.edtLocality.setText(data?.locality ?: "", TextView.BufferType.EDITABLE)
+            binding.edtCity.setText(data?.city ?: "", TextView.BufferType.EDITABLE)
+            binding.edtState.setText(data?.state ?: "", TextView.BufferType.EDITABLE)
             _id = data._id ?: ""
 
             if (data.address_type == 1) {
@@ -65,12 +68,12 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
     }
 
     private fun addAddressApi() {
-        val name = binding.edtName.text
-        val mobile = binding.edtMobile.text
-        val address = binding.edtAddress.text
-        val locality = binding.edtLocality.text
-        val city = binding.edtCity.text
-        val state = binding.edtState.text
+        val name = binding.edtName.text.toString().trim()
+        val mobile = binding.edtMobile.text.toString().trim()
+        val address = binding.edtAddress.text.toString().trim()
+        val locality = binding.edtLocality.text.toString().trim()
+        val city = binding.edtCity.text.toString().trim()
+        val state = binding.edtState.text.toString().trim()
 
         if (name.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_name))
@@ -94,11 +97,14 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
             params[Enums.locality.toString()] = locality
             params[Enums.city.toString()] = city
             params[Enums.state.toString()] = state
-            params[Enums.address_type.toString()] = address_type
+            params[Enums.address_type.toString()] = address_type.toString()
+            params[Enums._id.toString()] = _id
+            Log.e(TAG, "addAddressApi: ${redirected_from} ")
             if (redirected_from == Enums.edit.toString()) {
-                params[Enums._id.toString()] = _id
                 viewModel.editAddress(sharedPreference.accessToken, params)
-            } else viewModel.addAddress(sharedPreference.accessToken, params)
+            } else {
+                viewModel.addAddress(sharedPreference.accessToken, params)
+            }
 
         }
     }
