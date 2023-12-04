@@ -9,14 +9,21 @@ import com.sugerplus.R
 import com.sugerplus.databinding.ItemviewSizeBinding
 import com.sugerplus.response.Size1
 
-class ProductSizeAdapter(val context: Context, val list: List<Size1>) :
+class ProductSizeAdapter(val context: Context) :
     RecyclerView.Adapter<ProductSizeAdapter.MyViewHolder>() {
     private var selectedPos = 0
+    private val sizeList = ArrayList<Size1>()
+
+    fun setData(liss: List<Size1>) {
+        sizeList.clear()
+        sizeList.addAll(liss)
+        notifyItemRangeChanged(0, sizeList.size)
+    }
 
     private lateinit var listenerSize: SizeClickListener
 
-    fun setListener(lis_size:SizeClickListener){
-       listenerSize = lis_size
+    fun setListener(lis_size: SizeClickListener) {
+        listenerSize = lis_size
     }
 
     inner class MyViewHolder(val binding: ItemviewSizeBinding) :
@@ -28,12 +35,12 @@ class ProductSizeAdapter(val context: Context, val list: List<Size1>) :
     }
 
     override fun getItemCount(): Int {
-        return list.size
+        return sizeList.size
     }
 
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         holder.binding.apply {
-            textView20.text = list[position].size
+            textView20.text = sizeList[position].size
             if (selectedPos == position) {
                 textView20.background = ContextCompat.getDrawable(context, R.drawable.profile_bg)
             } else {
@@ -42,7 +49,7 @@ class ProductSizeAdapter(val context: Context, val list: List<Size1>) :
             }
             textView20.setOnClickListener {
                 selectedPos = holder.absoluteAdapterPosition
-                listenerSize.onSizeClick(list[selectedPos].size?:"")
+                listenerSize.onSizeClick(sizeList[selectedPos].size ?: "")
                 notifyDataSetChanged()
             }
         }

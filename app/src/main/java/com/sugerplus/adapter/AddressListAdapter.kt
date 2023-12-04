@@ -2,12 +2,14 @@ package com.sugerplus.adapter
 
 import android.content.Context
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.sugerplus.R
 import com.sugerplus.databinding.ItemviewAddressBinding
 import com.sugerplus.response.AddressData
+import com.sugerplus.util.Enums
 
 class AddressListAdapter(val context: Context) :
     RecyclerView.Adapter<AddressListAdapter.MyViewHolder>() {
@@ -15,12 +17,17 @@ class AddressListAdapter(val context: Context) :
     lateinit var addressListener: AddressListener
     private var selectedPosition = -1
     private var previousPosition = -1
+    private var redirected_from = ""
 
     inner class MyViewHolder(val binding: ItemviewAddressBinding) :
         RecyclerView.ViewHolder(binding.root)
 
     fun setListener(listtte: AddressListener) {
         addressListener = listtte
+    }
+
+    fun setRedirectedFrom(redirected: String) {
+        redirected_from = redirected
     }
 
     fun setData(list: ArrayList<AddressData>) {
@@ -32,7 +39,6 @@ class AddressListAdapter(val context: Context) :
         addressList.removeAt(position)
         notifyItemRemoved(position)
     }
-
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
@@ -76,6 +82,16 @@ class AddressListAdapter(val context: Context) :
             } else {
                 checkBoxPrimary.isChecked = false
             }
+            if (redirected_from == Enums.addAddress.toString()) {
+                layoutAddress.setOnClickListener {
+                    addressListener.onBillingAddress(addressList[holder.absoluteAdapterPosition])
+                }
+                checkBoxPrimary.visibility = View.GONE
+            } else {
+                checkBoxPrimary.visibility = View.VISIBLE
+            }
+
+
 
             checkBoxPrimary.setOnClickListener {
                 selectedPosition = holder.absoluteAdapterPosition
@@ -112,5 +128,7 @@ class AddressListAdapter(val context: Context) :
         fun deleteAddress(position: Int, _id: String)
 
         fun makePrimary(id: String)
+
+        fun onBillingAddress(data: AddressData)
     }
 }

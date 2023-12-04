@@ -1,15 +1,14 @@
 package com.sugerplus.ui.order
 
-import androidx.appcompat.app.AppCompatActivity
-import android.os.Bundle
+import android.util.Log
 import android.view.View
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import com.sugerplus.R
 import com.sugerplus.adapter.ProductOrderAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityOrderDetailsBinding
 import com.sugerplus.ui.address.AddressListActivity
+import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.moveActivity
 import com.sugerplus.viewmodel.M2ViewModel
@@ -17,6 +16,7 @@ import com.sugerplus.viewmodel.M2ViewModel
 class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
     lateinit var viewModel: M2ViewModel
     lateinit var cartAdapter: ProductOrderAdapter
+    private var redirected_from = ""
 
     override fun getViewBinding(): ActivityOrderDetailsBinding {
         return ActivityOrderDetailsBinding.inflate(layoutInflater)
@@ -25,15 +25,28 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         binding.includedrrr.btnAction.text = getString(R.string.t_continue)
-
-
+        redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
         cartAdapter = ProductOrderAdapter(this)
-        viewModel.getCartItem(sharedPreference.accessToken)
+        Log.e("TAG", "initViews: $redirected_from " )
+
     }
 
     override fun onResume() {
         super.onResume()
-        viewModel.getCartItem(sharedPreference.accessToken)
+        if (redirected_from == Enums.buy_now.toString()) {
+            val variant_id = intent.getStringExtra(Enums.varient_id.toString())
+            val product_id = intent.getStringExtra(Enums.product_id.toString())
+            val size = intent.getStringExtra(Enums.size.toString())
+            val quantity = intent.getStringExtra(Enums.quantity.toString())
+            val params = HashMap<Any?, Any?>()
+            params[Enums.product_id] = product_id
+            params[Enums.size] = size
+            params[Enums.varient_id] = variant_id
+            params[Enums.quantity] = 2
+            viewModel.getBuyNow(sharedPreference.accessToken, params)
+        } else {
+            viewModel.getCartItem(sharedPreference.accessToken)
+        }
     }
 
     override fun initControl() {
@@ -63,6 +76,24 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
                 binding.rvCart22.adapter = cartAdapter
             }
 
+            it.response?.primaryAddress?.let { address ->
+                val completeAddress =
+                    "${address.address},${address.locality}, ${address.city},${address.state}"
+                binding.tvName.text = address.name ?: ""
+                binding.tvMobile.text = address.mobile_number ?: ""
+                binding.tvAddress.text = completeAddress
+            }
+            it.response?.paymentDetails?.let {
+
+            }
+        }
+
+        viewModel.buyNowResponse.observe(this) {
+            it.response?.cartData?.let {
+                cartAdapter.clearData()
+                cartAdapter.setData(it)
+                binding.rvCart22.adapter = cartAdapter
+            }
             it.response?.primaryAddress?.let { address ->
                 val completeAddress =
                     "${address.address},${address.locality}, ${address.city},${address.state}"

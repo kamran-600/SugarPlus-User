@@ -43,5 +43,7 @@ enum class Enums {
     address_type,
     edit,
     data,
-    place_order
+    place_order,
+    buy_now,
+    quantity
 }

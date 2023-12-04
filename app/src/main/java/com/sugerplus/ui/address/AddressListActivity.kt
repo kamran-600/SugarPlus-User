@@ -18,6 +18,7 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
     AddressListAdapter.AddressListener {
     lateinit var viewModel: M2ViewModel
     lateinit var adapter: AddressListAdapter
+    private var redirected_from = ""
 
     override fun getViewBinding(): ActivityAddressListBinding {
         return ActivityAddressListBinding.inflate(layoutInflater)
@@ -25,8 +26,18 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
 
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
+        redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
         viewModel.getAddress(sharedPreference.accessToken)
         adapter = AddressListAdapter(this)
+        adapter.setRedirectedFrom(redirected_from)
+
+    }
+
+    override fun onBillingAddress(data: AddressData) {
+        val data = Gson().toJson(data)
+        val intent = intent.putExtra(Enums.address.toString(),data)
+        setResult(RESULT_OK, intent)
+        finish()
     }
 
     override fun initControl() {

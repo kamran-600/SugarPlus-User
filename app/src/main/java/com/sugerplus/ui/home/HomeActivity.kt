@@ -1,7 +1,8 @@
 package com.sugerplus.ui.home
 
+import android.util.Log
+import androidx.core.view.get
 import androidx.fragment.app.Fragment
-import com.google.android.gms.common.internal.service.Common
 import com.sugerplus.R
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityHomeBinding
@@ -9,7 +10,6 @@ import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.showToastMessage
-import java.util.logging.Handler
 
 class HomeActivity : BaseActivity<ActivityHomeBinding>() {
     var catId = ""
@@ -17,9 +17,13 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
     private val accountFragment = AccountFragment()
     private val categoriesFragment = CategoriesFragment()
     private val favoriteProductFragment = FavoriteProductFragment.newInstance("ff", "hiehh")
-    private val bagFragment = BagFragment.newInstance("tt", "yyyr")
+    private lateinit var bagFragment: BagFragment
     private var doubleClick = false
     private val TAG = HomeActivity::class.java.simpleName
+    private var redirected_from = ""
+    private var variant_id = ""
+    private var product_id = ""
+    private var size = ""
     private val messageDialog: MessageDialog by lazy {
         MessageDialog.newInstance(Enums.recommendation.toString(), getString(R.string.login_first))
     }
@@ -30,17 +34,33 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
 
     override fun initViews() {
         binding.bottomNavigationView.itemIconTintList = null
-        replaceFragment(homeFragment)
+        redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
+        if (redirected_from == Enums.buy_now.toString()) {
+            variant_id = intent.getStringExtra(Enums.varient_id.toString()).toString()
+            product_id = intent.getStringExtra(Enums.product_id.toString()).toString()
+            size = intent.getStringExtra(Enums.size.toString()).toString()
+            bagFragment =
+                BagFragment.newInstance(
+                    redirected_from,
+                    product_id,
+                    variant_id,
+                    size
+                )
+            replaceFragment(bagFragment)
+            Log.e(TAG, "initViews: $size, $product_id, $variant_id")
+            binding.bottomNavigationView.menu.findItem(R.id.menu_item4).isChecked = true
+        } else {
+            replaceFragment(homeFragment)
+            bagFragment =
+                BagFragment.newInstance(redirected_from, product_id, variant_id, size)
+
+        }
+
+
     }
 
     override fun initControl() {
-        /*  onBackPressedDispatcher.addCallback(
-              this,
-              object : OnBackPressedCallback(true)*//* lifecycle owner *//* {
-                override fun handleOnBackPressed() {
 
-                }
-            })*/
 
         binding.bottomNavigationView.setOnNavigationItemSelectedListener {
             when (it.itemId) {

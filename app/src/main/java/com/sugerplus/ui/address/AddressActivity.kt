@@ -118,6 +118,5 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
             showToastMessage(it.message ?: "")
             finish()
         }
-
     }
 }

@@ -1,5 +1,7 @@
 package com.sugerplus.ui.product
 
+import android.content.Intent
+import android.graphics.Color
 import android.util.Log
 import android.view.View
 import androidx.core.content.ContextCompat
@@ -12,9 +14,11 @@ import com.sugerplus.R
 import com.sugerplus.adapter.ProductImagesAdapter
 import com.sugerplus.adapter.ProductSizeAdapter
 import com.sugerplus.adapter.ProductViewPagerAdapter
-import com.sugerplus.adapter.ShadeColorAdapter
+import com.sugerplus.adapter.ProductVariantAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityProductDetailsBinding
+import com.sugerplus.response.Varient
+import com.sugerplus.ui.home.HomeActivity
 import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
@@ -24,13 +28,15 @@ import com.sugerplus.viewmodel.M2ViewModel
 
 
 class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
-    ProductImagesAdapter.ImageClickListener, ProductSizeAdapter.SizeClickListener {
+    ProductImagesAdapter.ImageClickListener, ProductSizeAdapter.SizeClickListener,
+    ProductVariantAdapter.VariantListener {
     lateinit var viewModel: M2ViewModel
     private val TAG = ProductDetailsActivity::class.java.simpleName
     private var isFavorite = false
     private var product_id = ""
     private var size: String = ""
     private var varient_id: String = ""
+    private lateinit var variantAdapter: ProductVariantAdapter
     private val messageDialog: MessageDialog by lazy {
         MessageDialog.newInstance(Enums.recommendation.toString(), getString(R.string.login_first))
     }
@@ -73,8 +79,11 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
 
 
         // todo shade color adapter
-        val shadeAdapter = ShadeColorAdapter(this@ProductDetailsActivity)
-        binding.rvShadeColor.adapter = shadeAdapter
+        variantAdapter = ProductVariantAdapter(this@ProductDetailsActivity)
+        binding.rvShadeColor.adapter = variantAdapter
+
+
+
 
         binding.btnAddToBag.setOnClickListener {
             val params1 = HashMap<Any?, Any?>()
@@ -90,6 +99,18 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
     override fun initControl() {
         binding.tvBack.setOnClickListener {
             finish()
+        }
+
+        binding.btnBuyNow.setOnClickListener {
+            val intent = Intent(this, HomeActivity::class.java)
+            intent.putExtra(Enums.redirected_from.toString(), Enums.buy_now.toString())
+            intent.putExtra(Enums.product_id.toString(), product_id)
+            intent.putExtra(Enums.varient_id.toString(), varient_id)
+            intent.putExtra(Enums.size.toString(), size)
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            startActivity(intent)
         }
 
         binding.imgFavorite.setOnClickListener {
@@ -158,12 +179,28 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
 
                     }
 
+
+
                     binding.tvName.text = product.name.toString()
                     binding.tvSubtitle.text = product.subtitle.toString()
                     binding.tvShade.text = product.varient?.first()?.shade
                     binding.tvSelingPrice.text = "$${product.selling_price}"
                     binding.tvMrp.text = "$${product.mrp}"
                     binding.tvDiscount.text = "${product.discount}% OFF"
+
+                    product.varient?.let { it1 ->
+                        variantAdapter.setData(it1)
+                        variantAdapter.setListener(this)
+                        it1.first().size?.let { it2 ->
+                            val sizeAdapter = ProductSizeAdapter(this@ProductDetailsActivity)
+                            sizeAdapter.setData(it2)
+                            sizeAdapter.setListener(this@ProductDetailsActivity)
+                            binding.rvSize.adapter = sizeAdapter
+
+
+                        }
+                    }
+
                     val imagesAdapter = product.varient?.first()?.images?.let { it1 ->
                         ProductImagesAdapter(
                             this@ProductDetailsActivity,
@@ -173,15 +210,6 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                     imagesAdapter?.setListener(this@ProductDetailsActivity)
                     binding.rvImage.adapter = imagesAdapter
                     varient_id = product.varient?.first()?._id ?: ""
-                    val sizeAdapter = product.varient?.first()?.size?.let { size1 ->
-                        size = size1.first().size ?: ""
-                        ProductSizeAdapter(
-                            this@ProductDetailsActivity,
-                            size1
-                        )
-                    }
-                    sizeAdapter?.setListener(this@ProductDetailsActivity)
-                    binding.rvSize.adapter = sizeAdapter
 
                     Glide.with(this@ProductDetailsActivity).load(product.title_image)
                         .into(binding.imageView6)
@@ -202,7 +230,21 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
             .into(binding.imageView6)
     }
 
+
     override fun onSizeClick(size: String) {
         this.size = size
+    }
+
+    override fun onVariantClick(variant: Varient) {
+        binding.tvShade.text = variant.shade
+        binding.tvShade.setTextColor(Color.parseColor(variant.color))
+        val sizeAdapter = ProductSizeAdapter(this@ProductDetailsActivity)
+        sizeAdapter.setListener(this@ProductDetailsActivity)
+        variant.size?.let {
+            sizeAdapter.setData(it)
+
+        }
+        binding.rvSize.adapter = sizeAdapter
+
     }
 }
