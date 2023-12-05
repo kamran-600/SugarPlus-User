@@ -45,5 +45,9 @@ enum class Enums {
     data,
     place_order,
     buy_now,
-    quantity
+    quantity,
+    payment_method,
+    status,
+    order_id,
+    transaction_id
 }

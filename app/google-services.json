@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "786030779844",
+    "project_id": "sugarplus-72590",
+    "storage_bucket": "sugarplus-72590.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:786030779844:android:02cb39aaf621afdf0c9891",
+        "android_client_info": {
+          "package_name": "com.sugerplus"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKgwCIEKtMNtKNxltsW4BvdmI_0s_hZZ8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

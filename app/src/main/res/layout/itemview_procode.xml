@@ -4,29 +4,28 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/_10sdp"
     android:background="@drawable/ic_coupon"
-    android:padding="@dimen/_12sdp"
-    android:layout_marginBottom="@dimen/_10sdp">
-
+    android:padding="@dimen/_12sdp">
 
     <TextView
         android:id="@+id/tv_discount"
+        style="@style/_regular"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        style="@style/_regular"
         android:text="Get 30% off"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:id="@+id/textView77"
+        android:id="@+id/tv_date"
+        style="@style/_mon_regular"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        style="@style/_regular"
         android:textColor="#F12D2D"
-        android:text="Valid till : 30 June 2023"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Valid till : 30 June 2023" />
 
     <TextView
         android:id="@+id/tv_name"
@@ -54,7 +53,7 @@
         app:layout_constraintTop_toBottomOf="@+id/tv_name" />
 
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/textView80"
+        android:id="@+id/btn_apply"
         style="@style/_regular"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/_30sdp"
@@ -63,5 +62,5 @@
         android:textAllCaps="false"
         android:textColor="@color/white"
         app:layout_constraintBaseline_toBaselineOf="@+id/tv_code"
-        app:layout_constraintEnd_toEndOf="@+id/textView77" />
+        app:layout_constraintEnd_toEndOf="@+id/tv_date" />
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -2,7 +2,12 @@ package com.sugerplus.util
 
 import android.content.Context
 import android.content.Intent
+import android.text.method.HideReturnsTransformationMethod
+import android.text.method.PasswordTransformationMethod
 import android.view.View
+import android.widget.EditText
+import android.widget.ImageView
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.sugerplus.R
@@ -37,5 +42,21 @@ object CommonUtils {
             .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
             .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
+
+    fun showHidePass(img: ImageView, edit_password: EditText, context: Context) {
+        if (edit_password.transformationMethod.equals(PasswordTransformationMethod.getInstance())
+        ) {
+            //show password
+            img.setImageDrawable(ContextCompat.getDrawable(context, R.drawable.ic_eye_off))
+            edit_password.transformationMethod = (HideReturnsTransformationMethod.getInstance())
+        } else {
+            //Hide Password
+            img.setImageResource(R.drawable.ic_eye_on)
+            edit_password.transformationMethod = (PasswordTransformationMethod.getInstance())
+        }
+
+
     }
 }

@@ -102,6 +102,10 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
         return cartList.size
     }
 
+    fun quantity(): Int {
+        return cartList?.first()?.quantity ?: 0
+    }
+
     interface CartListener {
         fun onDeleteClick(position: Int, cartId: String)
         fun minusPlusClick(position: Int, quantity: Int, type: String, cartId: String)

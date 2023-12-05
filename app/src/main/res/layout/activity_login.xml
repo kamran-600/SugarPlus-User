@@ -96,20 +96,43 @@
                 app:layout_constraintStart_toStartOf="@+id/guideline2"
                 app:layout_constraintTop_toBottomOf="@+id/textView3" />
 
-            <EditText
-                android:id="@+id/edt_password"
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/edt_password1"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginTop="4dp"
                 android:background="@drawable/rec_bg_10rsp"
-                android:ems="1"
-                android:hint="@string/enter_password"
-                android:inputType="textPassword"
-                android:padding="@dimen/_8sdp"
                 app:layout_constraintEnd_toStartOf="@+id/guideline3"
                 app:layout_constraintHorizontal_bias="1.0"
                 app:layout_constraintStart_toStartOf="@+id/guideline2"
-                app:layout_constraintTop_toBottomOf="@+id/textView6" />
+                app:layout_constraintTop_toBottomOf="@+id/textView6" >
+
+                <EditText
+                    android:id="@+id/edt_password"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_marginEnd="8dp"
+                    android:ems="1"
+                    android:padding="@dimen/_8sdp"
+                    android:background="@android:color/transparent"
+                    android:hint="@string/enter_password"
+                    android:inputType="textPassword"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/imageView12"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageView
+                    android:id="@+id/imageView12"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:src="@drawable/ic_eye_on"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <TextView
                 android:id="@+id/textView5"
@@ -136,7 +159,7 @@
                 android:layout_height="@dimen/_20sdp"
                 android:layout_margin="@dimen/_300sdp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/edt_password" />
+                app:layout_constraintTop_toBottomOf="@+id/edt_password1" />
 
             <TextView
                 android:id="@+id/tv_forgot"
@@ -149,7 +172,7 @@
                 android:text="@string/forget_password"
                 android:textColor="@color/maroon"
                 app:layout_constraintStart_toStartOf="@+id/guideline2"
-                app:layout_constraintTop_toBottomOf="@+id/edt_password" />
+                app:layout_constraintTop_toBottomOf="@+id/edt_password1" />
 
             <include
                 android:id="@+id/included"

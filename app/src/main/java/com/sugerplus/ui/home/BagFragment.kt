@@ -1,12 +1,12 @@
 package com.sugerplus.ui.home
 
-import android.R.attr
 import android.app.Activity.RESULT_OK
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.Gson
@@ -17,14 +17,17 @@ import com.sugerplus.databinding.FragmentBagBinding
 import com.sugerplus.model.PlaceOrderModel
 import com.sugerplus.model.WishQuote
 import com.sugerplus.response.AddressData
+import com.sugerplus.response.CartData
 import com.sugerplus.ui.address.AddressListActivity
 import com.sugerplus.ui.order.AddWishQuoteSheet
 import com.sugerplus.ui.order.OrderCouponSheet
 import com.sugerplus.ui.order.OrderDetailsActivity
+import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
 import com.sugerplus.viewmodel.M2ViewModel
+import java.util.ArrayList
 
 
 private const val REDIRECTED_FROM = "redirected_from"
@@ -33,7 +36,7 @@ private const val VARIANT_ID = "variant_id"
 private const val SIZE = "size"
 
 class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener,
-    AddWishQuoteSheet.AddWishListener {
+    AddWishQuoteSheet.AddWishListener, OrderCouponSheet.CouponSheetListener {
     private var redirected_from: String? = null
     private var product_id: String = ""
     private var variant_id: String = ""
@@ -47,6 +50,10 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
     var delivery_address = ""
     var billing_address = ""
     var promocode_id = ""
+    private var discountAmount: Int = 0
+    private val messageDialog: MessageDialog by lazy {
+        MessageDialog.newInstance(TAG, getString(R.string.login_first))
+    }
 
     val addWishQuoteSheet: AddWishQuoteSheet by lazy {
         AddWishQuoteSheet.newInstance("gugrueg", "")
@@ -75,7 +82,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         cartAdapter = CartAdapter(requireContext())
         binding.included122.btnAction.text = getString(R.string.place_Order)
-        orderCouponSheet = OrderCouponSheet.newInstance("ttt")
+
 
     }
 
@@ -84,30 +91,44 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         Log.e(TAG, "onResume: ${redirected_from}")
         if (redirected_from == Enums.buy_now.toString()) {
             val params = HashMap<Any?, Any?>()
-            params[Enums.product_id] = product_id
-            params[Enums.varient_id] = variant_id
-            params[Enums.quantity] = 1
-            params[Enums.size] = size
+            params[Enums.product_id.toString()] = product_id
+            params[Enums.varient_id.toString()] = variant_id
+            params[Enums.quantity.toString()] = 1
+            params[Enums.size.toString()] = size
+            params[Enums.device_token.toString()] = sharedPreference.deviceToken
             viewModel.getBuyNow(sharedPreference.accessToken, params)
         } else {
-            viewModel.getCartItem(sharedPreference.accessToken)
+            val params = HashMap<Any?, Any?>()
+            params[Enums.device_token.toString()] = sharedPreference.deviceToken
+            viewModel.getCartItem(sharedPreference.accessToken, params)
 
         }
-
 
     }
 
     override fun initControl() {
         binding.tvAddAddress.setOnClickListener {
-            val intent = Intent(requireContext(), AddressListActivity::class.java)
-            intent.putExtra(Enums.redirected_from.toString(), Enums.addAddress.toString())
-            startActivityForResult(intent, REQUEST_CODE)
+            if (sharedPreference.isLogin) {
+                val intent = Intent(requireContext(), AddressListActivity::class.java)
+                intent.putExtra(Enums.redirected_from.toString(), Enums.addAddress.toString())
+                startActivityForResult(intent, REQUEST_CODE)
+            } else {
+                CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
+                messageDialog.show(requireActivity().supportFragmentManager, TAG)
+            }
+
 
         }
         binding.tvChangeAddress.setOnClickListener {
-            val intent = Intent(requireContext(), AddressListActivity::class.java)
-            intent.putExtra(Enums.redirected_from.toString(), Enums.change.toString())
-            startActivityForResult(intent, REQUEST_CODE)
+            if (sharedPreference.isLogin) {
+                val intent = Intent(requireContext(), AddressListActivity::class.java)
+                intent.putExtra(Enums.redirected_from.toString(), Enums.change.toString())
+                startActivityForResult(intent, REQUEST_CODE)
+            } else {
+                CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
+                messageDialog.show(requireActivity().supportFragmentManager, TAG)
+            }
+
         }
         val checkedDrawable =
             ContextCompat.getDrawable(requireContext(), R.drawable.ic_checked_true)
@@ -137,48 +158,70 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         }
 
         binding.included122.btnAction.setOnClickListener {
-            val total_amount = ""
-            val coupon_discount = ""
-            val total_mrp = ""
-            val discount_on_mrp = ""
-            val wishQuote = WishQuote("Laxman", "Rama", "Hello Rama")
+            val total_amount = binding.totalFinally.text.toString().trim()
+            val coupon_discount = binding.tvCouponDiscount.text.toString().trim()
+            val total_mrp = binding.totalMrp.text.toString().trim()
+            val discount_on_mrp = binding.tvDiscount.text.toString()
+            val tvFrom = binding.tvFrom.text.toString().trim()
+            val tvTo = binding.tvTo.text.toString().trim()
+            val message = binding.tvMessage.text.toString().trim()
+            val wishQuote = WishQuote(tvFrom, tvTo, message)
             val place_order = Gson().toJson(
                 PlaceOrderModel(
-                    delivery_address,
-                    billing_address,
-                    promocode_id,
-                    wishQuote,
+                    delivery_address = delivery_address,
+                    billing_address = billing_address,
+                    promocode_id = promocode_id,
+                    wish_quote = wishQuote,
                     "0",
-                    total_amount,
-                    coupon_discount,
-                    total_mrp,
-                    discount_on_mrp
+                    total_amount = total_amount,
+                    coupon_discount = coupon_discount,
+                    total_mrp = total_mrp,
+                    discount_on_mrp = discount_on_mrp,
+                    varient_id = variant_id,
+                    size = size,
+                    product_id = product_id,
+                    quantity = cartAdapter.quantity()
                 )
             )
 
-            if (redirected_from ==Enums.buy_now.toString()){
-                startActivity(
-                    Intent(requireContext(), OrderDetailsActivity::class.java)
-                        .putExtra(Enums.place_order.toString(), place_order)
-                        .putExtra(Enums.product_id.toString(), product_id)
-                        .putExtra(Enums.varient_id.toString(), variant_id)
-                        .putExtra(Enums.size.toString(), size)
-                        .putExtra(Enums.quantity.toString(), "2")
-                        .putExtra(Enums.redirected_from.toString(), redirected_from)
-                )
-            }else {
+            if (!sharedPreference.isLogin) {
+                CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
+                messageDialog.show(requireActivity().supportFragmentManager, TAG)
+                return@setOnClickListener
+            }
+            if (redirected_from == Enums.buy_now.toString()) {
                 startActivity(
                     Intent(requireContext(), OrderDetailsActivity::class.java)
                         .putExtra(Enums.place_order.toString(), place_order)
                         .putExtra(Enums.redirected_from.toString(), redirected_from)
                 )
+            } else {
+                startActivity(
+                    Intent(requireContext(), OrderDetailsActivity::class.java)
+                        .putExtra(Enums.place_order.toString(), place_order)
+                        .putExtra(Enums.redirected_from.toString(), redirected_from)
+                )
+
             }
 
         }
 
         binding.btnApply.setOnClickListener {
-            CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
-            orderCouponSheet.show(requireActivity().supportFragmentManager, TAG)
+            val text = binding.btnApply.text.toString().trim().lowercase()
+            if (text == "remove") {
+                var total = binding.totalFinally.text.toString().toInt()
+                total += discountAmount
+                binding.btnApply.text = getString(R.string.apply)
+                binding.edtPromocode.setText("", TextView.BufferType.EDITABLE)
+                binding.tvCouponDiscount.text = "0"
+                promocode_id = ""
+                binding.totalFinally.text = total.toString()
+
+            } else {
+                CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
+                orderCouponSheet.show(requireActivity().supportFragmentManager, TAG)
+            }
+
         }
 
         binding.tvAddWish.setOnClickListener {
@@ -197,14 +240,19 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             ErrorUtil.handlerGeneralError(requireContext(), it)
         }
         viewModel.cartResponse.observe(this) {
+
             it.response?.cartData?.let {
                 cartAdapter.clearData()
                 cartAdapter.setData(it)
                 cartAdapter.setListener(this)
                 binding.rvCart.adapter = cartAdapter
+                orderCouponSheet = OrderCouponSheet.newInstance(getModify1(it), getModify2(it))
+                orderCouponSheet.setSheetListener(this)
             }
 
             it.response?.primaryAddress?.let { address ->
+                delivery_address = address._id ?: ""
+                billing_address = address._id ?: ""
                 addressData = address
                 val completeAddress =
                     "${address.address},${address.locality}, ${address.city},${address.state}"
@@ -236,38 +284,45 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             }
 
             it.response?.paymentDetails?.let {
-                binding.totalMrp.text = "$${it.totalMrp}"
-                binding.tvDiscount.text = "$${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "$${it.couponDiscount}"
-                binding.totalFinally.text = "$${it.totalAmount}"
+                binding.totalMrp.text = "${it.totalMrp}"
+                binding.tvDiscount.text = "${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "${it.couponDiscount}"
+                binding.totalFinally.text = "${it.totalAmount}"
+                binding.tvSellingPrice.text = it.totalAmount.toString()
             }
         }
 
 
         viewModel.incrementRes.observe(this) {
             it.response?.paymentDetails?.let {
-                binding.totalMrp.text = "$${it.totalMrp}"
-                binding.tvDiscount.text = "$${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "$${it.couponDiscount}"
-                binding.totalFinally.text = "$${it.totalAmount}"
+                binding.totalMrp.text = "${it.totalMrp}"
+                binding.tvDiscount.text = "${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "${it.couponDiscount}"
+                binding.totalFinally.text = "${it.totalAmount}"
+                binding.tvSellingPrice.text = it.totalAmount.toString()
+
             }
         }
 
         viewModel.decrementRes.observe(this) {
             it.response?.paymentDetails?.let {
-                binding.totalMrp.text = "$${it.totalMrp}"
-                binding.tvDiscount.text = "$${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "$${it.couponDiscount}"
-                binding.totalFinally.text = "$${it.totalAmount}"
+                binding.totalMrp.text = "${it.totalMrp}"
+                binding.tvDiscount.text = "${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "${it.couponDiscount}"
+                binding.totalFinally.text = "${it.totalAmount}"
+                binding.tvSellingPrice.text = it.totalAmount.toString()
+
             }
         }
 
         viewModel.deleteCartRes.observe(this) {
             it.response?.paymentDetails?.let {
-                binding.totalMrp.text = "$${it.totalMrp}"
-                binding.tvDiscount.text = "$${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "$${it.couponDiscount}"
-                binding.totalFinally.text = "$${it.totalAmount}"
+                binding.totalMrp.text = "${it.totalMrp}"
+                binding.tvDiscount.text = "${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "${it.couponDiscount}"
+                binding.totalFinally.text = "${it.totalAmount}"
+                binding.tvSellingPrice.text = it.totalAmount.toString()
+
             }
         }
 
@@ -311,14 +366,32 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             }
 
             it.response?.paymentDetails?.let {
-                binding.totalMrp.text = "$${it.totalMrp}"
-                binding.tvDiscount.text = "$${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "$${it.couponDiscount}"
-                binding.totalFinally.text = "$${it.totalAmount}"
+                binding.totalMrp.text = "${it.totalMrp}"
+                binding.tvDiscount.text = "${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "${it.couponDiscount}"
+                binding.totalFinally.text = "${it.totalAmount}"
+                binding.tvSellingPrice.text = it.totalAmount.toString()
             }
 
         }
 
+    }
+
+    private fun getModify2(cartData: List<CartData>): ArrayList<String> {
+
+        val category = ArrayList<String>()
+        cartData.forEach {
+            category.add(it.product_id?.sub_category ?: "")
+        }
+        return category
+    }
+
+    private fun getModify1(cartData: List<CartData>): ArrayList<String> {
+        val category = ArrayList<String>()
+        cartData.forEach {
+            category.add(it.product_id?.category ?: "")
+        }
+        return category
     }
 
 
@@ -339,6 +412,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
     override fun onDeleteClick(position: Int, cartId: String) {
         val params = HashMap<Any?, Any?>()
         params[Enums._id.toString()] = cartId
+        params[Enums.device_token.toString()] = sharedPreference.deviceToken
         viewModel.deleteCartItem(sharedPreference.accessToken, params)
         cartAdapter.deleteItem(position)
     }
@@ -348,10 +422,12 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         if (type == Enums.plus.toString()) {
             val params = HashMap<Any?, Any?>()
             params[Enums.cart_id.toString()] = cartId
+            params[Enums.device_token.toString()] = sharedPreference.deviceToken
             viewModel.incrementCartItem(sharedPreference.accessToken, params)
         } else {
             val params = HashMap<Any?, Any?>()
             params[Enums.cart_id.toString()] = cartId
+            params[Enums.device_token.toString()] = sharedPreference.deviceToken
             viewModel.decrementCartItem(sharedPreference.accessToken, params)
         }
     }
@@ -369,6 +445,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             val str = data?.getStringExtra(Enums.address.toString())
             val addressData: AddressData? = Gson().fromJson(str, AddressData::class.java)
             addressData?.let {
+                billing_address = it._id ?: ""
                 val completeAddress =
                     "${it.address},${it.locality}, ${it.city},${it.state}"
                 binding.tvName1.text = it.name ?: ""
@@ -376,6 +453,17 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 binding.tvCompleteAddress1.text = completeAddress
             }
         }
+    }
+
+    override fun onApply1(discount: Int, code: String, id: String) {
+        var total = binding.totalFinally.text.toString().toInt()
+        discountAmount = discount
+        total -= discountAmount
+        binding.edtPromocode.setText(code, TextView.BufferType.EDITABLE)
+        binding.btnApply.text = getString(R.string.remove)
+        binding.tvCouponDiscount.text = "$discount"
+        binding.totalFinally.text = total.toString()
+        promocode_id = id
     }
 
 }

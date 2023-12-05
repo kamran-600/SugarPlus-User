@@ -1,51 +1,65 @@
 package com.sugerplus.ui.order
 
+import android.content.Intent
 import android.util.Log
 import android.view.View
 import androidx.lifecycle.ViewModelProvider
+import com.google.gson.Gson
 import com.sugerplus.R
 import com.sugerplus.adapter.ProductOrderAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityOrderDetailsBinding
+import com.sugerplus.model.PlaceOrderModel
 import com.sugerplus.ui.address.AddressListActivity
+import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.moveActivity
+import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 
 class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
     lateinit var viewModel: M2ViewModel
     lateinit var cartAdapter: ProductOrderAdapter
     private var redirected_from = ""
+    private var data = ""
+    private var buttonClickAble = false
+
 
     override fun getViewBinding(): ActivityOrderDetailsBinding {
         return ActivityOrderDetailsBinding.inflate(layoutInflater)
     }
 
     override fun initViews() {
+
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         binding.includedrrr.btnAction.text = getString(R.string.t_continue)
         redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
+        data = intent.getStringExtra(Enums.place_order.toString()).toString()
+
         cartAdapter = ProductOrderAdapter(this)
-        Log.e("TAG", "initViews: $redirected_from " )
+        Log.e("TAG", "initViews: $redirected_from ")
 
     }
 
     override fun onResume() {
         super.onResume()
         if (redirected_from == Enums.buy_now.toString()) {
-            val variant_id = intent.getStringExtra(Enums.varient_id.toString())
-            val product_id = intent.getStringExtra(Enums.product_id.toString())
-            val size = intent.getStringExtra(Enums.size.toString())
-            val quantity = intent.getStringExtra(Enums.quantity.toString())
-            val params = HashMap<Any?, Any?>()
-            params[Enums.product_id] = product_id
-            params[Enums.size] = size
-            params[Enums.varient_id] = variant_id
-            params[Enums.quantity] = 2
-            viewModel.getBuyNow(sharedPreference.accessToken, params)
+            if (data.isEmpty() && data != "null") {
+                val placeOrderModel = Gson().fromJson(data, PlaceOrderModel::class.java)
+                val params = HashMap<Any?, Any?>()
+                params[Enums.product_id.toString()] = placeOrderModel.product_id
+                params[Enums.size.toString()] = placeOrderModel.size
+                params[Enums.varient_id.toString()] = placeOrderModel.varient_id
+                params[Enums.quantity.toString()] = placeOrderModel.quantity
+                params[Enums.device_token.toString()] = sharedPreference.deviceToken
+                viewModel.getBuyNow(sharedPreference.accessToken, params)
+            }
+
         } else {
-            viewModel.getCartItem(sharedPreference.accessToken)
+            val params = HashMap<Any?, Any?>()
+            params[Enums.device_token.toString()] = sharedPreference.deviceToken
+            viewModel.getCartItem(sharedPreference.accessToken, params)
         }
     }
 
@@ -56,12 +70,24 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
             moveActivity(AddressListActivity::class.java)
         }
         binding.includedrrr.btnAction.setOnClickListener {
-            moveActivity(PaymentActivity::class.java)
+            if (data.isEmpty() && data == "null")
+                return@setOnClickListener
+            val params = Gson().fromJson(data, PlaceOrderModel::class.java)
+            buttonClickAble = true
+            if (redirected_from == Enums.buy_now.toString()) {
+                viewModel.placeOrderBuyNow(sharedPreference.accessToken, params)
+            } else {
+                viewModel.placeOrder(sharedPreference.accessToken, params)
+            }
         }
     }
 
     override fun observer() {
         viewModel.progress.observe(this) {
+            if (buttonClickAble) {
+                CommonUtils.commonActionButton(binding.includedrrr, it)
+                return@observe
+            }
             if (it) binding.progressBar1233.visibility = View.VISIBLE
             else binding.progressBar1233.visibility = View.INVISIBLE
         }
@@ -104,8 +130,29 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
             it.response?.paymentDetails?.let {
 
             }
+        }
+
+        viewModel.placeOrderBuyNowRes.observe(this) {
+            buttonClickAble = false
+            showToastMessage(it.message ?: "")
+            it.response?.let {
+                startActivity(
+                    Intent(this, PaymentActivity::class.java)
+                        .putExtra(Enums.place_order.toString(), data)
+                )
+            }
 
         }
 
+        viewModel.placeOrderRes.observe(this) {
+            buttonClickAble = false
+            showToastMessage(it.message ?: "")
+            it.response?.let {
+                startActivity(
+                    Intent(this, PaymentActivity::class.java)
+                        .putExtra(Enums.place_order.toString(), data)
+                )
+            }
+        }
     }
 }

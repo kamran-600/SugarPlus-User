@@ -71,6 +71,7 @@
     <string name="buy_bow">Buy Now</string>
     <string name="shade">Shade:</string>
     <string name="selected_size">Selected Size: </string>
+    <string name="selling_price">Selling Price </string>
     <string name="product_description">Product Description</string>
     <string name="review">Review</string>
     <string name="colour_family">Colour Family</string>
@@ -138,6 +139,7 @@
     <string name="total_MRP">Total MRP</string>
     <string name="discount_on_MPR">Discount on MPR</string>
     <string name="coupon_discount">Coupon Discount</string>
+    <string name="tax">Tax</string>
     <string name="total_amount">Total Amount</string>
     <string name="place_Order">Place Order</string>
     <string name="apply">Apply</string>
@@ -157,14 +159,18 @@
     <string name="message2">Write Message here....</string>
     <string name="sign_login">Signup/Login</string>
     <string name="submit">Submit</string>
+    <string name="remove">Remove</string>
     <string name="plz_enter_send_name">Please enter sender name</string>
     <string name="plz_enter_receiver_name">Please enter receiver name</string>
     <string name="plz_write_something">Please write something…</string>
+    <string name="payment_option">Payment Options</string>
+    <string name="add_credit_card">Add Credit/Debit Card</string>
 
 
     <array name="initial_slider_values">
         <item>200</item>
         <item>350</item>
     </array>
+    <string name="title_activity_maps">MapsActivity</string>
 
 </resources>

@@ -397,7 +397,7 @@
                         app:layout_constraintTop_toBottomOf="@+id/textView53">
 
                         <EditText
-                            android:id="@+id/editTextText"
+                            android:id="@+id/edt_promocode"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:background="@android:color/transparent"
@@ -426,7 +426,7 @@
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintHorizontal_bias="0.5"
-                            app:layout_constraintStart_toEndOf="@+id/editTextText"
+                            app:layout_constraintStart_toEndOf="@+id/edt_promocode"
                             app:layout_constraintTop_toTopOf="parent" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -559,7 +559,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="16dp"
                         android:text="@string/product_details"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
@@ -569,42 +569,74 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
+                        style="@style/_regular"
                         android:text="@string/total_MRP"
                         app:layout_constraintBottom_toTopOf="@+id/textView64"
                         app:layout_constraintStart_toStartOf="@+id/textView62"
                         app:layout_constraintTop_toBottomOf="@+id/textView62"
                         app:layout_constraintVertical_chainStyle="packed" />
 
+
                     <TextView
                         android:id="@+id/textView64"
+                        style="@style/_regular"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="6dp"
                         android:text="@string/discount_on_MPR"
-                        app:layout_constraintBottom_toTopOf="@+id/textView65"
+                        app:layout_constraintBottom_toTopOf="@+id/textView667"
                         app:layout_constraintStart_toStartOf="@+id/textView63"
                         app:layout_constraintTop_toBottomOf="@+id/textView63" />
 
                     <TextView
-                        android:id="@+id/textView65"
+                        android:id="@+id/textView667"
+                        style="@style/_regular"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="@string/coupon_discount"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/selling_price"
+                        app:layout_constraintBottom_toTopOf="@+id/textView65"
                         app:layout_constraintStart_toStartOf="@+id/textView64"
                         app:layout_constraintTop_toBottomOf="@+id/textView64" />
+
+                    <TextView
+                        android:id="@+id/textView65"
+                        style="@style/_regular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/coupon_discount"
+                        app:layout_constraintBottom_toTopOf="@+id/textView651"
+                        app:layout_constraintStart_toStartOf="@+id/textView667"
+                        app:layout_constraintTop_toBottomOf="@+id/textView667" />
+
+                    <TextView
+                        android:id="@+id/textView651"
+                        style="@style/_regular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/tax"
+                        app:layout_constraintBottom_toTopOf="@+id/view11"
+                        app:layout_constraintStart_toStartOf="@+id/textView65"
+                        app:layout_constraintTop_toBottomOf="@+id/textView65" />
+
 
                     <TextView
                         android:id="@+id/total_mrp"
                         style="@style/_mont_medium"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="-3dp"
                         android:layout_marginEnd="16dp"
-                        android:text="$100"
+                        android:text="100"
                         android:textColor="@color/projectcolor"
+                        app:drawableStartCompat="@drawable/dollar_sign"
+                        app:drawableTint="@color/projectcolor"
                         app:layout_constraintBottom_toTopOf="@+id/tv_discount"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="@+id/textView63"
+                        app:layout_constraintVertical_bias="0.0"
                         app:layout_constraintVertical_chainStyle="packed" />
 
                     <TextView
@@ -612,11 +644,40 @@
                         style="@style/_mon_regular"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="$10"
-                        app:layout_constraintBottom_toTopOf="@+id/tv_coupon_discount"
+                        android:layout_marginTop="2dp"
+                        android:text="10"
+                        app:drawableStartCompat="@drawable/dollar_sign"
+                        app:drawableTint="@color/lightBlack"
+                        app:layout_constraintBottom_toTopOf="@+id/tv_selling_price"
                         app:layout_constraintEnd_toEndOf="@+id/total_mrp"
                         app:layout_constraintTop_toBottomOf="@+id/total_mrp" />
+
+                    <TextView
+                        android:id="@+id/tv_selling_price"
+                        style="@style/_mon_regular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="10"
+                        app:drawableStartCompat="@drawable/dollar_sign"
+                        app:drawableTint="@color/lightBlack"
+                        app:layout_constraintBottom_toTopOf="@+id/tv_coupon_discount"
+                        app:layout_constraintEnd_toEndOf="@+id/tv_discount"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_discount" />
+
+
+                    <TextView
+                        android:id="@+id/tv_tax"
+                        style="@style/_mon_regular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="0"
+                        app:drawableStartCompat="@drawable/dollar_sign"
+                        app:drawableTint="@color/lightBlack"
+                        app:layout_constraintBottom_toTopOf="@+id/view11"
+                        app:layout_constraintEnd_toEndOf="@+id/tv_coupon_discount"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_coupon_discount" />
 
                     <TextView
                         android:id="@+id/tv_coupon_discount"
@@ -624,10 +685,12 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="$10"
-                        app:layout_constraintBottom_toBottomOf="@+id/textView65"
-                        app:layout_constraintEnd_toEndOf="@+id/tv_discount"
-                        app:layout_constraintTop_toBottomOf="@+id/tv_discount" />
+                        android:text="10"
+                        app:drawableStartCompat="@drawable/dollar_sign"
+                        app:drawableTint="@color/lightBlack"
+                        app:layout_constraintBottom_toTopOf="@+id/tv_tax"
+                        app:layout_constraintEnd_toEndOf="@+id/tv_selling_price"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_selling_price" />
 
                     <View
                         android:id="@+id/view11"
@@ -636,7 +699,7 @@
                         android:layout_marginTop="8dp"
                         android:background="@drawable/dash_line"
                         android:elevation="@dimen/_2sdp"
-                        app:layout_constraintTop_toBottomOf="@+id/textView65" />
+                        app:layout_constraintTop_toBottomOf="@+id/textView651" />
 
                     <TextView
                         android:id="@+id/textView69"
@@ -657,10 +720,13 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="16dp"
-                        android:text="$80"
+                        android:text="80"
                         android:textColor="@color/projectcolor"
+                        app:drawableStartCompat="@drawable/dollar_sign"
+                        app:drawableTint="@color/projectcolor"
                         app:layout_constraintBaseline_toBaselineOf="@+id/textView69"
                         app:layout_constraintEnd_toEndOf="parent" />
+
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <androidx.constraintlayout.widget.ConstraintLayout

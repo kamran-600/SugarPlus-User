@@ -88,6 +88,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
             params1[Enums.product_id] = product_id
             params1[Enums.size] = size
             params1[Enums.varient_id] = varient_id
+            params1[Enums.device_token.toString()] = sharedPreference.deviceToken
             viewModel.addToCart(sharedPreference.accessToken, params1)
         }
 

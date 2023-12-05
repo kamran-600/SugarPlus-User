@@ -33,6 +33,10 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
         binding.tvForgot.setOnClickListener { moveActivity(ForgetPasswordActivity::class.java) }
         binding.tvBack.setOnClickListener { finish() }
         binding.tvDnotHaveAccount.setOnClickListener { moveActivity(SignupActivity::class.java) }
+
+        binding.imageView12.setOnClickListener {
+            CommonUtils.showHidePass(binding.imageView12, binding.edtPassword, this)
+        }
     }
 
     private fun doLogin() {

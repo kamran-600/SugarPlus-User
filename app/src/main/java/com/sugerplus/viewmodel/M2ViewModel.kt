@@ -15,6 +15,7 @@ import com.sugerplus.response.CategoriesDetails
 import com.sugerplus.response.CommonRes
 import com.sugerplus.response.CouponData
 import com.sugerplus.response.HomePageRes
+import com.sugerplus.response.PlaceOrderRes
 import com.sugerplus.response.ProductData
 import com.sugerplus.response.ProductDetails
 import com.sugerplus.response.RecentSearch
@@ -357,8 +358,8 @@ open class M2ViewModel : ViewModel() {
 
 
     val cartResponse = MutableLiveData<BaseReponse2<CartRes>>()
-    fun getCartItem(token: String) {
-        disposable = api.getCart(token)
+    fun getCartItem(token: String, params: HashMap<Any?, Any?>) {
+        disposable = api.getCart(token,params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -489,7 +490,7 @@ open class M2ViewModel : ViewModel() {
             .subscribe({ getCouponRes.value = it }, { error.value = it })
     }
 
-    val placeOrderRes = MutableLiveData<CommonRes<CouponData>>()
+    val placeOrderRes = MutableLiveData<BaseReponse2<PlaceOrderRes>>()
     fun placeOrder(token: String, params: PlaceOrderModel) {
         disposable = api.placeOrder(token, params)
             .subscribeOn(Schedulers.io())
@@ -497,6 +498,25 @@ open class M2ViewModel : ViewModel() {
             .doOnSubscribe { progress.value = true }
             .doOnTerminate { progress.value = false }
             .subscribe({ placeOrderRes.value = it }, { error.value = it })
+    }
+    val placeOrderBuyNowRes = MutableLiveData<BaseReponse2<PlaceOrderRes>>()
+    fun placeOrderBuyNow(token: String, params: PlaceOrderModel) {
+        disposable = api.placeOrderBuyNow(token, params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ placeOrderBuyNowRes.value = it }, { error.value = it })
+    }
+
+    val confirmOrderRes = MutableLiveData<CommonRes<CouponData>>()
+    fun placeOrderBuyNow(token: String, params: HashMap<Any?,Any?>) {
+        disposable = api.confirmOrder(token, params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ confirmOrderRes.value = it }, { error.value = it })
     }
 
 

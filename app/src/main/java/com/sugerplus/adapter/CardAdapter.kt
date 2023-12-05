@@ -24,7 +24,10 @@ class CardAdapter(val context: Context, val cardList: List<String>) :
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
     }
 
+
     override fun getItemCount(): Int {
         return cardList.size
     }
+
+
 }

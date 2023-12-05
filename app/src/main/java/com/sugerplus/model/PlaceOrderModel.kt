@@ -14,6 +14,10 @@ package com.sugerplus.model
     "coupon_discount":"",
     "total_mrp":"",
     "discount_on_mrp":""
+     "product_id":"",
+    "varient_id":"",
+    "size":"",
+    "quantity":2
 }*/
 class PlaceOrderModel (
     val delivery_address:String,
@@ -25,4 +29,9 @@ class PlaceOrderModel (
     val coupon_discount:String,
     val total_mrp:String,
     val discount_on_mrp:String,
+    val product_id:String,
+    val varient_id:String,
+    val size:String,
+    val quantity:Int,
+
 )

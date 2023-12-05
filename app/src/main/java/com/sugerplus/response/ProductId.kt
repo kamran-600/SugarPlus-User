@@ -2,6 +2,8 @@ package com.sugerplus.response
 
 data class ProductId (
     val _id:String?,
+    val category:String?,
+    val sub_category:String?,
     val name:String?,
     val subtitle:String?,
     var mrp:Int?=0,

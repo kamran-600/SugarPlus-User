@@ -9,5 +9,6 @@ data class CouponData(
     val discount: Int?,
     val usage_limit: Int?,
     val status: Int?,
-
+    val start_date: Long?,
+    val end_date: Long?,
     )

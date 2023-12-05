@@ -12,6 +12,7 @@ import com.sugerplus.response.CategoriesDetails
 import com.sugerplus.response.CommonRes
 import com.sugerplus.response.CouponData
 import com.sugerplus.response.HomePageRes
+import com.sugerplus.response.PlaceOrderRes
 import com.sugerplus.response.ProductData
 import com.sugerplus.response.ProductDetails
 import com.sugerplus.response.RecentSearch
@@ -137,9 +138,10 @@ interface ApiInterface {
     ): Observable<BaseReponse2<RecentSearch>>
 
 
-    @GET(AppConstant.cart)
+    @POST(AppConstant.cart)
     fun getCart(
         @Header("access_token") access_token: String,
+        @Body params: HashMap<Any?, Any?>
     ): Observable<BaseReponse2<CartRes>>
 
     @POST(AppConstant.buy_now)
@@ -212,8 +214,18 @@ interface ApiInterface {
     fun placeOrder(
         @Header("access_token") access_token: String,
         @Body params: PlaceOrderModel,
-    ): Observable<CommonRes<CouponData>>
+    ): Observable<BaseReponse2<PlaceOrderRes>>
 
+    @POST(AppConstant.place_order_buy_now)
+    fun placeOrderBuyNow(
+        @Header("access_token") access_token: String,
+        @Body params: PlaceOrderModel,
+    ): Observable<BaseReponse2<PlaceOrderRes>>
+    @POST(AppConstant.confirm_order)
+    fun confirmOrder(
+        @Header("access_token") access_token: String,
+        @Body params: HashMap<Any?, Any?>,
+    ): Observable<CommonRes<CouponData>>
 
 }
 

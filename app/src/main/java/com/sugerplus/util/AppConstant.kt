@@ -69,4 +69,6 @@ object AppConstant {
     const val make_address_primary= "api/user/make_address_primary"
     const val promocode_list= "api/user/promocode_list"
     const val place_order= "api/user/place_order"
+    const val place_order_buy_now= "api/user/place_order_for_buy_now"
+    const val confirm_order= "api/user/confirm_order"
 }
