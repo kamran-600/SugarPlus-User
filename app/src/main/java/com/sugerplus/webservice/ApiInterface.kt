@@ -146,7 +146,7 @@ interface ApiInterface {
 
     @POST(AppConstant.buy_now)
     fun getBuyNow(
-        @Header("access_token") access_token: String,
+        @Header("access_token") access_token: String?=null,
         @Body params: HashMap<Any?, Any?>
     ): Observable<BaseReponse2<CartRes>>
 

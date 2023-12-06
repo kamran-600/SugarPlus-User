@@ -96,8 +96,11 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             params[Enums.varient_id.toString()] = variant_id
             params[Enums.quantity.toString()] = 1
             params[Enums.size.toString()] = size
-            params[Enums.device_token.toString()] = sharedPreference.deviceToken
-            viewModel.getBuyNow(sharedPreference.accessToken, params)
+         /*   params[Enums.device_token.toString()] = sharedPreference.deviceToken*/
+            if (!sharedPreference.accessToken.isNullOrEmpty()) {
+                viewModel.getBuyNow(sharedPreference.accessToken, params)
+            }
+            viewModel.getBuyNow(null,params)
         } else {
             val params = HashMap<Any?, Any?>()
             params[Enums.device_token.toString()] = sharedPreference.deviceToken
@@ -162,9 +165,11 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
 
         binding.included122.btnAction.setOnClickListener {
             val total_amount = binding.totalFinally.text.toString().trim()
-            val coupon_discount = binding.tvCouponDiscount.text.toString().trim()
+
+            val coupon_discount = binding.tvCouponDiscount.text.toString().trim().split("-")[1]
+            val discount_on_mrp = binding.tvDiscount.text.toString().split("-")[1]
             val total_mrp = binding.totalMrp.text.toString().trim()
-            val discount_on_mrp = binding.tvDiscount.text.toString()
+
             val tvFrom = binding.tvFrom.text.toString().trim()
             val tvTo = binding.tvTo.text.toString().trim()
             val message = binding.tvMessage.text.toString().trim()
@@ -216,7 +221,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 total += discountAmount
                 binding.btnApply.text = getString(R.string.apply)
                 binding.edtPromocode.setText("", TextView.BufferType.EDITABLE)
-                binding.tvCouponDiscount.text = "0"
+                binding.tvCouponDiscount.text = "-0"
                 promocode_id = ""
                 binding.totalFinally.text = total.toString()
 
@@ -306,8 +311,8 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
 
             it.response?.paymentDetails?.let {
                 binding.totalMrp.text = "${it.totalMrp}"
-                binding.tvDiscount.text = "${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "${it.couponDiscount}"
+                binding.tvDiscount.text = "-${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "-${it.couponDiscount}"
                 binding.totalFinally.text = "${it.totalAmount}"
                 binding.tvSellingPrice.text = it.totalAmount.toString()
             }
@@ -317,8 +322,8 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         viewModel.incrementRes.observe(this) {
             it.response?.paymentDetails?.let {
                 binding.totalMrp.text = "${it.totalMrp}"
-                binding.tvDiscount.text = "${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "${it.couponDiscount}"
+                binding.tvDiscount.text = "-${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "-${it.couponDiscount}"
                 binding.totalFinally.text = "${it.totalAmount}"
                 binding.tvSellingPrice.text = it.totalAmount.toString()
 
@@ -328,8 +333,8 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         viewModel.decrementRes.observe(this) {
             it.response?.paymentDetails?.let {
                 binding.totalMrp.text = "${it.totalMrp}"
-                binding.tvDiscount.text = "${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "${it.couponDiscount}"
+                binding.tvDiscount.text = "-${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "-${it.couponDiscount}"
                 binding.totalFinally.text = "${it.totalAmount}"
                 binding.tvSellingPrice.text = it.totalAmount.toString()
 
@@ -339,8 +344,8 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         viewModel.deleteCartRes.observe(this) {
             it.response?.paymentDetails?.let {
                 binding.totalMrp.text = "${it.totalMrp}"
-                binding.tvDiscount.text = "${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "${it.couponDiscount}"
+                binding.tvDiscount.text = "-${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "-${it.couponDiscount}"
                 binding.totalFinally.text = "${it.totalAmount}"
                 binding.tvSellingPrice.text = it.totalAmount.toString()
 
@@ -353,6 +358,8 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 cartAdapter.setData(it)
                 cartAdapter.setListener(this)
                 binding.rvCart.adapter = cartAdapter
+                orderCouponSheet = OrderCouponSheet.newInstance(getModify1(it), getModify2(it))
+                orderCouponSheet.setSheetListener(this)
             }
 
             it.response?.primaryAddress?.let { address ->
@@ -388,8 +395,8 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
 
             it.response?.paymentDetails?.let {
                 binding.totalMrp.text = "${it.totalMrp}"
-                binding.tvDiscount.text = "${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "${it.couponDiscount}"
+                binding.tvDiscount.text = "-${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "-${it.couponDiscount}"
                 binding.totalFinally.text = "${it.totalAmount}"
                 binding.tvSellingPrice.text = it.totalAmount.toString()
             }

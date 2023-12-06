@@ -374,7 +374,7 @@ open class M2ViewModel : ViewModel() {
     }
 
     val buyNowResponse = MutableLiveData<BaseReponse2<CartRes>>()
-    fun getBuyNow(token: String, params: HashMap<Any?, Any?>) {
+    fun getBuyNow(token: String?=null, params: HashMap<Any?, Any?>) {
         disposable = api.getBuyNow(token, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())

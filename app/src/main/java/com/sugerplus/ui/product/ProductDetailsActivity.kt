@@ -5,6 +5,7 @@ import android.graphics.Color
 import android.util.Log
 import android.view.View
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.bumptech.glide.Glide
@@ -94,15 +95,19 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         }
 
         binding.btnBuyNow.setOnClickListener {
-            val intent = Intent(this, HomeActivity::class.java)
-            intent.putExtra(Enums.redirected_from.toString(), Enums.buy_now.toString())
-            intent.putExtra(Enums.product_id.toString(), product_id)
-            intent.putExtra(Enums.varient_id.toString(), varient_id)
-            intent.putExtra(Enums.size.toString(), size)
-            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            startActivity(intent)
+            if (size.isNullOrEmpty()) {
+                showToastMessage("Please Select Prize")
+            } else {
+                val intent = Intent(this, HomeActivity::class.java)
+                intent.putExtra(Enums.redirected_from.toString(), Enums.buy_now.toString())
+                intent.putExtra(Enums.product_id.toString(), product_id)
+                intent.putExtra(Enums.varient_id.toString(), varient_id)
+                intent.putExtra(Enums.size.toString(), size)
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                startActivity(intent)
+            }
         }
 
         binding.imgFavorite.setOnClickListener {
@@ -137,7 +142,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         binding.btnAddToBag.setOnClickListener {
             if (varient_id.isEmpty()){
                 showToastMessage(getString(R.string.plz_select_color))
-            }else if (size.isEmpty()){
+            }else if (size.isNullOrEmpty()){
                 showToastMessage(getString(R.string.plz_select_size))
             }else{
                 val params1 = HashMap<Any?, Any?>()
@@ -168,6 +173,16 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         viewModel.productDetailsRes.observe(this@ProductDetailsActivity) {
             try {
                 it.response?.let { product ->
+                    if (product.is_available==true){
+                        binding.btnBuyNow.isVisible=true
+                        binding.btnAddToBag.isVisible=true
+                        binding.btnNotify.isVisible=false
+                    }
+                    else{
+                        binding.btnBuyNow.isVisible=false
+                        binding.btnAddToBag.isVisible=false
+                        binding.btnNotify.isVisible=true
+                    }
                     isFavorite = product.is_favourite ?: false
                     Log.e(TAG, "observer: ${product.is_favourite}")
                     if (product.is_favourite == true) {
