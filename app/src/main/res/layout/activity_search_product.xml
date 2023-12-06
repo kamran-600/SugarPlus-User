@@ -29,6 +29,7 @@
         android:layout_marginTop="@dimen/_30sdp"
         android:gravity="center_vertical"
         android:text="@string/back"
+        android:textSize="12sp"
         android:textColor="@color/projectcolor"
         app:drawableStartCompat="@drawable/back"
         app:layout_constraintStart_toStartOf="parent"

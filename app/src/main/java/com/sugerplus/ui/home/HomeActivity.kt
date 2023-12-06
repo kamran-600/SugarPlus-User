@@ -24,6 +24,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
     private val TAG = HomeActivity::class.java.simpleName
     private var redirected_from = ""
     private var variant_id = ""
+    var buNow=false
     private var product_id = ""
     private var size = ""
     private val messageDialog: MessageDialog by lazy {
@@ -48,6 +49,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
             variant_id = intent.getStringExtra(Enums.varient_id.toString()).toString()
             product_id = intent.getStringExtra(Enums.product_id.toString()).toString()
             size = intent.getStringExtra(Enums.size.toString()).toString()
+            buNow = intent.hasExtra("show")
             bagFragment =
                 BagFragment.newInstance(
                     redirected_from,
@@ -75,14 +77,17 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
             when (it.itemId) {
                 R.id.menu_item1 -> {
                     replaceFragment(homeFragment)
+                    buNow=false
                 }
 
                 R.id.menu_item2 -> {
                     catId = ""
+                    buNow=false
                     replaceFragment(categoriesFragment)
                 }
 
                 R.id.menu_item3 -> {
+                    buNow=false
                     if (sharedPreference.accessToken.isEmpty()) {
                         CommonUtils.removeFragment(supportFragmentManager, TAG)
                         messageDialog.show(supportFragmentManager, TAG)
@@ -92,10 +97,12 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
                 }
 
                 R.id.menu_item4 -> {
+                    buNow=false
                     replaceFragment(bagFragment)
                 }
 
                 R.id.menu_item5 -> {
+                    buNow=false
                     replaceFragment(accountFragment)
                 }
             }
@@ -112,6 +119,10 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
     private fun replaceFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction().replace(binding.framelHome.id, fragment)
             .commitAllowingStateLoss()
+    }
+    fun movetoCat(catId:String){
+        this.catId = catId
+        replaceFragment(categoriesFragment)
     }
 
     override fun onBackPressed() {

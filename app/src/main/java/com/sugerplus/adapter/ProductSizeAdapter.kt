@@ -1,6 +1,7 @@
 package com.sugerplus.adapter
 
 import android.content.Context
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
@@ -43,8 +44,10 @@ class ProductSizeAdapter(val context: Context) :
             textView20.text = sizeList[position].size
             if (selectedPos == position) {
                 textView20.background = ContextCompat.getDrawable(context, R.drawable.profile_bg)
+                textView20.setTextColor(Color.parseColor("#CE5476"))
             } else {
                 textView20.background = ContextCompat.getDrawable(context, R.drawable.profile_bg2)
+                textView20.setTextColor(Color.BLACK)
 
             }
             textView20.setOnClickListener {

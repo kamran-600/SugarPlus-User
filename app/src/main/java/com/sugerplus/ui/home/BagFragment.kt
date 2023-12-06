@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.Gson
 import com.sugerplus.R
@@ -83,6 +84,16 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         cartAdapter = CartAdapter(requireContext())
         binding.included122.btnAction.text = getString(R.string.place_Order)
+        /*val checkedDrawable =
+            ContextCompat.getDrawable(requireContext(), R.drawable.ic_checked_true)
+        binding.tvBillingAddress.setCompoundDrawablesRelativeWithIntrinsicBounds(
+            checkedDrawable,
+            null,
+            null,
+            null
+        )
+        billingAddress = true
+        binding.tvAddAddress.visibility = View.GONE*/
 
 
     }
@@ -94,22 +105,31 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             val params = HashMap<Any?, Any?>()
             params[Enums.product_id.toString()] = product_id
             params[Enums.varient_id.toString()] = variant_id
-            params[Enums.quantity.toString()] = 1
-            params[Enums.size.toString()] = size
-         /*   params[Enums.device_token.toString()] = sharedPreference.deviceToken*/
-            if (!sharedPreference.accessToken.isNullOrEmpty()) {
-                viewModel.getBuyNow(sharedPreference.accessToken, params)
+            if ((activity as HomeActivity).buNow) {
+                params[Enums.quantity.toString()] = 1
             }
-            viewModel.getBuyNow(null,params)
+            else{
+                params[Enums.quantity.toString()] = 0
+            }
+            params[Enums.size.toString()] = size
+            /*   params[Enums.device_token.toString()] = sharedPreference.deviceToken*/
+
+                viewModel.getBuyNow(sharedPreference.accessToken, params)
+
         } else {
             val params = HashMap<Any?, Any?>()
             params[Enums.device_token.toString()] = sharedPreference.deviceToken
             viewModel.getCartItem(sharedPreference.accessToken, params)
 
+
         }
 
     }
 
+    override fun onStop() {
+        super.onStop()
+        billingAddress=true
+    }
     override fun initControl() {
 
         binding.tvAddAddress.setOnClickListener {
@@ -117,7 +137,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             if (sharedPreference.isLogin) {
                 val intent = Intent(requireContext(), AddressListActivity::class.java)
                 intent.putExtra(Enums.redirected_from.toString(), Enums.addAddress.toString())
-                startActivityForResult(intent, REQUEST_CODE)
+                startActivityForResult(intent, 111)
             } else {
                 CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
                 messageDialog.show(requireActivity().supportFragmentManager, TAG)
@@ -127,6 +147,19 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         }
         binding.tvChangeAddress.setOnClickListener {
             if (sharedPreference.isLogin) {
+
+                val intent = Intent(requireContext(), AddressListActivity::class.java)
+                intent.putExtra(Enums.redirected_from.toString(), Enums.change.toString())
+                startActivityForResult(intent, REQUEST_CODE)
+            } else {
+                CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
+                messageDialog.show(requireActivity().supportFragmentManager, TAG)
+            }
+
+        }
+        binding.tvChangeA.setOnClickListener {
+            if (sharedPreference.isLogin) {
+
                 val intent = Intent(requireContext(), AddressListActivity::class.java)
                 intent.putExtra(Enums.redirected_from.toString(), Enums.change.toString())
                 startActivityForResult(intent, REQUEST_CODE)
@@ -149,6 +182,9 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                     null,
                     null
                 )
+                binding.tvAddAddress.isVisible=true
+                binding.tvChangeA.isVisible=false
+                binding.layoutAddress1.isVisible=false
                 billingAddress = false
             } else {
                 binding.tvBillingAddress.setCompoundDrawablesRelativeWithIntrinsicBounds(
@@ -157,18 +193,25 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                     null,
                     null
                 )
+
+                    binding.tvName1.text = binding.tvName.text.toString()
+                    binding.tvMobile1.text = binding.tvMobile.text.toString()
+                    binding.tvCompleteAddress1.text = binding.tvCompleteAddress.text.toString()
+                 binding.tvAddAddress.isVisible=false
+                binding.tvChangeA.isVisible=true
+                binding.layoutAddress1.isVisible=true
+                billing_address=delivery_address
                 billingAddress = true
-                binding.tvAddAddress.visibility = View.GONE
+
 
             }
         }
 
         binding.included122.btnAction.setOnClickListener {
-            val total_amount = binding.totalFinally.text.toString().trim()
-
-            val coupon_discount = binding.tvCouponDiscount.text.toString().trim().split("-")[1]
-            val discount_on_mrp = binding.tvDiscount.text.toString().split("-")[1]
-            val total_mrp = binding.totalMrp.text.toString().trim()
+            val total_amount = binding.totalFinally.text.toString().trim().replace("$","")
+            val coupon_discount = binding.tvCouponDiscount.text.toString().trim().split("-")[1].replace("$","")
+            val discount_on_mrp = binding.tvDiscount.text.toString().split("-")[1].replace("$","")
+            val total_mrp = binding.totalMrp.text.toString().trim().replace("$","")
 
             val tvFrom = binding.tvFrom.text.toString().trim()
             val tvTo = binding.tvTo.text.toString().trim()
@@ -221,7 +264,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 total += discountAmount
                 binding.btnApply.text = getString(R.string.apply)
                 binding.edtPromocode.setText("", TextView.BufferType.EDITABLE)
-                binding.tvCouponDiscount.text = "-0"
+                binding.tvCouponDiscount.text = "0"
                 promocode_id = ""
                 binding.totalFinally.text = total.toString()
 
@@ -237,6 +280,8 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             addWishQuoteSheet.setListener(this)
             addWishQuoteSheet.show(requireActivity().supportFragmentManager, TAG)
         }
+
+
     }
 
     override fun observer() {
@@ -268,37 +313,50 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             }
 
             it.response?.primaryAddress?.let { address ->
+
+
                 binding.layoutAddress.visibility = View.VISIBLE
                 binding.constraintLayout5.visibility = View.VISIBLE
                 delivery_address = address._id ?: ""
                 billing_address = address._id ?: ""
                 addressData = address
-                val completeAddress =
-                    "${address.address},${address.locality}, ${address.city},${address.state}"
-                binding.tvName.text = address.name ?: ""
-                binding.tvMobile.text = address.mobile_number ?: ""
-                binding.tvCompleteAddress.text = completeAddress
-                if (!addAddressClick){
-                    binding.tvName1.text = address.name ?: ""
-                    binding.tvMobile1.text = address.mobile_number ?: ""
-                    binding.tvCompleteAddress1.text = completeAddress
-                }
+                if (address!=null) {
+                    val completeAddress =
+                        "${address.address},${address.locality}, ${address.city},${address.state}"
+
+                    binding.tvName.text = address.name ?: ""
+                    binding.tvMobile.text = address.mobile_number ?: ""
+                    binding.tvCompleteAddress.text = completeAddress
+                    if (billingAddress){
+                        billing_address = address._id ?: ""
+                        val completeAddress =
+                            "${address.address},${address.locality}, ${address.city},${address.state}"
+                        binding.tvName1.text = address.name ?: ""
+                        binding.tvMobile1.text = address.mobile_number ?: ""
+                        binding.tvCompleteAddress1.text = completeAddress
+                    }
+                    if (!addAddressClick) {
+                        binding.tvName1.text = address.name ?: ""
+                        binding.tvMobile1.text = address.mobile_number ?: ""
+                        binding.tvCompleteAddress1.text = completeAddress
+                    }
 
 
-                if (address.address_type == 1) {
-                    binding.imageView7.setImageDrawable(
-                        ContextCompat.getDrawable(
-                            requireContext(),
-                            R.drawable.ic_home_bg_pnk
+                    if (address.address_type == 1) {
+                        binding.imageView7.setImageDrawable(
+                            ContextCompat.getDrawable(
+                                requireContext(),
+                                R.drawable.ic_home_bg_pnk
+                            )
                         )
-                    )
-                } else {
-                    binding.imageView7.setImageDrawable(
-                        ContextCompat.getDrawable(
-                            requireContext(),
-                            R.drawable.ic_work_addr
+                    } else {
+                        binding.imageView7.setImageDrawable(
+                            ContextCompat.getDrawable(
+                                requireContext(),
+                                R.drawable.ic_work_addr
+                            )
                         )
-                    )
+                    }
                 }
 
             } ?: kotlin.run {
@@ -310,56 +368,64 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             }
 
             it.response?.paymentDetails?.let {
-                binding.totalMrp.text = "${it.totalMrp}"
-                binding.tvDiscount.text = "-${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "-${it.couponDiscount}"
-                binding.totalFinally.text = "${it.totalAmount}"
-                binding.tvSellingPrice.text = it.totalAmount.toString()
+                binding.totalMrp.text = "$${it.totalMrp}"
+                binding.tvDiscount.text = "-$${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "-$${it.couponDiscount}"
+                binding.totalFinally.text = "$${it.totalAmount}"
+                binding.tvSellingPrice.text = "$"+it.totalAmount.toString()
             }
         }
 
 
         viewModel.incrementRes.observe(this) {
             it.response?.paymentDetails?.let {
-                binding.totalMrp.text = "${it.totalMrp}"
-                binding.tvDiscount.text = "-${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "-${it.couponDiscount}"
-                binding.totalFinally.text = "${it.totalAmount}"
-                binding.tvSellingPrice.text = it.totalAmount.toString()
+                binding.totalMrp.text = "$${it.totalMrp}"
+                binding.tvDiscount.text = "-$${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "-$${it.couponDiscount}"
+                binding.totalFinally.text = "$${it.totalAmount}"
+                binding.tvSellingPrice.text = "$"+it.totalAmount.toString()
 
             }
         }
 
         viewModel.decrementRes.observe(this) {
             it.response?.paymentDetails?.let {
-                binding.totalMrp.text = "${it.totalMrp}"
-                binding.tvDiscount.text = "-${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "-${it.couponDiscount}"
-                binding.totalFinally.text = "${it.totalAmount}"
-                binding.tvSellingPrice.text = it.totalAmount.toString()
+                binding.totalMrp.text = "$${it.totalMrp}"
+                binding.tvDiscount.text = "-$${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "-$${it.couponDiscount}"
+                binding.totalFinally.text = "$${it.totalAmount}"
+                binding.tvSellingPrice.text = "$"+it.totalAmount.toString()
 
             }
         }
 
         viewModel.deleteCartRes.observe(this) {
             it.response?.paymentDetails?.let {
-                binding.totalMrp.text = "${it.totalMrp}"
-                binding.tvDiscount.text = "-${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "-${it.couponDiscount}"
-                binding.totalFinally.text = "${it.totalAmount}"
-                binding.tvSellingPrice.text = it.totalAmount.toString()
+                binding.totalMrp.text = "$${it.totalMrp}"
+                binding.tvDiscount.text = "-$${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "-$${it.couponDiscount}"
+                binding.totalFinally.text = "$${it.totalAmount}"
+                binding.tvSellingPrice.text = "$"+it.totalAmount.toString()
 
             }
         }
 
         viewModel.buyNowResponse.observe(this) {
+            delivery_address=it.response?.primaryAddress?._id.toString()
+            billing_address=it.response?.primaryAddress?._id.toString()
             it.response?.cartData?.let {
                 cartAdapter.clearData()
                 cartAdapter.setData(it)
                 cartAdapter.setListener(this)
                 binding.rvCart.adapter = cartAdapter
+
                 orderCouponSheet = OrderCouponSheet.newInstance(getModify1(it), getModify2(it))
                 orderCouponSheet.setSheetListener(this)
+                if (it.isNullOrEmpty()) {
+                    binding.emptyBag.mainLayout.visibility = View.VISIBLE
+                    binding.itemLayout.visibility = View.GONE
+
+                }
             }
 
             it.response?.primaryAddress?.let { address ->
@@ -370,9 +436,14 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 binding.tvMobile.text = address.mobile_number ?: ""
                 binding.tvCompleteAddress.text = completeAddress
 
-                binding.tvName1.text = address.name ?: ""
-                binding.tvMobile1.text = address.mobile_number ?: ""
-                binding.tvCompleteAddress1.text = completeAddress
+                if (billingAddress){
+                    billing_address = address._id ?: ""
+                    val completeAddress =
+                        "${address.address},${address.locality}, ${address.city},${address.state}"
+                    binding.tvName1.text = address.name ?: ""
+                    binding.tvMobile1.text = address.mobile_number ?: ""
+                    binding.tvCompleteAddress1.text = completeAddress
+                }
 
                 if (address.address_type == 1) {
                     binding.imageView7.setImageDrawable(
@@ -394,11 +465,11 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             }
 
             it.response?.paymentDetails?.let {
-                binding.totalMrp.text = "${it.totalMrp}"
-                binding.tvDiscount.text = "-${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "-${it.couponDiscount}"
-                binding.totalFinally.text = "${it.totalAmount}"
-                binding.tvSellingPrice.text = it.totalAmount.toString()
+                binding.totalMrp.text = "$${it.totalMrp}"
+                binding.tvDiscount.text = "-$${it.discountOnMrp}"
+                binding.tvCouponDiscount.text = "-$${it.couponDiscount}"
+                binding.totalFinally.text = "$${it.totalAmount}"
+                binding.tvSellingPrice.text = "$"+it.totalAmount.toString()
             }
 
         }
@@ -438,29 +509,66 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
     }
 
     override fun onDeleteClick(position: Int, cartId: String) {
-        val params = HashMap<Any?, Any?>()
-        params[Enums._id.toString()] = cartId
-        params[Enums.device_token.toString()] = sharedPreference.deviceToken
-        viewModel.deleteCartItem(sharedPreference.accessToken, params)
-        cartAdapter.deleteItem(position)
-        if (cartAdapter.getCartSize()==0){
+        if (redirected_from == Enums.buy_now.toString()) {
+            val params = HashMap<Any?, Any?>()
+            params[Enums.product_id.toString()] = product_id
+            params[Enums.varient_id.toString()] = variant_id
+            params[Enums.quantity.toString()] = 0
+            params[Enums.size.toString()] = size
+            /*   params[Enums.device_token.toString()] = sharedPreference.deviceToken*/
+            viewModel.getBuyNow(sharedPreference.accessToken, params)
             binding.emptyBag.mainLayout.visibility = View.VISIBLE
             binding.itemLayout.visibility = View.GONE
+        }
+        else {
+            val params = HashMap<Any?, Any?>()
+            params[Enums._id.toString()] = cartId
+            params[Enums.device_token.toString()] = sharedPreference.deviceToken
+            viewModel.deleteCartItem(sharedPreference.accessToken, params)
+            cartAdapter.deleteItem(position)
+            if (cartAdapter.getCartSize() == 0) {
+                binding.emptyBag.mainLayout.visibility = View.VISIBLE
+                binding.itemLayout.visibility = View.GONE
+            }
         }
     }
 
     override fun minusPlusClick(position: Int, quantity: Int, type: String, cartId: String) {
         cartAdapter.updateCount(position, quantity)
         if (type == Enums.plus.toString()) {
-            val params = HashMap<Any?, Any?>()
-            params[Enums.cart_id.toString()] = cartId
-            params[Enums.device_token.toString()] = sharedPreference.deviceToken
-            viewModel.incrementCartItem(sharedPreference.accessToken, params)
+            if (redirected_from == Enums.buy_now.toString()) {
+                val params = HashMap<Any?, Any?>()
+                params[Enums.product_id.toString()] = product_id
+                params[Enums.varient_id.toString()] = variant_id
+                params[Enums.quantity.toString()] = quantity
+                params[Enums.size.toString()] = size
+                /*   params[Enums.device_token.toString()] = sharedPreference.deviceToken*/
+                viewModel.getBuyNow(sharedPreference.accessToken, params)
+            }
+
+                else {
+                    val params = HashMap<Any?, Any?>()
+                    params[Enums.cart_id.toString()] = cartId
+                    params[Enums.device_token.toString()] = sharedPreference.deviceToken
+                    viewModel.incrementCartItem(sharedPreference.accessToken, params)
+                }
+
         } else {
-            val params = HashMap<Any?, Any?>()
-            params[Enums.cart_id.toString()] = cartId
-            params[Enums.device_token.toString()] = sharedPreference.deviceToken
-            viewModel.decrementCartItem(sharedPreference.accessToken, params)
+            if (redirected_from == Enums.buy_now.toString()) {
+                val params = HashMap<Any?, Any?>()
+                params[Enums.product_id.toString()] = product_id
+                params[Enums.varient_id.toString()] = variant_id
+                params[Enums.quantity.toString()] = quantity
+                params[Enums.size.toString()] = size
+                /*   params[Enums.device_token.toString()] = sharedPreference.deviceToken*/
+                viewModel.getBuyNow(sharedPreference.accessToken, params)
+            }
+            else {
+                val params = HashMap<Any?, Any?>()
+                params[Enums.cart_id.toString()] = cartId
+                params[Enums.device_token.toString()] = sharedPreference.deviceToken
+                viewModel.decrementCartItem(sharedPreference.accessToken, params)
+            }
         }
     }
 
@@ -477,7 +585,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             val str = data?.getStringExtra(Enums.address.toString())
             val addressData: AddressData? = Gson().fromJson(str, AddressData::class.java)
             billing_address = addressData?._id?:""
-
+            binding.layoutAddress1.isVisible=true
             val checkedDrawable =
                 ContextCompat.getDrawable(requireContext(), R.drawable.ic_checked_true)
             val uncheckedDrawable =
@@ -492,6 +600,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 )
                 billingAddress = true
                 binding.tvAddAddress.visibility = View.GONE
+
             } else {
                 binding.tvAddAddress.visibility = View.VISIBLE
                 binding.tvBillingAddress.setCompoundDrawablesRelativeWithIntrinsicBounds(
@@ -514,15 +623,46 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 binding.tvCompleteAddress1.text = completeAddress
             }
         }
+        if (requestCode==111){
+
+            val uncheckedDrawable =
+                ContextCompat.getDrawable(requireContext(), R.drawable.ic_checked_false)
+            binding.tvAddAddress.visibility = View.VISIBLE
+            binding.tvBillingAddress.setCompoundDrawablesRelativeWithIntrinsicBounds(
+                uncheckedDrawable,
+                null,
+                null,
+                null
+            )
+            billingAddress = false
+            val str = data?.getStringExtra(Enums.address.toString())
+            val addressData: AddressData? = Gson().fromJson(str, AddressData::class.java)
+            billing_address = addressData?._id?:""
+            binding.layoutAddress1.isVisible=true
+            addressData?.let {
+                billing_address = it._id ?: ""
+                val completeAddress =
+                    "${it.address},${it.locality}, ${it.city},${it.state}"
+                binding.tvName1.text = it.name ?: ""
+                binding.tvMobile1.text = it.mobile_number ?: ""
+                binding.tvCompleteAddress1.text = completeAddress
+            }
+
+        }
     }
 
     override fun onApply1(discount: Int, code: String, id: String) {
-        var total = binding.totalFinally.text.toString().toInt()
+        var total =0
+        if (binding.totalFinally.text.toString().contains("$"))
+         total = binding.totalFinally.text.toString().split("$")[1].toInt()
+        else{
+            total = binding.totalFinally.text.toString().toInt()
+        }
         discountAmount = discount
         total -= discountAmount
         binding.edtPromocode.setText(code, TextView.BufferType.EDITABLE)
         binding.btnApply.text = getString(R.string.remove)
-        binding.tvCouponDiscount.text = "$discount"
+        binding.tvCouponDiscount.text = "-$$discount"
         binding.totalFinally.text = total.toString()
         promocode_id = id
     }

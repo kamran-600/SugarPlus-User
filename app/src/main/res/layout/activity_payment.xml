@@ -30,6 +30,7 @@
         android:layout_marginTop="@dimen/_30sdp"
         android:gravity="center_vertical"
         android:text="@string/back"
+        android:textSize="12sp"
         android:textColor="@color/projectcolor"
         app:drawableStartCompat="@drawable/back"
         app:layout_constraintStart_toStartOf="parent"
@@ -258,7 +259,7 @@
                     android:layout_marginEnd="16dp"
                     android:text="100"
                     android:textColor="@color/projectcolor"
-                    app:drawableStartCompat="@drawable/dollar_sign"
+
                     app:drawableTint="@color/projectcolor"
                     app:layout_constraintBottom_toTopOf="@+id/tv_discount"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -273,7 +274,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="10"
-                    app:drawableStartCompat="@drawable/dollar_sign"
+
                     app:drawableTint="@color/lightBlack"
                     app:layout_constraintBottom_toTopOf="@+id/tv_seling_price"
                     app:layout_constraintEnd_toEndOf="@+id/total_mrp"
@@ -286,7 +287,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:text="10"
-                    app:drawableStartCompat="@drawable/dollar_sign"
+
                     app:drawableTint="@color/lightBlack"
                     app:layout_constraintBottom_toTopOf="@+id/tv_coupon_discount1"
                     app:layout_constraintEnd_toEndOf="@+id/tv_discount"
@@ -300,7 +301,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:text="0"
-                    app:drawableStartCompat="@drawable/dollar_sign"
+
                     app:drawableTint="@color/lightBlack"
                     app:layout_constraintBottom_toTopOf="@+id/view11"
                     app:layout_constraintEnd_toEndOf="@+id/tv_coupon_discount1"
@@ -313,7 +314,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:text="10"
-                    app:drawableStartCompat="@drawable/dollar_sign"
+
                     app:drawableTint="@color/lightBlack"
                     app:layout_constraintBottom_toTopOf="@+id/tv_tax"
                     app:layout_constraintEnd_toEndOf="@+id/tv_seling_price"
@@ -349,7 +350,7 @@
                     android:layout_marginEnd="16dp"
                     android:text="80"
                     android:textColor="@color/projectcolor"
-                    app:drawableStartCompat="@drawable/dollar_sign"
+
                     app:drawableTint="@color/projectcolor"
                     app:layout_constraintBaseline_toBaselineOf="@+id/textView69"
                     app:layout_constraintEnd_toEndOf="parent" />

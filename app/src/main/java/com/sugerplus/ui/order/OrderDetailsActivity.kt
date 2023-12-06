@@ -45,14 +45,14 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
     override fun onResume() {
         super.onResume()
         if (redirected_from == Enums.buy_now.toString()) {
-            if (data.isEmpty() && data != "null") {
+            if (!data.isNullOrEmpty() && data != "null") {
                 val placeOrderModel = Gson().fromJson(data, PlaceOrderModel::class.java)
                 val params = HashMap<Any?, Any?>()
                 params[Enums.product_id.toString()] = placeOrderModel.product_id
                 params[Enums.size.toString()] = placeOrderModel.size
                 params[Enums.varient_id.toString()] = placeOrderModel.varient_id
                 params[Enums.quantity.toString()] = placeOrderModel.quantity
-                params[Enums.device_token.toString()] = sharedPreference.deviceToken
+              /*  params[Enums.device_token.toString()] = sharedPreference.deviceToken*/
                 viewModel.getBuyNow(sharedPreference.accessToken, params)
             }
 
@@ -119,6 +119,7 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
                 cartAdapter.clearData()
                 cartAdapter.setData(it)
                 binding.rvCart22.adapter = cartAdapter
+
             }
             it.response?.primaryAddress?.let { address ->
                 val completeAddress =
@@ -139,6 +140,9 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
                 startActivity(
                     Intent(this, PaymentActivity::class.java)
                         .putExtra(Enums.place_order.toString(), data)
+                        .putExtra("orderid",it._id.toString())
+                        .putExtra("date",it.expected_delivery_date.toString())
+                        .putExtra("amount",it.total_amount.toString())
                 )
             }
 
@@ -151,6 +155,9 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
                 startActivity(
                     Intent(this, PaymentActivity::class.java)
                         .putExtra(Enums.place_order.toString(), data)
+                        .putExtra("orderid",it._id.toString())
+                        .putExtra("date",it.expected_delivery_date.toString())
+                        .putExtra("amount",it.total_amount.toString())
                 )
             }
         }

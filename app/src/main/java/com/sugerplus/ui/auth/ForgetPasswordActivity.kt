@@ -29,7 +29,7 @@ class ForgetPasswordActivity : BaseActivity<ActivityForgetPasswordBinding>() {
             val email = binding.editTextText5.text.toString().trim()
             if (email.isEmpty())
                     showToastMessage(getString(R.string.plz_enter_email))
-            else if (Patterns.EMAIL_ADDRESS.matcher(email).matches()){
+            else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()){
                 showToastMessage(getString(R.string.plz_enter_valid_email))
             }else{
                 val params = HashMap<Any?,Any?>()

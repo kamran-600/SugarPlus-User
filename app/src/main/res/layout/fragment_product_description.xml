@@ -18,6 +18,7 @@
         style="@style/_large"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:textSize="15sp"
         android:layout_marginStart="20dp"
         android:layout_marginTop="24dp"
         android:text="@string/product_details"
@@ -43,21 +44,42 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
+        android:textSize="15sp"
         android:text="@string/specifications"
         app:layout_constraintStart_toStartOf="@+id/tv_description"
         app:layout_constraintTop_toBottomOf="@+id/tv_description" />
-
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:layout_constraintEnd_toEndOf="@+id/tv_description"
+    app:layout_constraintStart_toStartOf="@+id/textView36"
+    app:layout_constraintTop_toBottomOf="@+id/textView36"
+    android:id="@+id/clspe">
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_specification"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:orientation="vertical"
+        app:layout_constraintTop_toTopOf="parent"
         tools:listitem="@layout/itemview_specification"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        app:layout_constraintEnd_toEndOf="@+id/tv_description"
-        app:layout_constraintStart_toStartOf="@+id/textView36"
-        app:layout_constraintTop_toBottomOf="@+id/textView36" />
+      />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/rv_specification"
+        android:layout_marginTop="15sp"
+        android:visibility="gone"
+        android:gravity="center"
+        android:textSize="12sp"
+        android:textColor="@color/black"
+        android:text="No Specification Found"
+        android:id="@+id/no_spe"/>
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
 
 
     <TextView
@@ -66,23 +88,42 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="4dp"
+        android:textSize="15sp"
         android:layout_marginTop="16dp"
         android:text="@string/similar_product"
-        app:layout_constraintStart_toStartOf="@+id/rv_specification"
+        app:layout_constraintStart_toStartOf="@+id/clspe"
         app:layout_constraintTop_toBottomOf="@+id/view4" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_similar"
-        android:layout_width="0dp"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:orientation="horizontal"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        app:layout_constraintEnd_toEndOf="@+id/rv_specification"
+        app:layout_constraintEnd_toEndOf="@+id/clspe"
         app:layout_constraintStart_toStartOf="@+id/textView45"
         app:layout_constraintTop_toBottomOf="@+id/textView45"
         app:layout_constraintBottom_toBottomOf="parent"
+        android:id="@+id/clSimi">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_similar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+
         tools:listitem="@layout/recomendation_item" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/rv_similar"
+            android:layout_marginTop="15sp"
+            android:visibility="gone"
+            android:textSize="12sp"
+            android:textColor="@color/black"
+            android:text="No Similar Products Available"
+            android:id="@+id/no_simi"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <View
         android:id="@+id/view4"
@@ -90,6 +131,6 @@
         android:layout_height="2dp"
         android:layout_marginTop="16dp"
         android:background="@color/windowColor"
-        app:layout_constraintTop_toBottomOf="@+id/rv_specification" />
+        app:layout_constraintTop_toBottomOf="@+id/clspe" />
 </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

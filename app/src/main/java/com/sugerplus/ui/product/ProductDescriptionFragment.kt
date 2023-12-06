@@ -4,6 +4,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.Html
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.sugerplus.R
 import com.sugerplus.adapter.RecommendationsItemAdapter
@@ -58,16 +60,22 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
     }
 
     override fun observer() {
+        viewModel.addFavoritesRes.observe(viewLifecycleOwner){
+            Toast.makeText(requireContext(),it.message,Toast.LENGTH_SHORT).show()
+        }
         viewModel.productDetailsRes.observe(this@ProductDescriptionFragment) {
             it.response?.let {
                 binding.tvDescription.text =
                     Html.fromHtml(it.description, Html.FROM_HTML_MODE_COMPACT)
+                if (it.specification.isNullOrEmpty()){
+                    binding.noSpe.isVisible=true
+                }
                 it.specification?.let {
                     val adapter = SpecificationAdapter(requireContext(), it)
                     binding.rvSpecification.adapter = adapter
                     adapter.notifyDataSetChanged()
                 }
-
+                binding.noSimi.isVisible = it.similar_product_list.isNullOrEmpty()
                 it.similar_product_list?.let {
                     val adapter =
                         RecommendationsItemAdapter(requireContext(), it, Enums.product.toString())

@@ -2,6 +2,7 @@ package com.sugerplus.webservice
 
 
 import com.sugerplus.model.PlaceOrderModel
+import com.sugerplus.request.RequestPayment
 import com.sugerplus.response.AddRemoveCartRes
 import com.sugerplus.response.AddRemoveFavoriteRes
 import com.sugerplus.response.AddToCartData
@@ -16,12 +17,14 @@ import com.sugerplus.response.PlaceOrderRes
 import com.sugerplus.response.ProductData
 import com.sugerplus.response.ProductDetails
 import com.sugerplus.response.RecentSearch
+import com.sugerplus.response.ResponsePayment
 import com.sugerplus.response.SubcategoriesDetails
 import com.sugerplus.response.UserDetails
 import com.sugerplus.util.AppConstant
 import io.reactivex.Observable
 import io.reactivex.internal.operators.observable.ObservableError
 import okhttp3.MultipartBody
+import okhttp3.Response
 import retrofit2.http.Body
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
@@ -224,8 +227,8 @@ interface ApiInterface {
     @POST(AppConstant.confirm_order)
     fun confirmOrder(
         @Header("access_token") access_token: String,
-        @Body params: HashMap<Any?, Any?>,
-    ): Observable<CommonRes<CouponData>>
+        @Body request:RequestPayment,
+    ): Observable<ResponsePayment>
 
 }
 

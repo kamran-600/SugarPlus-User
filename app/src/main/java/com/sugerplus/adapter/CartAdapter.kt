@@ -3,6 +3,7 @@ package com.sugerplus.adapter
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.sugerplus.databinding.ItemviewCartBinding
@@ -79,6 +80,7 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
 
             }
             tvPlus.setOnClickListener {
+              //  Toast.makeText(context,cartList.size,Toast.LENGTH_SHORT).show()
                 val selectedPos = holder.absoluteAdapterPosition
                 var quantity = cartList[selectedPos].quantity ?: 0
                 quantity++
@@ -86,7 +88,7 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
                     position,
                     quantity,
                     Enums.plus.toString(),
-                    cartList[selectedPos]._id ?: ""
+                    cartList[position]._id ?: ""
                 )
             }
 

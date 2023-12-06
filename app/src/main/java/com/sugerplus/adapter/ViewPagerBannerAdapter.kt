@@ -17,7 +17,7 @@ import com.sugerplus.util.Enums
 
 
 class ViewPagerBannerAdapter(
-    var context: Context, var bannerList: ArrayList<BannerData>
+    var context: Context, var bannerList: ArrayList<BannerData>,var clickBanner:clickBanner
 ) : RecyclerView.Adapter<ViewPagerBannerAdapter.ViewHolder>() {
    inner class ViewHolder(val binding: ItemSliderBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -36,13 +36,19 @@ class ViewPagerBannerAdapter(
             Log.e("Image", "onBindViewHolder:${bannerList} ")
             Picasso.get().load(bannerList[position].image).placeholder(R.drawable.header_banner).into(ivSlider)
             mainLayout.setOnClickListener {
+/*
                 context.startActivity(Intent(context,ProductListActivity::class.java)
                     .putExtra(Enums.category.toString(),bannerList[position].category)
                     .putExtra(Enums.redirected_from.toString(), Enums.banner.toString()))
+*/
+                clickBanner.bannner(bannerList[position].category.toString())
 
             }
         }
     }
 
 
+}
+interface clickBanner{
+    fun bannner(categoryId:String)
 }

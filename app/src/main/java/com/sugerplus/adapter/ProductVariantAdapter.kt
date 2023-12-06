@@ -42,10 +42,20 @@ class ProductVariantAdapter(val context: Context) :
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         holder.binding.apply {
             viewVariant.setBackgroundColor(Color.parseColor(variantList[position].color))
-            if (isSelectedItem == position) {
-                checkedImg.visibility = View.VISIBLE
-            } else {
-                checkedImg.visibility = View.GONE
+            if (isSelectedItem==-1){
+                if (position==0){
+                    checkedImg.visibility = View.VISIBLE
+                }
+                else{
+                    checkedImg.visibility = View.GONE
+                }
+            }
+            else {
+                if (isSelectedItem == position) {
+                    checkedImg.visibility = View.VISIBLE
+                } else {
+                    checkedImg.visibility = View.GONE
+                }
             }
             mainLayout.setOnClickListener {
                 isSelectedItem = holder.absoluteAdapterPosition

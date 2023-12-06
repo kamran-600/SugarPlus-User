@@ -103,6 +103,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:padding="@dimen/_10sdp"
+
                     app:layout_constraintTop_toBottomOf="@+id/constraint_layout1">
 
 
@@ -138,12 +139,13 @@
 
                     <View
                         android:layout_width="0dp"
-                        android:layout_height="2dp"
+                        android:layout_height="1dp"
                         android:layout_marginHorizontal="@dimen/_6sdp"
                         android:background="@color/dark_grey"
                         android:paddingBottom="4dp"
                         app:layout_constraintBottom_toBottomOf="@+id/tv_email"
                         app:layout_constraintEnd_toStartOf="@+id/tv_edit"
+                        app:layout_constraintTop_toTopOf="@+id/tv_email"
                         app:layout_constraintStart_toEndOf="@+id/tv_email" />
 
                     <TextView
@@ -154,10 +156,11 @@
                         android:drawablePadding="5dp"
                         android:gravity="center_vertical"
                         android:text="@string/edit"
+                        android:textSize="10sp"
                         android:textColor="@color/maroon"
                         app:drawableEndCompat="@drawable/profile_edit"
                         app:layout_constraintBottom_toBottomOf="@+id/tv_email"
-                        app:layout_constraintEnd_toEndOf="@+id/img_profile"
+                        app:layout_constraintEnd_toStartOf="@+id/img_profile"
                         app:layout_constraintTop_toTopOf="@+id/tv_email" />
 
 
@@ -172,7 +175,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
                 android:layout_marginTop="20dp"
-                android:background="@drawable/profile_container_bg"
+                android:background="@drawable/item_bg"
                 android:elevation="5dp"
                 app:layout_constraintEnd_toEndOf="@+id/ttlay"
                 app:layout_constraintStart_toStartOf="@+id/ttlay"
@@ -228,7 +231,7 @@
                 android:layout_width="0dp"
                 android:layout_height="140dp"
                 android:layout_marginTop="20dp"
-                android:background="@drawable/profile_container_bg"
+                android:background="@drawable/item_bg"
                 android:elevation="5dp"
                 app:layout_constraintEnd_toEndOf="@+id/lay_one"
                 app:layout_constraintStart_toStartOf="@+id/lay_one"
@@ -311,7 +314,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:background="@drawable/profile_container_bg"
+                android:background="@drawable/item_bg"
                 android:elevation="5dp"
                 app:layout_constraintEnd_toEndOf="@+id/lay_two"
                 app:layout_constraintStart_toStartOf="@+id/lay_two"
@@ -475,7 +478,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="@dimen/_20sdp"
-                android:background="@drawable/profile_container_bg"
+                android:background="@drawable/item_bg"
                 android:drawablePadding="@dimen/_6sdp"
                 android:elevation="5dp"
                 android:gravity="center_vertical"

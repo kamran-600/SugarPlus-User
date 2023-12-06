@@ -1,9 +1,11 @@
 package com.sugerplus.viewmodel
 
+import android.app.Activity
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.sugerplus.model.PlaceOrderModel
+import com.sugerplus.request.RequestPayment
 import com.sugerplus.response.AddRemoveCartRes
 import com.sugerplus.response.AddRemoveFavoriteRes
 import com.sugerplus.response.AddToCartData
@@ -19,8 +21,10 @@ import com.sugerplus.response.PlaceOrderRes
 import com.sugerplus.response.ProductData
 import com.sugerplus.response.ProductDetails
 import com.sugerplus.response.RecentSearch
+import com.sugerplus.response.ResponsePayment
 import com.sugerplus.response.SubcategoriesDetails
 import com.sugerplus.response.UserDetails
+import com.sugerplus.ui.order.PaymentActivity
 import com.sugerplus.util.Enums
 import com.sugerplus.webservice.ApiInterface
 import com.sugerplus.webservice.Retrofit
@@ -509,15 +513,26 @@ open class M2ViewModel : ViewModel() {
             .subscribe({ placeOrderBuyNowRes.value = it }, { error.value = it })
     }
 
-    val confirmOrderRes = MutableLiveData<CommonRes<CouponData>>()
-    fun placeOrderBuyNow(token: String, params: HashMap<Any?,Any?>) {
-        disposable = api.confirmOrder(token, params)
+    val confirmOrderRes = MutableLiveData<ResponsePayment>()
+
+
+    fun placeOrderBuyNow(token: String, request:RequestPayment,activity:Activity) {
+        disposable = api.confirmOrder(token, request)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
-            .doOnSubscribe { progress.value = true }
-            .doOnTerminate { progress.value = false }
-            .subscribe({ confirmOrderRes.value = it }, { error.value = it })
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                confirmOrderRes.value = it
+                Log.e("succcc","auhhu")
+
+            }, {
+                error.value = it
+            })
     }
+
 
 
 }

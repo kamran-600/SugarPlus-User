@@ -16,6 +16,7 @@
         android:layout_marginTop="@dimen/_30sdp"
         android:gravity="center_vertical"
         android:text="@string/back"
+        android:textSize="12sp"
         android:textColor="@color/projectcolor"
         app:drawableStartCompat="@drawable/back"
         app:layout_constraintStart_toStartOf="parent"
@@ -263,6 +264,13 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_20sdp"
             android:text="@string/work" />
+        <RadioButton
+            android:id="@+id/rbd_other"
+            style="@style/_regular"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_20sdp"
+            android:text="Other" />
     </RadioGroup>
 
 

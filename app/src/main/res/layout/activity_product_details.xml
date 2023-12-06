@@ -17,6 +17,7 @@
         android:layout_marginTop="@dimen/_30sdp"
         android:gravity="center_vertical"
         android:text="@string/back"
+        android:textSize="12sp"
         android:textColor="@color/projectcolor"
         app:drawableStartCompat="@drawable/back"
         app:layout_constraintStart_toStartOf="parent"
@@ -26,6 +27,7 @@
         android:id="@+id/textView2"
         style="@style/_large"
         android:layout_width="wrap_content"
+        android:textSize="15sp"
         android:layout_height="wrap_content"
         android:text="@string/product_details"
         app:layout_constraintBaseline_toBaselineOf="@+id/tv_back"
@@ -136,6 +138,7 @@
                     android:layout_marginStart="20dp"
                     android:layout_marginTop="24dp"
                     android:text="Nudde"
+                    android:textSize="15sp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -157,8 +160,9 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="$40"
+                    android:layout_marginStart="8dp"
                     android:textColor="@color/projectcolor"
-                    app:layout_constraintStart_toStartOf="@+id/tv_subtitle"
+                    app:layout_constraintStart_toEndOf="@+id/tv_mrp"
                     app:layout_constraintTop_toBottomOf="@+id/tv_subtitle" />
 
                 <TextView
@@ -171,7 +175,7 @@
                     android:text="$30"
                     android:textColor="@color/dark_grey"
                     app:layout_constraintBaseline_toBaselineOf="@+id/tv_seling_price"
-                    app:layout_constraintStart_toEndOf="@+id/tv_seling_price" />
+                    app:layout_constraintStart_toStartOf="@+id/tv_subtitle" />
 
                 <TextView
                     android:id="@+id/tv_discount"
@@ -185,7 +189,7 @@
                     android:text="35% OFF"
                     android:textColor="@color/white"
                     app:layout_constraintBaseline_toBaselineOf="@+id/tv_mrp"
-                    app:layout_constraintStart_toEndOf="@+id/tv_mrp" />
+                    app:layout_constraintStart_toEndOf="@+id/tv_seling_price" />
 
                 <TextView
                     android:id="@+id/textView31"
@@ -193,8 +197,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
+                    android:textSize="15sp"
                     android:text="@string/shade"
-                    app:layout_constraintStart_toStartOf="@+id/tv_seling_price"
+                    app:layout_constraintStart_toStartOf="@+id/tv_mrp"
                     app:layout_constraintTop_toBottomOf="@+id/tv_seling_price" />
 
                 <TextView
@@ -227,6 +232,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="@string/selected_size"
+                    android:textSize="15sp"
                     app:layout_constraintStart_toStartOf="@+id/rv_shade_color"
                     app:layout_constraintTop_toBottomOf="@+id/rv_shade_color" />
 

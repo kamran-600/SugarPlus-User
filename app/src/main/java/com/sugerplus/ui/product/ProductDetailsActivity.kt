@@ -2,8 +2,12 @@ package com.sugerplus.ui.product
 
 import android.content.Intent
 import android.graphics.Color
+import android.os.Build
 import android.util.Log
 import android.view.View
+import android.view.WindowInsetsController
+import android.widget.Toast
+import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
@@ -24,6 +28,7 @@ import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
+import com.sugerplus.util.showToast
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 
@@ -47,7 +52,12 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         return ActivityProductDetailsBinding.inflate(layoutInflater)
     }
 
+    @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
+        window.insetsController?.setSystemBarsAppearance(
+            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
+            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+        )
         product_id = intent.getStringExtra(Enums.id.toString()).toString()
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         val params = HashMap<Any?, Any?>()
@@ -96,7 +106,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
 
         binding.btnBuyNow.setOnClickListener {
             if (size.isNullOrEmpty()) {
-                showToastMessage("Please Select Prize")
+                showToastMessage("Please Select Size")
             } else {
                 val intent = Intent(this, HomeActivity::class.java)
                 intent.putExtra(Enums.redirected_from.toString(), Enums.buy_now.toString())
@@ -106,6 +116,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                 intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
                 intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                intent.putExtra("show","show")
                 startActivity(intent)
             }
         }
@@ -160,6 +171,9 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         viewModel.progress.observe(this@ProductDetailsActivity) {
             if (it) binding.progressCircular.visibility =
                 View.VISIBLE else binding.progressCircular.visibility = View.INVISIBLE
+        }
+        viewModel.addFavoritesRes.observe(this){
+            Toast.makeText(this,it.message, Toast.LENGTH_SHORT).show()
         }
 
         viewModel.error.observe(this@ProductDetailsActivity) {
@@ -236,7 +250,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                     binding.rvImage.adapter = imagesAdapter
                     varient_id = product.varient?.first()?._id ?: ""
 
-                    Glide.with(this@ProductDetailsActivity).load(product.title_image)
+                    Glide.with(this@ProductDetailsActivity).load(product.varient?.first()?.image)
                         .into(binding.imageView6)
                 }
             } catch (e: Exception) {
@@ -246,7 +260,8 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         }
 
         viewModel.addToCartRes.observe(this) {
-            val intent = Intent(this, ProductListActivity::class.java)
+            showToast(it.message.toString())
+            val intent = Intent(this, HomeActivity::class.java)
             intent.putExtra(Enums.redirected_from.toString(), Enums.add_to_bag.toString())
             intent.putExtra(Enums.category.toString(),"")
             startActivity(intent)

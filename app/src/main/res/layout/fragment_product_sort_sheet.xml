@@ -18,6 +18,7 @@
         android:gravity="center_vertical"
         android:padding="@dimen/_6sdp"
         android:text="@string/back"
+        android:textSize="12sp"
         android:textColor="@color/maroon"
         app:drawableStartCompat="@drawable/back"
         app:layout_constraintStart_toStartOf="parent"

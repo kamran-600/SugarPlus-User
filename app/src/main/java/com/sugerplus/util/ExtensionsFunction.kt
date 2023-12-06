@@ -8,22 +8,17 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.view.View
-import android.view.WindowManager
 import android.view.animation.AnimationUtils
-import android.widget.EditText
 import android.widget.ImageView
-import android.widget.TextView
 import android.widget.Toast
-import android.widget.ToggleButton
 import androidx.appcompat.app.AppCompatActivity
-import androidx.fragment.app.Fragment
-import com.google.gson.Gson
-import retrofit2.HttpException
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.bumptech.glide.request.RequestOptions
+import com.google.gson.Gson
 import com.sugerplus.R
 import com.sugerplus.model.ErrorBean
+import retrofit2.HttpException
 
 //-----------------Define Your Extension function here: DeveloperDaya-------------------------------------//
 
@@ -32,6 +27,12 @@ fun <T> AppCompatActivity.moveActivity(activity: Class<T>) {
     startActivity(Intent(this, activity))
 }
 
+
+
+
+enum class StatusBarState {
+    Light, Dark
+}
 
 
 fun displayErrorMessage(context: Context, exception: HttpException) {

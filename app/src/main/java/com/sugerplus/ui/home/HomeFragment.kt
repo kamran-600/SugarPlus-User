@@ -7,12 +7,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import androidx.viewpager2.widget.ViewPager2
 import com.sugerplus.R
 import com.sugerplus.adapter.LatestItemAdapter
 import com.sugerplus.adapter.RecommendationsItemAdapter
 import com.sugerplus.adapter.ViewPagerBannerAdapter
+import com.sugerplus.adapter.clickBanner
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentHomeBinding
 import com.sugerplus.response.BannerData
@@ -87,6 +89,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
         m2ViewModel.error.observe(requireActivity()) {
             ErrorUtil.handlerGeneralError(requireContext(), it)
         }
+        m2ViewModel.addFavoritesRes.observe(viewLifecycleOwner){
+            Toast.makeText(requireContext(),it.message,Toast.LENGTH_SHORT).show()
+        }
 
         m2ViewModel.progress.observe(requireActivity()) {
             if (it) binding.progressBar11.visibility =
@@ -148,7 +153,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
             binding.dotsIndicator.visibility = View.GONE
             return
         } else {
-            adapter = ViewPagerBannerAdapter(requireContext(), bannerList)
+            adapter = ViewPagerBannerAdapter(requireContext(), bannerList,object:clickBanner {
+                override fun bannner(categoryId: String) {
+                    (activity as HomeActivity).movetoCat(categoryId)
+                }
+
+            })
             binding.bannerImage.adapter = adapter
         }
 

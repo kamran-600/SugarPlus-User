@@ -3,6 +3,7 @@ package com.sugerplus.ui.product
 import android.content.Intent
 import android.util.Log
 import android.view.View
+import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import com.sugerplus.R
 import com.sugerplus.adapter.RecommendationsItemAdapter
@@ -42,6 +43,8 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
     }
 
     override fun initViews() {
+        redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
+
         catId = intent.getStringExtra(Enums.category.toString()).toString()
         redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
         m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
@@ -50,6 +53,7 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
             m2ViewModel.sub_category_list(sharedPreference.accessToken, catId)
         } else if (redirected_from == Enums.recommendation.toString() || redirected_from ==Enums.add_to_bag.toString()) {
             m2ViewModel.category_list(sharedPreference.accessToken)
+            binding.textView2.text="Recommend Product List"
         } else {
             subCatId = intent.getStringExtra(Enums.sub_category.toString()).toString()
             val list =
@@ -128,7 +132,9 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
             if (it) binding.progressCircular.visibility =
                 View.VISIBLE else binding.progressCircular.visibility = View.INVISIBLE
         }
-
+        m2ViewModel.addFavoritesRes.observe(this){
+            Toast.makeText(this,it.message, Toast.LENGTH_SHORT).show()
+        }
         m2ViewModel.error.observe(this@ProductListActivity) {
             ErrorUtil.handlerGeneralError(this, it)
         }

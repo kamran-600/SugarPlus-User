@@ -64,7 +64,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
             params[Enums.password.toString()] = password
             params[Enums.latitude.toString()] = "28.2233"
             params[Enums.longitude.toString()] = "77.23243"
-            params[Enums.device_token.toString()] = sharedPreference.accessToken
+            params[Enums.device_token.toString()] ="uhiruiur"
             viewModel.doLogin(params)
         }
     }

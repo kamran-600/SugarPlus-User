@@ -22,12 +22,12 @@ abstract class BaseActivity<T : ViewBinding> : AppCompatActivity() {
             statusBarTransparentWithWhite()
             initViews()
             initControl()
-            observer()
+
         }
 
         setContentView(binding.root)
 
-
+        observer()
     }
 
     abstract fun getViewBinding(): T

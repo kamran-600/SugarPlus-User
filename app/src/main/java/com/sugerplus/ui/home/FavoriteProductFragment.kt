@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import com.sugerplus.R
 import com.sugerplus.adapter.RecommendationsItemAdapter
@@ -64,6 +65,9 @@ class FavoriteProductFragment : BaseFragment<FragmentFavoriteProductBinding>(),
         viewModel.progress.observe(this) {
             if (it) binding.progressBar11.visibility = View.VISIBLE
             else binding.progressBar11.visibility = View.INVISIBLE
+        }
+        viewModel.addFavoritesRes.observe(this){
+            Toast.makeText(requireContext(),it.message.toString(),Toast.LENGTH_SHORT).show()
         }
 
         viewModel.error.observe(this) {

@@ -52,7 +52,11 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
         binding.radioGroup2.setOnCheckedChangeListener { radioGroup, i ->
             if (binding.rdbHome.isChecked) {
                 address_type = 1
-            } else {
+            }
+            else if (binding.rbdOther.isActivated){
+                address_type=2
+            }
+            else {
                 address_type = 0
             }
         }

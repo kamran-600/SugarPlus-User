@@ -51,6 +51,7 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
     override fun onResume() {
         super.onResume()
         if (!(activity as HomeActivity).catId.isNullOrEmpty()) {
+
         }
     }
 
@@ -76,7 +77,12 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
 
             } else {
                 it.response?.find { it._id == (activity as HomeActivity).catId }?.isSelected = true
-                m2ViewModel.sub_category_list(token,(activity as HomeActivity).catId)
+                if (it.response?.map { it._id }?.contains((activity as HomeActivity).catId) == true) {
+                    m2ViewModel.sub_category_list(token, (activity as HomeActivity).catId)
+                }
+                else{
+                    m2ViewModel.sub_category_list(token, it.response?.get(0)?._id.toString())
+                }
 
             }
             binding.rvCategories.adapter = CategoriesAdapter(
