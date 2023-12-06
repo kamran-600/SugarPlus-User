@@ -83,14 +83,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         binding.rvShadeColor.adapter = variantAdapter
 
 
-        binding.btnAddToBag.setOnClickListener {
-            val params1 = HashMap<Any?, Any?>()
-            params1[Enums.product_id] = product_id
-            params1[Enums.size] = size
-            params1[Enums.varient_id] = varient_id
-            params1[Enums.device_token.toString()] = sharedPreference.deviceToken
-            viewModel.addToCart(sharedPreference.accessToken, params1)
-        }
+
 
     }
 
@@ -139,6 +132,22 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                 )
                 isFavorite = true
             }
+        }
+
+        binding.btnAddToBag.setOnClickListener {
+            if (varient_id.isEmpty()){
+                showToastMessage(getString(R.string.plz_select_color))
+            }else if (size.isEmpty()){
+                showToastMessage(getString(R.string.plz_select_size))
+            }else{
+                val params1 = HashMap<Any?, Any?>()
+                params1[Enums.product_id] = product_id
+                params1[Enums.size] = size
+                params1[Enums.varient_id] = varient_id
+                params1[Enums.device_token.toString()] = sharedPreference.deviceToken
+                viewModel.addToCart(sharedPreference.accessToken, params1)
+            }
+
         }
     }
 
@@ -194,7 +203,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                         variantAdapter.setData(it1)
                         variantAdapter.setListener(this)
                         it1.first().size?.let { it2 ->
-                            size = it2.size.toString()
+                           // size = it2.size.toString()
                             val sizeAdapter = ProductSizeAdapter(this@ProductDetailsActivity)
                             sizeAdapter.setData(it2)
                             sizeAdapter.setListener(this@ProductDetailsActivity)
@@ -222,6 +231,15 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         }
 
         viewModel.addToCartRes.observe(this) {
+            val intent = Intent(this, HomeActivity::class.java)
+            intent.putExtra(Enums.redirected_from.toString(), Enums.add_to_bag.toString())
+            intent.putExtra(Enums.product_id.toString(), product_id)
+            intent.putExtra(Enums.varient_id.toString(), varient_id)
+            intent.putExtra(Enums.size.toString(), size)
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            startActivity(intent)
             showToastMessage(it.message ?: "Added successfully")
         }
     }
@@ -245,10 +263,9 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
     }
 
     override fun onVariantClick(variant: Varient) {
-
         varient_id = variant._id ?: ""
         binding.tvShade.text = variant.shade
-        size = variant.size?.first()?.size.toString()
+       // size = variant.size?.first()?.size.toString()
         binding.tvShade.setTextColor(Color.parseColor(variant.color))
         Log.e(TAG, "onVariantClick: ${variant.shade}")
         val sizeAdapter = ProductSizeAdapter(this@ProductDetailsActivity)

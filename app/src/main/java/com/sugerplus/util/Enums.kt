@@ -49,5 +49,6 @@ enum class Enums {
     payment_method,
     status,
     order_id,
-    transaction_id
+    transaction_id,
+    add_to_bag
 }

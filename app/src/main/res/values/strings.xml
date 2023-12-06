@@ -165,6 +165,10 @@
     <string name="plz_write_something">Please write something…</string>
     <string name="payment_option">Payment Options</string>
     <string name="add_credit_card">Add Credit/Debit Card</string>
+    <string name="bag_empty">Your Bag is empty!</string>
+    <string name="add_item">Add item to it now</string>
+    <string name="plz_select_size">Please select size of product</string>
+    <string name="plz_select_color">Please select variant colour</string>
 
 
     <array name="initial_slider_values">

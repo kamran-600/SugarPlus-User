@@ -11,7 +11,7 @@ import com.sugerplus.response.Size1
 
 class ProductSizeAdapter(val context: Context) :
     RecyclerView.Adapter<ProductSizeAdapter.MyViewHolder>() {
-    private var selectedPos = 0
+    private var selectedPos = -1
     private val sizeList = ArrayList<Size1>()
 
     fun setData(liss: List<Size1>) {

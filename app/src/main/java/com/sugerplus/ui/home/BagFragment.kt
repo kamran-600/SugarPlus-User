@@ -45,6 +45,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
     lateinit var viewModel: M2ViewModel
     lateinit var addressData: AddressData
     private var billingAddress = true
+    private var addAddressClick = false
     private lateinit var orderCouponSheet: OrderCouponSheet
     private val TAG = BagFragment::class.java.simpleName
     var delivery_address = ""
@@ -107,7 +108,9 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
     }
 
     override fun initControl() {
+
         binding.tvAddAddress.setOnClickListener {
+            addAddressClick =true
             if (sharedPreference.isLogin) {
                 val intent = Intent(requireContext(), AddressListActivity::class.java)
                 intent.putExtra(Enums.redirected_from.toString(), Enums.addAddress.toString())
@@ -242,15 +245,26 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         viewModel.cartResponse.observe(this) {
 
             it.response?.cartData?.let {
+                if (it.isEmpty()){
+                    binding.emptyBag.mainLayout.visibility = View.VISIBLE
+                    binding.itemLayout.visibility = View.GONE
+                    return@observe
+                }
                 cartAdapter.clearData()
                 cartAdapter.setData(it)
                 cartAdapter.setListener(this)
                 binding.rvCart.adapter = cartAdapter
                 orderCouponSheet = OrderCouponSheet.newInstance(getModify1(it), getModify2(it))
                 orderCouponSheet.setSheetListener(this)
+            }?: kotlin.run {
+                binding.emptyBag.mainLayout.visibility = View.VISIBLE
+                binding.itemLayout.visibility = View.GONE
+                return@observe
             }
 
             it.response?.primaryAddress?.let { address ->
+                binding.layoutAddress.visibility = View.VISIBLE
+                binding.constraintLayout5.visibility = View.VISIBLE
                 delivery_address = address._id ?: ""
                 billing_address = address._id ?: ""
                 addressData = address
@@ -259,10 +273,12 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 binding.tvName.text = address.name ?: ""
                 binding.tvMobile.text = address.mobile_number ?: ""
                 binding.tvCompleteAddress.text = completeAddress
+                if (!addAddressClick){
+                    binding.tvName1.text = address.name ?: ""
+                    binding.tvMobile1.text = address.mobile_number ?: ""
+                    binding.tvCompleteAddress1.text = completeAddress
+                }
 
-                binding.tvName1.text = address.name ?: ""
-                binding.tvMobile1.text = address.mobile_number ?: ""
-                binding.tvCompleteAddress1.text = completeAddress
 
                 if (address.address_type == 1) {
                     binding.imageView7.setImageDrawable(
@@ -279,8 +295,13 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                         )
                     )
                 }
+
             } ?: kotlin.run {
                 binding.layoutAddress.visibility = View.INVISIBLE
+                binding.constraintLayout5.visibility = View.GONE
+                binding.tvChangeAddress.text= getString(R.string.add_address)
+                 delivery_address = ""
+                 billing_address = ""
             }
 
             it.response?.paymentDetails?.let {
@@ -415,6 +436,10 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         params[Enums.device_token.toString()] = sharedPreference.deviceToken
         viewModel.deleteCartItem(sharedPreference.accessToken, params)
         cartAdapter.deleteItem(position)
+        if (cartAdapter.getCartSize()==0){
+            binding.emptyBag.mainLayout.visibility = View.VISIBLE
+            binding.itemLayout.visibility = View.GONE
+        }
     }
 
     override fun minusPlusClick(position: Int, quantity: Int, type: String, cartId: String) {
@@ -444,6 +469,35 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         if (resultCode == RESULT_OK && requestCode == REQUEST_CODE) {
             val str = data?.getStringExtra(Enums.address.toString())
             val addressData: AddressData? = Gson().fromJson(str, AddressData::class.java)
+            billing_address = addressData?._id?:""
+
+            val checkedDrawable =
+                ContextCompat.getDrawable(requireContext(), R.drawable.ic_checked_true)
+            val uncheckedDrawable =
+                ContextCompat.getDrawable(requireContext(), R.drawable.ic_checked_false)
+
+            if (billing_address ==delivery_address) {
+                binding.tvBillingAddress.setCompoundDrawablesRelativeWithIntrinsicBounds(
+                    checkedDrawable,
+                    null,
+                    null,
+                    null
+                )
+                billingAddress = true
+                binding.tvAddAddress.visibility = View.GONE
+            } else {
+                binding.tvAddAddress.visibility = View.VISIBLE
+                binding.tvBillingAddress.setCompoundDrawablesRelativeWithIntrinsicBounds(
+                    uncheckedDrawable,
+                    null,
+                    null,
+                    null
+                )
+                billingAddress = false
+
+            }
+
+            addAddressClick =true
             addressData?.let {
                 billing_address = it._id ?: ""
                 val completeAddress =

@@ -35,7 +35,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
     override fun initViews() {
         binding.bottomNavigationView.itemIconTintList = null
         redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
-        if (redirected_from == Enums.buy_now.toString()) {
+        if (redirected_from == Enums.buy_now.toString() || redirected_from ==Enums.add_to_bag.toString()) {
             variant_id = intent.getStringExtra(Enums.varient_id.toString()).toString()
             product_id = intent.getStringExtra(Enums.product_id.toString()).toString()
             size = intent.getStringExtra(Enums.size.toString()).toString()

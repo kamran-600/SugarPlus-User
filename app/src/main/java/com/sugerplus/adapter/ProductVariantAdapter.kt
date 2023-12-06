@@ -14,7 +14,7 @@ import com.sugerplus.response.Varient
 
 class ProductVariantAdapter(val context: Context) :
     RecyclerView.Adapter<ProductVariantAdapter.MyViewHolder>() {
-    var isSelectedItem = 0
+    var isSelectedItem = -1
     val variantList = ArrayList<Varient>()
     lateinit var variantListener: VariantListener
 
