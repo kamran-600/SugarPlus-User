@@ -30,8 +30,8 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
         viewModel = ViewModelProvider(this@LoginActivity)[M2ViewModel::class.java]
         FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
             if (task.isSuccessful) {
-                // Get new FCM registration token
                 val token = task.result
+                Log.e(TAG, "DEVICE_TOKEN ==>> ${token} ")
                 sharedPreference.deviceToken = token
             }
         })
