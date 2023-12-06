@@ -1,6 +1,9 @@
 package com.sugerplus.ui.auth
 
+import android.util.Log
 import androidx.lifecycle.ViewModelProvider
+import com.google.android.gms.tasks.OnCompleteListener
+import com.google.firebase.messaging.FirebaseMessaging
 import com.google.gson.Gson
 import com.sugerplus.R
 import com.sugerplus.base.BaseActivity
@@ -25,6 +28,13 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
     override fun initViews() {
         binding.included.btnAction.text = getString(R.string.login)
         viewModel = ViewModelProvider(this@LoginActivity)[M2ViewModel::class.java]
+        FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
+            if (task.isSuccessful) {
+                // Get new FCM registration token
+                val token = task.result
+                sharedPreference.deviceToken = token
+            }
+        })
 
     }
 
@@ -54,7 +64,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
             params[Enums.password.toString()] = password
             params[Enums.latitude.toString()] = "28.2233"
             params[Enums.longitude.toString()] = "77.23243"
-            params[Enums.device_token.toString()] = "hruihi"
+            params[Enums.device_token.toString()] = sharedPreference.accessToken
             viewModel.doLogin(params)
         }
     }

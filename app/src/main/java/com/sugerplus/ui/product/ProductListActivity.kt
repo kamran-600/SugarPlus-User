@@ -48,7 +48,7 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
 
         if (redirected_from == Enums.banner.toString()) {
             m2ViewModel.sub_category_list(sharedPreference.accessToken, catId)
-        } else if (redirected_from == Enums.recommendation.toString()) {
+        } else if (redirected_from == Enums.recommendation.toString() || redirected_from ==Enums.add_to_bag.toString()) {
             m2ViewModel.category_list(sharedPreference.accessToken)
         } else {
             subCatId = intent.getStringExtra(Enums.sub_category.toString()).toString()

@@ -4,8 +4,6 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
 import android.util.Log
-import com.google.gson.Gson
-import com.sugerplus.response.UserDetails
 import com.sugerplus.util.AppConstant.PERSISTABLE_PREFRENCE_NAME
 
 
@@ -32,7 +30,7 @@ private constructor(val context: Context) {
     }
 
     var deviceToken: String
-        get() = sharedPreferences["deviceToken",""]!!
+        get() = sharedPreferences["deviceToken","laxm2324313"]!!
         set(value) = sharedPreferences.set("deviceToken", value)
 
 

@@ -3,6 +3,8 @@ package com.sugerplus.ui.home
 import android.util.Log
 import androidx.core.view.get
 import androidx.fragment.app.Fragment
+import com.google.android.gms.tasks.OnCompleteListener
+import com.google.firebase.messaging.FirebaseMessaging
 import com.sugerplus.R
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityHomeBinding
@@ -33,6 +35,13 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
     }
 
     override fun initViews() {
+        FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
+            if (task.isSuccessful) {
+                // Get new FCM registration token
+                val token = task.result
+                sharedPreference.deviceToken = token
+            }
+        })
         binding.bottomNavigationView.itemIconTintList = null
         redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
         if (redirected_from == Enums.buy_now.toString() || redirected_from ==Enums.add_to_bag.toString()) {

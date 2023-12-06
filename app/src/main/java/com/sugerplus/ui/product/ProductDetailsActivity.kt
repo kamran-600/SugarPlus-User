@@ -231,15 +231,11 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         }
 
         viewModel.addToCartRes.observe(this) {
-            val intent = Intent(this, HomeActivity::class.java)
+            val intent = Intent(this, ProductListActivity::class.java)
             intent.putExtra(Enums.redirected_from.toString(), Enums.add_to_bag.toString())
-            intent.putExtra(Enums.product_id.toString(), product_id)
-            intent.putExtra(Enums.varient_id.toString(), varient_id)
-            intent.putExtra(Enums.size.toString(), size)
-            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            intent.putExtra(Enums.category.toString(),"")
             startActivity(intent)
+            finish()
             showToastMessage(it.message ?: "Added successfully")
         }
     }
