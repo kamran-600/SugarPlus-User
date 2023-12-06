@@ -16,6 +16,7 @@ abstract class BaseActivity<T : ViewBinding> : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+
         sharedPreference = SharedPreferenceUtil.getInstance(this)
         binding = getViewBinding()
         if (this::binding.isInitialized) {
@@ -24,9 +25,7 @@ abstract class BaseActivity<T : ViewBinding> : AppCompatActivity() {
             initControl()
             observer()
         }
-
         setContentView(binding.root)
-
 
     }
 
