@@ -54,7 +54,8 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
         binding.tvBack.setOnClickListener { dismiss() }
 
         binding.btnClear.setOnClickListener {
-            subcategoriesAdapter.clearSelectedItem(mSelectedPosition)
+            if (mSelectedPosition > -1)
+                subcategoriesAdapter.clearSelectedItem(mSelectedPosition)
             listenerrr.onClearFilter()
             binding.radioGroup.clearCheck()
             subcategoriesAdapter.clearItemSelection()

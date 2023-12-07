@@ -29,8 +29,8 @@
         android:layout_marginTop="@dimen/_30sdp"
         android:gravity="center_vertical"
         android:text="@string/back"
-        android:textSize="12sp"
         android:textColor="@color/projectcolor"
+        android:textSize="12sp"
         app:drawableStartCompat="@drawable/back"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -78,6 +78,7 @@
         android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
         android:layout_marginEnd="16dp"
+        android:layout_marginBottom="10dp"
         android:orientation="vertical"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintBottom_toTopOf="@+id/saveBtn"
@@ -85,18 +86,21 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tv_add_address"
         tools:listitem="@layout/itemview_address" />
+
     <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/saveBtn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
         android:background="@drawable/add_bg"
-        app:layout_constraintBottom_toBottomOf="parent"
         android:text="Save"
         android:textAllCaps="false"
         android:textColor="@color/white"
-        android:id="@+id/saveBtn"
-        android:visibility="gone"
-        android:layout_marginHorizontal="16dp"
-        />
+        android:visibility="visible"
+
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/rv_address_list"
+        tools:visibility="visible" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

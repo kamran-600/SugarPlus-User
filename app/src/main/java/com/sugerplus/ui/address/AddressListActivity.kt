@@ -30,6 +30,7 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
         redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
 
         binding.saveBtn.isVisible = intent.hasExtra("order")
+
         binding.saveBtn.setOnClickListener {
             finish()
         }
@@ -44,7 +45,7 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
 
     override fun onBillingAddress(data: AddressData) {
         val data = Gson().toJson(data)
-        val intent = intent.putExtra(Enums.address.toString(),data)
+        val intent = intent.putExtra(Enums.address.toString(), data)
         setResult(RESULT_OK, intent)
         finish()
     }
