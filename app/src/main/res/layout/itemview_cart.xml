@@ -19,6 +19,7 @@
             android:id="@+id/imageView10"
             android:layout_width="@dimen/_120sdp"
             android:layout_height="@dimen/_120sdp"
+            android:scaleType="fitXY"
             android:background="@drawable/bg_product_shadow"
             app:layout_constraintEnd_toStartOf="@+id/constraintLayout3"
             app:layout_constraintHorizontal_bias="0.5"

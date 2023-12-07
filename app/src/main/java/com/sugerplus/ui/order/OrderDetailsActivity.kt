@@ -1,8 +1,11 @@
 package com.sugerplus.ui.order
 
 import android.content.Intent
+import android.os.Build
 import android.util.Log
 import android.view.View
+import android.view.WindowInsetsController
+import androidx.annotation.RequiresApi
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.Gson
 import com.sugerplus.R
@@ -31,16 +34,17 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
         return ActivityOrderDetailsBinding.inflate(layoutInflater)
     }
 
+    @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
-
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         binding.includedrrr.btnAction.text = getString(R.string.t_continue)
         redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
         data = intent.getStringExtra(Enums.place_order.toString()).toString()
-
+        window.insetsController?.setSystemBarsAppearance(
+            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
+            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+        )
         cartAdapter = ProductOrderAdapter(this)
-        Log.e("TAG", "initViews: $redirected_from ")
-
     }
 
     override fun onResume() {

@@ -8,6 +8,8 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.Toast
+import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.viewpager2.widget.ViewPager2
 import com.sugerplus.R
@@ -82,6 +84,35 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
                     .putExtra(Enums.redirected_from.toString(), Enums.recommendation.toString())
             )
         }
+        binding.language.setOnClickListener {
+            if (binding.includedLanguage.mainLayout11.isVisible) {
+                binding.includedLanguage.mainLayout11.visibility = View.GONE
+            } else {
+                binding.includedLanguage.mainLayout11.visibility = View.VISIBLE
+            }
+        }
+
+        binding.includedLanguage.layoutArbic.setOnClickListener {
+            binding.language.setImageDrawable(
+                ContextCompat.getDrawable(
+                    requireContext(),
+                    R.drawable.language_flag_arabic
+                )
+            )
+            binding.includedLanguage.mainLayout11.visibility = View.GONE
+        }
+
+        binding.includedLanguage.layoutEnglish.setOnClickListener {
+            binding.language.setImageDrawable(
+                ContextCompat.getDrawable(
+                    requireContext(),
+                    R.drawable.language_flag_english
+                )
+            )
+            binding.includedLanguage.mainLayout11.visibility = View.GONE
+
+        }
+
     }
 
 
@@ -89,8 +120,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
         m2ViewModel.error.observe(requireActivity()) {
             ErrorUtil.handlerGeneralError(requireContext(), it)
         }
-        m2ViewModel.addFavoritesRes.observe(viewLifecycleOwner){
-            Toast.makeText(requireContext(),it.message,Toast.LENGTH_SHORT).show()
+        m2ViewModel.addFavoritesRes.observe(viewLifecycleOwner) {
+            Toast.makeText(requireContext(), it.message, Toast.LENGTH_SHORT).show()
         }
 
         m2ViewModel.progress.observe(requireActivity()) {
@@ -153,7 +184,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
             binding.dotsIndicator.visibility = View.GONE
             return
         } else {
-            adapter = ViewPagerBannerAdapter(requireContext(), bannerList,object:clickBanner {
+            adapter = ViewPagerBannerAdapter(requireContext(), bannerList, object : clickBanner {
                 override fun bannner(categoryId: String) {
                     (activity as HomeActivity).movetoCat(categoryId)
                 }

@@ -1,9 +1,12 @@
 package com.sugerplus.ui.product
 
 import android.content.Intent
+import android.os.Build
 import android.util.Log
 import android.view.View
+import android.view.WindowInsetsController
 import android.widget.Toast
+import androidx.annotation.RequiresApi
 import androidx.lifecycle.ViewModelProvider
 import com.sugerplus.R
 import com.sugerplus.adapter.RecommendationsItemAdapter
@@ -42,9 +45,13 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
         return ActivityProductListBinding.inflate(layoutInflater)
     }
 
+    @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
+        window.insetsController?.setSystemBarsAppearance(
+            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
+            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+        )
         redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
-
         catId = intent.getStringExtra(Enums.category.toString()).toString()
         redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
         m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]

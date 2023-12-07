@@ -2,9 +2,12 @@ package com.sugerplus.ui.order
 
 import android.app.AlertDialog
 import android.content.Intent
+import android.os.Build
 import android.os.Handler
 import android.view.LayoutInflater
+import android.view.WindowInsetsController
 import android.widget.TextView
+import androidx.annotation.RequiresApi
 import androidx.appcompat.widget.AppCompatButton
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.Gson
@@ -32,7 +35,12 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
         return ActivityPaymentBinding.inflate(layoutInflater)
     }
 
+    @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
+        window.insetsController?.setSystemBarsAppearance(
+            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
+            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+        )
         model=ViewModelProvider(this)[M2ViewModel::class.java]
         binding.included55.btnAction.text = getString(R.string.pay_now)
         binding.rvCard.adapter = CardAdapter(this, arrayListOf("Rama", "Syam"))

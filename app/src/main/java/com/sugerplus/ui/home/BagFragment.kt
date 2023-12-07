@@ -297,13 +297,13 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         binding.btnApply.setOnClickListener {
             val text = binding.btnApply.text.toString().trim().lowercase()
             if (text == "remove") {
-                var total = binding.totalFinally.text.toString().toDouble()
+                var total = binding.totalFinally.text.toString().replace("$","").toDouble()
                 total += discountAmount
                 binding.btnApply.text = getString(R.string.apply)
                 binding.edtPromocode.setText("", TextView.BufferType.EDITABLE)
                 binding.tvCouponDiscount.text = "0"
                 promocode_id = ""
-                binding.totalFinally.text = "$"+total.toString()
+                binding.totalFinally.text = "$$total"
 
             } else {
                 CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)

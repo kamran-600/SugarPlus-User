@@ -2,9 +2,12 @@ package com.sugerplus.ui.product
 
 
 import android.content.Intent
+import android.os.Build
 import android.util.Log
 import android.view.View
+import android.view.WindowInsetsController
 import android.view.inputmethod.EditorInfo
+import androidx.annotation.RequiresApi
 import androidx.lifecycle.ViewModelProvider
 import com.google.android.flexbox.FlexDirection
 import com.google.android.flexbox.FlexboxLayoutManager
@@ -30,15 +33,19 @@ class SearchProductActivity : BaseActivity<ActivitySearchProductBinding>(),Recen
        return ActivitySearchProductBinding.inflate(layoutInflater)
     }
 
+    @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
+        window.insetsController?.setSystemBarsAppearance(
+            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
+            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+        )
         val layoutManager = FlexboxLayoutManager(this)
         layoutManager.flexDirection = FlexDirection.ROW
         layoutManager.justifyContent = JustifyContent.FLEX_START
         binding.rvRecentSearch.layoutManager = layoutManager
         viewModel.recentSearchList(sharedPreference.accessToken)
         binding.textView27.visibility= View.GONE
-
 
     }
 

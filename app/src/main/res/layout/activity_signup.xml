@@ -34,8 +34,9 @@
         tools:layout_editor_absoluteX="20dp">
 
         <androidx.cardview.widget.CardView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:id="@+id/language"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"
             android:layout_marginTop="16dp"
             android:layout_marginEnd="@dimen/_12sdp"
             app:cardBackgroundColor="@color/white"
@@ -44,7 +45,7 @@
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
-                android:id="@+id/imageView8"
+                android:id="@+id/img_language"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
@@ -53,6 +54,18 @@
 
 
         </androidx.cardview.widget.CardView>
+
+        <include
+            android:id="@+id/included_language"
+            layout="@layout/item_langauge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:elevation="2dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="@+id/language"
+            app:layout_constraintTop_toBottomOf="@+id/language"
+            tools:visibility="visible" />
 
         <ImageView
             android:id="@+id/imageView"

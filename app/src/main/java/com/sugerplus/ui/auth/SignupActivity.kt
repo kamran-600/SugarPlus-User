@@ -2,6 +2,9 @@ package com.sugerplus.ui.auth
 
 import android.util.Log
 import android.util.Patterns
+import android.view.View
+import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.Gson
 import com.sugerplus.R
@@ -34,6 +37,36 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
         binding.included2.btnAction.setOnClickListener { signup() }
         CommonUtils.showHidePass(binding.imageView15, binding.edtPassword, this)
         CommonUtils.showHidePass(binding.imageView16, binding.confirmPassword, this)
+
+        binding.language.setOnClickListener {
+            if (binding.includedLanguage.mainLayout11.isVisible) {
+                binding.includedLanguage.mainLayout11.visibility = View.GONE
+            } else {
+                binding.includedLanguage.mainLayout11.visibility = View.VISIBLE
+            }
+        }
+
+
+        binding.includedLanguage.layoutArbic.setOnClickListener {
+            binding.imgLanguage.setImageDrawable(
+                ContextCompat.getDrawable(
+                    this,
+                    R.drawable.language_flag_arabic
+                )
+            )
+            binding.includedLanguage.mainLayout11.visibility = View.GONE
+        }
+
+        binding.includedLanguage.layoutEnglish.setOnClickListener {
+            binding.imgLanguage.setImageDrawable(
+                ContextCompat.getDrawable(
+                    this,
+                    R.drawable.language_flag_english
+                )
+            )
+            binding.includedLanguage.mainLayout11.visibility = View.GONE
+
+        }
     }
 
     override fun observer() {
@@ -43,7 +76,7 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
         viewModel.error.observe(this@SignupActivity) {
             ErrorUtil.handlerGeneralError(this, it)
 
-            if (it.message?.trim()=="HTTP 400 Bad Request"){
+            if (it.message?.trim() == "HTTP 400 Bad Request") {
                 showToastMessage("This email is already exist , Please use another Email ID.")
             }
 
@@ -51,17 +84,17 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
         viewModel.signupRes.observe(this@SignupActivity) {
 
 
-            Log.e(TAG, "laxman: ${it.message}" )
+            Log.e(TAG, "laxman: ${it.message}")
             it.response?.let {
                 val jsonString = Gson().toJson(it)
                 moveActivity(HomeActivity::class.java)
                 sharedPreference.isLogin = true
                 sharedPreference.userDetails = jsonString
-                sharedPreference.accessToken = it.access_token?:""
-                sharedPreference.firstName = it.first_name?:""
-                sharedPreference.lastName = it.last_name?:""
-                sharedPreference.email_id = it.email?:""
-                sharedPreference.mobileNumber = it.mobile_number?:""
+                sharedPreference.accessToken = it.access_token ?: ""
+                sharedPreference.firstName = it.first_name ?: ""
+                sharedPreference.lastName = it.last_name ?: ""
+                sharedPreference.email_id = it.email ?: ""
+                sharedPreference.mobileNumber = it.mobile_number ?: ""
             }
         }
 

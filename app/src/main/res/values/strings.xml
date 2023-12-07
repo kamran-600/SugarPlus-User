@@ -172,11 +172,12 @@
     <string name="change_password">Change Password</string>
     <string name="manage_saved_address">Manage Saved Address</string>
     <string name="push_notification">Push Notifications</string>
+    <string name="categories">Categories</string>
 
 
     <array name="initial_slider_values">
-        <item>200</item>
-        <item>350</item>
+        <item>10</item>
+        <item>10</item>
     </array>
     <string name="title_activity_maps">MapsActivity</string>
 

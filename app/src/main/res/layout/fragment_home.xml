@@ -14,12 +14,12 @@
         android:elevation="3dp"
         android:indeterminate="true"
         android:indeterminateTint="@color/projectcolor"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
         android:visibility="invisible"
-        tools:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/topLayout"
@@ -48,7 +48,6 @@
             android:layout_marginTop="15dp"
             android:layout_marginEnd="16dp"
             android:background="@drawable/search_box_drawable"
-            app:drawableStartCompat="@drawable/search"
             android:drawablePadding="10dp"
             android:elevation="2dp"
             android:hint="@string/search_here"
@@ -56,14 +55,16 @@
             android:paddingStart="12dp"
             android:textColorHint="#B8B8B8"
             android:textSize="12sp"
+            app:drawableStartCompat="@drawable/search"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/imglocation" />
 
 
         <androidx.appcompat.widget.AppCompatImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:id="@+id/language"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"
             android:layout_marginTop="50dp"
             android:layout_marginEnd="20dp"
             android:background="@color/white"
@@ -71,6 +72,19 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/language" />
+
+
+        <include
+            android:id="@+id/included_language"
+            layout="@layout/item_langauge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:elevation="2dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="@+id/language"
+            app:layout_constraintTop_toBottomOf="@+id/language"
+            tools:visibility="visible" />
 
         <ImageView
             android:id="@+id/imageView14"
@@ -81,6 +95,8 @@
             app:layout_constraintBottom_toBottomOf="@+id/imglocation"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@+id/imglocation" />
+
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ScrollView
@@ -89,8 +105,8 @@
         android:layout_height="0dp"
         android:fillViewport="true"
         android:nestedScrollingEnabled="false"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/topLayout">
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -145,22 +161,22 @@
                 android:id="@+id/rv_course"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
                 android:layout_marginTop="5dp"
+                android:nestedScrollingEnabled="false"
                 android:orientation="vertical"
                 android:scrollbars="none"
-                android:layout_marginHorizontal="10dp"
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                 app:layout_constraintTop_toBottomOf="@id/tvLatest"
                 app:spanCount="3"
-                android:nestedScrollingEnabled="false"
                 tools:listitem="@layout/latest_item" />
 
             <TextView
                 android:id="@+id/tvRecommendations"
+                style="@style/_semi_bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="15dp"
-                style="@style/_semi_bold"
                 android:text="@string/recommendations"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_16sdp"
@@ -170,10 +186,10 @@
 
             <TextView
                 android:id="@+id/tv_view2"
+                style="@style/_semi_bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="16dp"
-                style="@style/_semi_bold"
                 android:gravity="center_vertical"
                 android:text="@string/view_all"
                 android:textColor="#DE0E61"
