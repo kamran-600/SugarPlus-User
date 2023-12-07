@@ -13,8 +13,8 @@ import com.sugerplus.response.SubcategoriesDetails
 
 class SubcategoryAdapter3(val context: Context, val lis: ArrayList<SubcategoriesDetails>) :
     RecyclerView.Adapter<SubcategoryAdapter3.MyViewHolder>() {
-     var selectedPosition = -1
-    private var previousPosition = -1
+    var selectedPosition = -1
+    var previousPosition = -1
     lateinit var listenerewee: ItemClickListener
 
     inner class MyViewHolder(val binding: TextSubcategory2Binding) :
@@ -32,14 +32,15 @@ class SubcategoryAdapter3(val context: Context, val lis: ArrayList<Subcategories
 
     }
 
-    fun clearItemSelection(){
-        lis.forEach{
+    fun clearItemSelection() {
+        lis.forEach {
             it.isSelected = false
         }
         notifyItemRangeChanged(0, lis.size)
     }
-    fun updatePrivousPos(position: Int){
-        previousPosition =position
+
+    fun updatePrivousPos(position: Int) {
+        previousPosition = position
     }
 
     override fun onCreateViewHolder(
@@ -63,6 +64,7 @@ class SubcategoryAdapter3(val context: Context, val lis: ArrayList<Subcategories
                         R.drawable.radio_btn_active
                     )
                 )
+                previousPosition = position
             } else {
                 checked.setImageDrawable(
                     ContextCompat.getDrawable(
@@ -75,7 +77,6 @@ class SubcategoryAdapter3(val context: Context, val lis: ArrayList<Subcategories
             subCat.text = lis[position].name ?: ""
             mainLayout.setOnClickListener {
                 selectedPosition = holder.absoluteAdapterPosition
-
                 if (previousPosition == -1) {
                     previousPosition = selectedPosition
                 } else {
@@ -85,16 +86,20 @@ class SubcategoryAdapter3(val context: Context, val lis: ArrayList<Subcategories
                 }
                 lis[position].isSelected = true
                 notifyItemChanged(selectedPosition)
-                lis[position]._id?.let { it1 -> listenerewee.onItemClick(it1, holder.absoluteAdapterPosition) }
+                lis[position]._id?.let { it1 ->
+                    listenerewee.onItemClick(
+                        it1,
+                        holder.absoluteAdapterPosition
+                    )
+                }
             }
         }
 
 
-
     }
 
-    fun previousPosition():Int{
-      return selectedPosition
+    fun previousPosition(): Int {
+        return selectedPosition
     }
 
     override fun getItemCount(): Int {
@@ -102,6 +107,6 @@ class SubcategoryAdapter3(val context: Context, val lis: ArrayList<Subcategories
     }
 
     interface ItemClickListener {
-        fun onItemClick(id: String, selectedPosition:Int)
+        fun onItemClick(id: String, selectedPosition: Int)
     }
 }

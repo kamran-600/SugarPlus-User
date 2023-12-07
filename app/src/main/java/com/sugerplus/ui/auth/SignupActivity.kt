@@ -32,6 +32,8 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
     override fun initControl() {
         binding.tvBack.setOnClickListener { finish() }
         binding.included2.btnAction.setOnClickListener { signup() }
+        CommonUtils.showHidePass(binding.imageView15, binding.edtPassword, this)
+        CommonUtils.showHidePass(binding.imageView16, binding.confirmPassword, this)
     }
 
     override fun observer() {
@@ -95,7 +97,7 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
             params[Enums.password.toString()] = password
             params[Enums.latitude.toString()] = "28.3444"
             params[Enums.longitude.toString()] = "77.4354"
-            params[Enums.device_token.toString()] = "uhiruiur"
+            params[Enums.device_token.toString()] = sharedPreference.deviceToken
             params[Enums.confirm_password.toString()] = confirmPassword
             viewModel.doSignup(params)
         }

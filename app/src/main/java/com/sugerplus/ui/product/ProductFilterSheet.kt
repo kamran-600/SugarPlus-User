@@ -15,6 +15,7 @@ private const val ARG_PARAM2 = "param2"
 
 class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBinding>(),
     SubcategoryAdapter3.ItemClickListener {
+    var TAG = ProductFilterSheet::class.java.simpleName
     private lateinit var subCatList: ArrayList<SubcategoriesDetails>
     private lateinit var listenerrr: FilterListener
     private var param2: String? = null
@@ -23,7 +24,7 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
     private var maxPrice = 0
     private var discount = 0
     private var mSelectedPosition = -1
-    private lateinit var   subcategoriesAdapter:SubcategoryAdapter3
+    private lateinit var subcategoriesAdapter: SubcategoryAdapter3
 
     fun setListener(ltt: FilterListener) {
         listenerrr = ltt
@@ -62,8 +63,6 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
 
         binding.btnApply.setOnClickListener {
             listenerrr.onApplyFilter(subCatId, minPrice, maxPrice, discount)
-            subcategoriesAdapter.selectedPosition=-1
-           // subcategoriesAdapter.updatePrivousPos(mSelectedPosition)
             subcategoriesAdapter.notifyDataSetChanged()
             dismiss()
         }
@@ -121,10 +120,8 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
         )
     }
 
-    override fun onItemClick(id: String, selectedPosition:Int) {
+    override fun onItemClick(id: String, selectedPosition: Int) {
         subCatId = id
         mSelectedPosition = selectedPosition
-       // binding.recyclerView2.post { subcategoriesAdapter.notifyDataSetChanged() }
-        // subcategoriesAdapter.notifyDataSetChanged()
     }
 }
