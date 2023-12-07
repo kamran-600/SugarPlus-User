@@ -10,6 +10,7 @@ import com.sugerplus.adapter.ProductOrderAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityOrderDetailsBinding
 import com.sugerplus.model.PlaceOrderModel
+import com.sugerplus.ui.address.AddressActivity
 import com.sugerplus.ui.address.AddressListActivity
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
@@ -44,6 +45,7 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
 
     override fun onResume() {
         super.onResume()
+        CommonUtils.commonActionButton(binding.includedrrr,false)
         if (redirected_from == Enums.buy_now.toString()) {
             if (!data.isNullOrEmpty() && data != "null") {
                 val placeOrderModel = Gson().fromJson(data, PlaceOrderModel::class.java)
@@ -66,8 +68,11 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
     override fun initControl() {
         binding.tvBack.setOnClickListener { finish() }
 
+
         binding.tvChangeAddress.setOnClickListener {
-            moveActivity(AddressListActivity::class.java)
+       //     moveActivity(AddressListActivity::class.java)
+            startActivity(Intent(this,AddressListActivity::class.java)
+                .putExtra("order","order"))
         }
         binding.includedrrr.btnAction.setOnClickListener {
             if (data.isEmpty() && data == "null")

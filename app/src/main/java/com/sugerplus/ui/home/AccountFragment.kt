@@ -4,6 +4,7 @@ import android.content.Intent
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.sugerplus.R
@@ -37,6 +38,10 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
                 }
             }
         } else {
+            binding.layOne.isVisible=false
+            binding.tvShareApp11.isVisible=false
+            binding.switch1.isVisible=false
+            binding.logout.isVisible=false
             binding.constraintLayout1.visibility = View.VISIBLE
             binding.userLayout.visibility = View.GONE
         }

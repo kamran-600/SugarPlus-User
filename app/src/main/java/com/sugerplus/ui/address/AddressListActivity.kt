@@ -2,6 +2,7 @@ package com.sugerplus.ui.address
 
 import android.content.Intent
 import android.view.View
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.Gson
 import com.sugerplus.adapter.AddressListAdapter
@@ -28,7 +29,10 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
 
-
+        binding.saveBtn.isVisible = intent.hasExtra("order")
+        binding.saveBtn.setOnClickListener {
+            finish()
+        }
     }
 
     override fun onResume() {

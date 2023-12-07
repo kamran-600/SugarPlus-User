@@ -56,11 +56,15 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
             subcategoriesAdapter.clearSelectedItem(mSelectedPosition)
             listenerrr.onClearFilter()
             binding.radioGroup.clearCheck()
+            subcategoriesAdapter.clearItemSelection()
             dismiss()
         }
 
         binding.btnApply.setOnClickListener {
             listenerrr.onApplyFilter(subCatId, minPrice, maxPrice, discount)
+            subcategoriesAdapter.selectedPosition=-1
+           // subcategoriesAdapter.updatePrivousPos(mSelectedPosition)
+            subcategoriesAdapter.notifyDataSetChanged()
             dismiss()
         }
 

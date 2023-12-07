@@ -6,8 +6,8 @@
     android:padding="10dp"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <ImageView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:src="@drawable/completed"
@@ -32,7 +32,7 @@
         android:padding="8dp"
         android:layout_marginHorizontal="8dp"
         app:layout_constraintTop_toBottomOf="@+id/txt"
-        android:background="@drawable/corver_10"
+        android:background="@drawable/bh1"
         android:id="@+id/cll">
         <TextView
             android:layout_width="wrap_content"

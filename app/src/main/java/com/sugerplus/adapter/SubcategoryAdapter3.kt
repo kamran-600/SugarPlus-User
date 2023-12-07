@@ -13,7 +13,7 @@ import com.sugerplus.response.SubcategoriesDetails
 
 class SubcategoryAdapter3(val context: Context, val lis: ArrayList<SubcategoriesDetails>) :
     RecyclerView.Adapter<SubcategoryAdapter3.MyViewHolder>() {
-    private var selectedPosition = -1
+     var selectedPosition = -1
     private var previousPosition = -1
     lateinit var listenerewee: ItemClickListener
 
@@ -30,6 +30,16 @@ class SubcategoryAdapter3(val context: Context, val lis: ArrayList<Subcategories
         notifyItemChanged(selectedPosition)
 
 
+    }
+
+    fun clearItemSelection(){
+        lis.forEach{
+            it.isSelected = false
+        }
+        notifyItemRangeChanged(0, lis.size)
+    }
+    fun updatePrivousPos(position: Int){
+        previousPosition =position
     }
 
     override fun onCreateViewHolder(
@@ -65,6 +75,7 @@ class SubcategoryAdapter3(val context: Context, val lis: ArrayList<Subcategories
             subCat.text = lis[position].name ?: ""
             mainLayout.setOnClickListener {
                 selectedPosition = holder.absoluteAdapterPosition
+
                 if (previousPosition == -1) {
                     previousPosition = selectedPosition
                 } else {
@@ -79,8 +90,12 @@ class SubcategoryAdapter3(val context: Context, val lis: ArrayList<Subcategories
         }
 
 
+
     }
 
+    fun previousPosition():Int{
+      return selectedPosition
+    }
 
     override fun getItemCount(): Int {
         return lis.size

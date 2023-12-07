@@ -198,6 +198,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="16dp"
                             android:layout_marginTop="16dp"
+                            android:paddingBottom="20dp"
                             android:text="@string/delivery_address"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -212,6 +213,22 @@
                             android:textColor="@color/projectcolor"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="@+id/textView48" />
+
+                        <TextView
+                            android:id="@+id/tv_add_address2"
+                            style="@style/_semi_bold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="16dp"
+                            android:drawablePadding="6dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/add_address"
+                            android:textColor="@color/projectcolor"
+                            android:visibility="gone"
+                            app:drawableStartCompat="@drawable/add"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="@+id/textView48"
+                            tools:visibility="visible" />
 
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/layout_address"
@@ -291,6 +308,8 @@
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
 
+
+
                         <TextView
                             android:id="@+id/tv_add_address"
                             style="@style/_semi_bold"
@@ -306,6 +325,7 @@
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="@+id/textView50"
                             tools:visibility="visible" />
+
                         <TextView
                             android:id="@+id/tvChangeA"
                             style="@style/_semi_bold"

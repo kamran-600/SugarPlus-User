@@ -68,9 +68,9 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
             tvMinus.setOnClickListener {
                 val selectedPos = holder.absoluteAdapterPosition
                 var quantity = cartList[selectedPos].quantity ?: 0
-                if (quantity > 1) {
+
                     quantity--
-                }
+
                 cartListener.minusPlusClick(
                     position,
                     quantity,
