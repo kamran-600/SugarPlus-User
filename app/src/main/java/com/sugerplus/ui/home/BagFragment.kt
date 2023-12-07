@@ -7,6 +7,7 @@ import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
@@ -208,51 +209,63 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         }
 
         binding.included122.btnAction.setOnClickListener {
-            val total_amount = binding.totalFinally.text.toString().trim().replace("$","")
-            val coupon_discount = binding.tvCouponDiscount.text.toString().trim().split("-")[1].replace("$","")
-            val discount_on_mrp = binding.tvDiscount.text.toString().split("-")[1].replace("$","")
-            val total_mrp = binding.totalMrp.text.toString().trim().replace("$","")
 
-            val tvFrom = binding.tvFrom.text.toString().trim()
-            val tvTo = binding.tvTo.text.toString().trim()
-            val message = binding.tvMessage.text.toString().trim()
-            val wishQuote = WishQuote(tvFrom, tvTo, message)
-            val place_order = Gson().toJson(
-                PlaceOrderModel(
-                    delivery_address = delivery_address,
-                    billing_address = billing_address,
-                    promocode_id = promocode_id,
-                    wish_quote = wishQuote,
-                    "0",
-                    total_amount = total_amount,
-                    coupon_discount = coupon_discount,
-                    total_mrp = total_mrp,
-                    discount_on_mrp = discount_on_mrp,
-                    varient_id = variant_id,
-                    size = size,
-                    product_id = product_id,
-                    quantity = cartAdapter.quantity()
+                val total_amount = binding.totalFinally.text.toString().trim().replace("$", "")
+                val coupon_discount =
+                    binding.tvCouponDiscount.text.toString().trim().split("-")[1].replace("$", "")
+                val discount_on_mrp =
+                    binding.tvDiscount.text.toString().split("-")[1].replace("$", "")
+                val total_mrp = binding.totalMrp.text.toString().trim().replace("$", "")
+
+                val tvFrom = binding.tvFrom.text.toString().trim()
+                val tvTo = binding.tvTo.text.toString().trim()
+                val message = binding.tvMessage.text.toString().trim()
+                val wishQuote = WishQuote(tvFrom, tvTo, message)
+                val place_order = Gson().toJson(
+                    PlaceOrderModel(
+                        delivery_address = delivery_address,
+                        billing_address = billing_address,
+                        promocode_id = promocode_id,
+                        wish_quote = wishQuote,
+                        "0",
+                        total_amount = total_amount,
+                        coupon_discount = coupon_discount,
+                        total_mrp = total_mrp,
+                        discount_on_mrp = discount_on_mrp,
+                        varient_id = variant_id,
+                        size = size,
+                        product_id = product_id,
+                        quantity = cartAdapter.quantity()
+                    )
                 )
-            )
 
-            if (!sharedPreference.isLogin) {
-                CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
-                messageDialog.show(requireActivity().supportFragmentManager, TAG)
-                return@setOnClickListener
+                if (!sharedPreference.isLogin) {
+                    CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
+                    messageDialog.show(requireActivity().supportFragmentManager, TAG)
+                    return@setOnClickListener
+                }
+            if (!delivery_address.isNullOrEmpty() && delivery_address!="null") {
+                if (redirected_from == Enums.buy_now.toString()) {
+                    startActivity(
+                        Intent(requireContext(), OrderDetailsActivity::class.java)
+                            .putExtra(Enums.place_order.toString(), place_order)
+                            .putExtra(Enums.redirected_from.toString(), redirected_from)
+                    )
+                } else {
+                    startActivity(
+                        Intent(requireContext(), OrderDetailsActivity::class.java)
+                            .putExtra(Enums.place_order.toString(), place_order)
+                            .putExtra(Enums.redirected_from.toString(), redirected_from)
+                    )
+
+                }
             }
-            if (redirected_from == Enums.buy_now.toString()) {
-                startActivity(
-                    Intent(requireContext(), OrderDetailsActivity::class.java)
-                        .putExtra(Enums.place_order.toString(), place_order)
-                        .putExtra(Enums.redirected_from.toString(), redirected_from)
-                )
-            } else {
-                startActivity(
-                    Intent(requireContext(), OrderDetailsActivity::class.java)
-                        .putExtra(Enums.place_order.toString(), place_order)
-                        .putExtra(Enums.redirected_from.toString(), redirected_from)
-                )
-
+            else {
+                Toast.makeText(
+                    requireContext(),
+                    "Please select delivery address",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
 
         }
@@ -328,6 +341,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                     binding.tvMobile.text = address.mobile_number ?: ""
                     binding.tvCompleteAddress.text = completeAddress
                     if (billingAddress){
+                        binding.layoutAddress1.isVisible=true
                         billing_address = address._id ?: ""
                         val completeAddress =
                             "${address.address},${address.locality}, ${address.city},${address.state}"
@@ -361,6 +375,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
 
             } ?: kotlin.run {
                 binding.layoutAddress.visibility = View.INVISIBLE
+                binding.layoutAddress1.isVisible=false
                 binding.constraintLayout5.visibility = View.GONE
                 binding.tvChangeAddress.text= getString(R.string.add_address)
                  delivery_address = ""
@@ -431,6 +446,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             it.response?.primaryAddress?.let { address ->
                 if (address._id!=null) {
                 addressData = address
+                    binding.layoutAddress.isVisible=true
                 val completeAddress =
                     "${address.address},${address.locality}, ${address.city},${address.state}"
                 binding.tvName.text = address.name ?: ""
@@ -438,6 +454,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 binding.tvCompleteAddress.text = completeAddress
 
                 if (billingAddress){
+                    binding.layoutAddress1.isVisible=true
                     billing_address = address._id ?: ""
                     val completeAddress =
                         "${address.address},${address.locality}, ${address.city},${address.state}"
@@ -464,6 +481,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 }
             } ?: kotlin.run {
                 binding.layoutAddress.visibility = View.INVISIBLE
+                binding.layoutAddress1.isVisible=false
             }
 
             it.response?.paymentDetails?.let {
@@ -588,6 +606,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             val addressData: AddressData? = Gson().fromJson(str, AddressData::class.java)
             billing_address = addressData?._id?:""
             binding.layoutAddress1.isVisible=true
+            binding.layoutAddress.isVisible=true
             val checkedDrawable =
                 ContextCompat.getDrawable(requireContext(), R.drawable.ic_checked_true)
             val uncheckedDrawable =

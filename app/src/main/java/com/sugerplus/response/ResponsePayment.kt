@@ -43,7 +43,7 @@ data class ResponsePayment(
 
         data class DeliveryAddressDetail(
             val name: String?,
-            val mobile_number: Int?,
+            val mobile_number: String?,
             val address: String?,
             val locality: String?,
             val city: String?,
@@ -53,7 +53,7 @@ data class ResponsePayment(
 
         data class BillingAddressDetail(
             val name: String?,
-            val mobile_number: Int?,
+            val mobile_number: String?,
             val address: String?,
             val locality: String?,
             val city: String?,
