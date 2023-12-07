@@ -320,7 +320,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 delivery_address = address._id ?: ""
                 billing_address = address._id ?: ""
                 addressData = address
-                if (address!=null) {
+                if (address._id!=null) {
                     val completeAddress =
                         "${address.address},${address.locality}, ${address.city},${address.state}"
 
@@ -429,6 +429,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             }
 
             it.response?.primaryAddress?.let { address ->
+                if (address._id!=null) {
                 addressData = address
                 val completeAddress =
                     "${address.address},${address.locality}, ${address.city},${address.state}"
@@ -444,6 +445,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                     binding.tvMobile1.text = address.mobile_number ?: ""
                     binding.tvCompleteAddress1.text = completeAddress
                 }
+                    }
 
                 if (address.address_type == 1) {
                     binding.imageView7.setImageDrawable(

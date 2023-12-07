@@ -11,7 +11,7 @@
 
     <TextView
         android:id="@+id/tvBack"
-        style="@style/_regular_16"
+        style="@style/_regular"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="24dp"

@@ -13,6 +13,7 @@ import com.sugerplus.ui.home.HomeActivity
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
+import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.util.moveActivity
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
@@ -26,16 +27,16 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
     }
 
     override fun initViews() {
-        binding.included.btnAction.text = getString(R.string.login)
         viewModel = ViewModelProvider(this@LoginActivity)[M2ViewModel::class.java]
+        SharedPreferenceUtil.getInstance(this)
         FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
             if (task.isSuccessful) {
                 val token = task.result
                 Log.e(TAG, "DEVICE_TOKEN ==>> ${token} ")
-                sharedPreference.deviceToken = token
+                SharedPreferenceUtil.getInstance(this).deviceToken = token
             }
         })
-
+        binding.included.btnAction.text = getString(R.string.login)
     }
 
     override fun initControl() {
@@ -64,7 +65,10 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
             params[Enums.password.toString()] = password
             params[Enums.latitude.toString()] = "28.2233"
             params[Enums.longitude.toString()] = "77.23243"
-            params[Enums.device_token.toString()] ="uhiruiur"
+
+
+            params[Enums.device_token.toString()] = SharedPreferenceUtil.getInstance(this).deviceToken
+
             viewModel.doLogin(params)
         }
     }

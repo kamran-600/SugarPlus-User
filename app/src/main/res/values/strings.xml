@@ -2,7 +2,6 @@
     <string name="app_name">sugerplus</string>
     <string name="something_went_wrong">something_went_wrong\n</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
-
     <string name="create_an_account">Create an Account</string>
     <string name="its_free_secure">Its Free, secure &amp; only takes a minute</string>
     <string name="first_name">First Name</string>
@@ -169,6 +168,10 @@
     <string name="add_item">Add item to it now</string>
     <string name="plz_select_size">Please select size of product</string>
     <string name="plz_select_color">Please select variant colour</string>
+    <string name="my_orders">My Orders</string>
+    <string name="change_password">Change Password</string>
+    <string name="manage_saved_address">Manage Saved Address</string>
+    <string name="push_notification">Push Notifications</string>
 
 
     <array name="initial_slider_values">
