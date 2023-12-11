@@ -13,6 +13,7 @@ import com.sugerplus.databinding.FragmentAccountBinding
 import com.sugerplus.response.UserDetails
 import com.sugerplus.ui.auth.LoginActivity
 import com.sugerplus.ui.auth.UserProfileActivity
+import com.sugerplus.ui.order.MyOrderActivity
 
 class AccountFragment : BaseFragment<FragmentAccountBinding>() {
     var TAG = AccountFragment::class.java.simpleName
@@ -59,6 +60,9 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
         }
         binding.tvEdit.setOnClickListener {
             startActivity(Intent(requireContext(),UserProfileActivity::class.java))
+        }
+        binding.tvRateApp.setOnClickListener {
+            startActivity(Intent(requireContext(),MyOrderActivity::class.java))
         }
     }
 

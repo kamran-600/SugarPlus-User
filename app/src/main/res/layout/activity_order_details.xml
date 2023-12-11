@@ -56,7 +56,7 @@
 
 
     <View
-        android:id="@+id/view9"
+        android:id="@+id/viewPicked"
         android:layout_width="@dimen/_16sdp"
         android:layout_height="@dimen/_16sdp"
         android:layout_marginStart="48dp"
@@ -67,86 +67,86 @@
         app:layout_constraintTop_toBottomOf="@+id/view2" />
 
     <View
-        android:id="@+id/view10"
+        android:id="@+id/viewPickedOnGoing"
         android:layout_width="0dp"
         android:layout_height="2.5dp"
         android:background="#1BB034"
         android:elevation="2dp"
-        app:layout_constraintBottom_toBottomOf="@+id/view9"
-        app:layout_constraintEnd_toStartOf="@+id/view12"
+        app:layout_constraintBottom_toBottomOf="@+id/viewPicked"
+        app:layout_constraintEnd_toStartOf="@+id/viewShipped"
         app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/view9"
-        app:layout_constraintTop_toTopOf="@+id/view9" />
+        app:layout_constraintStart_toEndOf="@+id/viewPicked"
+        app:layout_constraintTop_toTopOf="@+id/viewPicked" />
 
     <View
-        android:id="@+id/view12"
+        android:id="@+id/viewShipped"
         android:layout_width="@dimen/_16sdp"
         android:layout_height="@dimen/_16sdp"
         android:background="@drawable/profile_bg2"
         android:elevation="2dp"
-        app:layout_constraintBottom_toBottomOf="@+id/view10"
-        app:layout_constraintEnd_toStartOf="@+id/view13"
+        app:layout_constraintBottom_toBottomOf="@+id/viewPickedOnGoing"
+        app:layout_constraintEnd_toStartOf="@+id/viewShippedOngoing"
         app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/view10"
-        app:layout_constraintTop_toTopOf="@+id/view10" />
+        app:layout_constraintStart_toEndOf="@+id/viewPickedOnGoing"
+        app:layout_constraintTop_toTopOf="@+id/viewPickedOnGoing" />
 
     <View
-        android:id="@+id/view13"
+        android:id="@+id/viewShippedOngoing"
         android:layout_width="0dp"
         android:layout_height="2.5dp"
         android:background="#949494"
         android:elevation="2dp"
-        app:layout_constraintBottom_toBottomOf="@+id/view12"
-        app:layout_constraintEnd_toStartOf="@+id/view14"
+        app:layout_constraintBottom_toBottomOf="@+id/viewShipped"
+        app:layout_constraintEnd_toStartOf="@+id/viewDelivered"
         app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/view12"
-        app:layout_constraintTop_toTopOf="@+id/view12" />
+        app:layout_constraintStart_toEndOf="@+id/viewShipped"
+        app:layout_constraintTop_toTopOf="@+id/viewShipped" />
 
     <View
-        android:id="@+id/view14"
+        android:id="@+id/viewDelivered"
         android:layout_width="@dimen/_16sdp"
         android:layout_height="@dimen/_16sdp"
         android:layout_marginEnd="48dp"
         android:background="@drawable/profile_bg2"
         android:elevation="2dp"
-        app:layout_constraintBottom_toBottomOf="@+id/view13"
+        app:layout_constraintBottom_toBottomOf="@+id/viewShippedOngoing"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/view13"
-        app:layout_constraintTop_toTopOf="@+id/view13" />
+        app:layout_constraintStart_toEndOf="@+id/viewShippedOngoing"
+        app:layout_constraintTop_toTopOf="@+id/viewShippedOngoing" />
 
     <TextView
-        android:id="@+id/textView44"
+        android:id="@+id/Packed_txt"
         style="@style/_regular"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="@string/bag"
-        app:layout_constraintEnd_toEndOf="@+id/view9"
-        app:layout_constraintStart_toStartOf="@+id/view9"
-        app:layout_constraintTop_toBottomOf="@+id/view9" />
+        app:layout_constraintEnd_toEndOf="@+id/viewPicked"
+        app:layout_constraintStart_toStartOf="@+id/viewPicked"
+        app:layout_constraintTop_toBottomOf="@+id/viewPicked" />
 
     <TextView
-        android:id="@+id/textView46"
+        android:id="@+id/Shipped_txt"
         style="@style/_regular"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="@string/address"
-        app:layout_constraintEnd_toEndOf="@+id/view12"
-        app:layout_constraintStart_toEndOf="@+id/view10"
-        app:layout_constraintTop_toBottomOf="@+id/view12" />
+        app:layout_constraintEnd_toEndOf="@+id/viewShipped"
+        app:layout_constraintStart_toEndOf="@+id/viewPickedOnGoing"
+        app:layout_constraintTop_toBottomOf="@+id/viewShipped" />
 
     <TextView
-        android:id="@+id/textView47"
+        android:id="@+id/Delivered_txt"
         style="@style/_regular"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="@string/payment"
-        app:layout_constraintEnd_toEndOf="@+id/view14"
-        app:layout_constraintStart_toEndOf="@+id/view13"
-        app:layout_constraintTop_toBottomOf="@+id/view14" />
+        app:layout_constraintEnd_toEndOf="@+id/viewDelivered"
+        app:layout_constraintStart_toEndOf="@+id/viewShippedOngoing"
+        app:layout_constraintTop_toBottomOf="@+id/viewDelivered" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constraintLayout4"
@@ -156,7 +156,7 @@
         android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView44">
+        app:layout_constraintTop_toBottomOf="@+id/Packed_txt">
 
         <TextView
             android:id="@+id/textView48"
