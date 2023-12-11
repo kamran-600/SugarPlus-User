@@ -55,7 +55,7 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
 
 
             val req =
-                RequestPayment("card", "1", intent.getStringExtra("orderid").toString(), "dfghjk")
+                RequestPayment("card", "1", intent.getStringExtra("orderid").toString(), "dfghjk","1")
             model.confirmOrder(SharedPreferenceUtil.getInstance(this).accessToken, req)
 
         }

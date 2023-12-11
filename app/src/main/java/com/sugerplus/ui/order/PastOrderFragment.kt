@@ -4,9 +4,11 @@ import android.content.Intent
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
+import com.google.gson.Gson
 import com.sugerplus.adapter.OrderPastHistoryAdapter
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentPastOrderBinding
+import com.sugerplus.response.OrderHistoryData
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
 import com.sugerplus.viewmodel.M2ViewModel
@@ -42,7 +44,6 @@ class PastOrderFragment : BaseFragment<FragmentPastOrderBinding>(),
 
         viewModel.progress.observe(this) {
             binding.progressBar123.isVisible = it
-
         }
 
         viewModel.orderHistoryRes.observe(this) {
@@ -54,9 +55,13 @@ class PastOrderFragment : BaseFragment<FragmentPastOrderBinding>(),
         }
     }
 
-    override fun onItemClick() {
-        startActivity(Intent(requireContext(), ItemOrderDetailsActivity::class.java)
-            .putExtra(Enums.redirected_from.toString(), Enums.past.toString()))
+    override fun onItemClick(data: OrderHistoryData) {
+        val order = Gson().toJson(data)
+        startActivity(
+            Intent(requireContext(), ItemOrderDetailsActivity::class.java)
+                .putExtra(Enums.redirected_from.toString(), Enums.past.toString())
+                .putExtra(Enums.data.toString(), order)
+        )
     }
 
     override fun onDownloadInvoice() {

@@ -1,5 +1,7 @@
 package com.sugerplus.response
 
+import android.os.Parcel
+import android.os.Parcelable
 import com.sugerplus.model.WishQuote
 
 data class OrderHistoryData(

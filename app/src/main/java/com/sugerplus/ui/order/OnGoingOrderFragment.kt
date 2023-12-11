@@ -1,9 +1,11 @@
 package com.sugerplus.ui.order
 
 import android.content.Intent
+import android.util.Log
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
+import com.google.gson.Gson
 import com.sugerplus.adapter.OnGoingOrderHistoryAdapter
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentOnGoingOrderBinding
@@ -14,6 +16,7 @@ import com.sugerplus.viewmodel.M2ViewModel
 
 class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
     OnGoingOrderHistoryAdapter.OrderHistoryListener {
+    val TAG = OnGoingOrderHistoryAdapter::class.java.simpleName
 
     lateinit var viewModel: M2ViewModel
     val adapter: OnGoingOrderHistoryAdapter by lazy {
@@ -53,18 +56,31 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
                 adapter.setListener(this)
             }
         }
+
+        viewModel.cancelOrderRes.observe(this) {
+            Log.e(TAG, "observer: ")
+        }
+
     }
 
     override fun onCancelClick(orderId: String) {
-
+        val params = HashMap<Any?, Any?>()
+        params[Enums.order_id.toString()] = orderId
+        params[Enums.cancle_reason.toString()] = ""
+        viewModel.cancelOrder(sharedPreference.accessToken, params)
     }
 
-    override fun onDetails(data:OrderHistoryData) {
-        startActivity(Intent(requireContext(), ItemOrderDetailsActivity::class.java)
-            .putExtra(Enums.redirected_from.toString(), Enums.ongoing)
+    override fun onDetails(data: OrderHistoryData) {
+        val stringData = Gson().toJson(data)
+        startActivity(
+            Intent(requireContext(), ItemOrderDetailsActivity::class.java)
+                .putExtra(Enums.redirected_from.toString(), Enums.ongoing.toString())
+                .putExtra(Enums.data.toString(), stringData)
+
         )
     }
 
     override fun onDownLoad() {
+        
     }
 }

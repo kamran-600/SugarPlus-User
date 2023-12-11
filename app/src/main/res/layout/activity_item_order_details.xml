@@ -12,7 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="@dimen/_30sdp"
         android:drawableStart="@drawable/back"
         android:text="Back"
         android:textColor="@color/projectcolor"
@@ -43,7 +43,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
+        android:layout_marginStart="16dp"
         android:text="@string/order_id"
         android:textAllCaps="false"
         android:textColor="@color/black"
@@ -53,9 +53,10 @@
         app:layout_constraintTop_toTopOf="@id/view" />
 
     <TextView
+        android:id="@+id/order_id"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="20dp"
+        android:layout_marginEnd="16dp"
         android:text="123456"
         android:textAllCaps="false"
         android:textColor="@color/lightPink"
@@ -63,15 +64,288 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/view" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/item_detail_recycler_view"
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/order_status"
-        android:layout_marginHorizontal="19dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="20dp"
-        app:layout_constraintTop_toBottomOf="@id/view" />
+        app:layout_constraintBottom_toTopOf="@+id/download_btn"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginBottom="@dimen/_10sdp"
+        app:layout_constraintTop_toBottomOf="@id/view">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/item_detail_recycler_view"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="16dp"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:listitem="@layout/order_detail_item_layout" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/order_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/order_status"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/item_detail_recycler_view" />
+
+
+            <TextView
+                android:id="@+id/message_txt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:text="Message"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/to_txt" />
+
+            <TextView
+                android:id="@+id/message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                android:text="Happy Birthday"
+                app:layout_constraintBottom_toBottomOf="@id/message_txt"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/message_txt" />
+
+
+            <TextView
+                android:id="@+id/to_txt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:text="To"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/from_txt" />
+
+            <TextView
+                android:id="@+id/to"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                android:text="Mark"
+                app:layout_constraintBottom_toBottomOf="@id/to_txt"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/to_txt" />
+
+            <TextView
+                android:id="@+id/from_txt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:text="From"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/wish_quote" />
+
+            <TextView
+                android:id="@+id/from"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                android:text=""
+                app:layout_constraintBottom_toBottomOf="@id/from_txt"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/from_txt" />
+
+
+            <TextView
+                android:id="@+id/wish_quote"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:text="Added Wish Quote"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/dash_view" />
+
+            <View
+                android:id="@+id/dash_view"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/dash_line"
+                app:layout_constraintTop_toBottomOf="@+id/payment_method_txt" />
+
+
+            <TextView
+                android:id="@+id/payment_method_txt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:text="@string/payment_method"
+                android:textAllCaps="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/total_amount_txt" />
+
+            <TextView
+                android:id="@+id/payment_method"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="12dp"
+                android:text="@string/credit_card"
+                android:textAllCaps="false"
+                app:layout_constraintBottom_toBottomOf="@id/payment_method_txt"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/payment_method_txt" />
+
+            <TextView
+                android:id="@+id/total_amount_txt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:text="@string/total_amount"
+                android:textAllCaps="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/payment_detail_txt" />
+
+            <TextView
+                android:id="@+id/total_amount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="12dp"
+                android:text="$100"
+                android:textAllCaps="false"
+                app:layout_constraintBottom_toBottomOf="@id/total_amount_txt"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/total_amount_txt" />
+
+
+            <TextView
+                android:id="@+id/payment_detail_txt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:text="@string/payment_details"
+                android:textAllCaps="false"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/Packed_txt" />
+
+
+            <View
+                android:id="@+id/viewPicked"
+                android:layout_width="@dimen/_16sdp"
+                android:layout_height="@dimen/_16sdp"
+                android:layout_marginStart="48dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_circle_green"
+                android:elevation="2dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/order_status" />
+
+            <View
+                android:id="@+id/viewPickedOnGoing"
+                android:layout_width="0dp"
+                android:layout_height="2.5dp"
+                android:background="#1BB034"
+                android:elevation="2dp"
+                app:layout_constraintBottom_toBottomOf="@+id/viewPicked"
+                app:layout_constraintEnd_toStartOf="@+id/viewShipped"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/viewPicked"
+                app:layout_constraintTop_toTopOf="@+id/viewPicked" />
+
+            <View
+                android:id="@+id/viewShipped"
+                android:layout_width="@dimen/_16sdp"
+                android:layout_height="@dimen/_16sdp"
+                android:background="@drawable/bg_circle_green"
+                android:elevation="2dp"
+                app:layout_constraintBottom_toBottomOf="@+id/viewPickedOnGoing"
+                app:layout_constraintEnd_toStartOf="@+id/viewShippedOngoing"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/viewPickedOnGoing"
+                app:layout_constraintTop_toTopOf="@+id/viewPickedOnGoing" />
+
+            <View
+                android:id="@+id/viewShippedOngoing"
+                android:layout_width="0dp"
+                android:layout_height="2.5dp"
+                android:background="#1BB034"
+                android:elevation="2dp"
+                app:layout_constraintBottom_toBottomOf="@+id/viewShipped"
+                app:layout_constraintEnd_toStartOf="@+id/viewDelivered"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/viewShipped"
+                app:layout_constraintTop_toTopOf="@+id/viewShipped" />
+
+            <View
+                android:id="@+id/viewDelivered"
+                android:layout_width="@dimen/_16sdp"
+                android:layout_height="@dimen/_16sdp"
+                android:layout_marginEnd="48dp"
+                android:background="@drawable/bg_circle_green"
+                android:elevation="2dp"
+                app:layout_constraintBottom_toBottomOf="@+id/viewShippedOngoing"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/viewShippedOngoing"
+                app:layout_constraintTop_toTopOf="@+id/viewShippedOngoing" />
+
+            <TextView
+                android:id="@+id/Packed_txt"
+                style="@style/_regular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Packed"
+                android:visibility="visible"
+                app:layout_constraintEnd_toEndOf="@+id/viewPicked"
+                app:layout_constraintHorizontal_bias="0.533"
+                app:layout_constraintStart_toStartOf="@+id/viewPicked"
+                app:layout_constraintTop_toBottomOf="@+id/viewPicked" />
+
+            <TextView
+                android:id="@+id/Shipped_txt"
+                style="@style/_regular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Shipped"
+                app:layout_constraintBottom_toBottomOf="@+id/Packed_txt"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+            />
+
+            <TextView
+                android:id="@+id/Delivered_txt"
+                style="@style/_regular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Delivered"
+                app:layout_constraintBottom_toBottomOf="@+id/Shipped_txt"
+                app:layout_constraintEnd_toEndOf="@+id/viewDelivered"
+                app:layout_constraintStart_toStartOf="@+id/viewDelivered"
+                app:layout_constraintTop_toTopOf="@+id/Shipped_txt" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
 
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/download_btn"
@@ -84,259 +358,5 @@
         android:textAllCaps="false"
         android:textColor="@color/white"
         app:layout_constraintBottom_toBottomOf="parent" />
-
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Message"
-        app:layout_constraintBottom_toTopOf="@id/download_btn"
-        android:layout_marginBottom="36dp"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginStart="22dp"
-        android:id="@+id/message_txt"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Happy Birthday"
-        app:layout_constraintTop_toTopOf="@id/message_txt"
-        app:layout_constraintBottom_toBottomOf="@id/message_txt"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginEnd="22dp"
-        android:id="@+id/message"/>
-
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="To"
-        app:layout_constraintBottom_toTopOf="@id/message_txt"
-        android:layout_marginBottom="10dp"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginStart="22dp"
-        android:id="@+id/to_txt"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Mark"
-        app:layout_constraintTop_toTopOf="@id/to_txt"
-        app:layout_constraintBottom_toBottomOf="@id/to_txt"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginEnd="22dp"
-        android:id="@+id/to"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="From"
-        app:layout_constraintBottom_toTopOf="@id/to_txt"
-        android:layout_marginBottom="10dp"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginStart="22dp"
-        android:id="@+id/from_txt"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text=""
-        app:layout_constraintTop_toTopOf="@id/from_txt"
-        app:layout_constraintBottom_toBottomOf="@id/from_txt"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginEnd="22dp"
-        android:id="@+id/from"/>
-
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Added Wish Quote"
-        android:textColor="@color/black"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@id/from_txt"
-        android:layout_marginBottom="10dp"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginStart="22dp"
-        android:id="@+id/wish_quote"/>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="2dp"
-        android:layout_marginBottom="18dp"
-        android:background="@drawable/dash_line"
-        app:layout_constraintBottom_toTopOf="@+id/wish_quote"
-        android:id="@+id/dash_view"/>
-
-
-    <TextView
-        android:id="@+id/payment_method_txt"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="22dp"
-        android:layout_marginBottom="12dp"
-        android:text="@string/payment_method"
-        android:textAllCaps="false"
-        app:layout_constraintBottom_toTopOf="@id/dash_view"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <TextView
-        android:id="@+id/payment_method"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="22dp"
-        android:layout_marginBottom="12dp"
-        android:text="@string/credit_card"
-        android:textAllCaps="false"
-        app:layout_constraintBottom_toBottomOf="@id/payment_method_txt"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/payment_method_txt" />
-
-    <TextView
-        android:id="@+id/total_amount_txt"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="22dp"
-        android:layout_marginBottom="10dp"
-        android:text="@string/total_amount"
-        android:textAllCaps="false"
-        app:layout_constraintBottom_toTopOf="@id/payment_method"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <TextView
-        android:id="@+id/total_amount"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="22dp"
-        android:layout_marginBottom="12dp"
-        android:text="$100"
-        android:textAllCaps="false"
-        app:layout_constraintBottom_toBottomOf="@id/total_amount_txt"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/total_amount_txt" />
-
-
-    <TextView
-        android:id="@+id/payment_detail_txt"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="22dp"
-        android:layout_marginBottom="10dp"
-        android:text="@string/payment_details"
-        android:textAllCaps="false"
-        android:textColor="@color/black"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@id/total_amount_txt"
-        app:layout_constraintStart_toStartOf="parent" />
-
-
-    <View
-        android:id="@+id/viewPicked"
-        android:layout_width="@dimen/_16sdp"
-        android:layout_height="@dimen/_16sdp"
-        android:layout_marginStart="48dp"
-        android:layout_marginBottom="11dp"
-        android:background="@drawable/bg_circle_green"
-        android:elevation="2dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintBottom_toTopOf="@+id/Packed_txt" />
-
-    <View
-        android:id="@+id/viewPickedOnGoing"
-        android:layout_width="0dp"
-        android:layout_height="2.5dp"
-        android:background="#1BB034"
-        android:elevation="2dp"
-        app:layout_constraintBottom_toBottomOf="@+id/viewPicked"
-        app:layout_constraintEnd_toStartOf="@+id/viewShipped"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/viewPicked"
-        app:layout_constraintTop_toTopOf="@+id/viewPicked" />
-
-    <View
-        android:id="@+id/viewShipped"
-        android:layout_width="@dimen/_16sdp"
-        android:layout_height="@dimen/_16sdp"
-        android:background="@drawable/bg_circle_green"
-        android:elevation="2dp"
-        app:layout_constraintBottom_toBottomOf="@+id/viewPickedOnGoing"
-        app:layout_constraintEnd_toStartOf="@+id/viewShippedOngoing"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/viewPickedOnGoing"
-        app:layout_constraintTop_toTopOf="@+id/viewPickedOnGoing" />
-
-    <View
-        android:id="@+id/viewShippedOngoing"
-        android:layout_width="0dp"
-        android:layout_height="2.5dp"
-        android:background="#1BB034"
-        android:elevation="2dp"
-        app:layout_constraintBottom_toBottomOf="@+id/viewShipped"
-        app:layout_constraintEnd_toStartOf="@+id/viewDelivered"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/viewShipped"
-        app:layout_constraintTop_toTopOf="@+id/viewShipped" />
-
-    <View
-        android:id="@+id/viewDelivered"
-        android:layout_width="@dimen/_16sdp"
-        android:layout_height="@dimen/_16sdp"
-        android:layout_marginEnd="48dp"
-        android:background="@drawable/bg_circle_green"
-        android:elevation="2dp"
-        app:layout_constraintBottom_toBottomOf="@+id/viewShippedOngoing"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/viewShippedOngoing"
-        app:layout_constraintTop_toTopOf="@+id/viewShippedOngoing" />
-
-    <TextView
-        android:id="@+id/Packed_txt"
-        style="@style/_regular"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:text="Packed"
-        app:layout_constraintEnd_toEndOf="@+id/viewPicked"
-        app:layout_constraintStart_toStartOf="@+id/viewPicked"
-        app:layout_constraintBottom_toTopOf="@+id/payment_detail_txt" />
-
-    <TextView
-        android:id="@+id/Shipped_txt"
-        style="@style/_regular"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Shipped"
-        app:layout_constraintBottom_toBottomOf="@+id/Packed_txt"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
-         />
-
-    <TextView
-        android:id="@+id/Delivered_txt"
-        style="@style/_regular"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Delivered"
-        app:layout_constraintStart_toStartOf="@+id/viewDelivered"
-        app:layout_constraintEnd_toEndOf="@+id/viewDelivered"
-        app:layout_constraintTop_toTopOf="@+id/Shipped_txt"
-        app:layout_constraintBottom_toBottomOf="@+id/Shipped_txt"
-        />
-
-    <androidx.appcompat.widget.AppCompatTextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/order_status"
-        app:layout_constraintBottom_toTopOf="@+id/viewShipped"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginBottom="16dp"
-        android:textColor="@color/black"
-        android:textStyle="bold"
-        android:id="@+id/order_status"
-        />
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

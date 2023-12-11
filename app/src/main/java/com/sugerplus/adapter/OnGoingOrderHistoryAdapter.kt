@@ -6,6 +6,9 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.sugerplus.databinding.OnGoingOrderItemLayoutBinding
 import com.sugerplus.response.OrderHistoryData
+import java.text.DateFormat
+import java.text.SimpleDateFormat
+import java.util.Calendar
 
 class OnGoingOrderHistoryAdapter(val context: Context) :
     RecyclerView.Adapter<OnGoingOrderHistoryAdapter.MyViewHolder>() {
@@ -39,11 +42,20 @@ class OnGoingOrderHistoryAdapter(val context: Context) :
     }
 
     override fun onBindViewHolder(holder: OnGoingOrderHistoryAdapter.MyViewHolder, position: Int) {
+        val formatter: DateFormat = SimpleDateFormat("dd/MMM/yyyy")
+        val calendar: Calendar = Calendar.getInstance()
         holder.binding.apply {
             val history = list[position]
             orderIdTxtNumber.text = "#${history.order_id}"
-            deliveryDateNumber.text = "12/jun/2023"
-            paymentMethodNumber.text = history.payment_method
+            calendar.setTimeInMillis(list[position].expected_delivery_date ?: 0)
+            deliveryDateNumber.text = "${formatter.format(calendar.getTime())}"
+            paymentMethodNumber.text = history.payment_method ?: "Credit Card"
+            mainLayout1222.setOnClickListener {
+                orderHistoryListener.onDetails(list[position])
+            }
+            cancelBtn.setOnClickListener {
+                orderHistoryListener.onCancelClick(list[position]._id ?: "")
+            }
         }
     }
 
@@ -52,8 +64,8 @@ class OnGoingOrderHistoryAdapter(val context: Context) :
     }
 
     interface OrderHistoryListener {
-        fun onCancelClick(orderId:String)
-        fun onDetails(data:OrderHistoryData)
+        fun onCancelClick(orderId: String)
+        fun onDetails(data: OrderHistoryData)
         fun onDownLoad()
     }
 
