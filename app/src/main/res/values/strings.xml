@@ -180,5 +180,16 @@
         <item>10</item>
     </array>
     <string name="title_activity_maps">MapsActivity</string>
+    <string name="download_invoice">Download Invoice</string>
+    <string name="payment_method">Payment Method</string>
+    <string name="credit_card">Credit Card</string>
+    <string name="order_status">Order Status</string>
+    <string name="order_id">Order Id</string>
+    <string name="delivered_on">Delivered On</string>
+    <string name="review_amp_rating"><![CDATA[Review & Rating]]></string>
+    <string name="write_review_here">Write Review Here...</string>
+    <string name="orderid">Orderid:</string>
+    <string name="are_you_sure_you_want_to_cancel_this_order">Are You Sure? You want to cancel this order</string>
+    <string name="please_give_a_reason_to_cancel_this_will_help_us_to_improve">Please give a reason to cancel, this will help us to improve</string>
 
 </resources>
