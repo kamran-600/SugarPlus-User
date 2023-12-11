@@ -224,11 +224,32 @@ interface ApiInterface {
         @Header("access_token") access_token: String,
         @Body params: PlaceOrderModel,
     ): Observable<BaseReponse2<PlaceOrderRes>>
+
+
     @POST(AppConstant.confirm_order)
     fun confirmOrder(
         @Header("access_token") access_token: String,
         @Body request:RequestPayment,
     ): Observable<ResponsePayment>
+
+    @POST(AppConstant.order_list)
+    fun orderHistory(
+        @Header("access_token") access_token: String,
+        @Body params: HashMap<Any?, Any?>,
+    ): Observable<ResponsePayment>
+
+    @POST(AppConstant.cancle_order)
+    fun cancelOrder(
+        @Header("access_token") access_token: String,
+        @Body params: HashMap<Any?, Any?>,
+    ): Observable<ResponsePayment>
+
+    @POST(AppConstant.cancle_order)
+    fun getReview(
+        @Header("access_token") access_token: String,
+        @Body params: HashMap<Any?, Any?>,
+    ): Observable<ResponsePayment>
+
 
 }
 

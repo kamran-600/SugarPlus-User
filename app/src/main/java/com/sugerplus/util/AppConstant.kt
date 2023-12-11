@@ -71,4 +71,6 @@ object AppConstant {
     const val place_order= "api/user/place_order"
     const val place_order_buy_now= "api/user/place_order_for_buy_now"
     const val confirm_order= "api/user/confirm_order"
+    const val order_list= "api/user/order_list"
+    const val cancle_order= "api/user/cancle_order"
 }

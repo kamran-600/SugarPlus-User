@@ -50,5 +50,10 @@ enum class Enums {
     status,
     order_id,
     transaction_id,
-    add_to_bag
+    add_to_bag,
+    order_type,
+    skip,
+    limit,
+    cancle_reason,
+
 }

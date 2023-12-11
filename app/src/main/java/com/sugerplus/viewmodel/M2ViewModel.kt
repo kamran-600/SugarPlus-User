@@ -363,7 +363,7 @@ open class M2ViewModel : ViewModel() {
 
     val cartResponse = MutableLiveData<BaseReponse2<CartRes>>()
     fun getCartItem(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.getCart(token,params)
+        disposable = api.getCart(token, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -378,7 +378,7 @@ open class M2ViewModel : ViewModel() {
     }
 
     val buyNowResponse = MutableLiveData<BaseReponse2<CartRes>>()
-    fun getBuyNow(token: String?=null, params: HashMap<Any?, Any?>) {
+    fun getBuyNow(token: String? = null, params: HashMap<Any?, Any?>) {
         disposable = api.getBuyNow(token, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
@@ -503,6 +503,7 @@ open class M2ViewModel : ViewModel() {
             .doOnTerminate { progress.value = false }
             .subscribe({ placeOrderRes.value = it }, { error.value = it })
     }
+
     val placeOrderBuyNowRes = MutableLiveData<BaseReponse2<PlaceOrderRes>>()
     fun placeOrderBuyNow(token: String, params: PlaceOrderModel) {
         disposable = api.placeOrderBuyNow(token, params)
@@ -514,9 +515,7 @@ open class M2ViewModel : ViewModel() {
     }
 
     val confirmOrderRes = MutableLiveData<ResponsePayment>()
-
-
-    fun placeOrderBuyNow(token: String, request:RequestPayment,activity:Activity) {
+    fun confirmOrder(token: String, request: RequestPayment) {
         disposable = api.confirmOrder(token, request)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
@@ -526,13 +525,26 @@ open class M2ViewModel : ViewModel() {
                 progress.value = false
             }.subscribe({
                 confirmOrderRes.value = it
-                Log.e("succcc","auhhu")
-
             }, {
                 error.value = it
             })
     }
 
 
+    val reviewRes = MutableLiveData<ResponsePayment>()
+    fun getReviewList(token: String, params: HashMap<Any?, Any?>) {
+        disposable = api.getReview(token, params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                reviewRes.value = it
+            }, {
+                error.value = it
+            })
+    }
 
 }

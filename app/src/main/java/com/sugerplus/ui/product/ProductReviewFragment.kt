@@ -1,24 +1,19 @@
 package com.sugerplus.ui.product
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import com.sugerplus.R
+import androidx.lifecycle.ViewModelProvider
+import com.sugerplus.base.BaseFragment
+import com.sugerplus.databinding.FragmentProductReviewBinding
+import com.sugerplus.viewmodel.M2ViewModel
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
+
 private const val ARG_PARAM1 = "param1"
 private const val ARG_PARAM2 = "param2"
 
-/**
- * A simple [Fragment] subclass.
- * Use the [ProductReviewFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
-class ProductReviewFragment : Fragment() {
-    // TODO: Rename and change types of parameters
+
+class ProductReviewFragment : BaseFragment<FragmentProductReviewBinding>() {
+    lateinit var viewModel: M2ViewModel
     private var param1: String? = null
     private var param2: String? = null
 
@@ -30,24 +25,24 @@ class ProductReviewFragment : Fragment() {
         }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_product_review, container, false)
+    override fun getViewBinding(container: ViewGroup?): FragmentProductReviewBinding {
+        return FragmentProductReviewBinding.inflate(layoutInflater, container, false)
     }
 
+    override fun initViews() {
+        viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
+    }
+
+    override fun initControl() {
+
+    }
+
+    override fun observer() {
+
+    }
+
+
     companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment ProductReviewFragment.
-         */
-        // TODO: Rename and change types and number of parameters
         @JvmStatic
         fun newInstance(param1: String, param2: String) =
             ProductReviewFragment().apply {

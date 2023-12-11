@@ -30,7 +30,6 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
     private var type=""
     private var buttonClickAble = false
 
-
     override fun getViewBinding(): ActivityOrderDetailsBinding {
         return ActivityOrderDetailsBinding.inflate(layoutInflater)
     }

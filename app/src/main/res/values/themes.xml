@@ -27,16 +27,19 @@
         <item name="android:fontFamily">@font/raleway_regular</item>
         <item name="android:textColor">@color/black</item>
     </style>
+
     <style name="_mon_regular">
         <item name="android:textSize">15sp</item>
         <item name="android:fontFamily">@font/montserrat_regular</item>
         <item name="android:textColor">@color/black</item>
     </style>
+
     <style name="_mon_regular_12">
         <item name="android:textSize">12sp</item>
         <item name="android:fontFamily">@font/montserrat_regular</item>
         <item name="android:textColor">@color/black</item>
     </style>
+
     <style name="_regular_12">
         <item name="android:textSize">12sp</item>
         <item name="android:fontFamily">@font/raleway_regular</item>
@@ -55,6 +58,7 @@
         <item name="android:fontFamily">@font/raleway_semibold</item>
         <item name="android:textColor">@color/black</item>
     </style>
+
     <style name="_mont_medium">
         <item name="android:textSize">16sp</item>
         <item name="android:fontFamily">@font/montserrat_medium</item>
@@ -85,6 +89,7 @@
         <item name="android:fontFamily">@font/raleway_semibold</item>
         <item name="android:textColor">@color/black</item>
     </style>
+
     <style name="_mon_large">
         <item name="android:textSize">18sp</item>
         <item name="android:fontFamily">@font/montserrat_bold</item>
@@ -135,10 +140,9 @@
         <item name="android:indeterminateDuration">3500</item>
     </style>-->
 
-    <style name="RatingBar" parent="Theme.AppCompat">
+    <style name="RatingBar" parent="Widget.AppCompat.RatingBar.Small">
         <item name="colorControlNormal">@color/windowColor</item>
         <item name="colorControlActivated">@color/quantum_yellow</item>
-
     </style>
 
     <style name="Rslider" parent="@style/Widget.MaterialComponents.Slider">
@@ -149,6 +153,7 @@
         <!-- change the line color -->
         <item name="colorPrimary">@color/darkGreen</item>
     </style>
+
     <style name="BottomNavigationView" parent="@style/TextAppearance.AppCompat.Caption">
         <item name="android:textSize">10sp</item>
     </style>
