@@ -13,6 +13,7 @@ import com.sugerplus.response.CategoriesDetails
 import com.sugerplus.response.CommonRes
 import com.sugerplus.response.CouponData
 import com.sugerplus.response.HomePageRes
+import com.sugerplus.response.OrderHistoryData
 import com.sugerplus.response.PlaceOrderRes
 import com.sugerplus.response.ProductData
 import com.sugerplus.response.ProductDetails
@@ -236,13 +237,13 @@ interface ApiInterface {
     fun orderHistory(
         @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>,
-    ): Observable<ResponsePayment>
+    ): Observable<CommonRes<OrderHistoryData>>
 
     @POST(AppConstant.cancle_order)
     fun cancelOrder(
         @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>,
-    ): Observable<ResponsePayment>
+    ): Observable<BaseReponse2<OrderHistoryData>>
 
     @POST(AppConstant.cancle_order)
     fun getReview(

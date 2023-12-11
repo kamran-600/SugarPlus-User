@@ -55,5 +55,7 @@ enum class Enums {
     skip,
     limit,
     cancle_reason,
+    ongoing,
+    past
 
 }

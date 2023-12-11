@@ -17,6 +17,7 @@ import com.sugerplus.response.CategoriesDetails
 import com.sugerplus.response.CommonRes
 import com.sugerplus.response.CouponData
 import com.sugerplus.response.HomePageRes
+import com.sugerplus.response.OrderHistoryData
 import com.sugerplus.response.PlaceOrderRes
 import com.sugerplus.response.ProductData
 import com.sugerplus.response.ProductDetails
@@ -546,5 +547,38 @@ open class M2ViewModel : ViewModel() {
                 error.value = it
             })
     }
+
+    val orderHistoryRes = MutableLiveData<CommonRes<OrderHistoryData>>()
+    fun orderHistory(token: String, params: HashMap<Any?, Any?>) {
+        disposable = api.orderHistory(token, params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                orderHistoryRes.value = it
+            }, {
+                error.value = it
+            })
+    }
+    val cancelOrderRes = MutableLiveData<BaseReponse2<OrderHistoryData>>()
+    fun cancelOrder(token: String, params: HashMap<Any?, Any?>) {
+        disposable = api.cancelOrder(token, params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                cancelOrderRes.value = it
+            }, {
+                error.value = it
+            })
+    }
+
+
 
 }

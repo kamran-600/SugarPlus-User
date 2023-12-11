@@ -7,37 +7,30 @@
     tools:context=".ui.order.ItemOrderDetailsActivity">
 
 
-    <ImageView
-        android:id="@+id/back_btn"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:layout_marginStart="18dp"
-        android:layout_marginTop="30dp"
-        android:src="@drawable/back"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
     <TextView
+        android:id="@+id/tv_back"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:drawableStart="@drawable/back"
         android:text="Back"
         android:textColor="@color/projectcolor"
         android:textSize="14sp"
-        app:layout_constraintBottom_toBottomOf="@id/back_btn"
-        app:layout_constraintStart_toEndOf="@id/back_btn"
-        app:layout_constraintTop_toTopOf="@id/back_btn" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/order_txt"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Past Order"
+        android:text="@string/past_order"
         android:textSize="16sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="@id/back_btn"
+        app:layout_constraintBottom_toBottomOf="@id/tv_back"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/back_btn" />
+        app:layout_constraintTop_toTopOf="@id/tv_back" />
 
     <View
         android:id="@+id/view"
@@ -45,7 +38,7 @@
         android:layout_height="40dp"
         android:layout_marginTop="12dp"
         android:background="@color/tabBar"
-        app:layout_constraintTop_toBottomOf="@id/back_btn" />
+        app:layout_constraintTop_toBottomOf="@id/tv_back" />
 
     <TextView
         android:layout_width="wrap_content"
