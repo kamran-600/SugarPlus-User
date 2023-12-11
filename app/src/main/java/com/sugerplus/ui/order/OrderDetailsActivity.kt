@@ -27,6 +27,7 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
     lateinit var cartAdapter: ProductOrderAdapter
     private var redirected_from = ""
     private var data = ""
+    private var type=""
     private var buttonClickAble = false
 
 
@@ -45,12 +46,18 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
             WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
         )
         cartAdapter = ProductOrderAdapter(this)
+        if (redirected_from == Enums.buy_now.toString()) {
+            type="buyNow"
+        }
+        else{
+            type="add"
+        }
     }
 
     override fun onResume() {
         super.onResume()
         CommonUtils.commonActionButton(binding.includedrrr,false)
-        if (redirected_from == Enums.buy_now.toString()) {
+        if (type=="buyNow") {
             if (!data.isNullOrEmpty() && data != "null") {
                 val placeOrderModel = Gson().fromJson(data, PlaceOrderModel::class.java)
                 val params = HashMap<Any?, Any?>()

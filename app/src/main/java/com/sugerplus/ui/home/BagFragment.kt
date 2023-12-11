@@ -175,6 +175,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
 
                 val intent = Intent(requireContext(), AddressListActivity::class.java)
                 intent.putExtra(Enums.redirected_from.toString(), Enums.change.toString())
+                intent.putExtra("order","order")
                 startActivityForResult(intent, REQUEST_CODE)
             } else {
                 CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
@@ -186,8 +187,8 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             if (sharedPreference.isLogin) {
 
                 val intent = Intent(requireContext(), AddressListActivity::class.java)
-                intent.putExtra(Enums.redirected_from.toString(), Enums.change.toString())
-                startActivityForResult(intent, 131)
+                intent.putExtra(Enums.redirected_from.toString(), Enums.addAddress.toString())
+                startActivityForResult(intent, 111)
             } else {
                 CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
                 messageDialog.show(requireActivity().supportFragmentManager, TAG)
@@ -791,6 +792,18 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 binding.tvName1.text = it.name ?: ""
                 binding.tvMobile1.text = it.mobile_number ?: ""
                 binding.tvCompleteAddress1.text = completeAddress
+            }
+            if (billing_address==delivery_address){
+                val checkedDrawable =
+                    ContextCompat.getDrawable(requireContext(), R.drawable.ic_checked_true)
+                binding.tvAddAddress.visibility = View.VISIBLE
+                binding.tvBillingAddress.setCompoundDrawablesRelativeWithIntrinsicBounds(
+                    checkedDrawable,
+                    null,
+                    null,
+                    null
+                )
+                billingAddress = true
             }
 
         }

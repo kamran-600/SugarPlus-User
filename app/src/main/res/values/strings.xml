@@ -39,7 +39,7 @@
     <string name="to_reset_password">To Rest your password please enter your registered email id</string>
     <string name="get_link">Get Link</string>
     <string name="login">Login</string>
-    <string name="login_first">Please login first to access complete features of sugar plus</string>
+    <string name="login_first">Please login first to Continue</string>
     <string name="product_list">Product List</string>
     <string name="search_here">Search Here</string>
     <string name="all_product">All Product</string>

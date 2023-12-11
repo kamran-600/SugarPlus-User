@@ -42,7 +42,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
     override fun initControl() {
         binding.included.btnAction.setOnClickListener { doLogin() }
         binding.tvForgot.setOnClickListener { moveActivity(ForgetPasswordActivity::class.java) }
-        binding.tvBack.setOnClickListener { finish() }
+        binding.tvBack.setOnClickListener {   moveActivity(HomeActivity::class.java)}
         binding.tvDnotHaveAccount.setOnClickListener { moveActivity(SignupActivity::class.java) }
 
         binding.imageView12.setOnClickListener {
@@ -82,7 +82,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
             val errorModel: ErrorModel? = Gson().fromJson(string, ErrorModel::class.java)
             errorModel?.let {
                 if (it.code == 405) {
-                    showToastMessage(getString(R.string.your_id_is_blocked))
+            //        showToastMessage(getString(R.string.your_id_is_blocked))
                 } else if (it.code == 400) {
                     showToastMessage(getString(R.string.user_does_not_exit))
                 } else {
@@ -105,7 +105,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
                     sharedPreference.isLogin = true
                     finish()
                 } else {
-                    showToastMessage(getString(R.string.your_id_is_blocked))
+             //       showToastMessage(getString(R.string.your_id_is_blocked))
                 }
 
             } ?: kotlin.run {

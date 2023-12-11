@@ -1,8 +1,12 @@
 package com.sugerplus.util
 
+import android.app.AlertDialog
 import android.content.Context
 import android.util.Log
+import android.view.LayoutInflater
+import android.widget.TextView
 import android.widget.Toast
+import com.sugerplus.R
 import com.sugerplus.model.ErrorBean
 import com.sugerplus.util.GsonUtil.getGsonInstance
 import retrofit2.HttpException
@@ -46,10 +50,7 @@ object ErrorUtil {
                         401 -> {
                             //Logout
                             displayError(context, throwable)
-                            Toast.makeText(
-                                context, "Token has been expired",
-                                Toast.LENGTH_LONG
-                            ).show()
+
                         }
 
                         405 -> {
@@ -83,6 +84,10 @@ object ErrorUtil {
                 exception.response()!!.errorBody()?.charStream(),
                 ErrorBean::class.java
             )
+            if (errorBody.message.contains("Invalid access_token")){
+                showDialog(context)
+            }
+            else
             Toast.makeText(context, errorBody.message, Toast.LENGTH_SHORT).show()
 
         } catch (e: Exception) {
@@ -93,5 +98,23 @@ object ErrorUtil {
             ).show()
         }
     }
-}
+
+    fun showDialog(context: Context){
+        var dialog=AlertDialog.Builder(context).create()
+        val v=LayoutInflater.from(context).inflate(R.layout.fragment_message_dialog,null)
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+            dialog.apply {
+              dialog.setView(v)
+                setCancelable(false)
+                var txt=v.findViewById<TextView>(R.id.tv_message)
+                var btn=v.findViewById<TextView>(R.id.btn_okay)
+                txt.text="You are logged in another device"
+                btn.setOnClickListener {
+                    CommonUtils.logoutUser(context)
+                }
+            }.show()
+        }
+
+    }
+
 
