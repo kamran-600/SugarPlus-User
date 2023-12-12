@@ -19,6 +19,7 @@ class OnGoingOrderHistoryAdapter(val context: Context) :
         RecyclerView.ViewHolder(binding.root)
 
     fun setData(litt: List<OrderHistoryData>) {
+        list.clear()
         list.addAll(litt)
         notifyItemChanged(0, list.size)
 

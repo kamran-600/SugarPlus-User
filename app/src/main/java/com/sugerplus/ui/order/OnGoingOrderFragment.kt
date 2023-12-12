@@ -97,6 +97,11 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
 
     override fun onCancelSuccess() {
         showDialog()
+        val params = HashMap<Any?, Any?>()
+        params[Enums.order_type.toString()] = 0
+        params[Enums.skip.toString()] = 1
+        params[Enums.limit.toString()] = 10
+        viewModel.orderHistory(sharedPreference.accessToken, params)
     }
 
     private fun showDialog() {
