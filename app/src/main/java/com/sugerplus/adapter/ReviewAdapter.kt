@@ -4,9 +4,15 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
+import com.sugerplus.R
 import com.sugerplus.databinding.ItemviewReviewBinding
+import com.sugerplus.response.ReviewData
+import java.text.DateFormat
+import java.text.SimpleDateFormat
+import java.util.Calendar
 
-class ReviewAdapter(val context: Context, val reviewList: List<String>) :
+class ReviewAdapter(private val context: Context, private val reviewList: List<ReviewData>) :
     RecyclerView.Adapter<ReviewAdapter.MyViewHolder>() {
     inner class MyViewHolder(val binding: ItemviewReviewBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -21,11 +27,38 @@ class ReviewAdapter(val context: Context, val reviewList: List<String>) :
         )
     }
 
+
+    override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
+        val formatter: DateFormat = SimpleDateFormat("dd/MMM/yyyy")
+        val calendar: Calendar = Calendar.getInstance()
+
+        holder.binding.apply {
+            //calendar.setTimeInMillis(reviewList[position].expected_delivery_date ?: 0)
+            // tvDate.text = "${ formatter.format(calendar.getTime()) }"
+            Glide.with(context).load(reviewList[position].user?.profile_image)
+                .placeholder(R.drawable.user).into(imgUser)
+            val fullName =
+                "${reviewList[position].user?.first_name} ${reviewList[position].user?.last_name}"
+            tvUser.text = fullName
+            ratingBar.rating = reviewList[position].rating ?: 0f
+            textView42.text = reviewList[position].review.toString()
+
+            reviewList[position].images?.let {
+                val adapter = ReviewImageAdapter(
+                    context,
+                    it
+                )
+                recyclerView.adapter = adapter
+                adapter.notifyItemRangeChanged(0, it.size)
+            }
+
+
+        }
+    }
+
     override fun getItemCount(): Int {
         return reviewList.size
     }
 
-    override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
-    }
 
 }

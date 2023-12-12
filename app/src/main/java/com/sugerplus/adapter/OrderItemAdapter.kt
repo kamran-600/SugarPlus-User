@@ -10,6 +10,9 @@ import com.bumptech.glide.Glide
 import com.sugerplus.databinding.OrderDetailItemLayoutBinding
 import com.sugerplus.response.OrderDetails
 import com.sugerplus.util.Enums
+import java.text.DateFormat
+import java.text.SimpleDateFormat
+import java.util.Calendar
 
 class OrderItemAdapter(
     val context: Context,
@@ -34,10 +37,14 @@ class OrderItemAdapter(
     }
 
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
+        val formatter: DateFormat = SimpleDateFormat("dd | MM | yyyy")
+        val calendar: Calendar = Calendar.getInstance()
         holder.binding.apply {
             rateProduct.isVisible = redirected_from == Enums.past.toString()
             tvProductName.text = list[position].name ?: ""
             tvSubTitle.text = list[position].subtitle ?: ""
+            calendar.setTimeInMillis(list[position].delivery_date ?: 0)
+            deliveredOnDate.text = "${formatter.format(calendar.getTime())}"
             tvSubDiscount.text = "Discount ${list[position].discount ?: 0} %"
             tvQuantity.text = "Quantity- ${list[position].quantity ?: 0}"
             tvSellingPrice.text = "$${list[position].selling_price ?: 0}"

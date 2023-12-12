@@ -53,7 +53,7 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         val parms = HashMap<Any?, Any?>()
         parms[Enums.product_id.toString()] = product_id
-        viewModel.getProductDetails(token = token, parms)
+        viewModel.getProductDetails(token = sharedPreference.accessToken, parms)
     }
 
     override fun initControl() {
@@ -127,6 +127,5 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
     override fun showMessage() {
         CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
         messageDialog.show(requireActivity().supportFragmentManager, TAG)
-
     }
 }

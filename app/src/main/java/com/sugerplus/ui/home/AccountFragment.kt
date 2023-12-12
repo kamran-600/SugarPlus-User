@@ -11,9 +11,12 @@ import com.sugerplus.R
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentAccountBinding
 import com.sugerplus.response.UserDetails
+import com.sugerplus.ui.address.AddressListActivity
+import com.sugerplus.ui.auth.ChangePasswordActivity
 import com.sugerplus.ui.auth.LoginActivity
 import com.sugerplus.ui.auth.UserProfileActivity
 import com.sugerplus.ui.order.MyOrderActivity
+import com.sugerplus.util.Enums
 
 class AccountFragment : BaseFragment<FragmentAccountBinding>() {
     var TAG = AccountFragment::class.java.simpleName
@@ -27,8 +30,9 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
             binding.constraintLayout1.visibility = View.GONE
             binding.userLayout.visibility = View.VISIBLE
             var userJson = sharedPreference.userDetails
-            if (sharedPreference.profile_image.isNotEmpty()){
-                Glide.with(requireContext()).load(sharedPreference.profile_image).placeholder(R.drawable.user).into(binding.imgProfile)
+            if (sharedPreference.profile_image.isNotEmpty()) {
+                Glide.with(requireContext()).load(sharedPreference.profile_image)
+                    .placeholder(R.drawable.user).into(binding.imgProfile)
 
             }
             userJson?.let {
@@ -39,10 +43,10 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
                 }
             }
         } else {
-            binding.layOne.isVisible=false
-            binding.tvShareApp11.isVisible=false
-            binding.switch1.isVisible=false
-            binding.logout.isVisible=false
+            binding.layOne.isVisible = false
+            binding.tvShareApp11.isVisible = false
+            binding.switch1.isVisible = false
+            binding.logout.isVisible = false
             binding.constraintLayout1.visibility = View.VISIBLE
             binding.userLayout.visibility = View.GONE
         }
@@ -59,10 +63,24 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
             requireActivity().finishAffinity()
         }
         binding.tvEdit.setOnClickListener {
-            startActivity(Intent(requireContext(),UserProfileActivity::class.java))
+            startActivity(Intent(requireContext(), UserProfileActivity::class.java))
         }
         binding.tvRateApp.setOnClickListener {
-            startActivity(Intent(requireContext(),MyOrderActivity::class.java))
+            startActivity(Intent(requireContext(), MyOrderActivity::class.java))
+        }
+
+        binding.tvAddress122.setOnClickListener {
+            startActivity(
+                Intent(requireContext(), AddressListActivity::class.java)
+                    .putExtra(Enums.redirected_from.toString(), Enums.data.toString())
+            )
+        }
+
+        binding.tvChangePassword.setOnClickListener {
+            startActivity(
+                Intent(requireContext(), ChangePasswordActivity::class.java)
+                    .putExtra(Enums.redirected_from.toString(), Enums.data.toString())
+            )
         }
     }
 
@@ -71,8 +89,9 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
 
     override fun onResume() {
         super.onResume()
-        if (sharedPreference.profile_image.isNotEmpty()){
-            Glide.with(requireContext()).load(sharedPreference.profile_image).placeholder(R.drawable.user).into(binding.imgProfile)
+        if (sharedPreference.profile_image.isNotEmpty()) {
+            Glide.with(requireContext()).load(sharedPreference.profile_image)
+                .placeholder(R.drawable.user).into(binding.imgProfile)
 
         }
     }

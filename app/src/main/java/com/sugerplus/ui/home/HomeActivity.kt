@@ -24,7 +24,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
     private val TAG = HomeActivity::class.java.simpleName
     private var redirected_from = ""
     private var variant_id = ""
-    var buNow=false
+    var buNow = false
     private var product_id = ""
     private var size = ""
     private val messageDialog: MessageDialog by lazy {
@@ -45,7 +45,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
         })
         binding.bottomNavigationView.itemIconTintList = null
         redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
-        if (redirected_from == Enums.buy_now.toString() || redirected_from ==Enums.add_to_bag.toString()) {
+        if (redirected_from == Enums.buy_now.toString() || redirected_from == Enums.add_to_bag.toString()) {
             variant_id = intent.getStringExtra(Enums.varient_id.toString()).toString()
             product_id = intent.getStringExtra(Enums.product_id.toString()).toString()
             size = intent.getStringExtra(Enums.size.toString()).toString()
@@ -77,17 +77,17 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
             when (it.itemId) {
                 R.id.menu_item1 -> {
                     replaceFragment(homeFragment)
-                    buNow=false
+                    buNow = false
                 }
 
                 R.id.menu_item2 -> {
                     catId = ""
-                    buNow=false
+                    buNow = false
                     replaceFragment(categoriesFragment)
                 }
 
                 R.id.menu_item3 -> {
-                    buNow=false
+                    buNow = false
                     if (sharedPreference.accessToken.isEmpty()) {
                         CommonUtils.removeFragment(supportFragmentManager, TAG)
                         messageDialog.show(supportFragmentManager, TAG)
@@ -97,12 +97,12 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
                 }
 
                 R.id.menu_item4 -> {
-                    buNow=false
+                    buNow = false
                     replaceFragment(bagFragment)
                 }
 
                 R.id.menu_item5 -> {
-                    buNow=false
+                    buNow = false
                     replaceFragment(accountFragment)
                 }
             }
@@ -120,9 +120,11 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
         supportFragmentManager.beginTransaction().replace(binding.framelHome.id, fragment)
             .commitAllowingStateLoss()
     }
-    fun movetoCat(catId:String){
+
+    fun movetoCat(catId: String) {
         this.catId = catId
         replaceFragment(categoriesFragment)
+        binding.bottomNavigationView.menu.findItem(R.id.menu_item2).isChecked = true
     }
 
     override fun onBackPressed() {

@@ -66,7 +66,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
 
         // todo  viewpager
         val descriptionFragment = ProductDescriptionFragment.newInstance(product_id, "")
-        val reviewFragment = ProductReviewFragment.newInstance("", "uutu")
+        val reviewFragment = ProductReviewFragment.newInstance( product_id)
         binding.tableLayout.addTab(binding.tableLayout.newTab().setText("Product Description"))
         binding.tableLayout.addTab(binding.tableLayout.newTab().setText("Review"))
         val viewPagerAdapter = ProductViewPagerAdapter(this)

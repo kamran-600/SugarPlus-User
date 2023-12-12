@@ -211,7 +211,7 @@
                     app:layout_constraintTop_toBottomOf="@+id/tvRateApp" />
 
                 <TextView
-                    android:id="@+id/tvShareApp"
+                    android:id="@+id/tvChangePassword"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
@@ -232,9 +232,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/forward"
-                    app:layout_constraintBottom_toBottomOf="@+id/tvShareApp"
-                    app:layout_constraintEnd_toEndOf="@+id/tvShareApp"
-                    app:layout_constraintTop_toTopOf="@+id/tvShareApp" />
+                    app:layout_constraintBottom_toBottomOf="@+id/tvChangePassword"
+                    app:layout_constraintEnd_toEndOf="@+id/tvChangePassword"
+                    app:layout_constraintTop_toTopOf="@+id/tvChangePassword" />
 
 
                 <View
@@ -242,12 +242,12 @@
                     android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:background="@color/lightGray1"
-                    app:layout_constraintEnd_toEndOf="@+id/tvShareApp"
-                    app:layout_constraintStart_toStartOf="@+id/tvShareApp"
-                    app:layout_constraintTop_toBottomOf="@+id/tvShareApp" />
+                    app:layout_constraintEnd_toEndOf="@+id/tvChangePassword"
+                    app:layout_constraintStart_toStartOf="@+id/tvChangePassword"
+                    app:layout_constraintTop_toBottomOf="@+id/tvChangePassword" />
 
                 <TextView
-                    android:id="@+id/tvShareApp12"
+                    android:id="@+id/tv_address122"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
@@ -261,7 +261,7 @@
                     app:drawableStartCompat="@drawable/ic_managesavedaddress"
                     app:drawableTint="@color/projectcolor"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="@+id/tvShareApp"
+                    app:layout_constraintEnd_toEndOf="@+id/tvChangePassword"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/V1a" />
 
@@ -269,9 +269,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/forward"
-                    app:layout_constraintBottom_toBottomOf="@+id/tvShareApp12"
-                    app:layout_constraintEnd_toEndOf="@+id/tvShareApp12"
-                    app:layout_constraintTop_toTopOf="@+id/tvShareApp12" />
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_address122"
+                    app:layout_constraintEnd_toEndOf="@+id/tv_address122"
+                    app:layout_constraintTop_toTopOf="@+id/tv_address122" />
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>

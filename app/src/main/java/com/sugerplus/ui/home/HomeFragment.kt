@@ -13,6 +13,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.viewpager2.widget.ViewPager2
 import com.sugerplus.R
+import com.sugerplus.adapter.HomeCategoryAdapter
 import com.sugerplus.adapter.LatestItemAdapter
 import com.sugerplus.adapter.RecommendationsItemAdapter
 import com.sugerplus.adapter.ViewPagerBannerAdapter
@@ -113,6 +114,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
 
         }
 
+        binding.tvCatViewall.setOnClickListener {
+            (activity as HomeActivity).movetoCat("")
+        }
+
     }
 
 
@@ -153,6 +158,17 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
                     })
             }
 
+            it.response?.category_list?.let {
+                binding.rvCategory.adapter = HomeCategoryAdapter(
+                    requireContext(),
+                    it,
+                    object : HomeCategoryAdapter.onSelectCate {
+                        override fun onClick(id: String) {
+                            (activity as HomeActivity).movetoCat(id)
+                        }
+
+                    })
+            }
 
             it.response?.recommendations?.let {
                 val adapter =

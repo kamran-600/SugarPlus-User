@@ -92,7 +92,7 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
         } else if (city.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_city))
         } else if (state.isEmpty()) {
-            showToastMessage(getString(R.string.plz_enter_state))
+            showToastMessage(getString(R.string.plz_enter_region))
         } else {
             val params = HashMap<Any?, Any?>()
             params["name"] = name

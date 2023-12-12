@@ -5,7 +5,6 @@ import android.content.Intent
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.Gson
@@ -14,8 +13,6 @@ import com.sugerplus.adapter.OnGoingOrderHistoryAdapter
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentOnGoingOrderBinding
 import com.sugerplus.response.OrderHistoryData
-import com.sugerplus.response.ResponsePayment
-import com.sugerplus.ui.home.HomeActivity
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
@@ -24,6 +21,7 @@ import com.sugerplus.viewmodel.M2ViewModel
 class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
     OnGoingOrderHistoryAdapter.OrderHistoryListener, OrderCancelSheet.CancelOrderListener {
     private val TAG = OnGoingOrderHistoryAdapter::class.java.simpleName
+    val dialog: AlertDialog by lazy { AlertDialog.Builder(requireContext()).create() }
 
     lateinit var viewModel: M2ViewModel
     val adapter: OnGoingOrderHistoryAdapter by lazy {
@@ -47,6 +45,9 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
     }
 
     override fun initControl() {
+        binding.root.setOnClickListener {
+            dialog.dismiss()
+        }
 
     }
 
@@ -95,30 +96,16 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
     }
 
     override fun onCancelSuccess() {
-
+        showDialog()
     }
 
-    private fun showDialog(data: ResponsePayment.Response) {
-        val dialog = AlertDialog.Builder(requireContext()).create()
-        val v = LayoutInflater.from(requireContext()).inflate(R.layout.cancel_order_item_layout, null)
+    private fun showDialog() {
+        val v =
+            LayoutInflater.from(requireContext()).inflate(R.layout.cancel_successfully_dialog, null)
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-
-      /*  dialog.apply {
+        dialog.apply {
             dialog.setView(v)
-            setCancelable(false)
-            val order = v.findViewById<TextView>(R.id.tvOrderId)
-            val date = v.findViewById<TextView>(R.id.tvdeliveryDate)
-            val tvamount = v.findViewById<TextView>(R.id.tvAmount)
-            val btn = v.findViewById<TextView>(R.id.aa)
-            order.text = "# ${data.order_id}"
-            getdata(order, tvamount, date)
-            btn.setOnClickListener {
-                dialog.dismiss()
-                startActivity(Intent(this@PaymentActivity, HomeActivity::class.java))
-                finishAffinity()
-            }
-        }.show()*/
-
+            setCancelable(true)
+        }.show()
     }
-
 }

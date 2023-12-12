@@ -11,6 +11,7 @@ import com.sugerplus.response.AddRemoveFavoriteRes
 import com.sugerplus.response.AddToCartData
 import com.sugerplus.response.AddressData
 import com.sugerplus.response.BaseReponse2
+import com.sugerplus.response.CancelData
 import com.sugerplus.response.CartData
 import com.sugerplus.response.CartRes
 import com.sugerplus.response.CategoriesDetails
@@ -563,7 +564,7 @@ open class M2ViewModel : ViewModel() {
                 error.value = it
             })
     }
-    val cancelOrderRes = MutableLiveData<BaseReponse2<OrderHistoryData>>()
+    val cancelOrderRes = MutableLiveData<BaseReponse2<CancelData>>()
     fun cancelOrder(token: String, params: HashMap<Any?, Any?>) {
         disposable = api.cancelOrder(token, params)
             .subscribeOn(Schedulers.io())

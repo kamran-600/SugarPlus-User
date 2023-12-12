@@ -88,6 +88,7 @@ class OrderCancelSheet : BaseBottomSheetFragment<CancelOrderItemLayoutBinding>()
         }
         viewModel.cancelOrderRes.observe(this) {
             listenerCancel.onCancelSuccess()
+            dismiss()
         }
     }
 

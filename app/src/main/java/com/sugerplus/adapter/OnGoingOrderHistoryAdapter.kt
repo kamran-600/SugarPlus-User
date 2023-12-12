@@ -46,10 +46,11 @@ class OnGoingOrderHistoryAdapter(val context: Context) :
         val calendar: Calendar = Calendar.getInstance()
         holder.binding.apply {
             val history = list[position]
-            orderIdTxtNumber.text = "#${history.order_id}"
+            orderIdTxtNumber.text = "${history.order_id}"
             calendar.setTimeInMillis(list[position].expected_delivery_date ?: 0)
             deliveryDateNumber.text = "${formatter.format(calendar.getTime())}"
             paymentMethodNumber.text = history.payment_method ?: "Credit Card"
+            amountNumber.text = "$${history.total_amount ?: 0}"
             mainLayout1222.setOnClickListener {
                 orderHistoryListener.onDetails(list[position])
             }

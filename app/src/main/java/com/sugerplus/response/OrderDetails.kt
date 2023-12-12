@@ -23,5 +23,5 @@ data class OrderDetails(
     val images: List<String>?,
     val size: String?,
     val quantity: Int,
-
+    val delivery_date:Long?
     )

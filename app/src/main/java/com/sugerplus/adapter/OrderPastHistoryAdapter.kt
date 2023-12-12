@@ -45,11 +45,11 @@ class OrderPastHistoryAdapter(val context: Context) :
     override fun onBindViewHolder(holder: OrderPastHistoryAdapter.MyViewHolder, position: Int) {
         val formatter: DateFormat = SimpleDateFormat("dd/MMM/yyyy")
         val calendar: Calendar = Calendar.getInstance()
-
         holder.binding.apply {
             calendar.setTimeInMillis(orderList[position].expected_delivery_date ?: 0)
-            itemDeliveredDate.text = "${ formatter.format(calendar.getTime()) }"
-            orderIdTxtNumber.text = "${ orderList[position].order_id ?: 0L }"
+            itemDeliveredDate.text = "${formatter.format(calendar.getTime())}"
+            orderIdTxtNumber.text = "${orderList[position].order_id ?: 0L}"
+            amountNumber.text = "$${orderList[position].total_amount ?: 0}"
             mainLayout122.setOnClickListener {
                 pastListener.onItemClick(orderList[position])
             }

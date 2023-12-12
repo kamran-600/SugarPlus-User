@@ -8,6 +8,7 @@ import com.sugerplus.response.AddRemoveFavoriteRes
 import com.sugerplus.response.AddToCartData
 import com.sugerplus.response.AddressData
 import com.sugerplus.response.BaseReponse2
+import com.sugerplus.response.CancelData
 import com.sugerplus.response.CartRes
 import com.sugerplus.response.CategoriesDetails
 import com.sugerplus.response.CommonRes
@@ -243,7 +244,7 @@ interface ApiInterface {
     fun cancelOrder(
         @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>,
-    ): Observable<BaseReponse2<OrderHistoryData>>
+    ): Observable<BaseReponse2<CancelData>>
 
     @POST(AppConstant.cancle_order)
     fun getReview(
