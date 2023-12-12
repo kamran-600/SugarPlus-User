@@ -194,5 +194,8 @@
     <string name="cancel_order">Cancel Order</string>
     <string name="past_order">Past Order</string>
     <string name="on_going_order">On-Going Order</string>
+    <string name="plz_rate">Please rate product</string>
+    <string name="plz_write_about_product">Please write about product…</string>
+    <string name="plz_select_cancel">Please select reason</string>
 
 </resources>

@@ -56,6 +56,11 @@ enum class Enums {
     limit,
     cancle_reason,
     ongoing,
-    past
+    past,
+    order_detail,
+    images,
+    rating,
+    review
+
 
 }

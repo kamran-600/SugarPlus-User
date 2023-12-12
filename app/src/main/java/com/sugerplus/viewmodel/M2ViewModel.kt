@@ -579,6 +579,22 @@ open class M2ViewModel : ViewModel() {
             })
     }
 
+    val rateProductRes = MutableLiveData<BaseReponse2<OrderHistoryData>>()
+    fun rateProduct(token: String, params: HashMap<Any?, Any?>) {
+        disposable = api.giveRating(token, params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                rateProductRes.value = it
+            }, {
+                error.value = it
+            })
+    }
+
 
 
 }

@@ -1,160 +1,123 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
 
-    <TextView
-        android:id="@+id/rating_txt"
-        android:layout_width="wrap_content"
+    <androidx.cardview.widget.CardView
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="18dp"
-        android:text="@string/review_amp_rating"
-        android:textColor="@color/black"
-        android:textSize="14sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <ImageView
-        android:id="@+id/rating_cancel_icon"
-        android:layout_width="21dp"
-        android:layout_height="21dp"
-        android:layout_marginEnd="20dp"
-        android:src="@drawable/review_rating_close"
-        app:layout_constraintBottom_toBottomOf="@id/rating_txt"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/rating_txt" />
-
-    <ImageView
-        android:id="@+id/star1"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_marginStart="50dp"
-        android:layout_marginTop="42dp"
-        android:src="@drawable/review_rating_yellow_star"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/rating_txt" />
-
-
-    <ImageView
-        android:id="@+id/star5"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_marginTop="42dp"
-        android:layout_marginEnd="50dp"
-        android:src="@drawable/review_rating_grey_star"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/rating_txt" />
-
-    <ImageView
-        android:id="@+id/star3"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_marginTop="42dp"
-        android:src="@drawable/review_rating_yellow_star"
-        app:layout_constraintEnd_toStartOf="@id/star5"
-        app:layout_constraintStart_toEndOf="@id/star1"
-        app:layout_constraintTop_toBottomOf="@id/rating_txt" />
-
-    <ImageView
-        android:id="@+id/star2"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_marginTop="42dp"
-        android:src="@drawable/review_rating_yellow_star"
-        app:layout_constraintEnd_toStartOf="@id/star3"
-        app:layout_constraintStart_toEndOf="@id/star1"
-        app:layout_constraintTop_toBottomOf="@id/rating_txt" />
-
-    <ImageView
-        android:id="@+id/star4"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_marginTop="42dp"
-        android:src="@drawable/review_rating_grey_star"
-        app:layout_constraintEnd_toStartOf="@id/star5"
-        app:layout_constraintStart_toEndOf="@id/star3"
-        app:layout_constraintTop_toBottomOf="@id/rating_txt" />
-
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Write Review"
-        app:layout_constraintTop_toBottomOf="@+id/star1"
-        android:layout_marginStart="20dp"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginTop="30dp"
-        android:textSize="14sp"
-        android:id="@+id/review_txt"/>
-
-    <EditText
-        android:id="@+id/edt_review"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_40sdp"
-        android:layout_marginTop="4dp"
-        android:layout_marginHorizontal="20dp"
-        android:background="@drawable/rec_bg_10rsp"
-        android:ems="1"
-        app:layout_constraintTop_toBottomOf="@id/review_txt"
-        android:hint="@string/write_review_here"
-        android:inputType="text"
-        android:padding="@dimen/_8sdp"
-        app:layout_constraintHorizontal_bias="1.0"
-         />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Upload Images"
-        app:layout_constraintTop_toBottomOf="@+id/edt_review"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="18dp"
-        android:id="@+id/upload_txt"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Upload Images"
-        android:paddingVertical="33dp"
-        android:paddingHorizontal="8dp"
-        android:id="@+id/upload_image_1"
-        android:background="@drawable/rec_bg_10rsp"
-        android:layout_marginTop="@dimen/_10sdp"
-        app:layout_constraintStart_toStartOf="@+id/upload_txt"
-        app:layout_constraintTop_toBottomOf="@+id/upload_txt"
-        />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Upload Images"
-        android:paddingVertical="33dp"
-        android:paddingHorizontal="8dp"
-        android:id="@+id/upload_image_2"
-        android:layout_marginStart="12dp"
-        android:background="@drawable/rec_bg_10rsp"
-        android:layout_marginTop="@dimen/_10sdp"
-        app:layout_constraintStart_toEndOf="@+id/upload_image_1"
-        app:layout_constraintTop_toBottomOf="@+id/upload_txt"
-        />
-
-    <androidx.appcompat.widget.AppCompatButton
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Submit"
-        android:textAllCaps="false"
-        app:layout_constraintTop_toBottomOf="@id/upload_image_2"
+        app:cardCornerRadius="@dimen/_16sdp"
+        android:layout_marginStart="@dimen/_24sdp"
+        android:layout_marginEnd="@dimen/_24sdp"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_marginVertical="20dp"
-        android:background="@drawable/add_bg"
-        android:textColor="@color/white"
-        android:layout_marginHorizontal="16dp"
-        android:id="@+id/review_submit_btn"/>
-        
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/_12sdp">
+
+            <TextView
+                android:id="@+id/rating_txt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/review_amp_rating"
+                android:textColor="@color/black"
+                android:textSize="14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/rating_cancel_icon"
+                android:layout_width="21dp"
+                android:layout_height="21dp"
+                android:src="@drawable/review_rating_close"
+                app:layout_constraintBottom_toBottomOf="@id/rating_txt"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/rating_txt" />
+
+            <RatingBar
+                android:id="@+id/star1"
+                style="@style/RatingBar2"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_35sdp"
+                android:layout_marginStart="40dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="40dp"
+                android:numStars="5"
+                android:rating="3"
+                android:stepSize="0.5"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/rating_txt" />
+
+
+            <TextView
+                android:id="@+id/review_txt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Write Review"
+                android:textSize="14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/star1" />
+
+            <EditText
+                android:id="@+id/edt_review"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/rec_bg_10rsp"
+                android:ems="1"
+                android:hint="@string/write_review_here"
+                android:inputType="text"
+                android:padding="@dimen/_8sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/review_txt" />
+
+            <TextView
+                android:id="@+id/upload_txt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Upload Images"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/edt_review" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_image"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="8dp"
+                tools:listitem="@layout/itemview_uploadimage"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintStart_toStartOf="@+id/upload_txt"
+                app:layout_constraintTop_toBottomOf="@+id/upload_txt" />
+
+
+            <include
+                layout="@layout/common_action_button"
+                android:id="@+id/review_submit_btn"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_35sdp"
+                android:layout_marginTop="20dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/rv_image" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.cardview.widget.CardView>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

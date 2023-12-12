@@ -6,49 +6,42 @@
     android:layout_height="match_parent"
     tools:context=".ui.order.MyOrderActivity">
 
-<ImageView
-    android:layout_width="24dp"
-    android:layout_height="24dp"
-    android:src="@drawable/back"
-    app:layout_constraintTop_toTopOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    android:layout_marginTop="30dp"
-    android:layout_marginStart="22dp"
-    android:id="@+id/back_btn"/>
 
     <TextView
+        android:id="@+id/back_btn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_30sdp"
+        android:drawableStart="@drawable/back"
         android:text="Back"
         android:textColor="@color/projectcolor"
-        app:layout_constraintStart_toEndOf="@id/back_btn"
-        app:layout_constraintTop_toTopOf="@id/back_btn"
-        app:layout_constraintBottom_toBottomOf="@id/back_btn"
-        android:textSize="14sp"/>
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="My Order"
-        app:layout_constraintTop_toTopOf="@id/back_btn"
-        app:layout_constraintBottom_toBottomOf="@id/back_btn"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
         android:textSize="16sp"
-        android:textStyle="bold"/>
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/back_btn"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/back_btn" />
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/my_order_tableLayout"
         android:layout_width="0dp"
         android:layout_height="@dimen/_40sdp"
         android:layout_marginTop="16dp"
-        android:theme="@style/CustomTab"
-        app:tabIndicatorColor="@color/projectcolor"
         android:background="@color/lightPink"
+        android:theme="@style/CustomTab"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/back_btn"
+        app:tabIndicatorColor="@color/projectcolor"
         app:tabIndicatorFullWidth="true" />
 
     <androidx.viewpager2.widget.ViewPager2

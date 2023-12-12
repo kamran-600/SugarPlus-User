@@ -251,6 +251,11 @@ interface ApiInterface {
         @Body params: HashMap<Any?, Any?>,
     ): Observable<ResponsePayment>
 
+    @POST(AppConstant.give_rating)
+    fun giveRating(
+        @Header("access_token") access_token: String,
+        @Body params: HashMap<Any?, Any?>,
+    ): Observable<BaseReponse2<OrderHistoryData>>
 
 }
 

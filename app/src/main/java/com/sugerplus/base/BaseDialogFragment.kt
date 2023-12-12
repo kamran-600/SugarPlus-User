@@ -7,10 +7,12 @@ import android.view.ViewGroup
 import androidx.fragment.app.DialogFragment
 import androidx.viewbinding.ViewBinding
 import com.sugerplus.R
+import com.sugerplus.util.SharedPreferenceUtil
 
 abstract class BaseDialogFragment<T : ViewBinding> : DialogFragment() {
 
     lateinit var binding: T
+    lateinit var sharedPreference: SharedPreferenceUtil
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -23,6 +25,7 @@ abstract class BaseDialogFragment<T : ViewBinding> : DialogFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         if (this::binding.isInitialized) {
+            sharedPreference= SharedPreferenceUtil.getInstance(ctx = requireContext())
             initViews()
             initControl()
             observer()

@@ -29,7 +29,7 @@ class PastOrderFragment : BaseFragment<FragmentPastOrderBinding>(),
         val params = HashMap<Any?, Any?>()
         params[Enums.order_type.toString()] = 1
         params[Enums.skip.toString()] = 1
-        params[Enums.limit.toString()] = 20
+        params[Enums.limit.toString()] = 10
         viewModel.orderHistory(sharedPreference.accessToken, params)
     }
 

@@ -81,7 +81,6 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
                 )
             }
         }
-
     }
 
     fun <T> T?.getRequestBody(): RequestBody {

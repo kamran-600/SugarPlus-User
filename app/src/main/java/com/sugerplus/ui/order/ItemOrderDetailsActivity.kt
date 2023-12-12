@@ -1,8 +1,6 @@
 package com.sugerplus.ui.order
 
 import android.os.Build
-import android.os.Bundle
-import android.util.Log
 import android.view.WindowInsetsController
 import androidx.annotation.RequiresApi
 import com.google.gson.Gson
@@ -10,16 +8,15 @@ import com.sugerplus.R
 import com.sugerplus.adapter.OrderItemAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityItemOrderDetailsBinding
+import com.sugerplus.databinding.RatingDialogBinding
 import com.sugerplus.response.OrderHistoryData
+import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 
-class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>() {
+class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>(),
+    OrderItemAdapter.OrderItemListener {
     val TAG = ItemOrderDetailsActivity::class.java.simpleName
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_item_order_details)
-    }
-
+    lateinit var dialog: ReteOrderDialog
     override fun getViewBinding(): ActivityItemOrderDetailsBinding {
         return ActivityItemOrderDetailsBinding.inflate(layoutInflater)
 
@@ -32,21 +29,26 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
             WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
         )
         val redierected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
-        val data = intent.getStringExtra(Enums.data.toString()).toString()
-        Log.e(TAG, "${data}")
-        if (data != "null") {
-            val orderHistoryData = Gson().fromJson(data, OrderHistoryData::class.java)
-            orderHistoryData.order_details?.let {
-                binding.itemDetailRecyclerView.adapter = OrderItemAdapter(this, it)
-            }
-
-        }
         if (redierected_from == Enums.past.toString()) {
-            binding.tvBack.text = getString(R.string.past_order)
+            binding.orderTxt.text = getString(R.string.past_order)
         } else {
             binding.orderTxt.text = getString(R.string.on_going_order)
         }
+        val data = intent.getStringExtra(Enums.data.toString()).toString()
+
+        if (data != "null") {
+            val orderHistoryData = Gson().fromJson(data, OrderHistoryData::class.java)
+            binding.orderId.text = orderHistoryData.order_id.toString()
+            binding.totalAmount.text = "$" + orderHistoryData.total_amount.toString()
+            binding.paymentMethod.text = orderHistoryData.payment_method.toString()
+            orderHistoryData.order_details?.let {
+                val adapter = OrderItemAdapter(this, it, this, redierected_from)
+                binding.itemDetailRecyclerView.adapter = adapter
+                adapter.notifyItemRangeChanged(0, it.size)
+            }
+        }
     }
+
 
     override fun initControl() {
         binding.tvBack.setOnClickListener {
@@ -57,4 +59,14 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
     override fun observer() {
 
     }
+
+    override fun rateOrderClick(id: String) {
+        dialog = ReteOrderDialog.newInstance(id)
+        dialog.setId(id)
+        CommonUtils.removeFragment(supportFragmentManager, TAG)
+        dialog.show(supportFragmentManager, TAG)
+
+    }
+
+
 }
