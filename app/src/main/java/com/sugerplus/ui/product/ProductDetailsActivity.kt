@@ -6,7 +6,6 @@ import android.os.Build
 import android.util.Log
 import android.view.View
 import android.view.WindowInsetsController
-import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
@@ -18,8 +17,8 @@ import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.sugerplus.R
 import com.sugerplus.adapter.ProductImagesAdapter
 import com.sugerplus.adapter.ProductSizeAdapter
-import com.sugerplus.adapter.ProductViewPagerAdapter
 import com.sugerplus.adapter.ProductVariantAdapter
+import com.sugerplus.adapter.ProductViewPagerAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityProductDetailsBinding
 import com.sugerplus.response.Varient
@@ -28,7 +27,6 @@ import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
-import com.sugerplus.util.showToast
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 
@@ -47,6 +45,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         MessageDialog.newInstance(Enums.recommendation.toString(), getString(R.string.login_first))
     }
 
+    private lateinit var imagesAdapter: ProductImagesAdapter
 
     override fun getViewBinding(): ActivityProductDetailsBinding {
         return ActivityProductDetailsBinding.inflate(layoutInflater)
@@ -66,7 +65,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
 
         // todo  viewpager
         val descriptionFragment = ProductDescriptionFragment.newInstance(product_id, "")
-        val reviewFragment = ProductReviewFragment.newInstance( product_id)
+        val reviewFragment = ProductReviewFragment.newInstance(product_id)
         binding.tableLayout.addTab(binding.tableLayout.newTab().setText("Product Description"))
         binding.tableLayout.addTab(binding.tableLayout.newTab().setText("Review"))
         val viewPagerAdapter = ProductViewPagerAdapter(this)
@@ -94,8 +93,6 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         binding.rvShadeColor.adapter = variantAdapter
 
 
-
-
     }
 
 
@@ -116,7 +113,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                 intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
                 intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                intent.putExtra("show","show")
+                intent.putExtra("show", "show")
                 startActivity(intent)
             }
         }
@@ -151,11 +148,11 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         }
 
         binding.btnAddToBag.setOnClickListener {
-            if (varient_id.isEmpty()){
+            if (varient_id.isEmpty()) {
                 showToastMessage(getString(R.string.plz_select_color))
-            }else if (size.isNullOrEmpty()){
+            } else if (size.isNullOrEmpty()) {
                 showToastMessage(getString(R.string.plz_select_size))
-            }else{
+            } else {
                 val params1 = HashMap<Any?, Any?>()
                 params1[Enums.product_id] = product_id
                 params1[Enums.size] = size
@@ -172,8 +169,8 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
             if (it) binding.progressCircular.visibility =
                 View.VISIBLE else binding.progressCircular.visibility = View.INVISIBLE
         }
-        viewModel.addFavoritesRes.observe(this){
-         //   Toast.makeText(this,it.message, Toast.LENGTH_SHORT).show()
+        viewModel.addFavoritesRes.observe(this) {
+            //   Toast.makeText(this,it.message, Toast.LENGTH_SHORT).show()
         }
 
         viewModel.error.observe(this@ProductDetailsActivity) {
@@ -183,15 +180,14 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         viewModel.productDetailsRes.observe(this@ProductDetailsActivity) {
             try {
                 it.response?.let { product ->
-                    if (product.is_available==true){
-                        binding.btnBuyNow.isVisible=true
-                        binding.btnAddToBag.isVisible=true
-                        binding.btnNotify.isVisible=false
-                    }
-                    else{
-                        binding.btnBuyNow.isVisible=false
-                        binding.btnAddToBag.isVisible=false
-                        binding.btnNotify.isVisible=true
+                    if (product.is_available == true) {
+                        binding.btnBuyNow.isVisible = true
+                        binding.btnAddToBag.isVisible = true
+                        binding.btnNotify.isVisible = false
+                    } else {
+                        binding.btnBuyNow.isVisible = false
+                        binding.btnAddToBag.isVisible = false
+                        binding.btnNotify.isVisible = true
                     }
                     isFavorite = product.is_favourite ?: false
                     Log.e(TAG, "observer: ${product.is_favourite}")
@@ -228,7 +224,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                         variantAdapter.setData(it1)
                         variantAdapter.setListener(this)
                         it1.first().size?.let { it2 ->
-                           // size = it2.size.toString()
+                            // size = it2.size.toString()
                             val sizeAdapter = ProductSizeAdapter(this@ProductDetailsActivity)
                             sizeAdapter.setData(it2)
                             sizeAdapter.setListener(this@ProductDetailsActivity)
@@ -236,8 +232,8 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                         }
                     }
 
-                    val imagesAdapter = product.varient?.let { it1 ->
-                        ProductImagesAdapter(
+                    product.varient?.let { it1 ->
+                        imagesAdapter = ProductImagesAdapter(
                             this@ProductDetailsActivity,
                             getModify(it1)
                         )
@@ -256,13 +252,13 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         }
 
         viewModel.addToCartRes.observe(this) {
-           // showToast(it.message.toString())
+            // showToast(it.message.toString())
             val intent = Intent(this, HomeActivity::class.java)
             intent.putExtra(Enums.redirected_from.toString(), Enums.add_to_bag.toString())
-            intent.putExtra(Enums.category.toString(),"")
+            intent.putExtra(Enums.category.toString(), "")
             startActivity(intent)
             finish()
-         //   showToastMessage(it.message ?: "Added successfully")
+            //   showToastMessage(it.message ?: "Added successfully")
         }
     }
 
@@ -284,10 +280,10 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         size = sizeX
     }
 
-    override fun onVariantClick(variant: Varient) {
+    override fun onVariantClick(variant: Varient, position: Int) {
         varient_id = variant._id ?: ""
         binding.tvShade.text = variant.shade
-       // size = variant.size?.first()?.size.toString()
+        // size = variant.size?.first()?.size.toString()
         binding.tvShade.setTextColor(Color.parseColor(variant.color))
         Log.e(TAG, "onVariantClick: ${variant.shade}")
         val sizeAdapter = ProductSizeAdapter(this@ProductDetailsActivity)
@@ -297,6 +293,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         }
         binding.rvSize.adapter = sizeAdapter
         Glide.with(this).load(variant.image.toString()).into(binding.imageView6)
+        imagesAdapter.updateSelectedPosition(position)
 
     }
 }

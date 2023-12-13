@@ -52,9 +52,15 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
             orderId = orderHistoryData._id ?: ""
             binding.orderId.text = orderHistoryData.order_id.toString()
             binding.totalAmount.text = "$" + orderHistoryData.total_amount.toString()
-            binding.paymentMethod.text = orderHistoryData.payment_method.toString()
+            binding.paymentMethod.text = orderHistoryData.payment_method ?: "Credit Card"
             orderHistoryData.order_details?.let {
-                val adapter = OrderItemAdapter(this, it, this, redierected_from)
+                val adapter = OrderItemAdapter(
+                    this,
+                    it,
+                    this,
+                    orderHistoryData.expected_delivery_date ?: 0L,
+                    orderHistoryData.status ?: -1
+                )
                 binding.itemDetailRecyclerView.adapter = adapter
                 adapter.notifyItemRangeChanged(0, it.size)
             }
@@ -73,22 +79,35 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                             this@ItemOrderDetailsActivity,
                             R.drawable.bg_circle_green
                         )
-                        viewPickedOnGoing.setBackgroundColor(getColor(R.color.darkGreen))
                         binding.downloadCancel.visibility = View.VISIBLE
                         binding.downloadBtn.visibility = View.GONE
                     }
 
                     Status.SHIPPED.value -> {
+                        viewPicked.background = ContextCompat.getDrawable(
+                            this@ItemOrderDetailsActivity,
+                            R.drawable.bg_circle_green
+                        )
+                        viewPickedOnGoing.setBackgroundColor(getColor(R.color.darkGreen))
                         viewShipped.background = ContextCompat.getDrawable(
                             this@ItemOrderDetailsActivity,
                             R.drawable.bg_circle_green
                         )
-                        viewShippedOngoing.setBackgroundColor(getColor(R.color.darkGreen))
                         binding.downloadCancel.visibility = View.VISIBLE
                         binding.downloadBtn.visibility = View.GONE
                     }
 
                     Status.DELIVERED.value -> {
+                        viewPicked.background = ContextCompat.getDrawable(
+                            this@ItemOrderDetailsActivity,
+                            R.drawable.bg_circle_green
+                        )
+                        viewPickedOnGoing.setBackgroundColor(getColor(R.color.darkGreen))
+                        viewShipped.background = ContextCompat.getDrawable(
+                            this@ItemOrderDetailsActivity,
+                            R.drawable.bg_circle_green
+                        )
+                        viewShippedOngoing.setBackgroundColor(getColor(R.color.darkGreen))
                         viewDelivered.background = ContextCompat.getDrawable(
                             this@ItemOrderDetailsActivity,
                             R.drawable.bg_circle_green

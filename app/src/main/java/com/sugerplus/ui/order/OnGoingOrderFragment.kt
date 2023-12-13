@@ -54,8 +54,7 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
         binding.onGoingOrderRecyclerView.visibility = View.GONE
         val params = HashMap<Any?, Any?>()
         params[Enums.order_type.toString()] = 0
-        params[Enums.skip.toString()] = 1
-        params[Enums.limit.toString()] = 10
+        params[Enums.limit.toString()] = 20
         viewModel.orderHistory(sharedPreference.accessToken, params)
     }
 

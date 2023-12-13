@@ -14,7 +14,7 @@ import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
 
-class OnGoingOrderHistoryAdapter(val context: Context,val list : List<OrderHistoryData>) :
+class OnGoingOrderHistoryAdapter(val context: Context, val list: List<OrderHistoryData>) :
     RecyclerView.Adapter<OnGoingOrderHistoryAdapter.MyViewHolder>() {
     //val list = ArrayList<OrderHistoryData>()
     lateinit var orderHistoryListener: OrderHistoryListener
@@ -22,12 +22,12 @@ class OnGoingOrderHistoryAdapter(val context: Context,val list : List<OrderHisto
     inner class MyViewHolder(val binding: OnGoingOrderItemLayoutBinding) :
         RecyclerView.ViewHolder(binding.root)
 
-  /*  fun setData(litt: List<OrderHistoryData>) {
-        list.clear()
-        list.addAll(litt)
-        notifyItemChanged(0, list.size)
+    /*  fun setData(litt: List<OrderHistoryData>) {
+          list.clear()
+          list.addAll(litt)
+          notifyItemChanged(0, list.size)
 
-    }*/
+      }*/
 
     fun setListener(liite: OrderHistoryListener) {
         orderHistoryListener = liite
@@ -47,7 +47,7 @@ class OnGoingOrderHistoryAdapter(val context: Context,val list : List<OrderHisto
     }
 
     override fun onBindViewHolder(holder: OnGoingOrderHistoryAdapter.MyViewHolder, position: Int) {
-        val formatter: DateFormat = SimpleDateFormat("dd/MMM/yyyy")
+        val formatter: DateFormat = SimpleDateFormat("dd | MMM | yyyy")
         val calendar: Calendar = Calendar.getInstance()
         holder.binding.apply {
             val history = list[position]
@@ -64,18 +64,24 @@ class OnGoingOrderHistoryAdapter(val context: Context,val list : List<OrderHisto
                 orderHistoryListener.onCancelClick(list[position]._id ?: "")
             }
 
-            when(history.status){
-                Status.PACKED_ORDER.ordinal->{
-                    viewPicked.background = ContextCompat.getDrawable(context, R.drawable.bg_circle_green)
-                    viewPickedOnGoing.setBackgroundColor(context.getColor(R.color.darkGreen))
+            when (history.status) {
+                Status.PACKED_ORDER.ordinal -> {
+                    viewPicked.background =
+                        ContextCompat.getDrawable(context, R.drawable.bg_circle_green)
                 }
-                Status.SHIPPED.ordinal ->{
-                    viewShipped.background = ContextCompat.getDrawable(context, R.drawable.bg_circle_green)
-                    viewShippedOngoing.setBackgroundColor(context.getColor(R.color.darkGreen))
 
+                Status.SHIPPED.ordinal -> {
+                    viewPicked.background =
+                        ContextCompat.getDrawable(context, R.drawable.bg_circle_green)
+                    viewPickedOnGoing.setBackgroundColor(context.getColor(R.color.darkGreen))
+                    viewShipped.background =
+                        ContextCompat.getDrawable(context, R.drawable.bg_circle_green)
                 }
-                Status.DELIVERED.ordinal->{
-                    viewDelivered.background = ContextCompat.getDrawable(context, R.drawable.bg_circle_green)
+
+                Status.DELIVERED.ordinal -> {
+                    viewDelivered.background =
+                        ContextCompat.getDrawable(context, R.drawable.bg_circle_green)
+                    viewShippedOngoing.setBackgroundColor(context.getColor(R.color.darkGreen))
                     cancelBtn.visibility = View.GONE
                 }
 

@@ -16,10 +16,9 @@
             android:id="@+id/txt_order_detail"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            style="@style/_semi_bold"
             android:layout_marginTop="12dp"
-            android:text="Order Status"
-            android:textSize="12sp"
-            android:textStyle="bold"
+            android:text="@string/order_status"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -29,7 +28,7 @@
             android:layout_width="@dimen/_16sdp"
             android:layout_height="@dimen/_16sdp"
             android:layout_marginStart="48dp"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="16dp"
             android:background="@drawable/profile_bg2"
             android:elevation="2dp"
             app:layout_constraintStart_toStartOf="parent"
@@ -122,7 +121,7 @@
             android:layout_width="0dp"
             android:layout_height="1dp"
             android:layout_marginHorizontal="11dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="16dp"
             android:background="@color/projectcolor"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -134,8 +133,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginTop="12dp"
+            style="@style/_semi_bold"
             android:text="Order Id"
-            android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/divider1" />
 
@@ -157,7 +156,7 @@
             android:layout_marginStart="12dp"
             android:layout_marginTop="12dp"
             android:text="Expected Delivery Date"
-            android:textStyle="bold"
+            style="@style/_semi_bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/orderIdTxt" />
 
@@ -177,8 +176,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginTop="12dp"
+            style="@style/_semi_bold"
             android:text="Payment Method"
-            android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/delivery_date_txt" />
 
@@ -202,6 +201,7 @@
             android:layout_marginStart="12dp"
             android:layout_marginTop="12dp"
             android:text="Amount"
+            style="@style/_semi_bold"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/payment_method_txt" />
@@ -212,6 +212,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="12dp"
             android:text="$30"
+            style="@style/_mont_medium"
             android:textColor="@color/projectcolor"
             app:layout_constraintBottom_toBottomOf="@+id/amount_txt"
             app:layout_constraintEnd_toEndOf="parent"
@@ -223,6 +224,7 @@
             android:text="@string/cancel_order"
             android:textAllCaps="false"
             android:visibility="visible"
+            style="@style/_semi_bold"
             app:layout_constraintBottom_toBottomOf="parent"
             android:layout_marginBottom="12dp"
             android:background="@drawable/bg_notify2"

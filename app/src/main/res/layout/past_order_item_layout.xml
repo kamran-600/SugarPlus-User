@@ -85,8 +85,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginTop="12dp"
+            style="@style/_semi_bold"
             android:text="Order Id"
-            android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/divider" />
 
@@ -108,7 +108,7 @@
             android:layout_marginStart="12dp"
             android:layout_marginTop="12dp"
             android:text="Payment Method"
-            android:textStyle="bold"
+            style="@style/_semi_bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/orderIdTxtNumber" />
 
@@ -130,7 +130,7 @@
             android:layout_marginStart="12dp"
             android:layout_marginTop="12dp"
             android:text="Amount"
-            android:textStyle="bold"
+            style="@style/_semi_bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/payment_method_txt" />
 
@@ -140,6 +140,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="12dp"
             android:text="$30"
+            style="@style/_mont_medium"
             android:textColor="@color/projectcolor"
             app:layout_constraintBottom_toBottomOf="@+id/amount_txt"
             app:layout_constraintEnd_toEndOf="parent"

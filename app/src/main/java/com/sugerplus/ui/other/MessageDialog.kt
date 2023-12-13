@@ -41,6 +41,10 @@ class MessageDialog : BaseDialogFragment<FragmentMessageDialogBinding>() {
         binding.imgClose.setOnClickListener {
             dismiss()
         }
+
+        binding.mainLayout1222.setOnClickListener {
+            dismiss()
+        }
     }
 
     override fun observer() {

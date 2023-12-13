@@ -60,12 +60,12 @@
 
     <EditText
         android:id="@+id/edt_name"
+        style="@style/_regular"
         android:layout_width="0dp"
         android:layout_height="@dimen/_40sdp"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="6dp"
         android:background="@drawable/rec_bg_10rsp"
         android:ems="1"
-        style="@style/_regular"
         android:hint="@string/enter_name"
         android:inputType="textPersonName"
         android:padding="@dimen/_8sdp"
@@ -76,12 +76,12 @@
 
     <EditText
         android:id="@+id/edt_mobile"
+        style="@style/_regular"
         android:layout_width="0dp"
         android:layout_height="@dimen/_40sdp"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="6dp"
         android:background="@drawable/rec_bg_10rsp"
         android:ems="1"
-        style="@style/_regular"
         android:hint="@string/enter_mobile_number"
         android:inputType="number"
         android:padding="@dimen/_8sdp"
@@ -94,6 +94,7 @@
         android:id="@+id/edt_address"
         android:layout_width="0dp"
         android:layout_height="@dimen/_40sdp"
+        android:layout_marginTop="6dp"
         android:background="@drawable/rec_bg_10rsp"
         android:ems="1"
         android:hint="@string/enter_address"
@@ -110,12 +111,12 @@
 
     <EditText
         android:id="@+id/edt_locality"
+        style="@style/_regular"
         android:layout_width="0dp"
         android:layout_height="@dimen/_40sdp"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="6dp"
         android:background="@drawable/rec_bg_10rsp"
         android:ems="1"
-        style="@style/_regular"
         android:gravity="center_vertical"
         android:hint="@string/locality"
         android:inputType="text"
@@ -128,7 +129,7 @@
 
     <TextView
         android:id="@+id/textView5"
-        style="@style/_regular_16"
+        style="@style/_semi_bold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
@@ -138,7 +139,7 @@
 
     <TextView
         android:id="@+id/textView6"
-        style="@style/_regular_16"
+        style="@style/_semi_bold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
@@ -148,7 +149,7 @@
 
     <TextView
         android:id="@+id/textView7"
-        style="@style/_regular_16"
+        style="@style/_semi_bold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
@@ -158,7 +159,7 @@
 
     <TextView
         android:id="@+id/textView8"
-        style="@style/_regular_16"
+        style="@style/_semi_bold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
@@ -181,7 +182,7 @@
 
     <TextView
         android:id="@+id/textView71"
-        style="@style/_regular_16"
+        style="@style/_semi_bold"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
@@ -194,7 +195,7 @@
 
     <TextView
         android:id="@+id/textView72"
-        style="@style/_regular_16"
+        style="@style/_semi_bold"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
@@ -209,7 +210,7 @@
         style="@style/_regular"
         android:layout_width="0dp"
         android:layout_height="@dimen/_40sdp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:layout_marginEnd="8dp"
         android:background="@drawable/rec_bg_10rsp"
         android:ems="1"
@@ -239,7 +240,7 @@
 
     <TextView
         android:id="@+id/textView73"
-        style="@style/_regular_16"
+        style="@style/_semi_bold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"

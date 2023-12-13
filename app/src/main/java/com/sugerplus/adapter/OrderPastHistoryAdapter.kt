@@ -47,7 +47,7 @@ class OrderPastHistoryAdapter(val context: Context) :
     }
 
     override fun onBindViewHolder(holder: OrderPastHistoryAdapter.MyViewHolder, position: Int) {
-        val formatter: DateFormat = SimpleDateFormat("dd/MMM/yyyy")
+        val formatter: DateFormat = SimpleDateFormat("dd | MMM | yyyy")
         val calendar: Calendar = Calendar.getInstance()
         holder.binding.apply {
             val history = orderList[position]
@@ -74,7 +74,7 @@ class OrderPastHistoryAdapter(val context: Context) :
 
                 Status.CANCELLED.ordinal -> {
                     itemStatus.text = context.getString(R.string.cancelled)
-                    itemDeliveredTxt.text = context.getString(R.string.cancelled)
+                    itemDeliveredTxt.text = context.getString(R.string.date)
                     itemStatus.setTextColor(context.getColor(R.color.red))
                     downloadInvoiceBtn.visibility = View.GONE
                     itemStatusIcon.setImageDrawable(

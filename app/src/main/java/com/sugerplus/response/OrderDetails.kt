@@ -14,7 +14,7 @@ data class OrderDetails(
     val specification: List<Specification>?,
     val mrp: Double?,
     val selling_price: Double?,
-    val discount: Double?,
+    val discount: Int?,
     val description: String?,
     val title_image: String?,
     val color: String?,

@@ -139,14 +139,16 @@
                 app:layout_constraintStart_toEndOf="@+id/tv_mrp" />
 
 
-            <androidx.appcompat.widget.AppCompatButton
+            <TextView
                 android:id="@+id/rate_product"
                 android:layout_width="wrap_content"
-                android:layout_height="35dp"
+                android:layout_height="@dimen/_25sdp"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/bg_notify2"
                 android:paddingHorizontal="8dp"
                 android:text="Rate Product"
+                android:gravity="center"
+                style="@style/_regular"
                 android:textColor="@color/projectcolor"
                 android:visibility="gone"
                 app:layout_constraintBottom_toBottomOf="parent"

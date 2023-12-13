@@ -12,8 +12,10 @@ import com.sugerplus.adapter.CouponAdapter
 import com.sugerplus.base.BaseBottomSheetFragment
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentOrderCouponSheetBinding
+import com.sugerplus.response.CouponData
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
+import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 
 // TODO: Rename parameter arguments, choose names that match
@@ -29,6 +31,7 @@ class OrderCouponSheet : BaseBottomSheetFragment<FragmentOrderCouponSheetBinding
     lateinit var adapter: CouponAdapter
     private val TAG = OrderCouponSheet::class.java.simpleName
     lateinit var listener: CouponSheetListener
+    lateinit var couponData: ArrayList<CouponData>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,18 +51,31 @@ class OrderCouponSheet : BaseBottomSheetFragment<FragmentOrderCouponSheetBinding
 
     override fun initViews() {
         viewModel = ViewModelProvider(requireActivity())[M2ViewModel::class.java]
+        val params = HashMap<Any?, Any?>()
+        params[Enums.category.toString()] = category
+        params[Enums.sub_category.toString()] = sub_category
+        viewModel.getCoupon(sharedPreference.accessToken, params)
 
     }
 
     override fun initControl() {
         binding.tvBack.setOnClickListener { dismiss() }
-        val params = HashMap<Any?, Any?>()
-        /* params[Enums.category.toString()] = arrayListOf<String>("6553af52f398e936da22594a")
-         params[Enums.sub_category.toString()] = arrayListOf<String>("655605e534960ec38ae00f5d")*/
-        params[Enums.category.toString()] = category
-        params[Enums.sub_category.toString()] = sub_category
-        // params[Enums.device_token.toString()] = sharedPreference.deviceToken
-        viewModel.getCoupon(sharedPreference.accessToken, params)
+
+        binding.btnApply12.setOnClickListener {
+            val promocode = binding.edtCouponCode.text.toString().trim()
+            if (this::couponData.isInitialized) {
+                couponData.forEach {
+                    if (it.promocode.toString() == promocode) {
+                        listener.onApply1(it.discount ?: 0, promocode, promocode_id = it._id ?: "")
+                        dismiss()
+                        return@setOnClickListener
+                    }
+                }
+            }
+
+            requireContext().showToastMessage("Coupon code is not match")
+        }
+
 
     }
 
@@ -75,7 +91,7 @@ class OrderCouponSheet : BaseBottomSheetFragment<FragmentOrderCouponSheetBinding
 
         viewModel.getCouponRes.observe(this) {
             it.response?.let {
-                //  adapter.setData(it)
+                couponData = it
                 adapter = CouponAdapter(requireContext(), it)
                 adapter.setListener(this)
                 binding.rvCoupon.adapter = adapter
@@ -96,13 +112,13 @@ class OrderCouponSheet : BaseBottomSheetFragment<FragmentOrderCouponSheetBinding
             }
     }
 
-    override fun onApply(discount: Int, code: String, id:String) {
-        listener.onApply1(discount, code, promocode_id =id )
+    override fun onApply(discount: Int, code: String, id: String) {
+        listener.onApply1(discount, code, promocode_id = id)
         dismiss()
 
     }
 
     interface CouponSheetListener {
-        fun onApply1(discount: Int, code: String, promocode_id:String)
+        fun onApply1(discount: Int, code: String, promocode_id: String)
     }
 }

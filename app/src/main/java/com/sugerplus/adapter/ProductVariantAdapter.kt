@@ -59,7 +59,7 @@ class ProductVariantAdapter(val context: Context) :
             }
             mainLayout.setOnClickListener {
                 isSelectedItem = holder.absoluteAdapterPosition
-                variantListener.onVariantClick(variantList[isSelectedItem])
+                variantListener.onVariantClick(variantList[isSelectedItem], isSelectedItem)
                 notifyDataSetChanged()
             }
 
@@ -67,7 +67,7 @@ class ProductVariantAdapter(val context: Context) :
     }
 
     interface VariantListener {
-        fun onVariantClick(variant: Varient)
+        fun onVariantClick(variant: Varient, position: Int)
     }
 
 }

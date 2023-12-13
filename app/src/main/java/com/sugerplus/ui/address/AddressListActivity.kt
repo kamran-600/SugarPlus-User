@@ -1,7 +1,9 @@
 package com.sugerplus.ui.address
 
 import android.content.Intent
+import android.os.Build
 import android.view.View
+import androidx.annotation.RequiresApi
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.Gson
@@ -25,9 +27,11 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
         return ActivityAddressListBinding.inflate(layoutInflater)
     }
 
+    @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
+        CommonUtils.changeStatusBar(this@AddressListActivity)
 
         binding.saveBtn.isVisible = intent.hasExtra("order")
 
@@ -80,11 +84,11 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
         }
 
         viewModel.deleteAddressRes.observe(this) {
-           // showToastMessage(it.message ?: "")
+            // showToastMessage(it.message ?: "")
         }
 
         viewModel.makePrimaryRes.observe(this) {
-           // showToastMessage(it.message ?: "")
+            // showToastMessage(it.message ?: "")
         }
 
     }

@@ -426,6 +426,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 binding.tvCouponDiscount.text = "-$${it.couponDiscount}"
                 binding.totalFinally.text = "$${it.totalAmount}"
                 binding.tvSellingPrice.text = "$"+it.totalAmount.toString()
+                binding.tvTax.text = "$0"
             }
         }
 
@@ -437,6 +438,8 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 binding.tvCouponDiscount.text = "-$${it.couponDiscount}"
                 binding.totalFinally.text = "$${it.totalAmount}"
                 binding.tvSellingPrice.text = "$"+it.totalAmount.toString()
+                binding.tvTax.text = "$0"
+
 
             }
         }
@@ -448,7 +451,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 binding.tvCouponDiscount.text = "-$${it.couponDiscount}"
                 binding.totalFinally.text = "$${it.totalAmount}"
                 binding.tvSellingPrice.text = "$"+it.totalAmount.toString()
-
+                binding.tvTax.text = "$0"
             }
         }
 
@@ -459,7 +462,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 binding.tvCouponDiscount.text = "-$${it.couponDiscount}"
                 binding.totalFinally.text = "$${it.totalAmount}"
                 binding.tvSellingPrice.text = "$"+it.totalAmount.toString()
-
+                binding.tvTax.text = "$0"
             }
         }
 
@@ -542,6 +545,8 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 binding.tvCouponDiscount.text = "-$${it.couponDiscount}"
                 binding.totalFinally.text = "$${it.totalAmount}"
                 binding.tvSellingPrice.text = "$"+it.totalAmount.toString()
+                binding.tvTax.text = "$0"
+
             }
 
         }

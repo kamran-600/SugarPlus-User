@@ -1,7 +1,9 @@
 package com.sugerplus.ui.address
 
+import android.os.Build
 import android.util.Log
 import android.widget.TextView
+import androidx.annotation.RequiresApi
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.Gson
 import com.sugerplus.R
@@ -25,9 +27,11 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
         return ActivityAdressBinding.inflate(layoutInflater)
     }
 
+    @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         binding.included2.btnAction.text = getString(R.string.add_address)
+        CommonUtils.changeStatusBar(this@AddressActivity)
 
         redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
         if (redirected_from == Enums.edit.toString()) {
@@ -52,11 +56,9 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
         binding.radioGroup2.setOnCheckedChangeListener { radioGroup, i ->
             if (binding.rdbHome.isChecked) {
                 address_type = 1
-            }
-            else if (binding.rbdOther.isActivated){
-                address_type=2
-            }
-            else {
+            } else if (binding.rbdOther.isActivated) {
+                address_type = 2
+            } else {
                 address_type = 0
             }
         }
@@ -125,7 +127,7 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
             finish()
         }
         viewModel.editAddressRes.observe(this) {
-         //   showToastMessage(it.message ?: "")
+            //   showToastMessage(it.message ?: "")
             finish()
         }
     }

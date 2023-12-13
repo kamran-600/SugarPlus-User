@@ -38,8 +38,7 @@ class PastOrderFragment : BaseFragment<FragmentPastOrderBinding>(),
         binding.pastOrderRecyclerView.visibility = View.GONE
         val params = HashMap<Any?, Any?>()
         params[Enums.order_type.toString()] = 1
-        params[Enums.skip.toString()] = 1
-        params[Enums.limit.toString()] = 10
+        params[Enums.limit.toString()] = 20
         viewModel.orderHistory(sharedPreference.accessToken, params)
 
     }
