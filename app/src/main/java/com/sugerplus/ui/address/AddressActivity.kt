@@ -121,11 +121,11 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
             CommonUtils.commonActionButton(binding.included2, it)
         }
         viewModel.addAddressRes.observe(this) {
-            showToastMessage(it.message ?: "")
+            //showToastMessage(it.message ?: "")
             finish()
         }
         viewModel.editAddressRes.observe(this) {
-            showToastMessage(it.message ?: "")
+         //   showToastMessage(it.message ?: "")
             finish()
         }
     }

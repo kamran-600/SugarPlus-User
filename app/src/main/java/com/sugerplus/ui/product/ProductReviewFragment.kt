@@ -37,9 +37,7 @@ class ProductReviewFragment : BaseFragment<FragmentProductReviewBinding>() {
 
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
-        val parms = HashMap<Any?, Any?>()
-        parms[Enums.product_id.toString()] = product_id
-        viewModel.getProductDetails(token = sharedPreference.accessToken, parms)
+
     }
 
     override fun initControl() {
@@ -54,7 +52,6 @@ class ProductReviewFragment : BaseFragment<FragmentProductReviewBinding>() {
                 //  adapter.notifyItemRangeChanged(0, it.size)
             }
         }
-
         viewModel.progress.observe(this) {
             binding.progressBar1233.isVisible = it
         }
@@ -70,5 +67,12 @@ class ProductReviewFragment : BaseFragment<FragmentProductReviewBinding>() {
                     putString(PRODUCT_ID, id)
                 }
             }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val parms = HashMap<Any?, Any?>()
+        parms[Enums.product_id.toString()] = product_id
+        viewModel.getProductDetails(token = sharedPreference.accessToken, parms)
     }
 }

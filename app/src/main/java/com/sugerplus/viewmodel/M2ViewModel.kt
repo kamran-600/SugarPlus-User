@@ -564,6 +564,7 @@ open class M2ViewModel : ViewModel() {
                 error.value = it
             })
     }
+
     val cancelOrderRes = MutableLiveData<BaseReponse2<CancelData>>()
     fun cancelOrder(token: String, params: HashMap<Any?, Any?>) {
         disposable = api.cancelOrder(token, params)
@@ -595,7 +596,6 @@ open class M2ViewModel : ViewModel() {
                 error.value = it
             })
     }
-
 
 
 }

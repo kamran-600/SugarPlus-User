@@ -88,11 +88,11 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
 
                 R.id.menu_item3 -> {
                     buNow = false
-                    if (sharedPreference.accessToken.isEmpty()) {
+                  /*  if (sharedPreference.accessToken.isEmpty()) {
                         CommonUtils.removeFragment(supportFragmentManager, TAG)
                         messageDialog.show(supportFragmentManager, TAG)
                         return@setOnNavigationItemSelectedListener true
-                    }
+                    }*/
                     replaceFragment(favoriteProductFragment)
                 }
 

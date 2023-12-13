@@ -51,7 +51,7 @@ class ForgetPasswordActivity : BaseActivity<ActivityForgetPasswordBinding>() {
 
         }
         viewModel.forgetRes.observe(this){
-            showToastMessage(it.message?:"")
+            //showToastMessage(it.message?:"")
         }
     }
 }

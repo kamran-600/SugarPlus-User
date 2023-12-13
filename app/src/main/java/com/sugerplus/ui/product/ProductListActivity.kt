@@ -140,7 +140,7 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
                 View.VISIBLE else binding.progressCircular.visibility = View.INVISIBLE
         }
         m2ViewModel.addFavoritesRes.observe(this){
-            Toast.makeText(this,it.message, Toast.LENGTH_SHORT).show()
+           // Toast.makeText(this,it.message, Toast.LENGTH_SHORT).show()
         }
         m2ViewModel.error.observe(this@ProductListActivity) {
             ErrorUtil.handlerGeneralError(this, it)
@@ -194,7 +194,7 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
         }
 
         m2ViewModel.notifyRes.observe(this) {
-            showToastMessage(it.message ?: "")
+            //showToastMessage(it.message ?: "")
         }
 
         m2ViewModel.categoryListResponse.observe(this) {

@@ -51,9 +51,7 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
     override fun initViews() {
         token = sharedPreference.accessToken
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
-        val parms = HashMap<Any?, Any?>()
-        parms[Enums.product_id.toString()] = product_id
-        viewModel.getProductDetails(token = sharedPreference.accessToken, parms)
+
     }
 
     override fun initControl() {
@@ -61,7 +59,7 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
 
     override fun observer() {
         viewModel.addFavoritesRes.observe(viewLifecycleOwner){
-            Toast.makeText(requireContext(),it.message,Toast.LENGTH_SHORT).show()
+           // Toast.makeText(requireContext(),it.message,Toast.LENGTH_SHORT).show()
         }
         viewModel.productDetailsRes.observe(this@ProductDescriptionFragment) {
             it.response?.let {
@@ -127,5 +125,12 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
     override fun showMessage() {
         CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
         messageDialog.show(requireActivity().supportFragmentManager, TAG)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val parms = HashMap<Any?, Any?>()
+        parms[Enums.product_id.toString()] = product_id
+        viewModel.getProductDetails(token = sharedPreference.accessToken, parms)
     }
 }

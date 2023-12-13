@@ -173,15 +173,11 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                 View.VISIBLE else binding.progressCircular.visibility = View.INVISIBLE
         }
         viewModel.addFavoritesRes.observe(this){
-            Toast.makeText(this,it.message, Toast.LENGTH_SHORT).show()
+         //   Toast.makeText(this,it.message, Toast.LENGTH_SHORT).show()
         }
 
         viewModel.error.observe(this@ProductDetailsActivity) {
             ErrorUtil.handlerGeneralError(this, it)
-            /*if (it.message?.trim() == "HTTP 405 Method Not Allowed") {
-                CommonUtils.logoutUser(this)
-            }
-            Log.e(TAG, "observer: $it")*/
         }
 
         viewModel.productDetailsRes.observe(this@ProductDetailsActivity) {
@@ -260,13 +256,13 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         }
 
         viewModel.addToCartRes.observe(this) {
-            showToast(it.message.toString())
+           // showToast(it.message.toString())
             val intent = Intent(this, HomeActivity::class.java)
             intent.putExtra(Enums.redirected_from.toString(), Enums.add_to_bag.toString())
             intent.putExtra(Enums.category.toString(),"")
             startActivity(intent)
             finish()
-            showToastMessage(it.message ?: "Added successfully")
+         //   showToastMessage(it.message ?: "Added successfully")
         }
     }
 

@@ -126,7 +126,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
             ErrorUtil.handlerGeneralError(requireContext(), it)
         }
         m2ViewModel.addFavoritesRes.observe(viewLifecycleOwner) {
-            Toast.makeText(requireContext(), it.message, Toast.LENGTH_SHORT).show()
+          //  Toast.makeText(requireContext(), it.message, Toast.LENGTH_SHORT).show()
         }
 
         m2ViewModel.progress.observe(requireActivity()) {
@@ -182,7 +182,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
 
 
         m2ViewModel.notifyRes.observe(this) {
-            requireContext().showToastMessage(it.message ?: "")
+          //  requireContext().showToastMessage(it.message ?: "")
         }
 
 

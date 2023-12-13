@@ -65,7 +65,6 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
             if (it.message?.trim()=="HTTP 405 Method Not Allowed"){
                 CommonUtils.logoutUser(requireContext())
             }
-            Log.e(TAG, "observer: $it")
         }
         m2ViewModel.categoryListResponse.observe(viewLifecycleOwner)
         {

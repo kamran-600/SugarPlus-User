@@ -223,7 +223,7 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
         }
 
         viewModel.updateRes.observe(this) {
-            showToastMessage(it.message ?: "Update Success")
+           // showToastMessage(it.message ?: "Update Success")
             it.response?.let {
                 sharedPreference.mobileNumber = it.mobile_number ?: ""
                 sharedPreference.firstName = it.first_name ?: ""

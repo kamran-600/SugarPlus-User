@@ -80,11 +80,11 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
         }
 
         viewModel.deleteAddressRes.observe(this) {
-            showToastMessage(it.message ?: "")
+           // showToastMessage(it.message ?: "")
         }
 
         viewModel.makePrimaryRes.observe(this) {
-            showToastMessage(it.message ?: "")
+           // showToastMessage(it.message ?: "")
         }
 
     }

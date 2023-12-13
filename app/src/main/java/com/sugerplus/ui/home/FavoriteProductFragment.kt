@@ -40,6 +40,7 @@ class FavoriteProductFragment : BaseFragment<FragmentFavoriteProductBinding>(),
 
     val TAG = FavoriteProductFragment::class.java.simpleName
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
@@ -54,11 +55,19 @@ class FavoriteProductFragment : BaseFragment<FragmentFavoriteProductBinding>(),
 
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
-        viewModel.favoriteList(sharedPreference.accessToken)
+        if (sharedPreference.isLogin)
+            viewModel.favoriteList(sharedPreference.accessToken)
+        else {
+            CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
+            messageDialog.show(requireActivity().supportFragmentManager, TAG)
+        }
 
     }
 
     override fun initControl() {
+        binding.root.setOnClickListener {
+            messageDialog.dismiss()
+        }
     }
 
     override fun observer() {
@@ -66,13 +75,12 @@ class FavoriteProductFragment : BaseFragment<FragmentFavoriteProductBinding>(),
             if (it) binding.progressBar11.visibility = View.VISIBLE
             else binding.progressBar11.visibility = View.INVISIBLE
         }
-        viewModel.addFavoritesRes.observe(this){
-            Toast.makeText(requireContext(),it.message.toString(),Toast.LENGTH_SHORT).show()
+        viewModel.addFavoritesRes.observe(this) {
+           // Toast.makeText(requireContext(), it.message.toString(), Toast.LENGTH_SHORT).show()
         }
 
         viewModel.error.observe(this) {
             ErrorUtil.handlerGeneralError(requireContext(), it)
-            Log.e(TAG, "observer: ${it}")
         }
         viewModel.favoriteListRes.observe(this) {
             it.response?.let { item ->
@@ -88,7 +96,7 @@ class FavoriteProductFragment : BaseFragment<FragmentFavoriteProductBinding>(),
         }
 
         viewModel.notifyRes.observe(this) {
-            requireContext().showToastMessage(it.message ?: "")
+          //  requireContext().showToastMessage(it.message ?: "")
         }
     }
 

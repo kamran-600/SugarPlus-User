@@ -17,8 +17,8 @@
         android:layout_marginTop="@dimen/_30sdp"
         android:gravity="center_vertical"
         android:text="@string/back"
-        android:textSize="12sp"
         android:textColor="@color/projectcolor"
+        android:textSize="12sp"
         app:drawableStartCompat="@drawable/back"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -27,9 +27,9 @@
         android:id="@+id/textView2"
         style="@style/_large"
         android:layout_width="wrap_content"
-        android:textSize="15sp"
         android:layout_height="wrap_content"
         android:text="@string/product_details"
+        android:textSize="15sp"
         app:layout_constraintBaseline_toBaselineOf="@+id/tv_back"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
@@ -107,16 +107,17 @@
                 app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/imageView6">
+
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rv_image"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:layout_constraintTop_toTopOf="parent"
                     android:orientation="horizontal"
-                    app:layout_constraintStart_toStartOf="parent"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     app:layout_constraintEnd_toEndOf="parent"
-                    tools:listitem="@layout/product_image_item"
-                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:listitem="@layout/product_image_item" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -158,9 +159,9 @@
                     style="@style/_mon_large"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
                     android:layout_marginTop="16dp"
                     android:text="$40"
-                    android:layout_marginStart="8dp"
                     android:textColor="@color/projectcolor"
                     app:layout_constraintStart_toEndOf="@+id/tv_mrp"
                     app:layout_constraintTop_toBottomOf="@+id/tv_subtitle" />
@@ -171,9 +172,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
-                    android:background="@drawable/discount_cut_line2"
+                    android:background="@drawable/discount_cut_line"
                     android:text="$30"
-                    android:textColor="@color/dark_grey"
+                    android:textColor="@color/black"
                     app:layout_constraintBaseline_toBaselineOf="@+id/tv_seling_price"
                     app:layout_constraintStart_toStartOf="@+id/tv_subtitle" />
 
@@ -197,8 +198,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:textSize="15sp"
                     android:text="@string/shade"
+                    android:textSize="15sp"
                     app:layout_constraintStart_toStartOf="@+id/tv_mrp"
                     app:layout_constraintTop_toBottomOf="@+id/tv_seling_price" />
 
@@ -254,13 +255,13 @@
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_40sdp"
                     android:layout_marginTop="16dp"
-                    android:theme="@style/CustomTab"
-                    app:tabIndicatorColor="@color/projectcolor"
                     android:background="@color/lightPink"
+                    android:theme="@style/CustomTab"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_bias="1.0"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/rv_size"
+                    app:tabIndicatorColor="@color/projectcolor"
                     app:tabIndicatorFullWidth="true" />
 
                 <androidx.viewpager2.widget.ViewPager2
@@ -308,6 +309,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
+
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnNotify"
             android:layout_width="match_parent"

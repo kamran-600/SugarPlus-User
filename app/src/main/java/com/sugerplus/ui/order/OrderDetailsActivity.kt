@@ -151,7 +151,7 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
 
         viewModel.placeOrderBuyNowRes.observe(this) {
             buttonClickAble = false
-            showToastMessage(it.message ?: "")
+           // showToastMessage(it.message ?: "")
             it.response?.let {
                 startActivity(
                     Intent(this, PaymentActivity::class.java)
@@ -167,7 +167,7 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
 
         viewModel.placeOrderRes.observe(this) {
             buttonClickAble = false
-            showToastMessage(it.message ?: "")
+            //showToastMessage(it.message ?: "")
             it.response?.let {
                 startActivity(
                     Intent(this, PaymentActivity::class.java)
