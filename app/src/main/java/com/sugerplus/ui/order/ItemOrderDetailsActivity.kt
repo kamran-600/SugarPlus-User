@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowInsetsController
 import androidx.annotation.RequiresApi
+import androidx.core.content.ContextCompat
 import com.google.gson.Gson
 import com.sugerplus.R
 import com.sugerplus.adapter.OrderItemAdapter
@@ -14,6 +15,7 @@ import com.sugerplus.databinding.ActivityItemOrderDetailsBinding
 import com.sugerplus.response.OrderHistoryData
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
+import com.sugerplus.util.Status
 
 class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>(),
     OrderItemAdapter.OrderItemListener, OrderCancelSheet.CancelOrderListener {
@@ -36,17 +38,17 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
             WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
         )
         val redierected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
+        val data = intent.getStringExtra(Enums.data.toString()).toString()
+
         if (redierected_from == Enums.past.toString()) {
             binding.orderTxt.text = getString(R.string.past_order)
-            binding.downloadCancel.visibility = View.GONE
         } else {
             binding.orderTxt.text = getString(R.string.on_going_order)
-            binding.downloadBtn.visibility = View.GONE
         }
-        val data = intent.getStringExtra(Enums.data.toString()).toString()
 
         if (data != "null") {
             val orderHistoryData = Gson().fromJson(data, OrderHistoryData::class.java)
+
             orderId = orderHistoryData._id ?: ""
             binding.orderId.text = orderHistoryData.order_id.toString()
             binding.totalAmount.text = "$" + orderHistoryData.total_amount.toString()
@@ -63,6 +65,50 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                 binding.message.text = it.message
             } ?: kotlin.run {
             }
+
+            binding.apply {
+                when (orderHistoryData.status) {
+                    Status.PACKED_ORDER.ordinal->{
+                        viewPicked.background = ContextCompat.getDrawable(this@ItemOrderDetailsActivity, R.drawable.bg_circle_green)
+                        viewPickedOnGoing.setBackgroundColor(getColor(R.color.darkGreen))
+                        binding.downloadCancel.visibility = View.VISIBLE
+                        binding.downloadBtn.visibility = View.GONE
+                    }
+                    Status.SHIPPED.ordinal ->{
+                        viewShipped.background = ContextCompat.getDrawable(this@ItemOrderDetailsActivity, R.drawable.bg_circle_green)
+                        viewShippedOngoing.setBackgroundColor(getColor(R.color.darkGreen))
+                        binding.downloadCancel.visibility = View.VISIBLE
+                        binding.downloadBtn.visibility = View.GONE
+                    }
+                    Status.DELIVERED.ordinal->{
+                        viewDelivered.background = ContextCompat.getDrawable(this@ItemOrderDetailsActivity, R.drawable.bg_circle_green)
+                        binding.downloadCancel.visibility = View.GONE
+                        binding.downloadBtn.visibility = View.VISIBLE
+                    }
+                    Status.CANCELLED.ordinal ->{
+                        statusLayout.visibility =View.INVISIBLE
+                        binding.downloadCancel.visibility = View.GONE
+                        binding.downloadBtn.visibility = View.GONE
+
+                    }
+                    Status.REJECTED_ADMIN.ordinal->{
+                        statusLayout.visibility =View.INVISIBLE
+                        binding.downloadCancel.visibility = View.GONE
+                        binding.downloadBtn.visibility = View.GONE
+                    }
+
+                    Status.ORDER_FAILED.ordinal->{
+                        statusLayout.visibility =View.INVISIBLE
+                        binding.downloadCancel.visibility = View.GONE
+                        binding.downloadBtn.visibility = View.GONE
+                    }else->{
+                    binding.downloadCancel.visibility = View.VISIBLE
+                    binding.downloadBtn.visibility = View.GONE
+                    }
+
+                }
+            }
+
         }
     }
 

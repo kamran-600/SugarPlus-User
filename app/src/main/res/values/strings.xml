@@ -199,5 +199,9 @@
     <string name="plz_rate">Please rate product</string>
     <string name="plz_write_about_product">Please write about product…</string>
     <string name="plz_select_cancel">Please select reason</string>
-
+    <string name="completed">Completed</string>
+    <string name="rejected">Rejected</string>
+    <string name="cancelled">Cancelled</string>
+    <string name="delivered">Delivered</string>
+    <string name="failed">Failed</string>
 </resources>

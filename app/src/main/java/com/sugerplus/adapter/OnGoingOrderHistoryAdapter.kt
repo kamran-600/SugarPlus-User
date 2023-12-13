@@ -2,10 +2,14 @@ package com.sugerplus.adapter
 
 import android.content.Context
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.sugerplus.R
 import com.sugerplus.databinding.OnGoingOrderItemLayoutBinding
 import com.sugerplus.response.OrderHistoryData
+import com.sugerplus.util.Status
 import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -47,6 +51,7 @@ class OnGoingOrderHistoryAdapter(val context: Context) :
         val calendar: Calendar = Calendar.getInstance()
         holder.binding.apply {
             val history = list[position]
+
             orderIdTxtNumber.text = "${history.order_id}"
             calendar.setTimeInMillis(list[position].expected_delivery_date ?: 0)
             deliveryDateNumber.text = "${formatter.format(calendar.getTime())}"
@@ -57,6 +62,23 @@ class OnGoingOrderHistoryAdapter(val context: Context) :
             }
             cancelBtn.setOnClickListener {
                 orderHistoryListener.onCancelClick(list[position]._id ?: "")
+            }
+
+            when(history.status){
+                Status.PACKED_ORDER.ordinal->{
+                    viewPicked.background = ContextCompat.getDrawable(context, R.drawable.bg_circle_green)
+                    viewPickedOnGoing.setBackgroundColor(context.getColor(R.color.darkGreen))
+                }
+                Status.SHIPPED.ordinal ->{
+                    viewShipped.background = ContextCompat.getDrawable(context, R.drawable.bg_circle_green)
+                    viewShippedOngoing.setBackgroundColor(context.getColor(R.color.darkGreen))
+
+                }
+                Status.DELIVERED.ordinal->{
+                    viewDelivered.background = ContextCompat.getDrawable(context, R.drawable.bg_circle_green)
+                    cancelBtn.visibility = View.GONE
+                }
+
             }
         }
     }
