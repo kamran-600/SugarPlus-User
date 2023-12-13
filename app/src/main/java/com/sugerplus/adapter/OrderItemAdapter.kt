@@ -39,7 +39,7 @@ class OrderItemAdapter(
     }
 
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
-        val formatter: DateFormat = SimpleDateFormat("dd | MM | yyyy")
+        val formatter: DateFormat = SimpleDateFormat("dd | MMM | yyyy")
         val calendar: Calendar = Calendar.getInstance()
         calendar.setTimeInMillis(deliver_date ?: 0)
         holder.binding.deliveredOnDate.text = "${formatter.format(calendar.getTime())}"

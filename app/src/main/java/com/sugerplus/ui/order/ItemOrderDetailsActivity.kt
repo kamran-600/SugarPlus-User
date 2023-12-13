@@ -2,11 +2,13 @@ package com.sugerplus.ui.order
 
 import android.app.AlertDialog
 import android.os.Build
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowInsetsController
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import com.google.gson.Gson
 import com.sugerplus.R
 import com.sugerplus.adapter.OrderItemAdapter
@@ -66,10 +68,12 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
             }
 
             orderHistoryData.wish_quote?.let {
+                binding.wishQuoteLayout.isVisible = it.from.isNotEmpty()
                 binding.from.text = it.from
                 binding.to.text = it.to
                 binding.message.text = it.message
             } ?: kotlin.run {
+                binding.wishQuoteLayout.visibility = View.GONE
             }
 
             binding.apply {

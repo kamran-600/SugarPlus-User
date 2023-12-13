@@ -11,14 +11,14 @@
         layout="@layout/empty_bag_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:visibility="gone"
         android:elevation="2dp"
-        />
+        android:visibility="gone" />
+
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/item_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:visibility="visible"
-        android:id="@+id/item_layout">
+        android:visibility="visible">
 
         <ProgressBar
             android:id="@+id/progress_bar1231"
@@ -46,12 +46,12 @@
 
             <TextView
                 android:id="@+id/textView43"
-                android:fontFamily="@font/raleway_bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="20sp"
-                android:text="@string/bag"
                 android:layout_marginBottom="@dimen/_15sdp"
+                android:fontFamily="@font/raleway_bold"
+                android:text="@string/bag"
+                android:textSize="20sp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent" />
@@ -309,7 +309,6 @@
                             app:layout_constraintTop_toTopOf="parent" />
 
 
-
                         <TextView
                             android:id="@+id/tv_add_address"
                             style="@style/_semi_bold"
@@ -338,8 +337,7 @@
                             android:textColor="@color/projectcolor"
                             android:visibility="visible"
                             app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintTop_toTopOf="@+id/textView50"
-                            />
+                            app:layout_constraintTop_toTopOf="@+id/textView50" />
 
                         <TextView
                             android:id="@+id/tv_billing_address"
@@ -446,15 +444,16 @@
                             app:layout_constraintStart_toStartOf="@+id/textView53"
                             app:layout_constraintTop_toBottomOf="@+id/textView53">
 
-                            <TextView
+                            <EditText
                                 android:id="@+id/edt_promocode"
                                 android:layout_width="0dp"
                                 android:layout_height="match_parent"
                                 android:background="@android:color/transparent"
                                 android:ems="1"
-                                android:hint="@string/enter_promocode"
-                                android:padding="8dp"
                                 android:gravity="center_vertical"
+                                android:hint="@string/enter_promocode"
+                                android:inputType="text"
+                                android:padding="8dp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toStartOf="@+id/btn_apply"
                                 app:layout_constraintHorizontal_bias="0.5"
@@ -526,6 +525,7 @@
                             android:background="@drawable/rec_bg_10rsp"
                             android:padding="8dp"
                             android:visibility="gone"
+
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/tv_add_wish"
                             app:layout_constraintStart_toStartOf="@+id/textView54"
@@ -564,20 +564,20 @@
                                 android:id="@+id/tv_from"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Ria Sharma"
                                 app:layout_constraintBottom_toTopOf="@+id/tv_to"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintTop_toTopOf="parent"
-                                app:layout_constraintVertical_chainStyle="packed" />
+                                app:layout_constraintVertical_chainStyle="packed"
+                                tools:text="Ria Sharma" />
 
                             <TextView
                                 android:id="@+id/tv_to"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="John Sharma"
                                 app:layout_constraintBottom_toTopOf="@+id/tv_message"
                                 app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toBottomOf="@+id/tv_from" />
+                                app:layout_constraintTop_toBottomOf="@+id/tv_from"
+                                tools:text="John Sharma" />
 
                             <TextView
                                 android:id="@+id/tv_message"
@@ -585,11 +585,11 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="24dp"
                                 android:gravity="end"
-                                android:text="Wish You A Happy Birthday"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toEndOf="@+id/textView58"
-                                app:layout_constraintTop_toBottomOf="@+id/tv_to" />
+                                app:layout_constraintTop_toBottomOf="@+id/tv_to"
+                                tools:text="Wish You A Happy Birthday" />
                         </androidx.constraintlayout.widget.ConstraintLayout>
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -616,10 +616,10 @@
 
                         <TextView
                             android:id="@+id/textView63"
+                            style="@style/_regular"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            style="@style/_regular"
                             android:text="@string/total_MRP"
                             app:layout_constraintBottom_toTopOf="@+id/textView64"
                             app:layout_constraintStart_toStartOf="@+id/textView62"
@@ -808,8 +808,6 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

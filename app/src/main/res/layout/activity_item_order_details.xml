@@ -54,11 +54,11 @@
 
     <TextView
         android:id="@+id/order_id"
+        style="@style/_mon_regular"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="16dp"
         android:text="123456"
-        style="@style/_mon_regular"
         android:textAllCaps="false"
         android:textColor="@color/projectcolor"
         app:layout_constraintBottom_toBottomOf="@id/view"
@@ -103,80 +103,6 @@
                 app:layout_constraintTop_toBottomOf="@+id/item_detail_recycler_view" />
 
 
-            <TextView
-                android:id="@+id/message_txt"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="8dp"
-                android:text="Message"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/to_txt" />
-
-            <TextView
-                android:id="@+id/message"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="16dp"
-                android:text="Happy Birthday"
-                app:layout_constraintBottom_toBottomOf="@id/message_txt"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@id/message_txt" />
-
-
-            <TextView
-                android:id="@+id/to_txt"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="16dp"
-                android:text="To"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/from_txt" />
-
-            <TextView
-                android:id="@+id/to"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="16dp"
-                android:text="Mark"
-                app:layout_constraintBottom_toBottomOf="@id/to_txt"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@id/to_txt" />
-
-            <TextView
-                android:id="@+id/from_txt"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="8dp"
-                android:text="From"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/wish_quote" />
-
-            <TextView
-                android:id="@+id/from"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="16dp"
-                android:text="John"
-                app:layout_constraintBottom_toBottomOf="@id/from_txt"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@id/from_txt" />
-
-
-            <TextView
-                android:id="@+id/wish_quote"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="16dp"
-                android:text="Added Wish Quote"
-                android:textColor="@color/black"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/dash_view" />
-
             <View
                 android:id="@+id/dash_view"
                 android:layout_width="match_parent"
@@ -184,6 +110,91 @@
                 android:layout_marginTop="16dp"
                 android:background="@drawable/dash_line"
                 app:layout_constraintTop_toBottomOf="@+id/payment_method_txt" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/wish_quote_layout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/dash_view">
+
+                <TextView
+                    android:id="@+id/message_txt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="8dp"
+                    android:text="Message"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/to_txt" />
+
+                <TextView
+                    android:id="@+id/message"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    android:text="Happy Birthday"
+                    app:layout_constraintBottom_toBottomOf="@id/message_txt"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/message_txt" />
+
+
+                <TextView
+                    android:id="@+id/to_txt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:text="To"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/from_txt" />
+
+                <TextView
+                    android:id="@+id/to"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    android:text="Mark"
+                    app:layout_constraintBottom_toBottomOf="@id/to_txt"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/to_txt" />
+
+                <TextView
+                    android:id="@+id/from_txt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="8dp"
+                    android:text="From"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/wish_quote" />
+
+                <TextView
+                    android:id="@+id/from"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    android:text="John"
+                    app:layout_constraintBottom_toBottomOf="@id/from_txt"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/from_txt" />
+
+
+                <TextView
+                    android:id="@+id/wish_quote"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:text="Added Wish Quote"
+                    android:textColor="@color/black"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
 
             <TextView
@@ -222,14 +233,14 @@
 
             <TextView
                 android:id="@+id/total_amount"
+                style="@style/_mon_semi_bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="16dp"
                 android:layout_marginBottom="12dp"
-                style="@style/_mon_semi_bold"
-                android:textColor="@color/projectcolor"
                 android:text="$100"
                 android:textAllCaps="false"
+                android:textColor="@color/projectcolor"
                 app:layout_constraintBottom_toBottomOf="@id/total_amount_txt"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@id/total_amount_txt" />
@@ -250,27 +261,27 @@
 
             <TextView
                 android:id="@+id/tv_status"
+                style="@style/_regular_16"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center"
-                style="@style/_regular_16"
-                android:textStyle="bold"
                 android:elevation="3dp"
-                android:visibility="invisible"
-                tools:visibility="visible"
+                android:gravity="center"
                 android:text="@string/order_status"
-                app:layout_constraintTop_toTopOf="@+id/status_layout"
+                android:textStyle="bold"
+                android:visibility="invisible"
                 app:layout_constraintBottom_toBottomOf="@+id/status_layout"
                 app:layout_constraintEnd_toEndOf="@+id/status_layout"
-                app:layout_constraintStart_toStartOf="@+id/status_layout"/>
+                app:layout_constraintStart_toStartOf="@+id/status_layout"
+                app:layout_constraintTop_toTopOf="@+id/status_layout"
+                tools:visibility="visible" />
 
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/status_layout"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/order_status">
 
 
@@ -372,8 +383,6 @@
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>
-
-
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
