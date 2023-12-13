@@ -1,12 +1,16 @@
 package com.sugerplus.util
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
 import android.view.View
+import android.view.WindowInsetsController
 import android.widget.EditText
 import android.widget.ImageView
+import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
@@ -24,33 +28,38 @@ object CommonUtils {
         }
     }
 
-    fun commonActionButton(binding:CommonActionButtonBinding, status:Boolean){
-        if (status){
+    fun commonActionButton(binding: CommonActionButtonBinding, status: Boolean) {
+        if (status) {
             binding.progressCircular11.visibility = View.VISIBLE
-            binding.btnAction.visibility= View.INVISIBLE
-        }else {
+            binding.btnAction.visibility = View.INVISIBLE
+        } else {
             binding.progressCircular11.visibility = View.INVISIBLE
-            binding.btnAction.visibility= View.VISIBLE
+            binding.btnAction.visibility = View.VISIBLE
         }
 
 
     }
 
-    fun logoutUser(context:Context){
-       // context.showToastMessage(context.getString(R.string.your_id_is_blocked))
+    fun logoutUser(context: Context) {
+        // context.showToastMessage(context.getString(R.string.your_id_is_blocked))
         SharedPreferenceUtil.getInstance(context).clearPreferences()
-        context.startActivity(Intent(context, LoginActivity::class.java)
-            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        context.startActivity(
+            Intent(context, LoginActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
     }
-    fun moveToHome(context:Context){
-   //     context.showToastMessage(context.getString(R.string.your_id_is_blocked))
+
+    fun moveToHome(context: Context) {
+        //     context.showToastMessage(context.getString(R.string.your_id_is_blocked))
         SharedPreferenceUtil.getInstance(context).clearPreferences()
-        context.startActivity(Intent(context, HomeActivity::class.java)
-            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        context.startActivity(
+            Intent(context, HomeActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
     }
 
 
@@ -67,5 +76,13 @@ object CommonUtils {
         }
 
 
+    }
+
+    @RequiresApi(Build.VERSION_CODES.R)
+    fun changeStatusBar(activity: Activity) {
+        activity.window.insetsController?.setSystemBarsAppearance(
+            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
+            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+        )
     }
 }

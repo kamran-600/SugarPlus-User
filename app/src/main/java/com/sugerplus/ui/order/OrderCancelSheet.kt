@@ -94,7 +94,7 @@ class OrderCancelSheet : BaseBottomSheetFragment<CancelOrderItemLayoutBinding>()
 
     companion object {
         fun newInstance() = OrderCancelSheet().apply {
-            Bundle().apply {
+            arguments = Bundle().apply {
                 putString("id", "")
             }
         }

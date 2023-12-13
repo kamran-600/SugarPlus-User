@@ -1,5 +1,8 @@
 package com.sugerplus.ui.order
 
+import android.os.Build
+import android.view.WindowInsetsController
+import androidx.annotation.RequiresApi
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayout
 import com.sugerplus.adapter.ProductViewPagerAdapter
@@ -9,13 +12,18 @@ import com.sugerplus.ui.product.ProductDescriptionFragment
 import com.sugerplus.ui.product.ProductReviewFragment
 
 class MyOrderActivity : BaseActivity<ActivityMyOrderBinding>() {
+    val pastOrderFragment = PastOrderFragment.newInstance()
 
     override fun getViewBinding(): ActivityMyOrderBinding {
         return ActivityMyOrderBinding.inflate(layoutInflater)
     }
 
+    @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
-
+        window.insetsController?.setSystemBarsAppearance(
+            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
+            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+        )
         binding.myOrderTableLayout.addTab(
             binding.myOrderTableLayout.newTab().setText("On-going Orders")
         )
@@ -24,12 +32,15 @@ class MyOrderActivity : BaseActivity<ActivityMyOrderBinding>() {
         )
         val viewPagerAdapter = ProductViewPagerAdapter(this)
         viewPagerAdapter.addFragment(OnGoingOrderFragment())
-        viewPagerAdapter.addFragment(PastOrderFragment())
+        viewPagerAdapter.addFragment(pastOrderFragment)
         binding.myOrderViewPager.adapter = viewPagerAdapter
         binding.myOrderTableLayout.addOnTabSelectedListener(object :
             TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
                 binding.myOrderViewPager.currentItem = tab.position
+                /* if (tab.position == 1) {
+                     pastOrderFragment.callApi()
+                 }*/
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab) {}
@@ -41,7 +52,11 @@ class MyOrderActivity : BaseActivity<ActivityMyOrderBinding>() {
         binding.myOrderViewPager.registerOnPageChangeCallback(object :
             ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
+                /* if (position == 1) {
+                     pastOrderFragment.callApi()
+                 }*/
                 binding.myOrderTableLayout.selectTab(binding.myOrderTableLayout.getTabAt(position))
+
             }
         })
 

@@ -14,20 +14,20 @@ import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
 
-class OnGoingOrderHistoryAdapter(val context: Context) :
+class OnGoingOrderHistoryAdapter(val context: Context,val list : List<OrderHistoryData>) :
     RecyclerView.Adapter<OnGoingOrderHistoryAdapter.MyViewHolder>() {
-    val list = ArrayList<OrderHistoryData>()
+    //val list = ArrayList<OrderHistoryData>()
     lateinit var orderHistoryListener: OrderHistoryListener
 
     inner class MyViewHolder(val binding: OnGoingOrderItemLayoutBinding) :
         RecyclerView.ViewHolder(binding.root)
 
-    fun setData(litt: List<OrderHistoryData>) {
+  /*  fun setData(litt: List<OrderHistoryData>) {
         list.clear()
         list.addAll(litt)
         notifyItemChanged(0, list.size)
 
-    }
+    }*/
 
     fun setListener(liite: OrderHistoryListener) {
         orderHistoryListener = liite

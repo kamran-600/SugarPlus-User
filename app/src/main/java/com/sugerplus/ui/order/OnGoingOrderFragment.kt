@@ -4,6 +4,7 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.util.Log
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
@@ -21,12 +22,13 @@ import com.sugerplus.viewmodel.M2ViewModel
 class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
     OnGoingOrderHistoryAdapter.OrderHistoryListener, OrderCancelSheet.CancelOrderListener {
     private val TAG = OnGoingOrderHistoryAdapter::class.java.simpleName
-    val dialog: AlertDialog by lazy { AlertDialog.Builder(requireContext()).create() }
+    private val dialog: AlertDialog by lazy { AlertDialog.Builder(requireContext()).create() }
 
     lateinit var viewModel: M2ViewModel
-    val adapter: OnGoingOrderHistoryAdapter by lazy {
+
+    /*val adapter: OnGoingOrderHistoryAdapter by lazy {
         OnGoingOrderHistoryAdapter(requireContext())
-    }
+    }*/
     private val cancelSheet: OrderCancelSheet by lazy {
         OrderCancelSheet.newInstance()
     }
@@ -37,11 +39,8 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
 
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
-        val params = HashMap<Any?, Any?>()
-        params[Enums.order_type.toString()] = 0
-        params[Enums.skip.toString()] = 1
-        params[Enums.limit.toString()] = 10
-        viewModel.orderHistory(sharedPreference.accessToken, params)
+
+
     }
 
     override fun initControl() {
@@ -49,6 +48,15 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
             dialog.dismiss()
         }
 
+    }
+
+    private fun apiCall() {
+        binding.onGoingOrderRecyclerView.visibility = View.GONE
+        val params = HashMap<Any?, Any?>()
+        params[Enums.order_type.toString()] = 0
+        params[Enums.skip.toString()] = 1
+        params[Enums.limit.toString()] = 10
+        viewModel.orderHistory(sharedPreference.accessToken, params)
     }
 
     override fun observer() {
@@ -61,9 +69,11 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
         }
 
         viewModel.orderHistoryRes.observe(this) {
+            binding.onGoingOrderRecyclerView.visibility = View.VISIBLE
             it.response?.let { dataList ->
+                val adapter = OnGoingOrderHistoryAdapter(requireContext(), dataList)
                 binding.onGoingOrderRecyclerView.adapter = adapter
-                adapter.setData(dataList)
+                // adapter.setData(dataList)
                 adapter.setListener(this)
             }
         }
@@ -97,11 +107,8 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
 
     override fun onCancelSuccess() {
         showDialog()
-        val params = HashMap<Any?, Any?>()
-        params[Enums.order_type.toString()] = 0
-        params[Enums.skip.toString()] = 1
-        params[Enums.limit.toString()] = 10
-        viewModel.orderHistory(sharedPreference.accessToken, params)
+        binding.onGoingOrderRecyclerView.visibility = View.GONE
+        apiCall()
     }
 
     private fun showDialog() {
@@ -112,5 +119,10 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
             dialog.setView(v)
             setCancelable(true)
         }.show()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        apiCall()
     }
 }

@@ -68,42 +68,66 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
 
             binding.apply {
                 when (orderHistoryData.status) {
-                    Status.PACKED_ORDER.ordinal->{
-                        viewPicked.background = ContextCompat.getDrawable(this@ItemOrderDetailsActivity, R.drawable.bg_circle_green)
+                    Status.PACKED_ORDER.value -> {
+                        viewPicked.background = ContextCompat.getDrawable(
+                            this@ItemOrderDetailsActivity,
+                            R.drawable.bg_circle_green
+                        )
                         viewPickedOnGoing.setBackgroundColor(getColor(R.color.darkGreen))
                         binding.downloadCancel.visibility = View.VISIBLE
                         binding.downloadBtn.visibility = View.GONE
                     }
-                    Status.SHIPPED.ordinal ->{
-                        viewShipped.background = ContextCompat.getDrawable(this@ItemOrderDetailsActivity, R.drawable.bg_circle_green)
+
+                    Status.SHIPPED.value -> {
+                        viewShipped.background = ContextCompat.getDrawable(
+                            this@ItemOrderDetailsActivity,
+                            R.drawable.bg_circle_green
+                        )
                         viewShippedOngoing.setBackgroundColor(getColor(R.color.darkGreen))
                         binding.downloadCancel.visibility = View.VISIBLE
                         binding.downloadBtn.visibility = View.GONE
                     }
-                    Status.DELIVERED.ordinal->{
-                        viewDelivered.background = ContextCompat.getDrawable(this@ItemOrderDetailsActivity, R.drawable.bg_circle_green)
+
+                    Status.DELIVERED.value -> {
+                        viewDelivered.background = ContextCompat.getDrawable(
+                            this@ItemOrderDetailsActivity,
+                            R.drawable.bg_circle_green
+                        )
                         binding.downloadCancel.visibility = View.GONE
                         binding.downloadBtn.visibility = View.VISIBLE
                     }
-                    Status.CANCELLED.ordinal ->{
-                        statusLayout.visibility =View.INVISIBLE
+
+                    Status.CANCELLED.value -> {
+                        statusLayout.visibility = View.INVISIBLE
+                        tvStatus.visibility = View.VISIBLE
+                        tvStatus.text = getString(R.string.cancelled)
+                        tvStatus.setTextColor(getColor(R.color.red))
                         binding.downloadCancel.visibility = View.GONE
                         binding.downloadBtn.visibility = View.GONE
 
                     }
-                    Status.REJECTED_ADMIN.ordinal->{
-                        statusLayout.visibility =View.INVISIBLE
+
+                    Status.REJECTED_ADMIN.value -> {
+                        statusLayout.visibility = View.INVISIBLE
+                        tvStatus.visibility = View.VISIBLE
+                        tvStatus.text = getString(R.string.rejected)
+                        tvStatus.setTextColor(getColor(R.color.red))
                         binding.downloadCancel.visibility = View.GONE
                         binding.downloadBtn.visibility = View.GONE
                     }
 
-                    Status.ORDER_FAILED.ordinal->{
-                        statusLayout.visibility =View.INVISIBLE
+                    Status.ORDER_FAILED.value -> {
+                        statusLayout.visibility = View.INVISIBLE
+                        tvStatus.visibility = View.VISIBLE
+                        tvStatus.text = getString(R.string.failed)
+                        tvStatus.setTextColor(getColor(R.color.red))
                         binding.downloadCancel.visibility = View.GONE
                         binding.downloadBtn.visibility = View.GONE
-                    }else->{
-                    binding.downloadCancel.visibility = View.VISIBLE
-                    binding.downloadBtn.visibility = View.GONE
+                    }
+
+                    else -> {
+                        binding.downloadCancel.visibility = View.VISIBLE
+                        binding.downloadBtn.visibility = View.GONE
                     }
 
                 }

@@ -1,6 +1,6 @@
 package com.sugerplus.util
 
-enum class Status(value :Int) {
+enum class Status(val value :Int) {
     PENDING(0),
     PAYMENT_SUCCESS(1),
     ORDER_FAILED(2),

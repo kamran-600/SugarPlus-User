@@ -17,7 +17,7 @@ import java.util.Calendar
 class OrderPastHistoryAdapter(val context: Context) :
     RecyclerView.Adapter<OrderPastHistoryAdapter.MyViewHolder>() {
 
-    val orderList = ArrayList<OrderHistoryData>()
+    private val orderList = ArrayList<OrderHistoryData>()
     lateinit var pastListener: PastListener
 
 
@@ -52,43 +52,65 @@ class OrderPastHistoryAdapter(val context: Context) :
         holder.binding.apply {
             val history = orderList[position]
             calendar.setTimeInMillis(orderList[position].expected_delivery_date ?: 0)
-            itemDeliveredDate.text = "${formatter.format(calendar.getTime())}"
+            itemDeliveredDate.text = ": ${formatter.format(calendar.getTime())}"
             orderIdTxtNumber.text = "${orderList[position].order_id ?: 0L}"
             amountNumber.text = "$${orderList[position].total_amount ?: 0}"
             mainLayout122.setOnClickListener {
                 pastListener.onItemClick(orderList[position])
             }
 
-            when(history.status){
-                Status.DELIVERED.ordinal->{
+            when (history.status) {
+                Status.DELIVERED.ordinal -> {
                     itemStatus.text = context.getString(R.string.completed)
-                    itemStatus.text = context.getString(R.string.delivered)
+                    itemDeliveredTxt.text = context.getString(R.string.delivered)
                     itemStatus.setTextColor(context.getColor(R.color.darkGreen))
-                    itemStatusIcon.setImageDrawable(ContextCompat.getDrawable(context,R.drawable.completed))
+                    itemStatusIcon.setImageDrawable(
+                        ContextCompat.getDrawable(
+                            context,
+                            R.drawable.completed
+                        )
+                    )
                 }
-                Status.CANCELLED.ordinal ->{
+
+                Status.CANCELLED.ordinal -> {
                     itemStatus.text = context.getString(R.string.cancelled)
-                    itemStatus.text = context.getString(R.string.cancelled)
+                    itemDeliveredTxt.text = context.getString(R.string.cancelled)
                     itemStatus.setTextColor(context.getColor(R.color.red))
-                    downloadInvoiceBtn.visibility =View.GONE
-                    itemStatusIcon.setImageDrawable(ContextCompat.getDrawable(context,R.drawable.cancelled))
+                    downloadInvoiceBtn.visibility = View.GONE
+                    itemStatusIcon.setImageDrawable(
+                        ContextCompat.getDrawable(
+                            context,
+                            R.drawable.cancelled
+                        )
+                    )
 
 
                 }
-                Status.REJECTED_ADMIN.ordinal->{
+
+                Status.REJECTED_ADMIN.ordinal -> {
                     itemStatus.text = context.getString(R.string.rejected)
-                    itemStatus.text = context.getString(R.string.rejected)
+                    itemDeliveredTxt.text = context.getString(R.string.rejected)
                     itemStatus.setTextColor(context.getColor(R.color.red))
-                    downloadInvoiceBtn.visibility =View.GONE
-                    itemStatusIcon.setImageDrawable(ContextCompat.getDrawable(context,R.drawable.cancelled))
+                    downloadInvoiceBtn.visibility = View.GONE
+                    itemStatusIcon.setImageDrawable(
+                        ContextCompat.getDrawable(
+                            context,
+                            R.drawable.cancelled
+                        )
+                    )
                 }
 
-                Status.ORDER_FAILED.ordinal->{
+                Status.ORDER_FAILED.ordinal -> {
                     itemStatus.text = context.getString(R.string.failed)
-                    itemStatus.text = context.getString(R.string.failed)
+                    itemDeliveredTxt.text = context.getString(R.string.failed)
                     itemStatus.setTextColor(context.getColor(R.color.red))
-                    downloadInvoiceBtn.visibility =View.GONE
-                    itemStatusIcon.setImageDrawable(ContextCompat.getDrawable(context,R.drawable.cancelled))
+                    downloadInvoiceBtn.visibility = View.GONE
+                    itemStatusIcon.setImageDrawable(
+                        ContextCompat.getDrawable(
+                            context,
+                            R.drawable.cancelled
+                        )
+                    )
                 }
             }
         }

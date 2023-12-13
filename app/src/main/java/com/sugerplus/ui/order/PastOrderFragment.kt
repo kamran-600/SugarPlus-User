@@ -1,6 +1,8 @@
 package com.sugerplus.ui.order
 
 import android.content.Intent
+import android.os.Bundle
+import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
@@ -26,14 +28,19 @@ class PastOrderFragment : BaseFragment<FragmentPastOrderBinding>(),
 
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
+    }
+
+    override fun initControl() {
+
+    }
+
+    private fun callApi() {
+        binding.pastOrderRecyclerView.visibility = View.GONE
         val params = HashMap<Any?, Any?>()
         params[Enums.order_type.toString()] = 1
         params[Enums.skip.toString()] = 1
         params[Enums.limit.toString()] = 10
         viewModel.orderHistory(sharedPreference.accessToken, params)
-    }
-
-    override fun initControl() {
 
     }
 
@@ -47,6 +54,7 @@ class PastOrderFragment : BaseFragment<FragmentPastOrderBinding>(),
         }
 
         viewModel.orderHistoryRes.observe(this) {
+            binding.pastOrderRecyclerView.visibility = View.VISIBLE
             it.response?.let { dataList ->
                 binding.pastOrderRecyclerView.adapter = adapter
                 adapter.setData(dataList)
@@ -66,6 +74,19 @@ class PastOrderFragment : BaseFragment<FragmentPastOrderBinding>(),
 
     override fun onDownloadInvoice() {
 
+    }
+
+    companion object {
+        fun newInstance() = PastOrderFragment().apply {
+            arguments = Bundle().apply {
+                putString("data", "data")
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        callApi()
     }
 
 

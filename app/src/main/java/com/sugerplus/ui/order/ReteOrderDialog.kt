@@ -192,7 +192,7 @@ class ReteOrderDialog : BaseDialogFragment<RatingDialogBinding>(),
 
     companion object {
         fun newInstance(id: String) = ReteOrderDialog().apply {
-            Bundle().apply {
+            arguments = Bundle().apply {
                 putString(PRODUCT_ID, id)
             }
         }

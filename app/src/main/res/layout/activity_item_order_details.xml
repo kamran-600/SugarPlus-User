@@ -245,6 +245,23 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/status_layout" />
 
+            <TextView
+                android:id="@+id/tv_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                style="@style/_regular_16"
+                android:textStyle="bold"
+                android:elevation="3dp"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                android:text="@string/order_status"
+                app:layout_constraintTop_toTopOf="@+id/status_layout"
+                app:layout_constraintBottom_toBottomOf="@+id/status_layout"
+                app:layout_constraintEnd_toEndOf="@+id/status_layout"
+                app:layout_constraintStart_toStartOf="@+id/status_layout"/>
+
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/status_layout"
                 android:layout_width="0dp"
@@ -252,6 +269,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/order_status">
+
 
                 <View
                     android:id="@+id/viewPicked"

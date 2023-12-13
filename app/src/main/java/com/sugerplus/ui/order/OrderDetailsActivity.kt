@@ -27,7 +27,7 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
     lateinit var cartAdapter: ProductOrderAdapter
     private var redirected_from = ""
     private var data = ""
-    private var type=""
+    private var type = ""
     private var buttonClickAble = false
 
     override fun getViewBinding(): ActivityOrderDetailsBinding {
@@ -46,17 +46,16 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
         )
         cartAdapter = ProductOrderAdapter(this)
         if (redirected_from == Enums.buy_now.toString()) {
-            type="buyNow"
-        }
-        else{
-            type="add"
+            type = "buyNow"
+        } else {
+            type = "add"
         }
     }
 
     override fun onResume() {
         super.onResume()
-        CommonUtils.commonActionButton(binding.includedrrr,false)
-        if (type=="buyNow") {
+        CommonUtils.commonActionButton(binding.includedrrr, false)
+        if (type == "buyNow") {
             if (!data.isNullOrEmpty() && data != "null") {
                 val placeOrderModel = Gson().fromJson(data, PlaceOrderModel::class.java)
                 val params = HashMap<Any?, Any?>()
@@ -64,7 +63,7 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
                 params[Enums.size.toString()] = placeOrderModel.size
                 params[Enums.varient_id.toString()] = placeOrderModel.varient_id
                 params[Enums.quantity.toString()] = placeOrderModel.quantity
-              /*  params[Enums.device_token.toString()] = sharedPreference.deviceToken*/
+                /*  params[Enums.device_token.toString()] = sharedPreference.deviceToken*/
                 viewModel.getBuyNow(sharedPreference.accessToken, params)
             }
 
@@ -80,9 +79,11 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
 
 
         binding.tvChangeAddress.setOnClickListener {
-       //     moveActivity(AddressListActivity::class.java)
-            startActivity(Intent(this,AddressListActivity::class.java)
-                .putExtra("order","order"))
+            //     moveActivity(AddressListActivity::class.java)
+            startActivity(
+                Intent(this, AddressListActivity::class.java)
+                    .putExtra("order", "order")
+            )
         }
         binding.includedrrr.btnAction.setOnClickListener {
             if (data.isEmpty() && data == "null")
@@ -155,9 +156,10 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
                 startActivity(
                     Intent(this, PaymentActivity::class.java)
                         .putExtra(Enums.place_order.toString(), data)
-                        .putExtra("orderid",it._id.toString())
-                        .putExtra("date",it.expected_delivery_date.toString())
-                        .putExtra("amount",it.total_amount.toString())
+                        .putExtra("orderid", it._id.toString())
+                        .putExtra("date", it.expected_delivery_date.toString())
+                        .putExtra("amount", it.total_amount.toString())
+                        .putExtra(Enums.redirected_from.toString(), redirected_from)
                 )
             }
 
@@ -170,9 +172,9 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
                 startActivity(
                     Intent(this, PaymentActivity::class.java)
                         .putExtra(Enums.place_order.toString(), data)
-                        .putExtra("orderid",it._id.toString())
-                        .putExtra("date",it.expected_delivery_date.toString())
-                        .putExtra("amount",it.total_amount.toString())
+                        .putExtra("orderid", it._id.toString())
+                        .putExtra("date", it.expected_delivery_date.toString())
+                        .putExtra("amount", it.total_amount.toString())
                 )
             }
         }
