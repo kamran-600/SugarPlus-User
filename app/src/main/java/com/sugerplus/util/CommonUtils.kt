@@ -1,8 +1,10 @@
 package com.sugerplus.util
 
 import android.app.Activity
+import android.app.DownloadManager
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
@@ -84,5 +86,15 @@ object CommonUtils {
             WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
             WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
         )
+    }
+
+     fun pdfDownload(url: String) {
+       // var url = "https://www.tutorialspoint.com/android/android_tutorial.pdf"
+        val request = DownloadManager.Request(Uri.parse(url + ""))
+        request.setTitle("ticketDownload")
+        request.setMimeType("application/pdf")
+        request.allowScanningByMediaScanner()
+        request.setAllowedOverMetered(true)
+        request.setNotificationVisibility(1)
     }
 }

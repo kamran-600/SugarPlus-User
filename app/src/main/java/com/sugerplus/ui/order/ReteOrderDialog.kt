@@ -158,7 +158,7 @@ class ReteOrderDialog : BaseDialogFragment<RatingDialogBinding>(),
     }
 
     override fun onImageSelect() {
-        if (imageList.size > 5) {
+        if (imageList.size < 5) {
             requireContext().showToastMessage(requireContext().getString(R.string.cant_upload))
             return
         }

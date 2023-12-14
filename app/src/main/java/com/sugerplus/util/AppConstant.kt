@@ -74,4 +74,5 @@ object AppConstant {
     const val order_list= "api/user/order_list"
     const val cancle_order= "api/user/cancle_order"
     const val give_rating= "api/user/give_rating"
+    const val generate_invoice= "api/user/generate_invoice"
 }

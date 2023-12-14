@@ -10,6 +10,7 @@ import com.sugerplus.R
 import com.sugerplus.databinding.PastOrderItemLayoutBinding
 import com.sugerplus.response.OrderHistoryData
 import com.sugerplus.util.Status
+import com.sugerplus.util.roundOffDecimalWithTwo
 import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -51,10 +52,8 @@ class OrderPastHistoryAdapter(val context: Context) :
         val calendar: Calendar = Calendar.getInstance()
         holder.binding.apply {
             val history = orderList[position]
-            calendar.setTimeInMillis(orderList[position].expected_delivery_date ?: 0)
-            itemDeliveredDate.text = ": ${formatter.format(calendar.getTime())}"
             orderIdTxtNumber.text = "${orderList[position].order_id ?: 0L}"
-            amountNumber.text = "$${orderList[position].total_amount ?: 0}"
+            amountNumber.text = "$${orderList[position].total_amount?.roundOffDecimalWithTwo() ?: 0}"
             mainLayout122.setOnClickListener {
                 pastListener.onItemClick(orderList[position])
             }
@@ -70,6 +69,8 @@ class OrderPastHistoryAdapter(val context: Context) :
                             R.drawable.completed
                         )
                     )
+                    calendar.setTimeInMillis(orderList[position].manage_dates?.cancle_delivered_rejected_date ?: 0)
+                    itemDeliveredDate.text = ": ${formatter.format(calendar.getTime())}"
                 }
 
                 Status.CANCELLED.ordinal -> {
@@ -84,6 +85,8 @@ class OrderPastHistoryAdapter(val context: Context) :
                         )
                     )
 
+                    calendar.setTimeInMillis(orderList[position].manage_dates?.cancle_delivered_rejected_date ?: 0)
+                    itemDeliveredDate.text = ": ${formatter.format(calendar.getTime())}"
 
                 }
 
@@ -98,6 +101,8 @@ class OrderPastHistoryAdapter(val context: Context) :
                             R.drawable.cancelled
                         )
                     )
+                    calendar.setTimeInMillis(orderList[position].manage_dates?.cancle_delivered_rejected_date ?: 0)
+                    itemDeliveredDate.text = ": ${formatter.format(calendar.getTime())}"
                 }
 
                 Status.ORDER_FAILED.ordinal -> {
@@ -113,6 +118,10 @@ class OrderPastHistoryAdapter(val context: Context) :
                     )
                 }
             }
+
+            downloadInvoiceBtn.setOnClickListener {
+                pastListener.onDownloadInvoice(history._id?:"")
+            }
         }
     }
 
@@ -122,6 +131,6 @@ class OrderPastHistoryAdapter(val context: Context) :
 
     interface PastListener {
         fun onItemClick(data: OrderHistoryData)
-        fun onDownloadInvoice()
+        fun onDownloadInvoice(orderId:String)
     }
 }

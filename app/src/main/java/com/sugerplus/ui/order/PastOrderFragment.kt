@@ -2,6 +2,7 @@ package com.sugerplus.ui.order
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
@@ -11,6 +12,8 @@ import com.sugerplus.adapter.OrderPastHistoryAdapter
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentPastOrderBinding
 import com.sugerplus.response.OrderHistoryData
+import com.sugerplus.util.CommonUtils
+import com.sugerplus.util.DownloadFile
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
 import com.sugerplus.viewmodel.M2ViewModel
@@ -18,6 +21,7 @@ import com.sugerplus.viewmodel.M2ViewModel
 class PastOrderFragment : BaseFragment<FragmentPastOrderBinding>(),
     OrderPastHistoryAdapter.PastListener {
     lateinit var viewModel: M2ViewModel
+    var orderId2 = ""
     val adapter: OrderPastHistoryAdapter by lazy {
         OrderPastHistoryAdapter(requireContext())
     }
@@ -60,6 +64,15 @@ class PastOrderFragment : BaseFragment<FragmentPastOrderBinding>(),
                 adapter.setListener(this)
             }
         }
+
+        viewModel.invoiceRes.observe(this) {
+            it.response?.invoice_url?.let {
+                val url: String = "http://3.29.249.35:3000${it}"
+                CommonUtils.pdfDownload(url)
+                 DownloadFile().execute(url, it)
+                Log.e("laxman", "observer: $url")
+            }
+        }
     }
 
     override fun onItemClick(data: OrderHistoryData) {
@@ -71,9 +84,14 @@ class PastOrderFragment : BaseFragment<FragmentPastOrderBinding>(),
         )
     }
 
-    override fun onDownloadInvoice() {
+    override fun onDownloadInvoice(orderId: String) {
+        orderId2 = orderId
+        val params = HashMap<Any?, Any?>()
+        params[Enums.order_id.toString()] = orderId
+        viewModel.generateInvoice(sharedPreference.accessToken, params)
 
     }
+
 
     companion object {
         fun newInstance() = PastOrderFragment().apply {
@@ -90,3 +108,5 @@ class PastOrderFragment : BaseFragment<FragmentPastOrderBinding>(),
 
 
 }
+
+

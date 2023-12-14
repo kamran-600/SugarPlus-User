@@ -10,6 +10,7 @@ data class OrderHistoryData(
     val promocode_detail: ProductDetails?,
     val delivery_address_detail: AddressData?,
     val billing_address_detail: AddressData?,
+    val manage_dates: ManageDates?,
     val user: String?,
     val order_id: Long?,
     val expected_delivery_date: Long?,

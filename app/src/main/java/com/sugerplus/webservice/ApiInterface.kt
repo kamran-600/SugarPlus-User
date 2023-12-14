@@ -14,6 +14,7 @@ import com.sugerplus.response.CategoriesDetails
 import com.sugerplus.response.CommonRes
 import com.sugerplus.response.CouponData
 import com.sugerplus.response.HomePageRes
+import com.sugerplus.response.InvoiceRes
 import com.sugerplus.response.OrderHistoryData
 import com.sugerplus.response.PlaceOrderRes
 import com.sugerplus.response.ProductData
@@ -257,6 +258,14 @@ interface ApiInterface {
         @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>,
     ): Observable<BaseReponse2<OrderHistoryData>>
+
+    @POST(AppConstant.generate_invoice)
+    fun generateInvoice(
+        @Header("access_token") access_token: String,
+        @Body params: HashMap<Any?, Any?>,
+    ): Observable<BaseReponse2<InvoiceRes>>
+
+
 
 }
 

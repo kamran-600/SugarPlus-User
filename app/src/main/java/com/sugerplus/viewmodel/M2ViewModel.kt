@@ -18,6 +18,7 @@ import com.sugerplus.response.CategoriesDetails
 import com.sugerplus.response.CommonRes
 import com.sugerplus.response.CouponData
 import com.sugerplus.response.HomePageRes
+import com.sugerplus.response.InvoiceRes
 import com.sugerplus.response.OrderHistoryData
 import com.sugerplus.response.PlaceOrderRes
 import com.sugerplus.response.ProductData
@@ -592,6 +593,22 @@ open class M2ViewModel : ViewModel() {
                 progress.value = false
             }.subscribe({
                 rateProductRes.value = it
+            }, {
+                error.value = it
+            })
+    }
+
+    val invoiceRes = MutableLiveData<BaseReponse2<InvoiceRes>>()
+    fun generateInvoice(token: String, params: HashMap<Any?, Any?>) {
+        disposable = api.generateInvoice(token, params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                invoiceRes.value = it
             }, {
                 error.value = it
             })

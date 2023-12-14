@@ -1,6 +1,7 @@
 package com.sugerplus.ui.order
 
 import android.os.Bundle
+import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
@@ -41,40 +42,43 @@ class OrderCancelSheet : BaseBottomSheetFragment<CancelOrderItemLayoutBinding>()
 
         binding.cancelOrderBtn.setOnClickListener {
             if (reason.isEmpty()) {
-                requireContext().showToastMessage(getString(R.string.order_id))
+                requireContext().showToastMessage(getString(R.string.plz_write_cancellation_reason))
+            } else {
+                val params = HashMap<Any?, Any?>()
+                params[Enums.order_id.toString()] = orderId
+                params[Enums.cancle_reason.toString()] = reason
+                viewModel.cancelOrder(sharedPreference.accessToken, params)
             }
-            val params = HashMap<Any?, Any?>()
-            params[Enums.order_id.toString()] = orderId
-            params[Enums.cancle_reason.toString()] = reason
-            viewModel.cancelOrder(sharedPreference.accessToken, params)
+
         }
 
         binding.radioGroup3.setOnCheckedChangeListener { radioGroup, checkedId ->
             when (checkedId) {
                 binding.rb1.id -> {
                     reason = binding.rb1.text.toString()
+                    binding.edtComment.visibility = View.GONE
                 }
 
                 binding.rb2.id -> {
                     reason = binding.rb2.text.toString()
+                    binding.edtComment.visibility = View.GONE
+
                 }
 
                 binding.rb3.id -> {
                     reason = binding.rb3.text.toString()
+                    binding.edtComment.visibility = View.GONE
                 }
 
                 binding.rb4.id -> {
                     reason = binding.rb4.text.toString()
+                    binding.edtComment.visibility = View.GONE
                 }
 
                 binding.rb5.id -> {
-                    reason = binding.rb5.text.toString()
+                    reason = binding.edtComment.text.toString()
+                    binding.edtComment.visibility = View.VISIBLE
                 }
-
-                binding.rb6.id -> {
-                    reason = binding.rb6.text.toString()
-                }
-
             }
         }
     }

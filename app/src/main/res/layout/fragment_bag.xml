@@ -361,7 +361,6 @@
                             android:background="@drawable/rec_bg_10rsp"
                             android:minHeight="@dimen/_20sdp"
                             android:padding="@dimen/_8sdp"
-
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="@+id/tv_billing_address"
