@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.sugerplus.R
 import com.sugerplus.databinding.OnGoingOrderItemLayoutBinding
@@ -13,6 +14,7 @@ import com.sugerplus.util.Status
 import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
+
 
 class OnGoingOrderHistoryAdapter(val context: Context, val list: List<OrderHistoryData>) :
     RecyclerView.Adapter<OnGoingOrderHistoryAdapter.MyViewHolder>() {
@@ -63,11 +65,12 @@ class OnGoingOrderHistoryAdapter(val context: Context, val list: List<OrderHisto
             cancelBtn.setOnClickListener {
                 orderHistoryListener.onCancelClick(list[position]._id ?: "")
             }
-
+            val typeface = ResourcesCompat.getFont(context, R.font.raleway_semibold)
             when (history.status) {
                 Status.PACKED_ORDER.ordinal -> {
                     viewPicked.background =
                         ContextCompat.getDrawable(context, R.drawable.bg_circle_green)
+                    PackedTxt.setTypeface(typeface)
                 }
 
                 Status.SHIPPED.ordinal -> {
@@ -76,6 +79,8 @@ class OnGoingOrderHistoryAdapter(val context: Context, val list: List<OrderHisto
                     viewPickedOnGoing.setBackgroundColor(context.getColor(R.color.darkGreen))
                     viewShipped.background =
                         ContextCompat.getDrawable(context, R.drawable.bg_circle_green)
+                    PackedTxt.setTypeface(typeface)
+                    ShippedTxt.setTypeface(typeface)
                 }
 
                 Status.DELIVERED.ordinal -> {
@@ -83,6 +88,9 @@ class OnGoingOrderHistoryAdapter(val context: Context, val list: List<OrderHisto
                         ContextCompat.getDrawable(context, R.drawable.bg_circle_green)
                     viewShippedOngoing.setBackgroundColor(context.getColor(R.color.darkGreen))
                     cancelBtn.visibility = View.GONE
+                    PackedTxt.setTypeface(typeface)
+                    ShippedTxt.setTypeface(typeface)
+                    DeliveredTxt.setTypeface(typeface)
                 }
 
             }

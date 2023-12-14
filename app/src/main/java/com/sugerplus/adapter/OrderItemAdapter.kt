@@ -7,10 +7,11 @@ import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.sugerplus.R
 import com.sugerplus.databinding.OrderDetailItemLayoutBinding
 import com.sugerplus.response.OrderDetails
-import com.sugerplus.util.Enums
 import com.sugerplus.util.Status
+import com.sugerplus.util.showToastMessage
 import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -51,13 +52,50 @@ class OrderItemAdapter(
             tvQuantity.text = "Quantity- ${list[position].quantity ?: 0}"
             tvSellingPrice.text = "$${list[position].selling_price ?: 0}"
             tvMrp.text = "$${list[position].mrp ?: 0}"
-            Glide.with(context).load(list[position].title_image ?: "").into(imageView10)
+            Glide.with(context).load(list[position].image ?: "").into(imageView10)
             rateProduct.setOnClickListener {
-                listener.rateOrderClick(list[position]._id ?: "")
+                if (list[position]?.rating_id.toString() != "null") {
+                    context.showToastMessage("You have already rated this product")
+                } else {
+                    listener.rateOrderClick(
+                        list[position]._id ?: "",
+                        holder.absoluteAdapterPosition
+                    )
+                    list[position].rating_id = "laxman12312"
+                    notifyDataSetChanged()
+                }
             }
-            rateProduct.isVisible = status == Status.DELIVERED.value
-        }
 
+            rateProduct.isVisible = status == Status.DELIVERED.value
+            Log.e("TAG", "$status")
+            when (status) {
+                Status.SHIPPED.value, Status.PACKED_ORDER.value, Status.PENDING.value, Status.ACCEPTED_ADMIN.value, Status.PAYMENT_SUCCESS.value -> {
+                    deliveredOnTxt.text = context.getString(R.string.expected_delivery_date)
+                    deliveredOnTxt.setTextColor(context.getColor(R.color.black))
+                }
+
+                Status.DELIVERED.value -> {
+                    deliveredOnTxt.text = context.getString(R.string.delivered_on)
+                    deliveredOnTxt.setTextColor(context.getColor(R.color.darkGreen))
+                }
+
+                Status.CANCELLED.value -> {
+                    deliveredOnTxt.text = context.getString(R.string.cancelled_on)
+                    deliveredOnTxt.setTextColor(context.getColor(R.color.red))
+                }
+
+                Status.REJECTED_ADMIN.value -> {
+                    deliveredOnTxt.text = context.getString(R.string.rejected_on)
+                    deliveredOnTxt.setTextColor(context.getColor(R.color.red))
+                }
+
+                else -> {
+                    deliveredOnTxt.text = context.getString(R.string.date)
+                }
+            }
+
+
+        }
 
     }
 
@@ -66,6 +104,6 @@ class OrderItemAdapter(
     }
 
     interface OrderItemListener {
-        fun rateOrderClick(id: String)
+        fun rateOrderClick(id: String, position: Int)
     }
 }

@@ -8,6 +8,7 @@ import android.view.View
 import android.view.WindowInsetsController
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import com.google.gson.Gson
 import com.sugerplus.R
@@ -18,6 +19,9 @@ import com.sugerplus.response.OrderHistoryData
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.Status
+import com.sugerplus.util.roundOffDecimalWithTwo
+import java.text.FieldPosition
+import kotlin.math.roundToInt
 
 class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>(),
     OrderItemAdapter.OrderItemListener, OrderCancelSheet.CancelOrderListener {
@@ -35,10 +39,7 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun initViews() {
-        window.insetsController?.setSystemBarsAppearance(
-            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
-            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-        )
+        CommonUtils.changeStatusBar(this@ItemOrderDetailsActivity)
         val redierected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
         val data = intent.getStringExtra(Enums.data.toString()).toString()
 
@@ -53,7 +54,7 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
 
             orderId = orderHistoryData._id ?: ""
             binding.orderId.text = orderHistoryData.order_id.toString()
-            binding.totalAmount.text = "$" + orderHistoryData.total_amount.toString()
+            binding.totalAmount.text = "$${orderHistoryData.total_amount?.roundOffDecimalWithTwo()}"
             binding.paymentMethod.text = orderHistoryData.payment_method ?: "Credit Card"
             orderHistoryData.order_details?.let {
                 val adapter = OrderItemAdapter(
@@ -76,6 +77,7 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                 binding.wishQuoteLayout.visibility = View.GONE
             }
 
+            val typeface = ResourcesCompat.getFont(this, R.font.raleway_semibold)
             binding.apply {
                 when (orderHistoryData.status) {
                     Status.PACKED_ORDER.value -> {
@@ -85,6 +87,7 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                         )
                         binding.downloadCancel.visibility = View.VISIBLE
                         binding.downloadBtn.visibility = View.GONE
+                        PackedTxt.setTypeface(typeface)
                     }
 
                     Status.SHIPPED.value -> {
@@ -99,6 +102,8 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                         )
                         binding.downloadCancel.visibility = View.VISIBLE
                         binding.downloadBtn.visibility = View.GONE
+                        PackedTxt.setTypeface(typeface)
+                        ShippedTxt.setTypeface(typeface)
                     }
 
                     Status.DELIVERED.value -> {
@@ -117,13 +122,16 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                             R.drawable.bg_circle_green
                         )
                         binding.downloadCancel.visibility = View.GONE
-                        binding.downloadBtn.visibility = View.VISIBLE
+                        binding.downloadBtn.visibility = View.GONE
+                        PackedTxt.setTypeface(typeface)
+                        ShippedTxt.setTypeface(typeface)
+                        DeliveredTxt.setTypeface(typeface)
                     }
 
                     Status.CANCELLED.value -> {
                         statusLayout.visibility = View.INVISIBLE
                         tvStatus.visibility = View.VISIBLE
-                        tvStatus.text = getString(R.string.cancelled)
+                        tvStatus.text = getString(R.string.order_cancelled)
                         tvStatus.setTextColor(getColor(R.color.red))
                         binding.downloadCancel.visibility = View.GONE
                         binding.downloadBtn.visibility = View.GONE
@@ -133,7 +141,7 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                     Status.REJECTED_ADMIN.value -> {
                         statusLayout.visibility = View.INVISIBLE
                         tvStatus.visibility = View.VISIBLE
-                        tvStatus.text = getString(R.string.rejected)
+                        tvStatus.text = getString(R.string.order_rejected)
                         tvStatus.setTextColor(getColor(R.color.red))
                         binding.downloadCancel.visibility = View.GONE
                         binding.downloadBtn.visibility = View.GONE
@@ -142,7 +150,7 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                     Status.ORDER_FAILED.value -> {
                         statusLayout.visibility = View.INVISIBLE
                         tvStatus.visibility = View.VISIBLE
-                        tvStatus.text = getString(R.string.failed)
+                        tvStatus.text = getString(R.string.order_failed)
                         tvStatus.setTextColor(getColor(R.color.red))
                         binding.downloadCancel.visibility = View.GONE
                         binding.downloadBtn.visibility = View.GONE
@@ -177,7 +185,7 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
 
     }
 
-    override fun rateOrderClick(id: String) {
+    override fun rateOrderClick(id: String, position: Int) {
         dialog = ReteOrderDialog.newInstance(id)
         dialog.setId(id)
         CommonUtils.removeFragment(supportFragmentManager, TAG)

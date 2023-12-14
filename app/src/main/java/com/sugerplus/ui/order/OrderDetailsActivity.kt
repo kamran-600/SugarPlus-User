@@ -36,14 +36,11 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
 
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
+        CommonUtils.changeStatusBar(this@OrderDetailsActivity)
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         binding.includedrrr.btnAction.text = getString(R.string.t_continue)
         redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
         data = intent.getStringExtra(Enums.place_order.toString()).toString()
-        window.insetsController?.setSystemBarsAppearance(
-            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
-            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-        )
         cartAdapter = ProductOrderAdapter(this)
         if (redirected_from == Enums.buy_now.toString()) {
             type = "buyNow"

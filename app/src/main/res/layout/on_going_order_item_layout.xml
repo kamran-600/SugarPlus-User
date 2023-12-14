@@ -3,22 +3,21 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:elevation="5dp"
+    android:elevation="1dp"
     android:background="@drawable/rec_8rb"
     android:layout_marginBottom="@dimen/_10sdp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:padding="8dp"
+        android:padding="@dimen/_8sdp"
         android:id="@+id/main_layout1222">
 
         <TextView
             android:id="@+id/txt_order_detail"
+            style="@style/_semi_bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            style="@style/_semi_bold"
-            android:layout_marginTop="12dp"
             android:text="@string/order_status"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -121,7 +120,6 @@
             android:id="@+id/divider1"
             android:layout_width="0dp"
             android:layout_height="1dp"
-            android:layout_marginHorizontal="11dp"
             android:layout_marginTop="16dp"
             android:background="@color/projectcolor"
             app:layout_constraintEnd_toEndOf="parent"
@@ -130,11 +128,10 @@
 
         <TextView
             android:id="@+id/orderIdTxt"
+            style="@style/_semi_bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
             android:layout_marginTop="12dp"
-            style="@style/_semi_bold"
             android:text="Order Id"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/divider1" />
@@ -143,7 +140,6 @@
             android:id="@+id/orderIdTxtNumber"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="12dp"
             android:text="0123654"
             app:layout_constraintBottom_toBottomOf="@+id/orderIdTxt"
             app:layout_constraintEnd_toEndOf="parent"
@@ -152,88 +148,81 @@
 
         <TextView
             android:id="@+id/delivery_date_txt"
+            style="@style/_semi_bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="8dp"
             android:text="Expected Delivery Date"
-            style="@style/_semi_bold"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/orderIdTxt"
             app:layout_constraintTop_toBottomOf="@id/orderIdTxt" />
 
         <TextView
             android:id="@+id/delivery_date_number"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="12dp"
             android:text="3 | Sep | 2023"
             app:layout_constraintBottom_toBottomOf="@+id/delivery_date_txt"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/orderIdTxtNumber"
             app:layout_constraintTop_toTopOf="@id/delivery_date_txt" />
 
         <TextView
             android:id="@+id/payment_method_txt"
+            style="@style/_semi_bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_marginTop="12dp"
-            style="@style/_semi_bold"
+            android:layout_marginTop="8dp"
             android:text="Payment Method"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/delivery_date_txt"
             app:layout_constraintTop_toBottomOf="@id/delivery_date_txt" />
 
         <TextView
             android:id="@+id/payment_method_number"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/projectcolor"
-            android:layout_marginEnd="12dp"
             android:text="Credit Card"
+            android:textColor="@color/projectcolor"
             app:layout_constraintBottom_toBottomOf="@+id/payment_method_txt"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/delivery_date_number"
             app:layout_constraintTop_toTopOf="@+id/payment_method_txt" />
-
 
 
         <TextView
             android:id="@+id/amount_txt"
+            style="@style/_semi_bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="8dp"
             android:text="Amount"
-            style="@style/_semi_bold"
             android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/payment_method_txt"
             app:layout_constraintTop_toBottomOf="@id/payment_method_txt" />
 
         <TextView
             android:id="@+id/amount_number"
+            style="@style/_mont_medium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="12dp"
             android:text="$30"
-            style="@style/_mont_medium"
             android:textColor="@color/projectcolor"
             app:layout_constraintBottom_toBottomOf="@+id/amount_txt"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/payment_method_number"
             app:layout_constraintTop_toTopOf="@+id/amount_txt" />
 
         <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/cancel_btn"
+            style="@style/_semi_bold"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/cancel_order"
-            android:textAllCaps="false"
-            android:visibility="visible"
-            style="@style/_semi_bold"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_marginTop="16dp"
             android:layout_marginBottom="12dp"
             android:background="@drawable/bg_notify2"
+            android:text="@string/cancel_order"
+            android:textAllCaps="false"
             android:textColor="@color/projectcolor"
-            app:layout_constraintTop_toBottomOf="@+id/amount_number"
-            android:layout_marginHorizontal="12dp"
-            android:layout_marginTop="16dp"
-            android:id="@+id/cancel_btn"/>
+            android:visibility="visible"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/amount_txt"
+            app:layout_constraintTop_toBottomOf="@+id/amount_number" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

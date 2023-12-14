@@ -60,6 +60,10 @@ class AddWishQuoteSheet : BaseBottomSheetFragment<FragmentAddWishQuoteSheetBindi
                 dismiss()
             }
         }
+
+        binding.tvBack.setOnClickListener {
+            dismiss()
+        }
     }
 
     override fun observer() {

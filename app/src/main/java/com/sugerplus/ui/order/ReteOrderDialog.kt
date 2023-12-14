@@ -42,9 +42,9 @@ class ReteOrderDialog : BaseDialogFragment<RatingDialogBinding>(),
     ReteImageAdapter.ImageSelectListener, ImagePickerSheet.CameraGalleryListener {
     private val TAG = ReteOrderDialog::class.java.simpleName
     private var productId: String = ""
-    var mCurrentPhotoPath: String = ""
+    private var mCurrentPhotoPath: String = ""
     lateinit var viewModel: M2ViewModel
-    val imageList = ArrayList<String>()
+    private val imageList = ArrayList<String>()
     val adapter: ReteImageAdapter by lazy {
         ReteImageAdapter(requireContext(), this)
     }
@@ -75,28 +75,7 @@ class ReteOrderDialog : BaseDialogFragment<RatingDialogBinding>(),
         binding.reviewSubmitBtn.btnAction.text = getString(R.string.submit)
         binding.rvImage.adapter = adapter
         adapter.setData("laxman")
-        if (!checkCameraGalleryPermission()) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                ActivityCompat.requestPermissions(
-                    requireActivity(),
-                    arrayOf(
-                        android.Manifest.permission.CAMERA,
-                        android.Manifest.permission.READ_MEDIA_IMAGES
-                    ),
-                    200
-                )
-            } else {
-                ActivityCompat.requestPermissions(
-                    requireActivity(),
-                    arrayOf(
-                        android.Manifest.permission.CAMERA,
-                        android.Manifest.permission.READ_EXTERNAL_STORAGE,
-                        android.Manifest.permission.WRITE_EXTERNAL_STORAGE
-                    ),
-                    200
-                )
-            }
-        }
+
 
     }
 
@@ -179,6 +158,32 @@ class ReteOrderDialog : BaseDialogFragment<RatingDialogBinding>(),
     }
 
     override fun onImageSelect() {
+        if (imageList.size > 5) {
+            requireContext().showToastMessage(requireContext().getString(R.string.cant_upload))
+            return
+        }
+        if (!checkCameraGalleryPermission()) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                ActivityCompat.requestPermissions(
+                    requireActivity(),
+                    arrayOf(
+                        android.Manifest.permission.CAMERA,
+                        android.Manifest.permission.READ_MEDIA_IMAGES
+                    ),
+                    200
+                )
+            } else {
+                ActivityCompat.requestPermissions(
+                    requireActivity(),
+                    arrayOf(
+                        android.Manifest.permission.CAMERA,
+                        android.Manifest.permission.READ_EXTERNAL_STORAGE,
+                        android.Manifest.permission.WRITE_EXTERNAL_STORAGE
+                    ),
+                    200
+                )
+            }
+        }
         CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
         imagePickerSheet.show(requireActivity().supportFragmentManager, TAG)
         imagePickerSheet.setListener(this)

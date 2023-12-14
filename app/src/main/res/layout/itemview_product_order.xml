@@ -15,10 +15,11 @@
         android:background="@color/white">
 
 
-        <ImageView
+        <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/imageView10"
             android:layout_width="@dimen/_120sdp"
             android:layout_height="@dimen/_80sdp"
+            android:scaleType="fitXY"
             android:background="@drawable/bg_product_shadow"
             app:layout_constraintEnd_toStartOf="@+id/constraintLayout3"
             app:layout_constraintHorizontal_bias="0.5"
@@ -73,24 +74,27 @@
 
             <TextView
                 android:id="@+id/tv_mrp"
-                style="@style/_mon_regular"
+                android:textSize="@dimen/_12sdp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="4dp"
+                android:fontFamily="@font/montserrat_semi_bold"
                 android:background="@drawable/discount_cut_line"
                 android:text="$40"
+                android:textColor="@color/black"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="@+id/tv_sub_discount"
                 app:layout_constraintTop_toBottomOf="@+id/tv_sub_discount" />
 
             <TextView
                 android:id="@+id/tv_selling_price"
-                style="@style/_mon_regular"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:text="$30"
+                android:textSize="12sp"
+                android:fontFamily="@font/montserrat_semi_bold"
                 android:textColor="@color/projectcolor"
                 app:layout_constraintBaseline_toBaselineOf="@+id/tv_mrp"
                 app:layout_constraintStart_toEndOf="@+id/tv_mrp" />

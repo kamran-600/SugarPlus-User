@@ -62,7 +62,7 @@ class OrderPastHistoryAdapter(val context: Context) :
             when (history.status) {
                 Status.DELIVERED.ordinal -> {
                     itemStatus.text = context.getString(R.string.completed)
-                    itemDeliveredTxt.text = context.getString(R.string.delivered)
+                    itemDeliveredTxt.text = context.getString(R.string.completed)
                     itemStatus.setTextColor(context.getColor(R.color.darkGreen))
                     itemStatusIcon.setImageDrawable(
                         ContextCompat.getDrawable(
@@ -74,7 +74,7 @@ class OrderPastHistoryAdapter(val context: Context) :
 
                 Status.CANCELLED.ordinal -> {
                     itemStatus.text = context.getString(R.string.cancelled)
-                    itemDeliveredTxt.text = context.getString(R.string.date)
+                    itemDeliveredTxt.text = context.getString(R.string.cancelled)
                     itemStatus.setTextColor(context.getColor(R.color.red))
                     downloadInvoiceBtn.visibility = View.GONE
                     itemStatusIcon.setImageDrawable(

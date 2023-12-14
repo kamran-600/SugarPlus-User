@@ -22,6 +22,7 @@ data class OrderDetails(
     val image: String?,
     val images: List<String>?,
     val size: String?,
-    val quantity: Int,
+    val quantity: Int?,
+    var rating_id: String?,
     val delivery_date:Long?
     )

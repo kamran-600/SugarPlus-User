@@ -118,12 +118,14 @@
 
             <TextView
                 android:id="@+id/tv_mrp"
-                style="@style/_mon_regular"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:background="@drawable/discount_cut_line"
+                android:fontFamily="@font/montserrat_semi_bold"
                 android:text="$40"
+                android:textColor="@color/black"
+                android:textSize="12sp"
                 app:layout_constraintStart_toStartOf="@+id/tv_sub_discount"
                 app:layout_constraintTop_toBottomOf="@+id/tv_quantity" />
 
@@ -133,7 +135,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
+                android:fontFamily="@font/montserrat_semi_bold"
                 android:text="$30"
+                android:textSize="12sp"
                 android:textColor="@color/projectcolor"
                 app:layout_constraintBaseline_toBaselineOf="@+id/tv_mrp"
                 app:layout_constraintStart_toEndOf="@+id/tv_mrp" />
