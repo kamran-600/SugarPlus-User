@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_layout122"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardCornerRadius="8dp"
     android:layout_marginBottom="@dimen/_10sdp"
-    android:id="@+id/main_layout122">
+    android:background="@drawable/rec_8rb">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -36,12 +36,12 @@
 
 
         <View
+            android:id="@+id/center_view"
             android:layout_width="1dp"
             android:layout_height="1dp"
-            app:layout_constraintTop_toBottomOf="@+id/item_delivered_txt"
-            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            android:id="@+id/center_view"/>
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/item_delivered_txt" />
 
         <TextView
             android:id="@+id/item_delivered_txt"
@@ -59,12 +59,11 @@
             android:id="@+id/item_delivered_date"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="3 | Sep | 2023"
             android:layout_marginStart="4dp"
-            app:layout_constraintTop_toTopOf="@+id/item_delivered_txt"
+            android:text="3 | Sep | 2023"
             app:layout_constraintBottom_toBottomOf="@+id/item_delivered_txt"
             app:layout_constraintStart_toEndOf="@+id/center_view"
-            />
+            app:layout_constraintTop_toTopOf="@+id/item_delivered_txt" />
 
 
         <View
@@ -81,11 +80,11 @@
 
         <TextView
             android:id="@+id/orderIdTxt"
+            style="@style/_semi_bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginTop="12dp"
-            style="@style/_semi_bold"
             android:text="Order Id"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/divider" />
@@ -103,12 +102,12 @@
 
         <TextView
             android:id="@+id/payment_method_txt"
+            style="@style/_semi_bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginTop="12dp"
             android:text="Payment Method"
-            style="@style/_semi_bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/orderIdTxtNumber" />
 
@@ -116,48 +115,48 @@
             android:id="@+id/payment_method_number"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/projectcolor"
             android:layout_marginEnd="12dp"
             android:text="Credit Card"
+            android:textColor="@color/projectcolor"
             app:layout_constraintBottom_toBottomOf="@+id/payment_method_txt"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/payment_method_txt" />
 
         <TextView
             android:id="@+id/amount_txt"
+            style="@style/_semi_bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginTop="12dp"
             android:text="Amount"
-            style="@style/_semi_bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/payment_method_txt" />
 
         <TextView
             android:id="@+id/amount_number"
+            style="@style/_mont_medium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="12dp"
             android:text="$30"
-            style="@style/_mont_medium"
             android:textColor="@color/projectcolor"
             app:layout_constraintBottom_toBottomOf="@+id/amount_txt"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/amount_txt" />
 
         <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/download_invoice_btn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginTop="17dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/add_bg"
             android:text="Download Invoice"
-            app:layout_constraintTop_toBottomOf="@+id/amount_number"
             android:textColor="@color/white"
             app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_marginBottom="12dp"
-            android:layout_marginTop="17dp"
-            android:layout_marginHorizontal="12dp"
-            android:id="@+id/download_invoice_btn"
-            android:background="@drawable/add_bg"/>
+            app:layout_constraintTop_toBottomOf="@+id/amount_number" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-</androidx.cardview.widget.CardView>
+</androidx.constraintlayout.widget.ConstraintLayout>
