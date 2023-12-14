@@ -68,8 +68,8 @@ class PastOrderFragment : BaseFragment<FragmentPastOrderBinding>(),
         viewModel.invoiceRes.observe(this) {
             it.response?.invoice_url?.let {
                 val url: String = "http://3.29.249.35:3000${it}"
-                CommonUtils.pdfDownload(url)
-                 DownloadFile().execute(url, it)
+                CommonUtils.pdfDownload(url, requireActivity())
+                //  DownloadFile().execute(url, it)
                 Log.e("laxman", "observer: $url")
             }
         }

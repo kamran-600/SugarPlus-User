@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.Environment
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
 import android.view.View
@@ -13,6 +14,7 @@ import android.view.WindowInsetsController
 import android.widget.EditText
 import android.widget.ImageView
 import androidx.annotation.RequiresApi
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
@@ -88,13 +90,20 @@ object CommonUtils {
         )
     }
 
-     fun pdfDownload(url: String) {
-       // var url = "https://www.tutorialspoint.com/android/android_tutorial.pdf"
+    fun pdfDownload(url: String, activity: Activity) {
+        // var url = "https://www.tutorialspoint.com/android/android_tutorial.pdf"
         val request = DownloadManager.Request(Uri.parse(url + ""))
         request.setTitle("ticketDownload")
         request.setMimeType("application/pdf")
         request.allowScanningByMediaScanner()
         request.setAllowedOverMetered(true)
-        request.setNotificationVisibility(1)
+        request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+        request.setDestinationInExternalPublicDir(
+            Environment.DIRECTORY_DOWNLOADS,
+            "ticketDownload/${request.setTitle("android_tutorial.pdf")}"
+        )
+        val downloadManager =
+            activity.getSystemService(AppCompatActivity.DOWNLOAD_SERVICE) as DownloadManager
+        downloadManager.enqueue(request)
     }
 }
