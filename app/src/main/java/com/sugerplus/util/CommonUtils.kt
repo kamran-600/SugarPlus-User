@@ -22,6 +22,8 @@ import com.sugerplus.R
 import com.sugerplus.databinding.CommonActionButtonBinding
 import com.sugerplus.ui.auth.LoginActivity
 import com.sugerplus.ui.home.HomeActivity
+import java.text.SimpleDateFormat
+import java.util.Date
 
 object CommonUtils {
     fun removeFragment(fragmentManager: FragmentManager, tag: String) {
@@ -93,17 +95,25 @@ object CommonUtils {
     fun pdfDownload(url: String, activity: Activity) {
         // var url = "https://www.tutorialspoint.com/android/android_tutorial.pdf"
         val request = DownloadManager.Request(Uri.parse(url + ""))
-        request.setTitle("ticketDownload")
+        request.setTitle("Sugar Plus")
         request.setMimeType("application/pdf")
         request.allowScanningByMediaScanner()
         request.setAllowedOverMetered(true)
         request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
         request.setDestinationInExternalPublicDir(
             Environment.DIRECTORY_DOWNLOADS,
-            "ticketDownload/${request.setTitle("android_tutorial.pdf")}"
+            "sugarplus/${request.setTitle("sugar_plus.pdf")}"
         )
         val downloadManager =
             activity.getSystemService(AppCompatActivity.DOWNLOAD_SERVICE) as DownloadManager
         downloadManager.enqueue(request)
+    }
+
+    fun reviewDate(date: String): String {
+        val data = date.split("T")
+        val inputFormat = SimpleDateFormat("yyyy-MM-dd")
+        val date1 = inputFormat.parse(data[0])
+        val outputFormat = SimpleDateFormat("dd/MMM/yyyy")
+        return outputFormat.format(date1).toString()
     }
 }

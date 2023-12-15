@@ -41,6 +41,9 @@ class OrderCancelSheet : BaseBottomSheetFragment<CancelOrderItemLayoutBinding>()
         }
 
         binding.cancelOrderBtn.setOnClickListener {
+            if (binding.rb5.isChecked) {
+                reason = binding.edtComment.text.toString().trim()
+            }
             if (reason.isEmpty()) {
                 requireContext().showToastMessage(getString(R.string.plz_write_cancellation_reason))
             } else {

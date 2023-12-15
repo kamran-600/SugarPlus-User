@@ -21,6 +21,7 @@ import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.ui.product.ProductDetailsActivity
 import com.sugerplus.util.Enums
 import com.sugerplus.util.SharedPreferenceUtil
+import com.sugerplus.util.roundOffDecimalWithOne
 import com.sugerplus.util.showToastMessage
 import kotlin.reflect.typeOf
 
@@ -61,6 +62,7 @@ class RecommendationsItemAdapter(
             tvProductname.text = list[position].name ?: ""
             tvpriceFour.text = "$${list[position].mrp.toString()}"
             tvSelingPrice.text = "$${list[position].selling_price.toString()}"
+            tvRating.text = "${list[position].avg_rating?.roundOffDecimalWithOne() ?: 0}"
             tvLorem.text = list[position].subtitle
             mainLayout.setOnClickListener {
                 list[position]._id?.let { it1 ->

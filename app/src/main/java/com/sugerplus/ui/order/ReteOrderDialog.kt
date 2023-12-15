@@ -87,7 +87,7 @@ class ReteOrderDialog : BaseDialogFragment<RatingDialogBinding>(),
         binding.reviewSubmitBtn.btnAction.setOnClickListener {
             val rating: Float = binding.star1.rating
             val comment = binding.edtReview.text.toString().trim()
-            if (rating < 0f) {
+            if (rating < 0.5f) {
                 requireContext().showToastMessage(getString(R.string.plz_rate))
             } else if (comment.isEmpty()) {
                 requireContext().showToastMessage(getString(R.string.plz_write_about_product))
@@ -158,7 +158,7 @@ class ReteOrderDialog : BaseDialogFragment<RatingDialogBinding>(),
     }
 
     override fun onImageSelect() {
-        if (imageList.size < 5) {
+        if (imageList.size > 4) {
             requireContext().showToastMessage(requireContext().getString(R.string.cant_upload))
             return
         }

@@ -73,8 +73,11 @@
         app:layout_constraintTop_toBottomOf="@+id/view2">
 
         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/layout_product"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:visibility="invisible"
+            tools:visibility="visible">
 
             <de.hdodenhof.circleimageview.CircleImageView
                 android:id="@+id/img_favorite"
@@ -138,23 +141,23 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
                     android:layout_marginTop="24dp"
-                    android:text="Nudde"
+                    tools:text="Nudde"
                     android:textSize="15sp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
                     android:id="@+id/tv_subtitle"
-                    android:layout_width="0dp"
-                    android:textColor="#8A8A8A"
                     style="@style/_regular_12"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="8dp"
                     android:layout_marginEnd="20dp"
                     android:text="Oh My Coco Liquid Lipstick with Free Lip Gloss"
+                    android:textColor="#8A8A8A"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="@+id/tv_name"
-                    app:layout_constraintTop_toBottomOf="@+id/tv_name" />
+                    app:layout_constraintTop_toBottomOf="@+id/tv_rating" />
 
                 <TextView
                     android:id="@+id/tv_seling_price"
@@ -175,7 +178,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/discount_cut_line"
-                    android:text="$30"
+                    tools:text="$30"
                     android:textColor="@color/black"
                     app:layout_constraintBaseline_toBaselineOf="@+id/tv_seling_price"
                     app:layout_constraintStart_toStartOf="@+id/tv_subtitle" />
@@ -189,7 +192,7 @@
                     android:background="@drawable/badge"
                     android:paddingHorizontal="6dp"
                     android:paddingVertical="2dp"
-                    android:text="35% OFF"
+                    tools:text="35% OFF"
                     android:textColor="@color/white"
                     app:layout_constraintBaseline_toBaselineOf="@+id/tv_mrp"
                     app:layout_constraintStart_toEndOf="@+id/tv_seling_price" />
@@ -211,7 +214,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
-                    android:text="08 Daft Pink"
+                    tools:text="08 Daft Pink"
                     android:textColor="@color/projectcolor"
                     app:layout_constraintBaseline_toBaselineOf="@+id/textView31"
                     app:layout_constraintStart_toEndOf="@+id/textView31" />
@@ -278,8 +281,8 @@
                     app:layout_constraintTop_toBottomOf="@+id/tableLayout" />
 
                 <TextView
-                    android:id="@+id/textView18"
-                    style="@style/_regular"
+                    android:id="@+id/tv_rating"
+                    style="@style/_mon_regular"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="20dp"
@@ -288,7 +291,7 @@
                     android:gravity="center_vertical"
                     android:paddingHorizontal="6dp"
                     android:paddingVertical="4dp"
-                    android:text="4.5"
+                    tools:text="4.5"
                     app:drawableStartCompat="@drawable/rating_star_pink"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/tv_name" />
@@ -337,10 +340,12 @@
             android:drawableStart="@drawable/ic_bag"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/add_to_bag"
+            android:visibility="invisible"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/btn_buy_now"
             app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="parent"
+            tools:visibility="visible" />
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btn_buy_now"
@@ -352,10 +357,12 @@
             android:text="@string/buy_bow"
             android:textAllCaps="false"
             android:textColor="@color/white"
+            android:visibility="invisible"
             app:layout_constraintBaseline_toBaselineOf="@+id/btn_add_to_bag"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/btn_add_to_bag" />
+            app:layout_constraintStart_toEndOf="@+id/btn_add_to_bag"
+            tools:visibility="visible" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

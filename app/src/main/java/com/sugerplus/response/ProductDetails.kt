@@ -40,7 +40,8 @@ data class ProductDetails(
     val similar_product_list: ArrayList<ProductDetails>?,
     val rating_review: ArrayList<ReviewData>?,
     val varient: List<Varient>?,
-    var is_favourite:Boolean? = false,
-    var is_available:Boolean? = true
+    var is_favourite: Boolean? = false,
+    var is_available: Boolean? = true,
+    val avg_rating: Double?
 
 )

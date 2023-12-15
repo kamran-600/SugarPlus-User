@@ -27,6 +27,7 @@ import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
+import com.sugerplus.util.roundOffDecimalWithOne
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 
@@ -53,10 +54,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
 
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
-        window.insetsController?.setSystemBarsAppearance(
-            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
-            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-        )
+        CommonUtils.changeStatusBar(this@ProductDetailsActivity)
         product_id = intent.getStringExtra(Enums.id.toString()).toString()
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         val params = HashMap<Any?, Any?>()
@@ -178,6 +176,11 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         }
 
         viewModel.productDetailsRes.observe(this@ProductDetailsActivity) {
+            binding.apply {
+                layoutProduct.visibility = View.VISIBLE
+                btnAddToBag.visibility = View.VISIBLE
+                btnBuyNow.visibility = View.VISIBLE
+            }
             try {
                 it.response?.let { product ->
                     if (product.is_available == true) {
@@ -217,6 +220,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                     binding.tvShade.setTextColor(Color.parseColor(product.varient?.first()?.color))
 
                     binding.tvSelingPrice.text = "$${product.selling_price}"
+                    binding.tvRating.text = "${product.avg_rating?.roundOffDecimalWithOne() ?: 0}"
                     binding.tvMrp.text = "$${product.mrp}"
                     binding.tvDiscount.text = "${product.discount}% OFF"
 

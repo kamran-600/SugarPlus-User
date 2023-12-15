@@ -8,6 +8,7 @@ import com.bumptech.glide.Glide
 import com.sugerplus.R
 import com.sugerplus.databinding.ItemviewReviewBinding
 import com.sugerplus.response.ReviewData
+import com.sugerplus.util.CommonUtils
 import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -42,6 +43,7 @@ class ReviewAdapter(private val context: Context, private val reviewList: List<R
             tvUser.text = fullName
             ratingBar.rating = reviewList[position].rating ?: 0f
             textView42.text = reviewList[position].review.toString()
+            tvDate.text = CommonUtils.reviewDate(reviewList[position].createdAt ?: "12T12")
 
             reviewList[position].images?.let {
                 val adapter = ReviewImageAdapter(

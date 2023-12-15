@@ -27,7 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             style="@style/_regular"
-            android:text="Test User"
+            tools:text="Test User"
             app:layout_constraintStart_toEndOf="@+id/img_user"
             app:layout_constraintTop_toTopOf="@+id/img_user" />
 
@@ -48,8 +48,8 @@
             android:id="@+id/tv_date"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="12/06/2023"
-            style="@style/_regular"
+            tools:text="12/06/2023"
+            style="@style/_mon_regular"
             android:textColor="#CCCCCC"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/tv_user" />

@@ -215,7 +215,7 @@
     <string name="date">Date</string>
     <string name="expected_delivery_date">Expected Delivery Date</string>
     <string name="delivery_on">Delivery On</string>
-    <string name="cant_upload">You can not upload more then 5 image </string>
+    <string name="cant_upload">You can not upload more then 5 images </string>
     <string name="plz_choose_billing_address">Please choose your Billing Address</string>
     <string name="plz_write_cancellation_reason">Please write cancellation reason</string>
 </resources>

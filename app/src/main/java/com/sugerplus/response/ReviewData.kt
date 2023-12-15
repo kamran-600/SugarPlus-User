@@ -27,4 +27,5 @@ data class ReviewData(
     val images: List<String>?,
     val rating: Float?,
     val review: String?,
+    val createdAt: String?,
 )

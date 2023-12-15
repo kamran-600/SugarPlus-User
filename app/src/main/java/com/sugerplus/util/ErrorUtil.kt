@@ -106,8 +106,8 @@ object ErrorUtil {
             dialog.apply {
               dialog.setView(v)
                 setCancelable(false)
-                var txt=v.findViewById<TextView>(R.id.tv_message)
-                var btn=v.findViewById<TextView>(R.id.btn_okay)
+                val txt=v.findViewById<TextView>(R.id.tv_message)
+                val btn=v.findViewById<TextView>(R.id.btn_okay)
                 txt.text="You are logged in another device"
                 btn.setOnClickListener {
                     CommonUtils.logoutUser(context)

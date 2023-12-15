@@ -35,7 +35,7 @@
         app:drawableStartCompat="@drawable/user_rating_yellow"
         android:drawablePadding="3dp"
         android:elevation="3dp"
-        android:fontFamily="@font/raleway_regular"
+        android:fontFamily="@font/montserrat_regular"
         android:paddingHorizontal="6dp"
         android:paddingVertical="2dp"
         android:text="4.5"
