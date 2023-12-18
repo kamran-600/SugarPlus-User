@@ -269,7 +269,7 @@ interface ApiInterface {
     fun applyPromocode(
         @Header("access_token") access_token: String,
         @Body params: HashMap<Any?, Any?>,
-    ): Observable<CommonRes<OrderHistoryData>>
+    ): Observable<BaseReponse2<CouponData>>
 
 
 }

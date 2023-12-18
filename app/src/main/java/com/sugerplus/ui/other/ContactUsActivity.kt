@@ -19,7 +19,7 @@ class ContactUsActivity : BaseActivity<ActivityContactUsBinding>() {
     }
 
     override fun initControl() {
-
+        binding.tvBack.setOnClickListener { finish() }
     }
 
     override fun observer() {

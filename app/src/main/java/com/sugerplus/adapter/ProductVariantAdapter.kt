@@ -41,7 +41,9 @@ class ProductVariantAdapter(val context: Context) :
     }
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         holder.binding.apply {
-            viewVariant.setBackgroundColor(Color.parseColor(variantList[position].color))
+            if (variantList[position].color?.length!! < 8){
+                viewVariant.setBackgroundColor(Color.parseColor(variantList[position].color))
+            }
             if (isSelectedItem==-1){
                 if (position==0){
                     checkedImg.visibility = View.VISIBLE

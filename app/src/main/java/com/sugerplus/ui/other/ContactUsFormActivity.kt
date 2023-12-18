@@ -18,7 +18,7 @@ class ContactUsFormActivity : BaseActivity<ActivityContactUsFormBinding>() {
     }
 
     override fun initControl() {
-
+        binding.tvBack.setOnClickListener { finish() }
     }
 
     override fun observer() {

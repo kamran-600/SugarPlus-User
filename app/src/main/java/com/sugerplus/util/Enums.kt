@@ -63,7 +63,8 @@ enum class Enums {
     review,
     remove,
     apply,
-    pincode
+    pincode,
+    promocode
 
 
 }

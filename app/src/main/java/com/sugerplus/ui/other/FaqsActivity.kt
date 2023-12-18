@@ -22,7 +22,7 @@ class FaqsActivity : BaseActivity<ActivityFaqsBinding>() {
     }
 
     override fun initControl() {
-
+        binding.tvBack.setOnClickListener { finish() }
     }
 
     override fun observer() {

@@ -17,6 +17,7 @@ class SupportChatActivity : BaseActivity<ActivityChatBinding>() {
     }
 
     override fun initControl() {
+        binding.tvBack.setOnClickListener { finish() }
 
     }
 

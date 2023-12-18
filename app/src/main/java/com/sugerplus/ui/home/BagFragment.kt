@@ -57,6 +57,8 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
     var delivery_address = ""
     var billing_address = ""
     var promocode_id = ""
+    lateinit var categoryList: List<String>
+    lateinit var subCategory: List<String>
     private var discountAmount: Double = 0.0
     private val messageDialog: MessageDialog by lazy {
         MessageDialog.newInstance(TAG, getString(R.string.login_first))
@@ -115,7 +117,6 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
 
     override fun onResume() {
         super.onResume()
-        Log.e(TAG, "onResume: ${redirected_from}")
         if (redirected_from == Enums.buy_now.toString()) {
             val params = HashMap<Any?, Any?>()
             params[Enums.product_id.toString()] = product_id
@@ -303,9 +304,9 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
 
         binding.btnApply.setOnClickListener {
             val text = binding.btnApply.text.toString().trim().lowercase()
-            val promocode = binding.edtPromocode.toString().trim()
-            if (promocode.isEmpty() && text == Enums.apply.toString()) {
-                applyPromocodeApi()
+            val promocode = binding.edtPromocode.text.toString().trim()
+            if (promocode.isNotEmpty() && text == Enums.apply.toString()) {
+                applyPromocodeApi(promocode)
             } else if (text == Enums.remove.toString()) {
                 var total = binding.totalFinally.text.toString().replace("$", "").toDouble()
                 total += discountAmount
@@ -328,14 +329,16 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             addWishQuoteSheet.show(requireActivity().supportFragmentManager, TAG)
         }
 
-
     }
 
-    private fun applyPromocodeApi() {
-        val params = HashMap<Any?, Any?>()
-        params[Enums.category.toString()] = arrayListOf("")
-        params[Enums.sub_category.toString()] = arrayListOf("", "")
-        viewModel.applyPromocode(sharedPreference.accessToken, params)
+    private fun applyPromocodeApi(promocode: String) {
+        if (this::categoryList.isInitialized && this::subCategory.isInitialized) {
+            val params = HashMap<Any?, Any?>()
+            params[Enums.category.toString()] = categoryList
+            params[Enums.sub_category.toString()] = subCategory
+            params[Enums.promocode.toString()] = promocode
+            viewModel.applyPromocode(sharedPreference.accessToken, params)
+        }
     }
 
     override fun observer() {
@@ -356,6 +359,8 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 cartAdapter.setData(it)
                 cartAdapter.setListener(this)
                 binding.rvCart.adapter = cartAdapter
+                categoryList = getModify1(it)
+                subCategory = getModify2(it)
                 orderCouponSheet = OrderCouponSheet.newInstance(getModify1(it), getModify2(it))
                 orderCouponSheet.setSheetListener(this)
             } ?: kotlin.run {
@@ -463,7 +468,8 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 cartAdapter.setData(it)
                 cartAdapter.setListener(this)
                 binding.rvCart.adapter = cartAdapter
-
+                categoryList = getModify1(it)
+                subCategory = getModify2(it)
                 orderCouponSheet = OrderCouponSheet.newInstance(getModify1(it), getModify2(it))
                 orderCouponSheet.setSheetListener(this)
                 if (it.isNullOrEmpty()) {
@@ -533,7 +539,22 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         }
 
         viewModel.applyPromocodeRes.observe(this) {
-            binding.edtPromocode.setText("", TextView.BufferType.EDITABLE)
+            var total = 0.0
+            if (binding.totalFinally.text.toString().contains("$"))
+                total = binding.totalFinally.text.toString().split("$")[1].toDouble()
+            else {
+                total = binding.totalFinally.text.toString().toDouble()
+            }
+            it.response?.let {
+                binding.edtPromocode.setText("", TextView.BufferType.EDITABLE)
+                discountAmount = calculatePercentage(it.discount ?: 0, total.toDouble())
+                total -= discountAmount
+                binding.btnApply.text = getString(R.string.remove)
+                binding.tvCouponDiscount.text = "-$$discountAmount"
+                binding.totalFinally.text = "$" + total.toString()
+                promocode_id = it._id ?: ""
+            }
+
         }
 
     }
@@ -573,7 +594,6 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                     putString(SIZE, size)
                     putString(VARIANT_ID, variant_id)
                     putString(PRODUCT_ID, product_id)
-                    Log.e(TAG, "newInstance: $size, $variant_id, $product_id")
                 }
             }
     }

@@ -614,7 +614,7 @@ open class M2ViewModel : ViewModel() {
             })
     }
 
-    val applyPromocodeRes = MutableLiveData<CommonRes<OrderHistoryData>>()
+    val applyPromocodeRes = MutableLiveData<BaseReponse2<CouponData>>()
     fun applyPromocode(token: String, params: HashMap<Any?, Any?>) {
         disposable = api.applyPromocode(token, params)
             .subscribeOn(Schedulers.io())

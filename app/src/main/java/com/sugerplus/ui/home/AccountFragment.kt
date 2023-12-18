@@ -16,6 +16,15 @@ import com.sugerplus.ui.auth.ChangePasswordActivity
 import com.sugerplus.ui.auth.LoginActivity
 import com.sugerplus.ui.auth.UserProfileActivity
 import com.sugerplus.ui.order.MyOrderActivity
+import com.sugerplus.ui.other.ChangeLanguageActivity
+import com.sugerplus.ui.other.ContactUsActivity
+import com.sugerplus.ui.other.ContactUsFormActivity
+import com.sugerplus.ui.other.FaqsActivity
+import com.sugerplus.ui.other.HelpActivity
+import com.sugerplus.ui.other.LegalActivity
+import com.sugerplus.ui.other.PrivacyPolicyActivity
+import com.sugerplus.ui.other.SupportChatActivity
+import com.sugerplus.ui.other.TermsAndConditionActivity
 import com.sugerplus.util.Enums
 
 class AccountFragment : BaseFragment<FragmentAccountBinding>() {
@@ -53,35 +62,79 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
     }
 
     override fun initControl() {
-        binding.tvSignupLogin.setOnClickListener {
-            startActivity(Intent(requireContext(), LoginActivity::class.java))
-            requireActivity().finish()
-        }
-        binding.logout.setOnClickListener {
-            sharedPreference.clearPreferences()
-            startActivity(Intent(requireContext(), HomeActivity::class.java))
-            requireActivity().finishAffinity()
-        }
-        binding.tvEdit.setOnClickListener {
-            startActivity(Intent(requireContext(), UserProfileActivity::class.java))
-        }
-        binding.tvRateApp.setOnClickListener {
-            startActivity(Intent(requireContext(), MyOrderActivity::class.java))
+        binding.apply {
+            tvSignupLogin.setOnClickListener {
+                startActivity(Intent(requireContext(), LoginActivity::class.java))
+                requireActivity().finish()
+            }
+            logout.setOnClickListener {
+                sharedPreference.clearPreferences()
+                startActivity(Intent(requireContext(), HomeActivity::class.java))
+                requireActivity().finishAffinity()
+            }
+            tvEdit.setOnClickListener {
+                startActivity(Intent(requireContext(), UserProfileActivity::class.java))
+            }
+            tvRateApp.setOnClickListener {
+                startActivity(Intent(requireContext(), MyOrderActivity::class.java))
+            }
+
+            tvAddress122.setOnClickListener {
+                startActivity(
+                    Intent(
+                        requireContext(),
+                        AddressListActivity::class.java
+                    ).putExtra(Enums.redirected_from.toString(), Enums.data.toString())
+                )
+            }
+
+            tvChangePassword.setOnClickListener {
+                startActivity(
+                    Intent(
+                        requireContext(),
+                        ChangePasswordActivity::class.java
+                    ).putExtra(Enums.redirected_from.toString(), Enums.data.toString())
+                )
+            }
+            tvTermConditions.setOnClickListener {
+                startActivity(Intent(requireContext(), TermsAndConditionActivity::class.java))
+            }
+
+            tvPrivacyPolicy.setOnClickListener {
+                startActivity(Intent(requireContext(), PrivacyPolicyActivity::class.java))
+
+            }
+            tvLegal.setOnClickListener {
+                startActivity(Intent(requireContext(), LegalActivity::class.java))
+            }
+
+            tvHelp.setOnClickListener {
+                startActivity(Intent(requireContext(), HelpActivity::class.java))
+            }
+
+            tvFAQs.setOnClickListener {
+                startActivity(Intent(requireContext(), FaqsActivity::class.java))
+            }
+
+            tvSupportChat.setOnClickListener {
+                startActivity(Intent(requireContext(), SupportChatActivity::class.java))
+            }
+
+
+            tvContactUs.setOnClickListener {
+                startActivity(Intent(requireContext(), ContactUsActivity::class.java))
+            }
+
+            tvContactUsForm.setOnClickListener {
+                startActivity(Intent(requireContext(), ContactUsFormActivity::class.java))
+            }
+
+            tvChangeLanguage.setOnClickListener {
+                startActivity(Intent(requireContext(), ChangeLanguageActivity::class.java))
+
+            }
         }
 
-        binding.tvAddress122.setOnClickListener {
-            startActivity(
-                Intent(requireContext(), AddressListActivity::class.java)
-                    .putExtra(Enums.redirected_from.toString(), Enums.data.toString())
-            )
-        }
-
-        binding.tvChangePassword.setOnClickListener {
-            startActivity(
-                Intent(requireContext(), ChangePasswordActivity::class.java)
-                    .putExtra(Enums.redirected_from.toString(), Enums.data.toString())
-            )
-        }
     }
 
     override fun observer() {
