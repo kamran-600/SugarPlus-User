@@ -614,5 +614,21 @@ open class M2ViewModel : ViewModel() {
             })
     }
 
+    val applyPromocodeRes = MutableLiveData<CommonRes<OrderHistoryData>>()
+    fun applyPromocode(token: String, params: HashMap<Any?, Any?>) {
+        disposable = api.applyPromocode(token, params)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                applyPromocodeRes.value = it
+            }, {
+                error.value = it
+            })
+
+    }
 
 }

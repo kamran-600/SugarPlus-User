@@ -20,6 +20,7 @@ import com.sugerplus.model.PlaceOrderModel
 import com.sugerplus.model.WishQuote
 import com.sugerplus.response.AddressData
 import com.sugerplus.response.CartData
+import com.sugerplus.response.PaymentDetails
 import com.sugerplus.ui.address.AddressListActivity
 import com.sugerplus.ui.order.AddWishQuoteSheet
 import com.sugerplus.ui.order.OrderCouponSheet
@@ -62,7 +63,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
     }
 
     val addWishQuoteSheet: AddWishQuoteSheet by lazy {
-        AddWishQuoteSheet.newInstance("gugrueg", "")
+        AddWishQuoteSheet.newInstance("gugrueg")
     }
     val REQUEST_CODE = 12122
 
@@ -153,7 +154,6 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 messageDialog.show(requireActivity().supportFragmentManager, TAG)
             }
 
-
         }
 
         binding.tvAddAddress2.setOnClickListener {
@@ -172,7 +172,6 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         }
         binding.tvChangeAddress.setOnClickListener {
             if (sharedPreference.isLogin) {
-
                 val intent = Intent(requireContext(), AddressListActivity::class.java)
                 intent.putExtra(Enums.redirected_from.toString(), Enums.change.toString())
                 intent.putExtra("order", "order")
@@ -304,7 +303,10 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
 
         binding.btnApply.setOnClickListener {
             val text = binding.btnApply.text.toString().trim().lowercase()
-            if (text == "remove") {
+            val promocode = binding.edtPromocode.toString().trim()
+            if (promocode.isEmpty() && text == Enums.apply.toString()) {
+                applyPromocodeApi()
+            } else if (text == Enums.remove.toString()) {
                 var total = binding.totalFinally.text.toString().replace("$", "").toDouble()
                 total += discountAmount
                 binding.btnApply.text = getString(R.string.apply)
@@ -329,16 +331,21 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
 
     }
 
+    private fun applyPromocodeApi() {
+        val params = HashMap<Any?, Any?>()
+        params[Enums.category.toString()] = arrayListOf("")
+        params[Enums.sub_category.toString()] = arrayListOf("", "")
+        viewModel.applyPromocode(sharedPreference.accessToken, params)
+    }
+
     override fun observer() {
         viewModel.progress.observe(this) {
-            if (it) binding.progressBar1231.visibility = View.VISIBLE
-            else binding.progressBar1231.visibility = View.INVISIBLE
+            binding.progressBar1231.isVisible = it
         }
         viewModel.error.observe(this) {
             ErrorUtil.handlerGeneralError(requireContext(), it)
         }
         viewModel.cartResponse.observe(this) {
-
             it.response?.cartData?.let {
                 if (it.isEmpty()) {
                     binding.emptyBag.mainLayout.visibility = View.VISIBLE
@@ -395,7 +402,6 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                         binding.tvCompleteAddress1.text = completeAddress
                     }
 
-
                     if (address.address_type == 1) {
                         binding.imageView7.setImageDrawable(
                             ContextCompat.getDrawable(
@@ -427,48 +433,25 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             }
 
             it.response?.paymentDetails?.let {
-                binding.totalMrp.text = "$${it.totalMrp}"
-                binding.tvDiscount.text = "-$${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "-$${it.couponDiscount}"
-                binding.totalFinally.text = "$${it.totalAmount}"
-                binding.tvSellingPrice.text = "$" + it.totalAmount.toString()
-                binding.tvTax.text = "$0"
+                setPaymentData(it)
             }
         }
 
-
         viewModel.incrementRes.observe(this) {
             it.response?.paymentDetails?.let {
-                binding.totalMrp.text = "$${it.totalMrp}"
-                binding.tvDiscount.text = "-$${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "-$${it.couponDiscount}"
-                binding.totalFinally.text = "$${it.totalAmount}"
-                binding.tvSellingPrice.text = "$" + it.totalAmount.toString()
-                binding.tvTax.text = "$0"
-
-
+                setPaymentData(it)
             }
         }
 
         viewModel.decrementRes.observe(this) {
             it.response?.paymentDetails?.let {
-                binding.totalMrp.text = "$${it.totalMrp}"
-                binding.tvDiscount.text = "-$${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "-$${it.couponDiscount}"
-                binding.totalFinally.text = "$${it.totalAmount}"
-                binding.tvSellingPrice.text = "$" + it.totalAmount.toString()
-                binding.tvTax.text = "$0"
+                setPaymentData(it)
             }
         }
 
         viewModel.deleteCartRes.observe(this) {
             it.response?.paymentDetails?.let {
-                binding.totalMrp.text = "$${it.totalMrp}"
-                binding.tvDiscount.text = "-$${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "-$${it.couponDiscount}"
-                binding.totalFinally.text = "$${it.totalAmount}"
-                binding.tvSellingPrice.text = "$" + it.totalAmount.toString()
-                binding.tvTax.text = "$0"
+                setPaymentData(it)
             }
         }
 
@@ -544,21 +527,27 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             }
 
             it.response?.paymentDetails?.let {
-                binding.totalMrp.text = "$${it.totalMrp}"
-                binding.tvDiscount.text = "-$${it.discountOnMrp}"
-                binding.tvCouponDiscount.text = "-$${it.couponDiscount}"
-                binding.totalFinally.text = "$${it.totalAmount}"
-                binding.tvSellingPrice.text = "$" + it.totalAmount.toString()
-                binding.tvTax.text = "$0"
-
+                setPaymentData(it)
             }
 
         }
 
+        viewModel.applyPromocodeRes.observe(this) {
+            binding.edtPromocode.setText("", TextView.BufferType.EDITABLE)
+        }
+
+    }
+
+    private fun setPaymentData(it: PaymentDetails) {
+        binding.totalMrp.text = "$${it.totalMrp}"
+        binding.tvDiscount.text = "-$${it.discountOnMrp}"
+        binding.tvCouponDiscount.text = "-$${it.couponDiscount}"
+        binding.totalFinally.text = "$${it.totalAmount}"
+        binding.tvSellingPrice.text = "$" + it.totalAmount.toString()
+        binding.tvTax.text = "$0"
     }
 
     private fun getModify2(cartData: List<CartData>): ArrayList<String> {
-
         val category = ArrayList<String>()
         cartData.forEach {
             category.add(it.product_id?.sub_category ?: "")

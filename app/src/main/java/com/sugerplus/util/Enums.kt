@@ -60,7 +60,10 @@ enum class Enums {
     order_detail,
     images,
     rating,
-    review
+    review,
+    remove,
+    apply,
+    pincode
 
 
 }

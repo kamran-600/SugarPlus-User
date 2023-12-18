@@ -54,7 +54,7 @@ class AddressListAdapter(val context: Context) :
         holder.binding.apply {
             val address = addressList[position]
             val completeAddress =
-                "${address.address},${address.locality}, ${address.city},${address.state}"
+                "${address.address},${address.locality}, ${address.city},${address.state},(${address.pincode})"
             tvName.text = address.name ?: ""
             tvMobile.text = address.mobile_number ?: ""
             tvCompleteAddress.text = completeAddress

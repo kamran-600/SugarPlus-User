@@ -265,6 +265,11 @@ interface ApiInterface {
         @Body params: HashMap<Any?, Any?>,
     ): Observable<BaseReponse2<InvoiceRes>>
 
+    @POST(AppConstant.apply_coupon)
+    fun applyPromocode(
+        @Header("access_token") access_token: String,
+        @Body params: HashMap<Any?, Any?>,
+    ): Observable<CommonRes<OrderHistoryData>>
 
 
 }

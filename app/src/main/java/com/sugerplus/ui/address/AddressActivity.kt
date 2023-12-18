@@ -43,6 +43,7 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
             binding.edtLocality.setText(data?.locality ?: "", TextView.BufferType.EDITABLE)
             binding.edtCity.setText(data?.city ?: "", TextView.BufferType.EDITABLE)
             binding.edtState.setText(data?.state ?: "", TextView.BufferType.EDITABLE)
+            binding.edtPincode.setText(data?.pincode ?: "", TextView.BufferType.EDITABLE)
             _id = data._id ?: ""
 
             if (data.address_type == 1) {
@@ -80,6 +81,7 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
         val locality = binding.edtLocality.text.toString().trim()
         val city = binding.edtCity.text.toString().trim()
         val state = binding.edtState.text.toString().trim()
+        val pincode = binding.edtPincode.text.toString().trim()
 
         if (name.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_name))
@@ -95,7 +97,11 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
             showToastMessage(getString(R.string.plz_enter_city))
         } else if (state.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_region))
-        } else {
+        }
+        else if (state.isEmpty()) {
+            showToastMessage(getString(R.string.plz_enter_pincode))
+        }
+        else {
             val params = HashMap<Any?, Any?>()
             params["name"] = name
             params[Enums.mobile_number.toString()] = mobile
@@ -104,6 +110,7 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
             params[Enums.city.toString()] = city
             params[Enums.state.toString()] = state
             params[Enums.address_type.toString()] = address_type.toString()
+            params[Enums.pincode.toString()] = pincode
             params[Enums._id.toString()] = _id
             Log.e(TAG, "addAddressApi: ${redirected_from} ")
             if (redirected_from == Enums.edit.toString()) {

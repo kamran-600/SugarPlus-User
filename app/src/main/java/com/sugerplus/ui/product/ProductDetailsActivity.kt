@@ -5,7 +5,6 @@ import android.graphics.Color
 import android.os.Build
 import android.util.Log
 import android.view.View
-import android.view.WindowInsetsController
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
@@ -62,10 +61,10 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         viewModel.getProductDetails(sharedPreference.accessToken, params)
 
         // todo  viewpager
-        val descriptionFragment = ProductDescriptionFragment.newInstance(product_id, "")
+        val descriptionFragment = ProductDescriptionFragment.newInstance(product_id)
         val reviewFragment = ProductReviewFragment.newInstance(product_id)
-        binding.tableLayout.addTab(binding.tableLayout.newTab().setText("Product Description"))
-        binding.tableLayout.addTab(binding.tableLayout.newTab().setText("Review"))
+        binding.tableLayout.addTab(binding.tableLayout.newTab().setText(getString(R.string.product_description)))
+        binding.tableLayout.addTab(binding.tableLayout.newTab().setText(getString(R.string.review)))
         val viewPagerAdapter = ProductViewPagerAdapter(this)
         viewPagerAdapter.addFragment(descriptionFragment)
         viewPagerAdapter.addFragment(reviewFragment)
@@ -89,7 +88,6 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         // todo shade color adapter
         variantAdapter = ProductVariantAdapter(this@ProductDetailsActivity)
         binding.rvShadeColor.adapter = variantAdapter
-
 
     }
 

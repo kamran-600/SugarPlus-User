@@ -9,6 +9,7 @@ data class AddressData (
     val mobile_number:String?,
     val address:String?,
     val locality:String?,
+    val pincode:String?,
     val city:String?,
     val state:String?,
     var is_primary:Int?,

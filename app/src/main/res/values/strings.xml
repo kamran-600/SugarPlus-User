@@ -93,6 +93,7 @@
     <string name="plz_enter_city">Please enter city</string>
     <string name="plz_enter_state">Please enter state</string>
     <string name="plz_enter_region">Please enter region</string>
+    <string name="plz_enter_pincode">Please enter pin code</string>
     <string name="plz_enter_name">Please enter name</string>
     <string name="enter_address">Enter address</string>
     <string name="plz_enter_password">Please enter Password</string>
@@ -146,6 +147,7 @@
     <string name="name">Name</string>
     <string name="city">City</string>
     <string name="state">State</string>
+    <string name="pin_code">Pin code </string>
     <string name="region">Region</string>
     <string name="work">Work</string>
     <string name="home">Home</string>
