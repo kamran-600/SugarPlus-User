@@ -40,7 +40,7 @@
         style="@style/_large"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/product_list"
+        android:text="@string/support_chat"
         app:layout_constraintBaseline_toBaselineOf="@+id/tv_back"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

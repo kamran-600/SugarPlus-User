@@ -7,10 +7,7 @@ import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityPrivacyPolicyBinding
 
 class PrivacyPolicyActivity : BaseActivity<ActivityPrivacyPolicyBinding>() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_privacy_policy)
-    }
+
 
     override fun getViewBinding(): ActivityPrivacyPolicyBinding {
         return ActivityPrivacyPolicyBinding.inflate(layoutInflater)

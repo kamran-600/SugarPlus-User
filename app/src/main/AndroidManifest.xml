@@ -43,6 +43,9 @@
             android:name=".ui.other.HelpActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.other.FaqsActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.other.ChangeLanguageActivity"
             android:exported="false" />
         <activity

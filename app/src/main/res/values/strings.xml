@@ -220,4 +220,22 @@
     <string name="cant_upload">You can not upload more then 5 images </string>
     <string name="plz_choose_billing_address">Please choose your Billing Address</string>
     <string name="plz_write_cancellation_reason">Please write cancellation reason</string>
+    <string name="change_language">Change Language</string>
+    <string name="arabic">Arabic</string>
+    <string name="english">English</string>
+    <string name="twitter">Twitter</string>
+    <string name="facebook">Facebook</string>
+    <string name="instagram">Instagram</string>
+    <string name="linkedin">LinkedIn</string>
+    <string name="contact_us_form">Contact Us Form</string>
+    <string name="contact_us">Contact Us</string>
+    <string name="write_message">Write a message</string>
+    <string name="type_here">Type Here</string>
+    <string name="faqs">FAQ\'s</string>
+    <string name="legal">Legal</string>
+    <string name="help">Help</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="support_chat">Support Chat</string>
+    <string name="terms_and_condition1">Terms &amp; Condition</string>
+    <string name="social_media_page_links">Social Media Page Links</string>
 </resources>
