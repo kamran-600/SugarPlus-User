@@ -6,27 +6,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.sugerplus.model.PlaceOrderModel
 import com.sugerplus.request.RequestPayment
-import com.sugerplus.response.AddRemoveCartRes
-import com.sugerplus.response.AddRemoveFavoriteRes
-import com.sugerplus.response.AddToCartData
-import com.sugerplus.response.AddressData
-import com.sugerplus.response.BaseReponse2
-import com.sugerplus.response.CancelData
-import com.sugerplus.response.CartData
-import com.sugerplus.response.CartRes
-import com.sugerplus.response.CategoriesDetails
-import com.sugerplus.response.CommonRes
-import com.sugerplus.response.CouponData
-import com.sugerplus.response.HomePageRes
-import com.sugerplus.response.InvoiceRes
-import com.sugerplus.response.OrderHistoryData
-import com.sugerplus.response.PlaceOrderRes
-import com.sugerplus.response.ProductData
-import com.sugerplus.response.ProductDetails
-import com.sugerplus.response.RecentSearch
-import com.sugerplus.response.ResponsePayment
-import com.sugerplus.response.SubcategoriesDetails
-import com.sugerplus.response.UserDetails
+import com.sugerplus.response.*
 import com.sugerplus.ui.order.PaymentActivity
 import com.sugerplus.util.Enums
 import com.sugerplus.webservice.ApiInterface
@@ -625,6 +605,29 @@ open class M2ViewModel : ViewModel() {
                 progress.value = false
             }.subscribe({
                 applyPromocodeRes.value = it
+            }, {
+                error.value = it
+            })
+
+    }
+    val responseSocialLogin = MutableLiveData<SocialLoginResponse>()
+    fun socialLogin(social_id:String,social_type:String,device_token:String,device_type:String,full_name:String,email:String) {
+        disposable = api.socialLogin(
+            social_id = social_id,
+            social_type =social_type,
+            device_token = device_token,
+            device_type = device_type,
+            full_name =full_name,
+            email =email
+        )
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                responseSocialLogin.value = it
             }, {
                 error.value = it
             })

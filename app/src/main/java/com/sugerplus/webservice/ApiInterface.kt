@@ -3,28 +3,7 @@ package com.sugerplus.webservice
 
 import com.sugerplus.model.PlaceOrderModel
 import com.sugerplus.request.RequestPayment
-import com.sugerplus.response.AddRemoveCartRes
-import com.sugerplus.response.AddRemoveFavoriteRes
-import com.sugerplus.response.AddToCartData
-import com.sugerplus.response.AddressData
-import com.sugerplus.response.BaseReponse2
-import com.sugerplus.response.CancelData
-import com.sugerplus.response.CartRes
-import com.sugerplus.response.ChangePasswordResponse
-import com.sugerplus.response.CommonRes
-import com.sugerplus.response.CouponData
-import com.sugerplus.response.HomePageRes
-import com.sugerplus.response.InvoiceRes
-import com.sugerplus.response.OrderHistoryData
-import com.sugerplus.response.PlaceOrderRes
-import com.sugerplus.response.ProductData
-import com.sugerplus.response.ProductDetails
-import com.sugerplus.response.RecentSearch
-import com.sugerplus.response.ResponsePayment
-import com.sugerplus.response.SubcategoriesDetails
-import com.sugerplus.response.SubmitContact_UsResponse
-import com.sugerplus.response.TermsConditionResponse
-import com.sugerplus.response.UserDetails
+import com.sugerplus.response.*
 import com.sugerplus.util.AppConstant
 import io.reactivex.Observable
 import okhttp3.MultipartBody
@@ -287,7 +266,18 @@ interface ApiInterface {
         @Field("message")message:String
     ): Observable<SubmitContact_UsResponse>
 
-
+    @GET(AppConstant.faqList)
+    fun faq():Observable<FaqResponse>
+    @FormUrlEncoded
+    @POST(AppConstant.socialSingUp)
+    fun socialLogin(
+        @Field("social_id")social_id:String,
+        @Field("social_type")social_type:String,
+        @Field("device_token")device_token:String,
+        @Field("device_type")device_type:String,
+        @Field("full_name")full_name:String,
+        @Field("email")email:String,
+    ):Observable<SocialLoginResponse>
 
     @POST(AppConstant.cmsSetting)
     fun cmsApi(

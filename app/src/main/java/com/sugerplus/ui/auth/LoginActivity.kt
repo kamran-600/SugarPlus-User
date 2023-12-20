@@ -1,7 +1,14 @@
 package com.sugerplus.ui.auth
 
+import android.content.Intent
 import android.util.Log
+import android.view.View
 import androidx.lifecycle.ViewModelProvider
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount
+import com.google.android.gms.auth.api.signin.GoogleSignInClient
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions
+import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.messaging.FirebaseMessaging
 import com.google.gson.Gson
@@ -21,6 +28,8 @@ import com.sugerplus.viewmodel.M2ViewModel
 class LoginActivity : BaseActivity<ActivityLoginBinding>() {
     private lateinit var viewModel: M2ViewModel
     private val TAG = LoginActivity::class.java.simpleName
+    private var mGoogleSignInClient: GoogleSignInClient? = null
+    var socialType:String?=""
 
     override fun getViewBinding(): ActivityLoginBinding {
         return ActivityLoginBinding.inflate(layoutInflater)
@@ -37,6 +46,16 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
             }
         })
         binding.included.btnAction.text = getString(R.string.login)
+
+        /*....................LastSignedInAccount........Google SignIn -----------------------------------------------------*/
+        val gso =
+            GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN).requestEmail().build()
+        mGoogleSignInClient = GoogleSignIn.getClient(this, gso)
+        val acct = GoogleSignIn.getLastSignedInAccount(this)
+        if (acct != null) {
+            /*socialImage = acct.photoUrl.toString()*/
+        }
+
     }
 
     override fun initControl() {
@@ -47,6 +66,10 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
 
         binding.imageView12.setOnClickListener {
             CommonUtils.showHidePass(binding.imageView12, binding.edtPassword, this)
+        }
+        binding.google.setOnClickListener {
+            socialType="1"
+            signIn()
         }
     }
 
@@ -74,6 +97,16 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
     }
 
     override fun observer() {
+        viewModel.responseSocialLogin.observe(this){
+startActivity(Intent(this,SignupActivity::class.java).putExtra("name",it.response.fullName))
+        }
+        viewModel.progress.observe(this) {
+            if (it) {
+                binding.progressCircular11.visibility = View.VISIBLE
+            } else {
+                binding.progressCircular11.visibility = View.GONE
+            }
+        }
         viewModel.progress.observe(this@LoginActivity) {
             CommonUtils.commonActionButton(binding.included, it)
         }
@@ -115,6 +148,33 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
 
         }
 
+    }
+    /*.....................Google Sign................................*/
+    private fun signIn() {
+        val intent = mGoogleSignInClient!!.signInIntent
+        startActivityForResult(intent, 1000)
+    }
+    /*.....................GoogleSignIn onActivityResult................................*/
+    override fun onActivityResult(
+        requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 1000) {
+            val task = GoogleSignIn.getSignedInAccountFromIntent(data)
+            try {
+                val account: GoogleSignInAccount? = task.getResult(ApiException::class.java)
+/*   ............Api   hit social login .......................*/
+                viewModel.socialLogin(
+                    social_id = account?.id.toString(),
+                    social_type = socialType.toString(),
+                    device_token = SharedPreferenceUtil.getInstance(this).deviceToken,
+                    device_type = "1",
+                    full_name = account?.displayName.toString(),
+                    email =account?.email.toString()
+                )
+            } catch (e: ApiException) {
+                Log.e("TAG", "signInResult:failed code=" + e.message)
+            }
+        }
     }
 
 

@@ -78,5 +78,7 @@ object AppConstant {
     const val apply_coupon = "api/user/get_single_promocode"
     const val changePassword="api/user/change_password"
     const val cmsSetting="api/user/get_cms"
+    const val faqList="api/user/faq_list"
+    const val socialSingUp ="api/user/social_signup"
     const val submitContact_Us="api/user/submit_contact_us"
 }

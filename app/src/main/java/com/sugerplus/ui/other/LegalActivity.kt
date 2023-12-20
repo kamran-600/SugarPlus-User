@@ -6,14 +6,17 @@ import androidx.lifecycle.ViewModelProvider
 import com.sugerplus.R
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityLegalBinding
+import com.sugerplus.util.setStatusBarTransparentNew
 import com.sugerplus.viewmodel.M7ViewModel
 
 class LegalActivity : BaseActivity<ActivityLegalBinding>(), View.OnClickListener {
     private lateinit var viewModel: M7ViewModel
     override fun getViewBinding(): ActivityLegalBinding {
         return ActivityLegalBinding.inflate(layoutInflater)
+
     }
     override fun initControl() {
+        setStatusBarTransparentNew()
         viewModel = ViewModelProvider(this)[M7ViewModel::class.java]
     }
     override fun initViews() {
