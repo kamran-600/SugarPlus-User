@@ -1,26 +1,51 @@
 {
   "project_info": {
-    "project_number": "786030779844",
-    "project_id": "sugarplus-72590",
-    "storage_bucket": "sugarplus-72590.appspot.com"
+    "project_number": "623148286010",
+    "project_id": "sugarplus-58d55",
+    "storage_bucket": "sugarplus-58d55.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:786030779844:android:02cb39aaf621afdf0c9891",
+        "mobilesdk_app_id": "1:623148286010:android:54a2017788e1da423ff503",
         "android_client_info": {
           "package_name": "com.sugerplus"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "623148286010-tq14pmc6llpjgf6i0fh136s1sqd7ejv2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.sugerplus",
+            "certificate_hash": "d3a6a8e7d2e7d883fafe5bcb0974caf6bf8fff65"
+          }
+        },
+        {
+          "client_id": "623148286010-ve9q4thhsugjqqhuhcb5l93gqtj6d0q5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyDKgwCIEKtMNtKNxltsW4BvdmI_0s_hZZ8"
+          "current_key": "AIzaSyC7fO3bP66nKkeDpZId90r-5v87qjC74iU"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "623148286010-ve9q4thhsugjqqhuhcb5l93gqtj6d0q5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "623148286010-8f4p4ujaaar03vl4m5ih13k2ksscu3oe.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.sugarplus"
+              }
+            }
+          ]
         }
       }
     }

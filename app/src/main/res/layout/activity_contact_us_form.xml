@@ -7,23 +7,21 @@
     tools:context=".ui.other.ContactUsFormActivity">
 
     <ProgressBar
-        android:id="@+id/progress_bar1233"
+        android:id="@+id/progressbar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:elevation="@dimen/_4sdp"
         android:indeterminate="true"
         android:indeterminateTint="@color/projectcolor"
-        android:visibility="invisible"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:visibility="visible" />
+        app:layout_constraintTop_toTopOf="parent" />
 
 
-    <TextView
+    <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tv_back"
-        style="@style/_regular"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
@@ -31,17 +29,20 @@
         android:gravity="center_vertical"
         android:text="@string/back"
         android:textColor="@color/projectcolor"
-        android:textSize="12sp"
+        android:textSize="14sp"
+        android:fontFamily="@font/raleway_regular"
         app:drawableStartCompat="@drawable/back"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
+    <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/textView2"
-        style="@style/_large"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/contact_us_form"
+        android:textSize="16sp"
+        android:textColor="@color/black"
+        android:fontFamily="@font/raleway_semibold"
         app:layout_constraintBaseline_toBaselineOf="@+id/tv_back"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
@@ -54,20 +55,21 @@
         android:background="@color/windowColor"
         app:layout_constraintTop_toBottomOf="@+id/textView2" />
 
-    <TextView
+    <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/textView5"
-        style="@style/_semi_bold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
         android:text="@string/name"
+        android:textSize="14sp"
+        android:fontFamily="@font/raleway_regular"
+        android:textColor="@color/black"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/view2" />
 
-    <EditText
+    <androidx.appcompat.widget.AppCompatEditText
         android:id="@+id/edt_name"
-        style="@style/_regular"
         android:layout_width="0dp"
         android:layout_height="@dimen/_40sdp"
         android:layout_marginTop="6dp"
@@ -77,21 +79,25 @@
         android:hint="@string/enter_name"
         android:inputType="textPersonName"
         android:padding="@dimen/_8sdp"
+        android:textSize="12sp"
+        android:fontFamily="@font/raleway_regular"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="@+id/textView5"
         app:layout_constraintTop_toBottomOf="@+id/textView5" />
-    <TextView
+    <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/textView521"
-        style="@style/_semi_bold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:text="@string/email_id"
+        android:textSize="14sp"
+        android:fontFamily="@font/raleway_regular"
+        android:textColor="@color/black"
         app:layout_constraintStart_toStartOf="@+id/edt_name"
         app:layout_constraintTop_toBottomOf="@+id/edt_name" />
 
-    <EditText
+    <androidx.appcompat.widget.AppCompatEditText
         android:id="@+id/edt_email"
         style="@style/_regular"
         android:layout_width="0dp"
@@ -99,6 +105,8 @@
         android:layout_marginTop="6dp"
         android:background="@drawable/rec_bg_10rsp"
         android:ems="1"
+        android:textSize="12sp"
+        android:fontFamily="@font/raleway_regular"
         android:hint="@string/enter_email_id"
         android:inputType="textEmailAddress"
         android:padding="@dimen/_8sdp"
@@ -106,17 +114,19 @@
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="@+id/textView521"
         app:layout_constraintTop_toBottomOf="@+id/textView521" />
-    <TextView
+    <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/textView522"
-        style="@style/_semi_bold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:text="@string/contact_us"
+        android:textSize="14sp"
+        android:fontFamily="@font/raleway_regular"
+        android:textColor="@color/black"
         app:layout_constraintStart_toStartOf="@+id/edt_email"
         app:layout_constraintTop_toBottomOf="@+id/edt_email" />
 
-    <EditText
+    <androidx.appcompat.widget.AppCompatEditText
         android:id="@+id/edt_contact_us"
         style="@style/_regular"
         android:layout_width="0dp"
@@ -124,6 +134,8 @@
         android:layout_marginTop="6dp"
         android:background="@drawable/rec_bg_10rsp"
         android:ems="1"
+        android:textSize="12sp"
+        android:fontFamily="@font/raleway_regular"
         android:hint="@string/contact_us"
         android:inputType="number"
         android:padding="@dimen/_8sdp"
@@ -132,24 +144,27 @@
         app:layout_constraintStart_toStartOf="@+id/textView522"
         app:layout_constraintTop_toBottomOf="@+id/textView522" />
 
-    <TextView
+    <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/textView523"
-        style="@style/_semi_bold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:text="@string/write_message"
+        android:textSize="14sp"
+        android:fontFamily="@font/raleway_regular"
+        android:textColor="@color/black"
         app:layout_constraintStart_toStartOf="@+id/edt_contact_us"
         app:layout_constraintTop_toBottomOf="@+id/edt_contact_us" />
 
-    <EditText
+    <androidx.appcompat.widget.AppCompatEditText
         android:id="@+id/edt_message"
-        style="@style/_regular"
         android:layout_width="0dp"
         android:layout_height="@dimen/_120sdp"
         android:layout_marginTop="6dp"
         android:background="@drawable/rec_bg_10rsp"
         android:ems="1"
+        android:textSize="12sp"
+        android:fontFamily="@font/raleway_regular"
         android:gravity="top"
         android:hint="@string/type_here"
         android:inputType="number"
@@ -159,12 +174,18 @@
         app:layout_constraintStart_toStartOf="@+id/textView523"
         app:layout_constraintTop_toBottomOf="@+id/textView523" />
 
-    <include
-        android:id="@+id/button"
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/buttonSend"
         android:layout_width="0dp"
-        android:layout_height="@dimen/_35sdp"
+        android:layout_height="wrap_content"
         android:layout_marginBottom="24dp"
-        layout="@layout/common_action_button"
+        android:text="Send"
+        android:textColor="@color/white"
+        android:fontFamily="@font/raleway_semibold"
+        android:textSize="16sp"
+        android:gravity="center"
+        android:paddingVertical="15dp"
+        android:background="@drawable/add_bg"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="@+id/edt_message"
         app:layout_constraintStart_toStartOf="@+id/edt_message" />

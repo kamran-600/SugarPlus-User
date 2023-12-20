@@ -76,4 +76,7 @@ object AppConstant {
     const val give_rating = "api/user/give_rating"
     const val generate_invoice = "api/user/generate_invoice"
     const val apply_coupon = "api/user/get_single_promocode"
+    const val changePassword="api/user/change_password"
+    const val cmsSetting="api/user/get_cms"
+    const val submitContact_Us="api/user/submit_contact_us"
 }

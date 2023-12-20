@@ -10,7 +10,7 @@ import com.sugerplus.response.AddressData
 import com.sugerplus.response.BaseReponse2
 import com.sugerplus.response.CancelData
 import com.sugerplus.response.CartRes
-import com.sugerplus.response.CategoriesDetails
+import com.sugerplus.response.ChangePasswordResponse
 import com.sugerplus.response.CommonRes
 import com.sugerplus.response.CouponData
 import com.sugerplus.response.HomePageRes
@@ -22,16 +22,15 @@ import com.sugerplus.response.ProductDetails
 import com.sugerplus.response.RecentSearch
 import com.sugerplus.response.ResponsePayment
 import com.sugerplus.response.SubcategoriesDetails
+import com.sugerplus.response.SubmitContact_UsResponse
+import com.sugerplus.response.TermsConditionResponse
 import com.sugerplus.response.UserDetails
 import com.sugerplus.util.AppConstant
 import io.reactivex.Observable
-import io.reactivex.internal.operators.observable.ObservableError
 import okhttp3.MultipartBody
-import okhttp3.Response
 import retrofit2.http.Body
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
-
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.Multipart
@@ -152,7 +151,7 @@ interface ApiInterface {
 
     @POST(AppConstant.buy_now)
     fun getBuyNow(
-        @Header("access_token") access_token: String?=null,
+        @Header("access_token") access_token: String? = null,
         @Body params: HashMap<Any?, Any?>
     ): Observable<BaseReponse2<CartRes>>
 
@@ -232,7 +231,7 @@ interface ApiInterface {
     @POST(AppConstant.confirm_order)
     fun confirmOrder(
         @Header("access_token") access_token: String,
-        @Body request:RequestPayment,
+        @Body request: RequestPayment,
     ): Observable<ResponsePayment>
 
     @POST(AppConstant.order_list)
@@ -271,7 +270,29 @@ interface ApiInterface {
         @Body params: HashMap<Any?, Any?>,
     ): Observable<BaseReponse2<CouponData>>
 
+    @FormUrlEncoded
+    @POST(AppConstant.changePassword)
+    fun changePassword(
+        @Header("access_token") access_token: String,
+        @Field("current_password") current_password: String,
+        @Field("new_password") new_password: String
+    ): Observable<ChangePasswordResponse>
+    @FormUrlEncoded
+    @POST(AppConstant.submitContact_Us)
+    fun submitContact(
+        @Header("access_token")access_token:String,
+        @Field("full_name") full_name: String,
+        @Field("email") email: String,
+        @Field("contact_number") contact_number: String,
+        @Field("message")message:String
+    ): Observable<SubmitContact_UsResponse>
 
+
+
+    @POST(AppConstant.cmsSetting)
+    fun cmsApi(
+        @Field("status") status: String
+    ): Observable<TermsConditionResponse>
 }
 
 

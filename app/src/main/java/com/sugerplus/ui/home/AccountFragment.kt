@@ -1,7 +1,6 @@
 package com.sugerplus.ui.home
 
 import android.content.Intent
-import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
@@ -12,9 +11,9 @@ import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentAccountBinding
 import com.sugerplus.response.UserDetails
 import com.sugerplus.ui.address.AddressListActivity
-import com.sugerplus.ui.auth.ChangePasswordActivity
 import com.sugerplus.ui.auth.LoginActivity
 import com.sugerplus.ui.auth.UserProfileActivity
+import com.sugerplus.ui.changePasswordScreen.ChangePasswordActivity
 import com.sugerplus.ui.order.MyOrderActivity
 import com.sugerplus.ui.other.ChangeLanguageActivity
 import com.sugerplus.ui.other.ContactUsActivity
@@ -97,19 +96,23 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
                 )
             }
             tvTermConditions.setOnClickListener {
-                startActivity(Intent(requireContext(), TermsAndConditionActivity::class.java))
+                startActivity(Intent(requireContext(), LegalActivity::class.java)
+                    .putExtra("TermsCondition","TermsCondition"))
             }
 
             tvPrivacyPolicy.setOnClickListener {
-                startActivity(Intent(requireContext(), PrivacyPolicyActivity::class.java))
+                startActivity(Intent(requireContext(), LegalActivity::class.java)
+                    .putExtra("PrivacyPolicy","PrivacyPolicy"))
 
             }
             tvLegal.setOnClickListener {
-                startActivity(Intent(requireContext(), LegalActivity::class.java))
+                startActivity(Intent(requireContext(), LegalActivity::class.java)
+                    .putExtra("Legal","Legal"))
             }
 
             tvHelp.setOnClickListener {
-                startActivity(Intent(requireContext(), HelpActivity::class.java))
+                startActivity(Intent(requireContext(), LegalActivity::class.java)
+                    .putExtra("Help","Help"))
             }
 
             tvFAQs.setOnClickListener {

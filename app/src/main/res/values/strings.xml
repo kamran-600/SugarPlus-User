@@ -238,4 +238,6 @@
     <string name="support_chat">Support Chat</string>
     <string name="terms_and_condition1">Terms &amp; Condition</string>
     <string name="social_media_page_links">Social Media Page Links</string>
+    <string name="default_notification_channel_id">Channel_01</string>
+    <string name="valid_pass"><![CDATA[Password Should have 1 small  &amp; 1 capital and 1 special character is required]]></string>
 </resources>

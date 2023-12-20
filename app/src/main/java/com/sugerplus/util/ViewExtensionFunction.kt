@@ -112,6 +112,21 @@ fun AppCompatActivity.statusBarTransparentWithWhitee() {
         }
     }
 }
+fun AppCompatActivity.setStatusBarTransparentNew() {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+        val window = window
+        window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
+        window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
+        val decorView = window.decorView
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            decorView.systemUiVisibility =
+                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+        } else {
+            decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+        }
+        window.statusBarColor = Color.TRANSPARENT
+    }
+}
 fun AppCompatActivity.statusBarTransparent() {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
         window.apply {

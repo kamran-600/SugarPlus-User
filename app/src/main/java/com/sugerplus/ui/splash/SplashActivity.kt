@@ -2,14 +2,16 @@ package com.sugerplus.ui.splash
 
 import android.annotation.SuppressLint
 import android.net.Uri
-import android.os.Handler
 import android.util.Log
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.messaging.FirebaseMessaging
+import com.google.firebase.messaging.FirebaseMessagingService
+import com.google.firebase.messaging.RemoteMessage
 import com.sugerplus.R
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivitySplashBinding
 import com.sugerplus.ui.home.HomeActivity
+import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.util.moveActivity
 
 
@@ -54,4 +56,5 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     override fun observer() {
 
     }
+
 }
