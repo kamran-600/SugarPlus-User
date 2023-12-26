@@ -611,14 +611,17 @@ open class M2ViewModel : ViewModel() {
 
     }
     val responseSocialLogin = MutableLiveData<SocialLoginResponse>()
-    fun socialLogin(social_id:String,social_type:String,device_token:String,device_type:String,full_name:String,email:String) {
+    fun socialLogin(social_id:String,social_type:String,device_token:String,device_type:String,full_name:String,email:String,first_name:String,last_name:String,profile_image:String) {
         disposable = api.socialLogin(
             social_id = social_id,
             social_type =social_type,
             device_token = device_token,
             device_type = device_type,
             full_name =full_name,
-            email =email
+            email =email,
+            first_name = first_name,
+            last_name = last_name,
+            profile_image = profile_image
         )
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())

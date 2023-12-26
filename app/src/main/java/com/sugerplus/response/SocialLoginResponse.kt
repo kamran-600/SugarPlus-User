@@ -37,7 +37,7 @@ data class SocialLoginResponse(
         @SerializedName("longitude")
         val longitude: Int,
         @SerializedName("mobile_number")
-        val mobileNumber: Any,
+        val mobileNumber: String,
         @SerializedName("otp")
         val otp: Int,
         @SerializedName("password")

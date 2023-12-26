@@ -19,6 +19,8 @@ import com.google.gson.Gson
 import com.sugerplus.R
 import com.sugerplus.model.ErrorBean
 import retrofit2.HttpException
+import java.text.SimpleDateFormat
+import java.util.TimeZone
 
 //-----------------Define Your Extension function here: DeveloperDaya-------------------------------------//
 
@@ -78,6 +80,18 @@ fun loadImage(context: Context, imageUrl: String, imageView: ImageView) {
         .load(imageUrl)
         .apply(requestOptions)
         .into(imageView)
+}
+fun getUtcTime2(date: String): String {
+    val inputDateStr = date
+    val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
+    inputFormat.timeZone = TimeZone.getTimeZone("UTC")
+    // Parse the input string to a Date object
+    val inputDate = inputFormat.parse(inputDateStr)
+    // Define the output format
+    val outputFormat = SimpleDateFormat("dd-MMM, yyyy")
+    outputFormat.timeZone = TimeZone.getTimeZone("UTC")
+    // Format the Date object to the desired output format
+    return outputFormat.format(inputDate)
 }
 
 

@@ -277,7 +277,28 @@ interface ApiInterface {
         @Field("device_type")device_type:String,
         @Field("full_name")full_name:String,
         @Field("email")email:String,
+        @Field("first_name")first_name:String,
+        @Field("last_name")last_name:String,
+        @Field("profile_image")profile_image:String
     ):Observable<SocialLoginResponse>
+    @GET(AppConstant.notificationList)
+    fun notificationList(
+        @Header("access_token")access_token:String
+    ):Observable<NotificationListResponse>
+    @GET(AppConstant.markAllReadNotification)
+    fun markAllReadNotification(
+        @Header("access_token")access_token:String
+    ):Observable<MarkAllReadNotificationResponse>
+    @FormUrlEncoded
+    @POST(AppConstant.readNotification)
+    fun readNotification(
+        @Header("access_token")access_token:String,
+        @Field("_id")_id:String
+    ):Observable<ReadMarkResponse>
+    @GET(AppConstant.clearAllNotification)
+    fun clearAllNotification(
+        @Header("access_token")access_token:String
+    ):Observable<ClearAllNotificationResponse>
 
     @POST(AppConstant.cmsSetting)
     fun cmsApi(

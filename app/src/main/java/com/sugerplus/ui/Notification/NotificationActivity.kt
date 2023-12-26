@@ -1,0 +1,96 @@
+package com.sugerplus.ui.Notification
+
+import android.os.Bundle
+import android.view.View
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.ViewModelProvider
+import com.sugerplus.R
+import com.sugerplus.adapter.NotificationAdapter
+import com.sugerplus.databinding.ActivityNotificationBinding
+import com.sugerplus.util.ErrorUtil
+import com.sugerplus.util.SharedPreferenceUtil
+import com.sugerplus.util.setStatusBarTransparentNew
+import com.sugerplus.viewmodel.M7ViewModel
+
+class NotificationActivity : AppCompatActivity(), View.OnClickListener {
+    lateinit var binding: ActivityNotificationBinding
+    private lateinit var viewModel: M7ViewModel
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityNotificationBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        setStatusBarTransparentNew()
+        initView()
+        initControl()
+        observer()
+    }
+
+    private fun initView() {
+        binding.ivdots.setOnClickListener(this)
+        binding.tvallMark.setOnClickListener(this)
+        binding.tvClearAll.setOnClickListener(this)
+        viewModel = ViewModelProvider(this)[M7ViewModel::class.java]
+        viewModel.notificationList(access_token = SharedPreferenceUtil.getInstance(this).accessToken)
+    }
+
+
+    private fun initControl() {
+
+    }
+
+    private fun observer() {
+        viewModel.responseNotificationList.observe(this) {
+            binding.rvNotification.adapter =
+                NotificationAdapter(it.response, object : NotificationAdapter.Readmessage {
+                    override fun readNotification(id: String) {
+                        viewModel.readMark(
+                            access_token = SharedPreferenceUtil.getInstance(this@NotificationActivity).accessToken,
+                            id = id
+                        )
+                    }
+                })
+        }
+        /*.................READ UnREAD OBSERVER.................................*/
+        viewModel.responseReadMark.observe(this) {
+            viewModel.notificationList(access_token = SharedPreferenceUtil.getInstance(this).accessToken)
+        }
+        /*.....................Mark All Read...........................................................*/
+        viewModel.responseMarkAllRead.observe(this) {
+            binding.ccMarkAllRead.visibility = View.GONE
+            binding.rvNotification.adapter?.notifyDataSetChanged()
+        }
+        /*.............Clear all notification...............................................................*/
+        viewModel.responseClearAllNotification.observe(this){
+            binding.ccMarkAllRead.visibility = View.GONE
+            binding.rvNotification.adapter?.notifyDataSetChanged()
+        }
+        viewModel.progress.observe(this) {
+            if (it) {
+                binding.progressbar.visibility = View.VISIBLE
+            } else {
+                binding.progressbar.visibility = View.GONE
+            }
+        }
+        viewModel.error.observe(this) {
+            ErrorUtil.handlerGeneralError(this, it)
+        }
+    }
+
+    override fun onClick(p0: View?) {
+        when (p0?.id) {
+            R.id.ivdots -> {
+                binding.ccMarkAllRead.visibility = View.VISIBLE
+            }
+            R.id.tvallMark -> {
+                viewModel.markAllReadNotification(
+                    access_token = SharedPreferenceUtil.getInstance(
+                        this
+                    ).accessToken
+                )
+            }
+            R.id.tvClearAll -> {
+                viewModel.clearAllNotification(access_token = SharedPreferenceUtil.getInstance(this).accessToken)
+            }
+        }
+    }
+}

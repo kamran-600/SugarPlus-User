@@ -81,4 +81,8 @@ object AppConstant {
     const val faqList="api/user/faq_list"
     const val socialSingUp ="api/user/social_signup"
     const val submitContact_Us="api/user/submit_contact_us"
+    const val notificationList="api/user/notification_list"
+    const val readNotification ="api/user/mark_as_read_notification"
+    const val markAllReadNotification="api/user/mark_as_all_read_notification"
+    const val clearAllNotification ="api/user/clear_all_notification"
 }

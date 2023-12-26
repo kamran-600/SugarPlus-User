@@ -1,11 +1,17 @@
 package com.sugerplus.ui.auth
 
+import android.content.Intent
 import android.util.Log
 import android.util.Patterns
 import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount
+import com.google.android.gms.auth.api.signin.GoogleSignInClient
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions
+import com.google.android.gms.common.api.ApiException
 import com.google.gson.Gson
 import com.sugerplus.R
 import com.sugerplus.base.BaseActivity
@@ -15,12 +21,15 @@ import com.sugerplus.ui.splash.SplashActivity
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
+import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.util.moveActivity
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 
 class SignupActivity : BaseActivity<ActivitySignupBinding>() {
     private lateinit var viewModel: M2ViewModel
+    private var mGoogleSignInClient: GoogleSignInClient? = null
+    var socialType: String? = ""
     val TAG = SplashActivity::class.java.simpleName
 
     override fun getViewBinding(): ActivitySignupBinding {
@@ -30,9 +39,21 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
     override fun initViews() {
         binding.included2.btnAction.text = getString(R.string.sign_up)
         viewModel = ViewModelProvider(this@SignupActivity)[M2ViewModel::class.java]
+        /*....................LastSignedInAccount........Google SignIn -----------------------------------------------------*/
+        val gso =
+            GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN).requestEmail().build()
+        mGoogleSignInClient = GoogleSignIn.getClient(this, gso)
+        val acct = GoogleSignIn.getLastSignedInAccount(this)
+        if (acct != null) {
+            /*socialImage = acct.photoUrl.toString()*/
+        }
     }
 
     override fun initControl() {
+        binding.google.setOnClickListener {
+            socialType = "1"
+            signIn()
+        }
         binding.tvBack.setOnClickListener { finish() }
         binding.included2.btnAction.setOnClickListener { signup() }
         CommonUtils.showHidePass(binding.imageView15, binding.edtPassword, this)
@@ -70,6 +91,28 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
     }
 
     override fun observer() {
+        viewModel.responseSocialLogin.observe(this) {
+            startActivity(Intent(this, HomeActivity::class.java))
+            it.response?.let {
+                val jsonString = Gson().toJson(it)
+                moveActivity(HomeActivity::class.java)
+                sharedPreference.isLogin = true
+                sharedPreference.userDetails = jsonString
+                sharedPreference.firstName = it.firstName ?: ""
+                sharedPreference.lastName = it.lastName ?: ""
+                sharedPreference.email_id = it.email ?: ""
+                sharedPreference.accessToken = it.accessToken ?: ""
+                sharedPreference.mobileNumber = it.mobileNumber ?: ""
+                sharedPreference.profile_image=it.profileImage
+            }
+        }
+        viewModel.progress.observe(this) {
+            if (it) {
+                binding.progressCircular11.visibility = View.VISIBLE
+            } else {
+                binding.progressCircular11.visibility = View.GONE
+            }
+        }
         viewModel.progress.observe(this@SignupActivity) {
             CommonUtils.commonActionButton(binding.included2, it)
         }
@@ -82,8 +125,6 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
 
         }
         viewModel.signupRes.observe(this@SignupActivity) {
-
-
             Log.e(TAG, "laxman: ${it.message}")
             it.response?.let {
                 val jsonString = Gson().toJson(it)
@@ -137,5 +178,34 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
 
 
     }
-
+    private fun signIn() {
+        val intent = mGoogleSignInClient!!.signInIntent
+        startActivityForResult(intent, 1000)
+    }
+    /*.....................GoogleSignIn onActivityResult................................*/
+    override fun onActivityResult(
+        requestCode: Int, resultCode: Int, data: Intent?
+    ) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 1000) {
+            val task = GoogleSignIn.getSignedInAccountFromIntent(data)
+            try {
+                val account: GoogleSignInAccount? = task.getResult(ApiException::class.java)
+                /*   ............Api   hit social login .......................*/
+                viewModel.socialLogin(
+                    social_id = account?.id.toString(),
+                    social_type = socialType.toString(),
+                    device_token = SharedPreferenceUtil.getInstance(this).deviceToken,
+                    device_type = "1",
+                    full_name = account?.displayName.toString(),
+                    email = account?.email.toString(),
+                    first_name = account?.givenName.toString(),
+                    last_name = account?.familyName.toString(),
+                    profile_image =account?.photoUrl.toString()
+                )
+            } catch (e: ApiException) {
+                Log.e("TAG", "signInResult:failed code=" + e.message)
+            }
+        }
+    }
 }

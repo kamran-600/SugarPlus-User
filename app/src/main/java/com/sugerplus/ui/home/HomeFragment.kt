@@ -22,6 +22,7 @@ import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentHomeBinding
 import com.sugerplus.response.BannerData
 import com.sugerplus.response.ProductDetails
+import com.sugerplus.ui.Notification.NotificationActivity
 import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.ui.product.ProductDetailsActivity
 import com.sugerplus.ui.product.ProductListActivity
@@ -116,6 +117,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
 
         binding.tvCatViewall.setOnClickListener {
             (activity as HomeActivity).movetoCat("")
+        }
+        binding.imageView14.setOnClickListener {
+            startActivity(Intent(requireContext(),NotificationActivity::class.java))
         }
 
     }

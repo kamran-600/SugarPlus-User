@@ -3,7 +3,11 @@ package com.sugerplus.viewmodel
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.sugerplus.response.ChangePasswordResponse
+import com.sugerplus.response.ClearAllNotificationResponse
 import com.sugerplus.response.FaqResponse
+import com.sugerplus.response.MarkAllReadNotificationResponse
+import com.sugerplus.response.NotificationListResponse
+import com.sugerplus.response.ReadMarkResponse
 import com.sugerplus.response.SocialLoginResponse
 import com.sugerplus.response.SubmitContact_UsResponse
 import com.sugerplus.webservice.ApiInterface
@@ -74,6 +78,73 @@ open class M7ViewModel : ViewModel() {
                 progress.value = false
             }.subscribe({
                 responseFaq.value = it
+            }, {
+                error.value = it
+            })
+
+    }
+
+    val responseNotificationList = MutableLiveData<NotificationListResponse>()
+    fun notificationList(access_token:String) {
+        disposable = api.notificationList(access_token = access_token)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                responseNotificationList.value = it
+            }, {
+                error.value = it
+            })
+
+    }
+
+    val responseReadMark = MutableLiveData<ReadMarkResponse>()
+    fun readMark(access_token: String,id:String) {
+        disposable = api.readNotification(access_token = access_token, _id = id)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                responseReadMark.value = it
+            }, {
+                error.value = it
+            })
+
+    }
+    val responseMarkAllRead = MutableLiveData<MarkAllReadNotificationResponse>()
+    fun markAllReadNotification(access_token: String) {
+        disposable = api.markAllReadNotification(access_token = access_token)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                responseMarkAllRead.value = it
+            }, {
+                error.value = it
+            })
+
+    }
+
+    val responseClearAllNotification = MutableLiveData<ClearAllNotificationResponse>()
+    fun clearAllNotification(access_token: String) {
+        disposable = api.clearAllNotification(access_token = access_token)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                responseClearAllNotification.value = it
             }, {
                 error.value = it
             })

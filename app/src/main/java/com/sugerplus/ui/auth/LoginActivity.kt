@@ -19,7 +19,6 @@ import com.sugerplus.model.ErrorModel
 import com.sugerplus.ui.home.HomeActivity
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
-import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.util.moveActivity
 import com.sugerplus.util.showToastMessage
@@ -29,7 +28,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
     private lateinit var viewModel: M2ViewModel
     private val TAG = LoginActivity::class.java.simpleName
     private var mGoogleSignInClient: GoogleSignInClient? = null
-    var socialType:String?=""
+    var socialType: String? = ""
 
     override fun getViewBinding(): ActivityLoginBinding {
         return ActivityLoginBinding.inflate(layoutInflater)
@@ -61,14 +60,14 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
     override fun initControl() {
         binding.included.btnAction.setOnClickListener { doLogin() }
         binding.tvForgot.setOnClickListener { moveActivity(ForgetPasswordActivity::class.java) }
-        binding.tvBack.setOnClickListener {   moveActivity(HomeActivity::class.java)}
+        binding.tvBack.setOnClickListener { moveActivity(HomeActivity::class.java) }
         binding.tvDnotHaveAccount.setOnClickListener { moveActivity(SignupActivity::class.java) }
 
         binding.imageView12.setOnClickListener {
             CommonUtils.showHidePass(binding.imageView12, binding.edtPassword, this)
         }
         binding.google.setOnClickListener {
-            socialType="1"
+            socialType = "1"
             signIn()
         }
     }
@@ -90,15 +89,35 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
             params[Enums.longitude.toString()] = "77.23243"
 
 
-            params[Enums.device_token.toString()] = SharedPreferenceUtil.getInstance(this).deviceToken
+            params[Enums.device_token.toString()] =
+                SharedPreferenceUtil.getInstance(this).deviceToken
 
             viewModel.doLogin(params)
         }
     }
 
     override fun observer() {
-        viewModel.responseSocialLogin.observe(this){
-startActivity(Intent(this,SignupActivity::class.java).putExtra("name",it.response.fullName))
+        viewModel.responseSocialLogin.observe(this) {
+
+            startActivity(Intent(this, HomeActivity::class.java))
+            it.response?.let { it ->
+                val jsonString = Gson().toJson(it)
+                if (it.status == 0) {
+                    moveActivity(HomeActivity::class.java)
+                    sharedPreference.userDetails = jsonString
+                    sharedPreference.firstName = it.firstName ?: ""
+                    sharedPreference.lastName = it.lastName ?: ""
+                    sharedPreference.email_id = it.email ?: ""
+                    sharedPreference.accessToken = it.accessToken ?: ""
+                    sharedPreference.mobileNumber = it.mobileNumber ?: ""
+                    sharedPreference.profile_image=it.profileImage
+                    sharedPreference.isLogin = true
+                    finish()
+                } else {
+                    //       showToastMessage(getString(R.string.your_id_is_blocked))
+                }
+
+            }
         }
         viewModel.progress.observe(this) {
             if (it) {
@@ -115,7 +134,7 @@ startActivity(Intent(this,SignupActivity::class.java).putExtra("name",it.respons
             val errorModel: ErrorModel? = Gson().fromJson(string, ErrorModel::class.java)
             errorModel?.let {
                 if (it.code == 405) {
-            //        showToastMessage(getString(R.string.your_id_is_blocked))
+                    //        showToastMessage(getString(R.string.your_id_is_blocked))
                 } else if (it.code == 400) {
                     showToastMessage(getString(R.string.user_does_not_exit))
                 } else {
@@ -138,7 +157,7 @@ startActivity(Intent(this,SignupActivity::class.java).putExtra("name",it.respons
                     sharedPreference.isLogin = true
                     finish()
                 } else {
-             //       showToastMessage(getString(R.string.your_id_is_blocked))
+                    //       showToastMessage(getString(R.string.your_id_is_blocked))
                 }
 
             } ?: kotlin.run {
@@ -149,27 +168,33 @@ startActivity(Intent(this,SignupActivity::class.java).putExtra("name",it.respons
         }
 
     }
+
     /*.....................Google Sign................................*/
     private fun signIn() {
         val intent = mGoogleSignInClient!!.signInIntent
         startActivityForResult(intent, 1000)
     }
+
     /*.....................GoogleSignIn onActivityResult................................*/
     override fun onActivityResult(
-        requestCode: Int, resultCode: Int, data: Intent?) {
+        requestCode: Int, resultCode: Int, data: Intent?
+    ) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 1000) {
             val task = GoogleSignIn.getSignedInAccountFromIntent(data)
             try {
                 val account: GoogleSignInAccount? = task.getResult(ApiException::class.java)
-/*   ............Api   hit social login .......................*/
+                /*   ............Api   hit social login .......................*/
                 viewModel.socialLogin(
                     social_id = account?.id.toString(),
                     social_type = socialType.toString(),
                     device_token = SharedPreferenceUtil.getInstance(this).deviceToken,
                     device_type = "1",
                     full_name = account?.displayName.toString(),
-                    email =account?.email.toString()
+                    email = account?.email.toString(),
+                    first_name = account?.givenName.toString(),
+                    last_name = account?.familyName.toString(),
+                    profile_image =account?.photoUrl.toString()
                 )
             } catch (e: ApiException) {
                 Log.e("TAG", "signInResult:failed code=" + e.message)
