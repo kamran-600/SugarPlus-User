@@ -4,10 +4,12 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.sugerplus.response.ChangePasswordResponse
 import com.sugerplus.response.ClearAllNotificationResponse
+import com.sugerplus.response.ContactUsResponse
 import com.sugerplus.response.FaqResponse
 import com.sugerplus.response.MarkAllReadNotificationResponse
 import com.sugerplus.response.NotificationListResponse
 import com.sugerplus.response.ReadMarkResponse
+import com.sugerplus.response.ResponsePrivacy
 import com.sugerplus.response.SocialLoginResponse
 import com.sugerplus.response.SubmitContact_UsResponse
 import com.sugerplus.webservice.ApiInterface
@@ -145,6 +147,40 @@ open class M7ViewModel : ViewModel() {
                 progress.value = false
             }.subscribe({
                 responseClearAllNotification.value = it
+            }, {
+                error.value = it
+            })
+
+    }
+
+    val responseContactUs = MutableLiveData<ContactUsResponse>()
+    fun contactUsApi(access_token: String,status:String) {
+        disposable = api.contactUS(access_token = access_token, status = status)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                responseContactUs.value = it
+            }, {
+                error.value = it
+            })
+
+    }
+
+    val responsePrvacy = MutableLiveData<ResponsePrivacy>()
+    fun privacyPolicy(access_token: String, status: String) {
+        disposable = api.privacyPolicy(access_token = access_token, status = status)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                responsePrvacy.value = it
             }, {
                 error.value = it
             })

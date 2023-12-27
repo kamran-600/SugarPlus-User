@@ -256,54 +256,69 @@ interface ApiInterface {
         @Field("current_password") current_password: String,
         @Field("new_password") new_password: String
     ): Observable<ChangePasswordResponse>
+
     @FormUrlEncoded
     @POST(AppConstant.submitContact_Us)
     fun submitContact(
-        @Header("access_token")access_token:String,
+        @Header("access_token") access_token: String,
         @Field("full_name") full_name: String,
         @Field("email") email: String,
         @Field("contact_number") contact_number: String,
-        @Field("message")message:String
+        @Field("message") message: String
     ): Observable<SubmitContact_UsResponse>
 
     @GET(AppConstant.faqList)
-    fun faq():Observable<FaqResponse>
+    fun faq(): Observable<FaqResponse>
+
     @FormUrlEncoded
     @POST(AppConstant.socialSingUp)
     fun socialLogin(
-        @Field("social_id")social_id:String,
-        @Field("social_type")social_type:String,
-        @Field("device_token")device_token:String,
-        @Field("device_type")device_type:String,
-        @Field("full_name")full_name:String,
-        @Field("email")email:String,
-        @Field("first_name")first_name:String,
-        @Field("last_name")last_name:String,
-        @Field("profile_image")profile_image:String
-    ):Observable<SocialLoginResponse>
+        @Field("social_id") social_id: String,
+        @Field("social_type") social_type: String,
+        @Field("device_token") device_token: String,
+        @Field("device_type") device_type: String,
+        @Field("full_name") full_name: String,
+        @Field("email") email: String,
+        @Field("first_name") first_name: String,
+        @Field("last_name") last_name: String,
+        @Field("profile_image") profile_image: String
+    ): Observable<SocialLoginResponse>
+
     @GET(AppConstant.notificationList)
     fun notificationList(
-        @Header("access_token")access_token:String
-    ):Observable<NotificationListResponse>
+        @Header("access_token") access_token: String
+    ): Observable<NotificationListResponse>
+
     @GET(AppConstant.markAllReadNotification)
     fun markAllReadNotification(
-        @Header("access_token")access_token:String
-    ):Observable<MarkAllReadNotificationResponse>
+        @Header("access_token") access_token: String
+    ): Observable<MarkAllReadNotificationResponse>
+
     @FormUrlEncoded
     @POST(AppConstant.readNotification)
     fun readNotification(
-        @Header("access_token")access_token:String,
-        @Field("_id")_id:String
-    ):Observable<ReadMarkResponse>
+        @Header("access_token") access_token: String,
+        @Field("_id") _id: String
+    ): Observable<ReadMarkResponse>
+
     @GET(AppConstant.clearAllNotification)
     fun clearAllNotification(
-        @Header("access_token")access_token:String
-    ):Observable<ClearAllNotificationResponse>
+        @Header("access_token") access_token: String
+    ): Observable<ClearAllNotificationResponse>
 
+    @FormUrlEncoded
     @POST(AppConstant.cmsSetting)
-    fun cmsApi(
+    fun contactUS(
+        @Header("access_token") access_token: String,
         @Field("status") status: String
-    ): Observable<TermsConditionResponse>
+    ): Observable<ContactUsResponse>
+
+    @FormUrlEncoded
+    @POST(AppConstant.cmsSetting)
+    fun privacyPolicy(
+        @Header("access_token") access_token: String,
+        @Field("status") status: String
+    ): Observable<ResponsePrivacy>
 }
 
 

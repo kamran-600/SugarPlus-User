@@ -12,36 +12,37 @@
         android:elevation="@dimen/_4sdp"
         android:indeterminate="true"
         android:indeterminateTint="@color/projectcolor"
-        android:visibility="invisible"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:visibility="visible" />
+        app:layout_constraintTop_toTopOf="parent" />
 
 
-    <TextView
-        android:id="@+id/tv_back"
-        style="@style/_regular"
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvSupportBack"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="@dimen/_30sdp"
+        android:layout_marginTop="@dimen/_40sdp"
         android:gravity="center_vertical"
         android:text="@string/back"
-        android:textSize="12sp"
+        android:textSize="14sp"
+        android:fontFamily="@font/raleway_medium"
         android:textColor="@color/projectcolor"
         app:drawableStartCompat="@drawable/back"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
+    <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/textView2"
-        style="@style/_large"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/support_chat"
-        app:layout_constraintBaseline_toBaselineOf="@+id/tv_back"
+        android:textSize="16sp"
+        android:textColor="@color/black"
+        android:fontFamily="@font/raleway_semibold"
+        app:layout_constraintBaseline_toBaselineOf="@+id/tvSupportBack"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
@@ -52,6 +53,68 @@
         android:layout_marginTop="16dp"
         android:background="@color/windowColor"
         app:layout_constraintTop_toBottomOf="@+id/textView2" />
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvSupportChat"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="10dp"
+        android:orientation="vertical"
+        tools:listitem="@layout/item_chat"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toTopOf="@+id/constraintLayout2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/view2"
+        app:layout_constraintVertical_bias="0.5" />
 
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintLayout2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp"
+        android:background="#FFFFFF"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/mChatEditText"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="2dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/rec_bg_10rsp"
+            android:hint="Write something here..."
+            android:inputType="textMultiLine"
+            android:maxWidth="200dp"
+            android:maxLines="3"
+            android:paddingVertical="11dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="10dp"
+            android:textColor="#B4B4B4"
+            android:textSize="12sp"
+            android:fontFamily="@font/raleway_regular"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/ivSendMessage"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.652" />
+
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivSendMessage"
+            android:layout_width="@dimen/_50sdp"
+            android:layout_height="@dimen/_50sdp"
+            android:layout_marginEnd="15dp"
+            android:padding="10dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/chat_send"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.6" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

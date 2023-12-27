@@ -30,14 +30,17 @@ import com.sugerplus.ui.product.SearchProductActivity
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
+import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
+import com.sugerplus.viewmodel.M7ViewModel
 import java.text.FieldPosition
 
 
 class HomeFragment : BaseFragment<FragmentHomeBinding>(),
     RecommendationsItemAdapter.ProductItemClickListener {
     lateinit var m2ViewModel: M2ViewModel
+    private lateinit var viewModel: M7ViewModel
     private var mBannerList = ArrayList<BannerData>()
     private lateinit var adapter: ViewPagerBannerAdapter
     private var numPages = 0
@@ -61,6 +64,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
 
     override fun initViews() {
         m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
+        viewModel = ViewModelProvider(this)[M7ViewModel::class.java]
     }
 
     override fun onResume() {
@@ -68,6 +72,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
         m2ViewModel.homePage(sharedPreference.accessToken)
         binding.rvCourseFeatured.adapter =
             RecommendationsItemAdapter(requireContext(), list, Enums.product.toString())
+        viewModel.notificationList(access_token = SharedPreferenceUtil.getInstance(requireContext()).accessToken)
 
 
     }
@@ -126,6 +131,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
 
 
     override fun observer() {
+        viewModel.responseNotificationList.observe(this){
+           binding.tvCount.text= it.response?.size.toString()
+        }
         m2ViewModel.error.observe(requireActivity()) {
             ErrorUtil.handlerGeneralError(requireContext(), it)
         }

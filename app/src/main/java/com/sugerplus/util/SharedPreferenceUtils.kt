@@ -78,6 +78,10 @@ private constructor(val context: Context) {
         get() = sharedPreferences["mobileNumber", ""]!!
         set(value) = sharedPreferences.set("mobileNumber", value)
 
+    var id: String
+        get() = sharedPreferences["id", ""]!!
+        set(value) = sharedPreferences.set("id", value)
+
 
     var firstName: String
         get() = sharedPreferences["firstName", ""]!!

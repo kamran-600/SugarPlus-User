@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvDay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/black"
+        android:text="Today"
+        android:textSize="12sp"
+        android:paddingVertical="4dp"
+        android:paddingHorizontal="14dp"
+        android:background="@drawable/bg_notification_unselected"
+        android:layout_marginTop="20dp"
+        android:fontFamily="@font/raleway_regular"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/ccSender"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvDay">
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/ivSenderImage"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginStart="12dp"
+            android:src="@drawable/user"
+            app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintBottom_toBottomOf="parent"
+            />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="215dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/sender_bg"
+            android:layout_marginEnd="15dp"
+            android:layout_marginStart="15dp"
+            app:layout_constraintStart_toEndOf="@+id/ivSenderImage"
+            app:layout_constraintBottom_toBottomOf="@+id/ivSenderImage">
+
+            <TextView
+                android:id="@+id/mSenderMessage"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:fontFamily="@font/raleway_regular"
+                android:text="Lorem Ipsum is simply dummy text of the printing typesetting industry."
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:layout_marginHorizontal="10dp"
+                android:paddingVertical="15dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/ccReciver"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:layout_marginTop="25dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/ccSender">
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/ivReciverImage"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_marginEnd="20dp"
+        android:src="@drawable/user"
+        app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintBottom_toBottomOf="parent" />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="215dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/reciver_bg"
+        android:layout_marginEnd="15dp"
+        android:layout_marginStart="15dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/ivReciverImage"
+        app:layout_constraintBottom_toBottomOf="@+id/ivReciverImage">
+
+        <TextView
+            android:id="@+id/mReciverMessage"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:fontFamily="@font/raleway_regular"
+            android:text="Lorem Ipsum is simply dummy text of the printing typesetting industry."
+            android:textColor="#5B6163"
+            android:textSize="12sp"
+            android:layout_marginHorizontal="10dp"
+            android:paddingVertical="15dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

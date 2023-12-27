@@ -24,16 +24,14 @@ class NotificationActivity : AppCompatActivity(), View.OnClickListener {
         initControl()
         observer()
     }
-
     private fun initView() {
+        binding.tvback.setOnClickListener { onBackPressed() }
         binding.ivdots.setOnClickListener(this)
         binding.tvallMark.setOnClickListener(this)
         binding.tvClearAll.setOnClickListener(this)
         viewModel = ViewModelProvider(this)[M7ViewModel::class.java]
         viewModel.notificationList(access_token = SharedPreferenceUtil.getInstance(this).accessToken)
     }
-
-
     private fun initControl() {
 
     }
@@ -56,13 +54,14 @@ class NotificationActivity : AppCompatActivity(), View.OnClickListener {
         }
         /*.....................Mark All Read...........................................................*/
         viewModel.responseMarkAllRead.observe(this) {
+            viewModel.notificationList(access_token = SharedPreferenceUtil.getInstance(this).accessToken)
             binding.ccMarkAllRead.visibility = View.GONE
-            binding.rvNotification.adapter?.notifyDataSetChanged()
+           // binding.rvNotification.adapter?.notifyDataSetChanged()
         }
         /*.............Clear all notification...............................................................*/
         viewModel.responseClearAllNotification.observe(this){
             binding.ccMarkAllRead.visibility = View.GONE
-            binding.rvNotification.adapter?.notifyDataSetChanged()
+            viewModel.notificationList(access_token = SharedPreferenceUtil.getInstance(this).accessToken)
         }
         viewModel.progress.observe(this) {
             if (it) {

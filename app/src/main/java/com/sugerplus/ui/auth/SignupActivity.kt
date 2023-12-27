@@ -104,6 +104,7 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
                 sharedPreference.accessToken = it.accessToken ?: ""
                 sharedPreference.mobileNumber = it.mobileNumber ?: ""
                 sharedPreference.profile_image=it.profileImage
+                sharedPreference.id=it.id.toString()
             }
         }
         viewModel.progress.observe(this) {
@@ -136,6 +137,7 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
                 sharedPreference.lastName = it.last_name ?: ""
                 sharedPreference.email_id = it.email ?: ""
                 sharedPreference.mobileNumber = it.mobile_number ?: ""
+                sharedPreference.id=it._id.toString()
             }
         }
 

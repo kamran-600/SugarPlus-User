@@ -36,11 +36,13 @@ class NotificationAdapter(var list:ArrayList<NotificationListResponse.Response?>
             holder.binding.ccmain.setOnClickListener {
                 readNotification.readNotification(id = list?.get(position)?._id.toString())
                 list?.get(position)?.is_read = if (list?.get(position)?.is_read == 1) 0 else 1
-
             }
             if (list?.get(position)?.is_read == 1) {
-            } else {
+                holder.binding.vSelect.visibility=View.GONE
                 holder.binding.ccmain.setBackgroundDrawable(resources.getDrawable(R.drawable.bg_notification_unselected))
+            } else {
+                holder.binding.vSelect.visibility=View.VISIBLE
+                holder.binding.ccmain.setBackgroundDrawable(resources.getDrawable(R.drawable.bg_notification_select))
             }
         }
     }

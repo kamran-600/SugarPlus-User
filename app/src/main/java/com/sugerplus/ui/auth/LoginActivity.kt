@@ -111,6 +111,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
                     sharedPreference.accessToken = it.accessToken ?: ""
                     sharedPreference.mobileNumber = it.mobileNumber ?: ""
                     sharedPreference.profile_image=it.profileImage
+                    sharedPreference.id=it.id.toString()
                     sharedPreference.isLogin = true
                     finish()
                 } else {
@@ -154,6 +155,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
                     sharedPreference.lastName = it.last_name ?: ""
                     sharedPreference.email_id = it.email ?: ""
                     sharedPreference.mobileNumber = it.mobile_number ?: ""
+                    sharedPreference.id=it._id.toString()
                     sharedPreference.isLogin = true
                     finish()
                 } else {

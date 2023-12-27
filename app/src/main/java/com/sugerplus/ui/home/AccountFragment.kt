@@ -105,6 +105,10 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
                     .putExtra("PrivacyPolicy","PrivacyPolicy"))
 
             }
+            tvAbout.setOnClickListener {
+                startActivity(Intent(requireContext(), LegalActivity::class.java)
+                    .putExtra("AboutUs","AboutUs"))
+            }
             tvLegal.setOnClickListener {
                 startActivity(Intent(requireContext(), LegalActivity::class.java)
                     .putExtra("Legal","Legal"))

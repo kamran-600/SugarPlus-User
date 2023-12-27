@@ -1,11 +1,14 @@
 package com.sugerplus.ui.other
 
+import android.text.Html
 import android.view.View
 import android.webkit.WebView
 import androidx.lifecycle.ViewModelProvider
 import com.sugerplus.R
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityLegalBinding
+import com.sugerplus.util.ErrorUtil
+import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.util.setStatusBarTransparentNew
 import com.sugerplus.viewmodel.M7ViewModel
 
@@ -17,29 +20,52 @@ class LegalActivity : BaseActivity<ActivityLegalBinding>(), View.OnClickListener
     }
     override fun initControl() {
         setStatusBarTransparentNew()
-        viewModel = ViewModelProvider(this)[M7ViewModel::class.java]
     }
     override fun initViews() {
+        viewModel = ViewModelProvider(this)[M7ViewModel::class.java]
         if (intent.hasExtra("TermsCondition")){
             binding.tvName.text="Terms & Conditions"
-            val url = "http://3.29.249.35:3000/api/user/get_cms/"
-            binding.webview.settings.javaScriptEnabled = true
-            binding.webview.loadUrl(url)
+            viewModel.privacyPolicy(access_token = SharedPreferenceUtil.getInstance(this).accessToken, status = "0")
         }else if (intent.hasExtra("PrivacyPolicy")){
             binding.tvName.text="Privacy Policy"
-            val url = "http://3.29.249.35:3000/api/user/get_cms"
-            binding.webview.settings.javaScriptEnabled = true
-            binding.webview.loadUrl(url)
+            viewModel.privacyPolicy(access_token = SharedPreferenceUtil.getInstance(this).accessToken, status = "1")
         }else if (intent.hasExtra("Legal")){
-
+            viewModel.privacyPolicy(access_token = SharedPreferenceUtil.getInstance(this).accessToken, status = "2")
         }else if (intent.hasExtra("Help")){
             binding.tvName.text="Help"
+            viewModel.privacyPolicy(access_token = SharedPreferenceUtil.getInstance(this).accessToken, status = "3")
+        }else if (intent.hasExtra("AboutUs")){
+            binding.tvName.text="About Us"
+            viewModel.privacyPolicy(access_token = SharedPreferenceUtil.getInstance(this).accessToken, status = "5")
+
         }
         binding.tvBack.setOnClickListener { onBackPressed() }
     }
 
 
     override fun observer() {
+        viewModel.responsePrvacy.observe(this){
+            if (!it.response?.terms_and_condition.isNullOrEmpty()){
+                binding.webview.text = Html.fromHtml(it.response?.terms_and_condition)
+            }else if (!it.response?.privacy_policy.isNullOrEmpty()){
+                binding.webview.text = Html.fromHtml(it.response?.privacy_policy)
+            }else if (!it.response?.legal.isNullOrEmpty()){
+                binding.webview.text = Html.fromHtml(it.response?.legal)
+            }else if (!it.response?.help.isNullOrEmpty()){
+                binding.webview.text = Html.fromHtml(it.response?.help)
+            }else if (!it.response?.about_us.isNullOrEmpty()){
+                binding.webview.text = Html.fromHtml(it.response?.about_us)
+            }
+        }
+        viewModel.progress.observe(this) {
+            if (it) {
+                binding.progressbar.visibility = View.VISIBLE
+            } else {
+                binding.progressbar.visibility = View.GONE
+            } }
+        viewModel.error.observe(this) {
+            ErrorUtil.handlerGeneralError(this, it)
+        }
 
     }
 
