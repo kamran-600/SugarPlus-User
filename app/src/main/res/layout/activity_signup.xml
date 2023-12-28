@@ -44,7 +44,7 @@
         app:layout_constraintVertical_bias="0.609"
         tools:layout_editor_absoluteX="20dp">
 
-        <androidx.cardview.widget.CardView
+       <!-- <androidx.cardview.widget.CardView
             android:id="@+id/language"
             android:layout_width="@dimen/_20sdp"
             android:layout_height="@dimen/_20sdp"
@@ -62,8 +62,6 @@
                 android:layout_gravity="center"
                 android:layout_margin="@dimen/_5sdp"
                 app:srcCompat="@drawable/language" />
-
-
         </androidx.cardview.widget.CardView>
 
         <include
@@ -76,7 +74,7 @@
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="@+id/language"
             app:layout_constraintTop_toBottomOf="@+id/language"
-            tools:visibility="visible" />
+            tools:visibility="visible" />-->
 
         <ImageView
             android:id="@+id/imageView"

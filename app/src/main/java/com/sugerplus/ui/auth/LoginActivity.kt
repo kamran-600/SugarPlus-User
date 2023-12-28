@@ -3,6 +3,8 @@ package com.sugerplus.ui.auth
 import android.content.Intent
 import android.util.Log
 import android.view.View
+import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
@@ -69,6 +71,32 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
         binding.google.setOnClickListener {
             socialType = "1"
             signIn()
+        }
+        binding.imgLanguage.setOnClickListener {
+            if (binding.includedLanguage.mainLayout11.isVisible) {
+                binding.includedLanguage.mainLayout11.visibility = View.GONE
+            } else {
+                binding.includedLanguage.mainLayout11.visibility = View.VISIBLE
+            }
+        }
+        binding.includedLanguage.layoutArbic.setOnClickListener {
+            binding.imgLanguage.setImageDrawable(
+                ContextCompat.getDrawable(
+                    this,
+                    R.drawable.language_flag_arabic
+                )
+            )
+            binding.includedLanguage.mainLayout11.visibility = View.GONE
+        }
+        binding.includedLanguage.layoutEnglish.setOnClickListener {
+            binding.imgLanguage.setImageDrawable(
+                ContextCompat.getDrawable(
+                    this,
+                    R.drawable.language_flag_english
+                )
+            )
+            binding.includedLanguage.mainLayout11.visibility = View.GONE
+
         }
     }
 

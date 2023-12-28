@@ -70,11 +70,7 @@ class AddressListAdapter(val context: Context) :
                 imageView7.setImageDrawable(
                     ContextCompat.getDrawable(
                         context,
-                        R.drawable.ic_work_addr
-                    )
-                )
-
-            }
+                        R.drawable.ic_work_addr)) }
 
             if (address.is_primary == 1) {
                 checkBoxPrimary.isChecked = true

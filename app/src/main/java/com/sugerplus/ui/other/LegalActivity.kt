@@ -24,18 +24,18 @@ class LegalActivity : BaseActivity<ActivityLegalBinding>(), View.OnClickListener
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M7ViewModel::class.java]
         if (intent.hasExtra("TermsCondition")){
-            binding.tvName.text="Terms & Conditions"
+            binding.tvName.text= getString(R.string.terms_conditions)
             viewModel.privacyPolicy(access_token = SharedPreferenceUtil.getInstance(this).accessToken, status = "0")
         }else if (intent.hasExtra("PrivacyPolicy")){
-            binding.tvName.text="Privacy Policy"
+            binding.tvName.text= getString(R.string.privacy_policy_)
             viewModel.privacyPolicy(access_token = SharedPreferenceUtil.getInstance(this).accessToken, status = "1")
         }else if (intent.hasExtra("Legal")){
             viewModel.privacyPolicy(access_token = SharedPreferenceUtil.getInstance(this).accessToken, status = "2")
         }else if (intent.hasExtra("Help")){
-            binding.tvName.text="Help"
+            binding.tvName.text= getString(R.string.help_setting)
             viewModel.privacyPolicy(access_token = SharedPreferenceUtil.getInstance(this).accessToken, status = "3")
         }else if (intent.hasExtra("AboutUs")){
-            binding.tvName.text="About Us"
+            binding.tvName.text= getString(R.string.about_us)
             viewModel.privacyPolicy(access_token = SharedPreferenceUtil.getInstance(this).accessToken, status = "5")
 
         }

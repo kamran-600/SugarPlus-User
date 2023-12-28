@@ -53,6 +53,14 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
 
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
+        binding.imageView5.setOnClickListener {
+                val intent = Intent(Intent.ACTION_SEND)
+                intent.setType("text/plain")
+                intent.putExtra(Intent.EXTRA_SUBJECT, "My application name")
+                intent.putExtra(Intent.EXTRA_TEXT, "This is my text")
+                startActivity(Intent.createChooser(intent, "choose one"))
+            
+        }
         CommonUtils.changeStatusBar(this@ProductDetailsActivity)
         product_id = intent.getStringExtra(Enums.id.toString()).toString()
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]

@@ -25,6 +25,9 @@ class NotificationActivity : AppCompatActivity(), View.OnClickListener {
         observer()
     }
     private fun initView() {
+        binding.ccNoty.setOnClickListener {
+            binding.ccMarkAllRead.visibility = View.GONE
+        }
         binding.tvback.setOnClickListener { onBackPressed() }
         binding.ivdots.setOnClickListener(this)
         binding.tvallMark.setOnClickListener(this)
@@ -41,6 +44,7 @@ class NotificationActivity : AppCompatActivity(), View.OnClickListener {
             binding.rvNotification.adapter =
                 NotificationAdapter(it.response, object : NotificationAdapter.Readmessage {
                     override fun readNotification(id: String) {
+                        binding.ccMarkAllRead.visibility = View.GONE
                         viewModel.readMark(
                             access_token = SharedPreferenceUtil.getInstance(this@NotificationActivity).accessToken,
                             id = id
@@ -78,6 +82,9 @@ class NotificationActivity : AppCompatActivity(), View.OnClickListener {
     override fun onClick(p0: View?) {
         when (p0?.id) {
             R.id.ivdots -> {
+                if ( binding.ccMarkAllRead.visibility==View.VISIBLE){
+                    binding.ccMarkAllRead.visibility = View.GONE
+                }else
                 binding.ccMarkAllRead.visibility = View.VISIBLE
             }
             R.id.tvallMark -> {

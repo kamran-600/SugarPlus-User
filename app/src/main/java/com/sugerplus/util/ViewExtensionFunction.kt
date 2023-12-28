@@ -9,13 +9,41 @@ import android.view.WindowManager
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Date
 
 
 fun myLog(string :String){
     Log.e("Roopal===",string)
 }
+@RequiresApi(Build.VERSION_CODES.O)
+fun checkDate(timestam:Long):String {
+    // Assume you have a timestamp represented as a Date object
+    val timestamp = timestam // For example, 2022-12-28 12:00:00
 
+    val date = Instant.ofEpochMilli(timestamp)
+        .atZone(ZoneId.systemDefault())
+        .toLocalDate()
+
+    val today = LocalDate.now()
+    val yesterday = today.minusDays(1)
+
+    when {
+        date == today -> return "today"
+        date == yesterday -> return "Yesterday"
+        else -> {
+            val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+            val formattedDateTime = date.format(formatter)
+            return formattedDateTime
+        }
+    }
+}
 val String.isValidname: Boolean
     get() = this.length in 1..18
 

@@ -283,4 +283,25 @@
         libero vel nunc consequat, quis tincidunt nisl eleifend. Cras bibendum enim a justo luctus
         vestibulum. Fusce dictum libero quis erat maximus, vitae volutpat diam dignissim.
     </string>
+    <string name="terms_conditions"><![CDATA[Terms & Conditions]]></string>
+    <string name="privacy_policy_">Privacy Policy</string>
+    <string name="help_setting">Help</string>
+    <string name="about_us">About Us</string>
+    <string name="do_not_ingest_keep_away_from_direct_sunlight_and_moisture_do_not_apply_on_bruised_or_cut_skin_always_do_a_patch_test_before_using_any_new_cosmetic_or_personal_care_product_on_skin">Do not ingest. Keep away from direct sunlight and moisture. Do not apply on bruised or cut skin. Always do a patch test before using any new cosmetic or personal care product on skin.</string>
+    <string name="enter_current_password">Enter Current Password</string>
+    <string name="enter_new_password">Enter New Password</string>
+    <string name="re_enter_new_password">Re-Enter New Password</string>
+    <string name="enter_confirmr_new_password">Enter Confirmr New Password</string>
+    <string name="write_something_here">Write something here...</string>
+    <string name="today">Today</string>
+    <string name="send">Send</string>
+    <string name="happy_birthday">Happy Birthday</string>
+    <string name="message_order">Message</string>
+    <string name="to_order">To</string>
+    <string name="mark">Mark</string>
+    <string name="from_order">From</string>
+    <string name="added_wish_quote">Added Wish Quote</string>
+    <string name="packed">Packed</string>
+    <string name="shipped">Shipped</string>
+    <string name="delivered_order">Delivered</string>
 </resources>

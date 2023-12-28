@@ -62,8 +62,8 @@
             android:exported="false" />
         <activity
             android:name=".ui.other.SupportChatActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustPan"/>
+            android:exported="true">
+        </activity>
         <activity
             android:name=".ui.order.ItemOrderDetailsActivity"
             android:exported="false" />
@@ -90,7 +90,9 @@
             android:exported="false" />
         <activity
             android:name=".ui.address.AddressActivity"
-            android:exported="false" />
+            android:exported="true"
+            android:windowSoftInputMode="adjustPan">
+        </activity>
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -128,7 +130,6 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>

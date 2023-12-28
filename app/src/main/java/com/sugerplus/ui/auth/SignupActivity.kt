@@ -48,7 +48,6 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
             /*socialImage = acct.photoUrl.toString()*/
         }
     }
-
     override fun initControl() {
         binding.google.setOnClickListener {
             socialType = "1"
@@ -59,7 +58,7 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
         CommonUtils.showHidePass(binding.imageView15, binding.edtPassword, this)
         CommonUtils.showHidePass(binding.imageView16, binding.confirmPassword, this)
 
-        binding.language.setOnClickListener {
+       /* binding.language.setOnClickListener {
             if (binding.includedLanguage.mainLayout11.isVisible) {
                 binding.includedLanguage.mainLayout11.visibility = View.GONE
             } else {
@@ -87,7 +86,7 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
             )
             binding.includedLanguage.mainLayout11.visibility = View.GONE
 
-        }
+        }*/
     }
 
     override fun observer() {

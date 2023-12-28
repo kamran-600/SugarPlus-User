@@ -48,7 +48,10 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
 
             if (data.address_type == 1) {
                 binding.rdbHome.isChecked = true
-            } else {
+            }else if (data.address_type==0){
+                binding.rbdOther.isChecked=true
+            }
+            else {
                 binding.rdbWork.isChecked = true
             }
 
@@ -98,7 +101,7 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
         } else if (state.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_region))
         }
-        else if (state.isEmpty()) {
+        else if (pincode.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_pincode))
         }
         else {

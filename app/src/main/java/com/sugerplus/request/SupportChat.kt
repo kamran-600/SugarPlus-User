@@ -16,6 +16,7 @@ data class Chats(
     var receiverName:String="",
     var receiverid:String="",
     var senderImage:String="",
+    var userName:String="",
     var senderName:String="",
     var senderid:String="",
     @SerializedName("timestamp")

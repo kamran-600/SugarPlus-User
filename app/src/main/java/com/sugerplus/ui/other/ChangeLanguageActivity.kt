@@ -15,7 +15,22 @@ class ChangeLanguageActivity : BaseActivity<ActivityChangeLanguageBinding>() {
 
     override fun initControl() {
         binding.tvBack.setOnClickListener { finish() }
-        binding.included3.btnAction.text = getString(R.string.save)
+       binding.tvlanguage.setOnClickListener { onBackPressed() }
+        binding.constraintLayout11.setOnClickListener {
+            binding.constraintLayout11.setBackgroundDrawable(resources.getDrawable(R.drawable.add_bg))
+            binding.textView51.setTextColor(resources.getColor(R.color.white))
+
+            binding.constraintLayout10.setBackgroundDrawable(resources.getDrawable(R.drawable.rec_8brgs))
+            binding.textView52.setTextColor(resources.getColor(R.color.black))
+        }
+        binding.constraintLayout10.setOnClickListener {
+            binding.constraintLayout10.setBackgroundDrawable(resources.getDrawable(R.drawable.add_bg))
+            binding.textView52.setTextColor(resources.getColor(R.color.white))
+
+            binding.constraintLayout11.setBackgroundDrawable(resources.getDrawable(R.drawable.rec_8brgs))
+            binding.textView51.setTextColor(resources.getColor(R.color.black))
+
+        }
     }
 
     override fun observer() {

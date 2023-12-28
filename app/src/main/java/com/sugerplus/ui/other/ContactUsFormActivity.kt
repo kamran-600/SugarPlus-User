@@ -26,8 +26,6 @@ class ContactUsFormActivity : BaseActivity<ActivityContactUsFormBinding>(), View
     override fun getViewBinding(): ActivityContactUsFormBinding {
         return ActivityContactUsFormBinding.inflate(layoutInflater)
     }
-
-
     override fun initViews() {
         setStatusBarTransparentNew()
         viewModel = ViewModelProvider(this)[M7ViewModel::class.java]
@@ -68,7 +66,9 @@ class ContactUsFormActivity : BaseActivity<ActivityContactUsFormBinding>(), View
                     showToastMessage("Please enter email")
                 } else if (binding.edtContactUs.text.toString().isNullOrEmpty()) {
                     showToastMessage("Please enter contact us")
-                } else if (binding.edtMessage.text.toString().isNullOrEmpty()) {
+                }else if  ((binding.edtContactUs.text.toString().length < 8) && (binding.edtContactUs.text.toString().length < 16)) {
+                    showToastMessage("Please enter contact minimum 8 maximum 16")
+                    } else if (binding.edtMessage.text.toString().isNullOrEmpty()) {
                     showToastMessage("Please enter message")
                 } else {
                     viewModel.submitContact(

@@ -14,7 +14,7 @@
         android:layout_marginStart="16dp"
         android:layout_marginTop="@dimen/_30sdp"
         android:drawableStart="@drawable/back"
-        android:text="Back"
+        android:text="@string/back"
         android:textColor="@color/projectcolor"
         android:textSize="14sp"
         app:layout_constraintStart_toStartOf="parent"
@@ -58,7 +58,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="16dp"
-        android:text="123456"
+        android:text=""
         android:textAllCaps="false"
         android:textColor="@color/projectcolor"
         app:layout_constraintBottom_toBottomOf="@id/view"
@@ -89,10 +89,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:listitem="@layout/order_detail_item_layout" />
-
-
-
-            <View
+ <View
                 android:id="@+id/dash_view"
                 android:layout_width="match_parent"
                 android:layout_height="2dp"
@@ -114,7 +111,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="8dp"
-                    android:text="Message"
+                    android:text="@string/message_order"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/to_txt" />
 
@@ -123,7 +120,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="16dp"
-                    android:text="Happy Birthday"
+                    android:text="@string/happy_birthday"
                     app:layout_constraintBottom_toBottomOf="@id/message_txt"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@id/message_txt" />
@@ -135,7 +132,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="8dp"
-                    android:text="To"
+                    android:text="@string/to_order"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/from_txt" />
 
@@ -144,7 +141,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="16dp"
-                    android:text="Mark"
+                    android:text="@string/mark"
                     app:layout_constraintBottom_toBottomOf="@id/to_txt"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@id/to_txt" />
@@ -155,7 +152,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="8dp"
-                    android:text="From"
+                    android:text="@string/from_order"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/wish_quote" />
 
@@ -164,7 +161,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="16dp"
-                    android:text="John"
+                    android:text=""
                     app:layout_constraintBottom_toBottomOf="@id/from_txt"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@id/from_txt" />
@@ -176,7 +173,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="16dp"
-                    android:text="Added Wish Quote"
+                    android:text="@string/added_wish_quote"
                     android:textColor="@color/black"
                     android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="parent"
@@ -227,7 +224,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="16dp"
                 android:layout_marginBottom="12dp"
-                android:text="$100"
+                android:text=""
                 android:textAllCaps="false"
                 android:textColor="@color/projectcolor"
                 app:layout_constraintBottom_toBottomOf="@id/total_amount_txt"
@@ -351,7 +348,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Packed"
+                    android:text="@string/packed"
                     android:visibility="visible"
                     app:layout_constraintEnd_toEndOf="@+id/viewPicked"
                     app:layout_constraintHorizontal_bias="0.533"
@@ -364,7 +361,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Shipped"
+                    android:text="@string/shipped"
                     app:layout_constraintBottom_toBottomOf="@+id/Packed_txt"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent" />
@@ -375,7 +372,7 @@
                     style="@style/_regular"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Delivered"
+                    android:text="@string/delivered_order"
                     app:layout_constraintBottom_toBottomOf="@+id/Shipped_txt"
                     app:layout_constraintEnd_toEndOf="@+id/viewDelivered"
                     app:layout_constraintStart_toStartOf="@+id/viewDelivered"

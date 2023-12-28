@@ -32,9 +32,7 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
         CommonUtils.changeStatusBar(this@AddressListActivity)
-
         binding.saveBtn.isVisible = intent.hasExtra("order")
-
         binding.saveBtn.setOnClickListener {
             finish()
         }
@@ -53,7 +51,6 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
         setResult(RESULT_OK, intent)
         finish()
     }
-
     override fun initControl() {
         binding.tvAddAddress.setOnClickListener {
             startActivity(
@@ -61,7 +58,6 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
                     .putExtra(Enums.redirected_from.toString(), Enums.addAddress.toString())
             )
         }
-
         binding.tvBack.setOnClickListener { finish() }
     }
 
@@ -73,18 +69,21 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
             if (it) binding.progressBar23424.visibility = View.VISIBLE
             else binding.progressBar23424.visibility = View.INVISIBLE
         }
-
         viewModel.getAddressListRes.observe(this) {
             it.response?.let { addressData ->
                 adapter.setData(addressData)
                 adapter.setListener(this)
                 binding.rvAddressList.adapter = adapter
-
+            }
+            if (it.response?.size==0){
+                binding.saveBtn.visibility=View.GONE
+            }else{
+                binding.saveBtn.visibility=View.VISIBLE
             }
         }
-
         viewModel.deleteAddressRes.observe(this) {
             // showToastMessage(it.message ?: "")
+            viewModel.getAddress(sharedPreference.accessToken)
         }
 
         viewModel.makePrimaryRes.observe(this) {

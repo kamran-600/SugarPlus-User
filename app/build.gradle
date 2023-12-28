@@ -4,11 +4,9 @@ plugins {
     id("com.google.gms.google-services")
     id 'com.google.android.libraries.mapsplatform.secrets-gradle-plugin'
 }
-
 android {
     namespace 'com.sugerplus'
     compileSdk 33
-
     defaultConfig {
         applicationId "com.sugerplus"
         minSdk 24
@@ -99,7 +97,9 @@ dependencies {
     /*....................RealTime Data Base.........................................................*/
     implementation 'com.google.firebase:firebase-database:20.3.0'
     /*...................instragram........................*/
-        implementation 'com.instagram.android:instagram-android-sdk:1.0.0'
+  //  implementation 'com.instagram.android:instagram-android-sdk:1.0.0'
+
+
 
 
 

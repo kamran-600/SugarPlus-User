@@ -38,7 +38,7 @@ class SupportChatActivity : BaseActivity<ActivityChatBinding>(),View.OnClickList
 
     }
     fun getMessagesFromUser(listener: ChildEventListener, uniqueId:String) {
-        supportRef.child(uniqueId).addChildEventListener(listener)
+        supportRef.child("user").child(uniqueId).addChildEventListener(listener)
     }
     override fun observer() {
     }
@@ -91,9 +91,11 @@ class SupportChatActivity : BaseActivity<ActivityChatBinding>(),View.OnClickList
             timestamp = timeStamp,
             uid = id?:"",
             receiverid = "admin",
+            senderName =SharedPreferenceUtil.getInstance(this).firstName+" "+SharedPreferenceUtil.getInstance(this).lastName,
             senderImage =SharedPreferenceUtil.getInstance(this).profile_image,
-            senderName = SharedPreferenceUtil.getInstance(this).firstName+" "+SharedPreferenceUtil.getInstance(this).lastName)
-        supportRef.child(unoqueId).child(id).setValue(message)
+            userName =SharedPreferenceUtil.getInstance(this).firstName+" "+SharedPreferenceUtil.getInstance(this).lastName)
+        supportRef.child("user").child(unoqueId).child(id).setValue(message)
+        supportRef.child("recent_message").child(unoqueId).setValue(message)
 
     }
 }

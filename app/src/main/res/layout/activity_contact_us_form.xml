@@ -151,6 +151,7 @@
         android:inputType="number"
         android:paddingStart="8dp"
         android:textSize="12sp"
+        android:maxLength="16"
         app:layout_constraintEnd_toEndOf="@+id/edt_email"
         app:layout_constraintStart_toStartOf="@+id/textView522"
         app:layout_constraintTop_toBottomOf="@+id/textView522" />
@@ -194,7 +195,7 @@
         android:fontFamily="@font/raleway_semibold"
         android:gravity="center"
         android:paddingVertical="15dp"
-        android:text="Send"
+        android:text="@string/send"
         android:textColor="@color/white"
         android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"

@@ -19,11 +19,8 @@ import com.sugerplus.ui.other.ChangeLanguageActivity
 import com.sugerplus.ui.other.ContactUsActivity
 import com.sugerplus.ui.other.ContactUsFormActivity
 import com.sugerplus.ui.other.FaqsActivity
-import com.sugerplus.ui.other.HelpActivity
 import com.sugerplus.ui.other.LegalActivity
-import com.sugerplus.ui.other.PrivacyPolicyActivity
 import com.sugerplus.ui.other.SupportChatActivity
-import com.sugerplus.ui.other.TermsAndConditionActivity
 import com.sugerplus.util.Enums
 
 class AccountFragment : BaseFragment<FragmentAccountBinding>() {
@@ -140,6 +137,7 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
                 startActivity(Intent(requireContext(), ChangeLanguageActivity::class.java))
 
             }
+            tvShareApp1.setOnClickListener { shareApp() }
         }
 
     }
@@ -154,6 +152,13 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
                 .placeholder(R.drawable.user).into(binding.imgProfile)
 
         }
+    }
+    private fun shareApp(){
+        val intent = Intent(Intent.ACTION_SEND)
+        intent.setType("text/plain")
+        intent.putExtra(Intent.EXTRA_SUBJECT, "My application name")
+        intent.putExtra(Intent.EXTRA_TEXT, "This is my text")
+        startActivity(Intent.createChooser(intent, "choose one"))
     }
 
 
