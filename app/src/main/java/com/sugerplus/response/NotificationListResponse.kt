@@ -2,19 +2,25 @@ package com.sugerplus.response
 
 data class NotificationListResponse(
     val message: String?, // Success.
-    val response: ArrayList<Response?>?
+    val response: Response?
 ) {
     data class Response(
-        val _id: String?, // 6584303a40a66c17b08c353c
-        val createdAt: String?, // 2023-12-21T12:31:54.016Z
-        var is_read: Int?, // 0
-        val notification: Notification?,
-        val status: Int?, // 0
-        val updatedAt: String? // 2023-12-26T06:40:26.922Z
+        val is_read_count: Int?, // 0
+        val is_unread_count:Int?,
+        val notification_list: ArrayList<Notification>?
     ) {
         data class Notification(
-            val description: String?, // test
-            val title: String? // test
-        )
+            val _id: String?, // 658e95c9465a60637a0e8647
+            val createdAt: String?, // 2023-12-29T09:47:53.820Z
+            var is_read: Int?, // 0
+            val notification: Notification?,
+            val status: Int?, // 0
+            val updatedAt: String? // 2023-12-29T09:47:53.820Z
+        ) {
+            data class Notification(
+                val description: String?, // sound
+                val title: String? // Push notification
+            )
+        }
     }
 }

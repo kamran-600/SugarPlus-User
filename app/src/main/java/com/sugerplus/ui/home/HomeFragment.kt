@@ -132,7 +132,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
 
     override fun observer() {
         viewModel.responseNotificationList.observe(this){
-           binding.tvCount.text= it.response?.size.toString()
+            if (it.response?.is_unread_count==0){
+                binding.tvCount.visibility=View.GONE
+            }else
+           binding.tvCount.text= (it.response?.is_unread_count?:"").toString()
         }
         m2ViewModel.error.observe(requireActivity()) {
             ErrorUtil.handlerGeneralError(requireContext(), it)

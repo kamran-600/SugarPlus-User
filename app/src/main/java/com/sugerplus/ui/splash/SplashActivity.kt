@@ -13,6 +13,7 @@ import com.sugerplus.databinding.ActivitySplashBinding
 import com.sugerplus.ui.home.HomeActivity
 import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.util.moveActivity
+import com.sugerplus.util.setStatusBarTransparentNew
 
 
 @SuppressLint("CustomSplashScreen")
@@ -24,14 +25,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     override fun initViews() {
-        FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
-            if (task.isSuccessful) {
-                // Get new FCM registration token
-                val token = task.result
-                Log.e(TAG, "DEVICE_TOKEN ==>> ${token}")
-                sharedPreference.deviceToken = token
-            }
-        })
+        setStatusBarTransparentNew()
 
         try {
             val video =
@@ -50,7 +44,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     override fun initControl() {
-
     }
 
     override fun observer() {

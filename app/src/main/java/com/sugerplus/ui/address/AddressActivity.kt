@@ -90,7 +90,7 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
             showToastMessage(getString(R.string.plz_enter_name))
         } else if (mobile.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_mobile_number))
-        } else if (mobile.length < 6 || mobile.length > 13) {
+        } else if (mobile.length < 6 || mobile.length > 16) {
             showToastMessage(getString(R.string.plz_enter_valid_mobile_number))
         } else if (address.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_address))

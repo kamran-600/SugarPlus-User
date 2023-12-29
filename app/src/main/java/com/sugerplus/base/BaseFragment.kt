@@ -1,9 +1,13 @@
 package com.sugerplus.base
 
+import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
+import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.fragment.app.Fragment
 import androidx.viewbinding.ViewBinding
@@ -42,6 +46,7 @@ abstract class BaseFragment<T : ViewBinding> : Fragment() {
     abstract fun initControl()
 
     abstract fun observer()
+
 
 
 }

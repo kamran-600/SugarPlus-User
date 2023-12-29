@@ -149,14 +149,13 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        app:layout_constraintEnd_toStartOf="@+id/ivfacebook"
-        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintEnd_toStartOf="@+id/ivinstragram"
         app:layout_constraintHorizontal_chainStyle="packed"
         app:layout_constraintStart_toStartOf="@+id/textView67"
         app:layout_constraintTop_toBottomOf="@+id/textView67"
         app:srcCompat="@drawable/twitter" />
 
-    <ImageView
+   <!-- <ImageView
         android:id="@+id/ivfacebook"
         android:layout_width="@dimen/_45sdp"
         android:layout_height="0dp"
@@ -167,21 +166,19 @@
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toEndOf="@+id/ivTwitter"
         app:layout_constraintTop_toTopOf="@+id/ivTwitter"
-        app:srcCompat="@drawable/ic_facebook" />
+        app:srcCompat="@drawable/ic_facebook" />-->
 
     <ImageView
         android:id="@+id/ivinstragram"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        app:layout_constraintBottom_toBottomOf="@+id/ivfacebook"
-        app:layout_constraintEnd_toStartOf="@+id/linkedIn"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/ivfacebook"
-        app:layout_constraintTop_toTopOf="@+id/ivfacebook"
+        android:layout_marginStart="30dp"
+        app:layout_constraintBottom_toBottomOf="@+id/ivTwitter"
+        app:layout_constraintStart_toEndOf="@+id/ivTwitter"
+        app:layout_constraintTop_toTopOf="@+id/ivTwitter"
         app:srcCompat="@drawable/instagram" />
 
-    <ImageView
+   <!-- <ImageView
         android:id="@+id/linkedIn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -190,7 +187,7 @@
         app:layout_constraintStart_toEndOf="@+id/ivinstragram"
         app:layout_constraintTop_toTopOf="@+id/ivinstragram"
         app:srcCompat="@drawable/linkedin" />
-
+-->
     <TextView
         android:id="@+id/textView68"
         android:layout_width="wrap_content"
@@ -202,7 +199,7 @@
         app:layout_constraintStart_toStartOf="@+id/ivTwitter"
         app:layout_constraintTop_toBottomOf="@+id/ivTwitter" />
 
-    <TextView
+   <!-- <TextView
         android:id="@+id/textView70"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -212,7 +209,7 @@
         app:layout_constraintEnd_toEndOf="@+id/ivfacebook"
         app:layout_constraintStart_toStartOf="@+id/ivfacebook"
         app:layout_constraintTop_toBottomOf="@+id/ivfacebook" />
-
+-->
     <TextView
         android:id="@+id/textView74"
         android:layout_width="wrap_content"
@@ -224,7 +221,7 @@
         app:layout_constraintStart_toStartOf="@+id/ivinstragram"
         app:layout_constraintTop_toBottomOf="@+id/ivinstragram" />
 
-    <TextView
+   <!-- <TextView
         android:id="@+id/textView76"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -235,5 +232,5 @@
         app:layout_constraintStart_toStartOf="@+id/linkedIn"
         app:layout_constraintTop_toBottomOf="@+id/linkedIn" />
 
-
+-->
 </androidx.constraintlayout.widget.ConstraintLayout>

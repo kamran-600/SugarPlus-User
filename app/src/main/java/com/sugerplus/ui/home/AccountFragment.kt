@@ -22,6 +22,7 @@ import com.sugerplus.ui.other.FaqsActivity
 import com.sugerplus.ui.other.LegalActivity
 import com.sugerplus.ui.other.SupportChatActivity
 import com.sugerplus.util.Enums
+import com.sugerplus.util.setStatusBarTransparentNew
 
 class AccountFragment : BaseFragment<FragmentAccountBinding>() {
     var TAG = AccountFragment::class.java.simpleName
@@ -31,6 +32,7 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
     }
 
     override fun initViews() {
+
         if (sharedPreference.isLogin) {
             binding.constraintLayout1.visibility = View.GONE
             binding.userLayout.visibility = View.VISIBLE

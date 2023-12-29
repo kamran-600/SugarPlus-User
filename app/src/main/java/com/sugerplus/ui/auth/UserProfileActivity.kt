@@ -25,6 +25,7 @@ import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.FilePath
+import com.sugerplus.util.setStatusBarTransparentNew
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
@@ -52,6 +53,7 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
     }
 
     override fun initViews() {
+        setStatusBarTransparentNew()
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         viewModel.getProfile(sharedPreference.accessToken)
         binding.included2.btnAction.text = getString(R.string.save)
@@ -257,6 +259,8 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
             it.response?.let {
                 sharedPreference.profile_image = it
                 profile_image = it
+                Glide.with(this).load(it).placeholder(R.drawable.user)
+                    .into(binding.imgProfile)
             }
         }
 

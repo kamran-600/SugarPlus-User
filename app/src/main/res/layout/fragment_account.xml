@@ -281,7 +281,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:background="@drawable/item_bg2"
+                android:background="@drawable/item_bg"
                 android:elevation="5dp"
                 android:padding="18dp"
                 app:layout_constraintEnd_toEndOf="@+id/lay_one"
@@ -477,7 +477,8 @@
                     app:drawableStartCompat="@drawable/legal"
                     app:drawableTint="@color/projectcolor"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/V3" />
+                    app:layout_constraintTop_toBottomOf="@+id/Vabout"
+                    />
 
                 <ImageView
                     android:layout_width="wrap_content"
@@ -493,7 +494,7 @@
                     android:background="@color/lightGray1"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvLegal" />
+                    app:layout_constraintTop_toBottomOf="@+id/tvAbout" />
 
                 <TextView
                     android:id="@+id/tvAbout"
@@ -510,10 +511,11 @@
                     android:textSize="13dp"
                     android:drawableTintMode="@color/lightGray1"
                     android:drawableTint="@color/dark_grey"
-                    app:drawableStartCompat="@drawable/legal"
+                    app:drawableStartCompat="@drawable/aboutus"
                     app:drawableTint="@color/projectcolor"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/Vabout" />
+                    app:layout_constraintTop_toBottomOf="@+id/V3"
+                    />
 
                 <ImageView
                     android:layout_width="wrap_content"

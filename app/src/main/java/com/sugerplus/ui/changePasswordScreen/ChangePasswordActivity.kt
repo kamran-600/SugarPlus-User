@@ -16,6 +16,7 @@ import com.sugerplus.R
 import com.sugerplus.databinding.ActivityChangePasswordBinding
 import com.sugerplus.databinding.LayoutChangepasswordBinding
 import com.sugerplus.ui.auth.LoginActivity
+import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.util.isValidPassword
@@ -42,6 +43,15 @@ class ChangePasswordActivity : AppCompatActivity(), View.OnClickListener {
         viewModel = ViewModelProvider(this)[M7ViewModel::class.java]
     }
     private fun initcontrol() {
+        binding.ivCurrentP.setOnClickListener {
+            CommonUtils.showHidePass(binding.ivCurrentP, binding.etCurrentPass, this)
+        }
+        binding.ivNewP.setOnClickListener {
+            CommonUtils.showHidePass(binding.ivNewP, binding.etNewPass, this)
+        }
+        binding . ivReNewP . setOnClickListener {
+            CommonUtils.showHidePass(binding.ivReNewP, binding.etReNewPass, this)
+        }
     }
     private fun observer() {
         viewModel.responseChangePassword.observe(this) {

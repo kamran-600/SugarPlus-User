@@ -33,6 +33,28 @@
         app:drawableStartCompat="@drawable/back"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+    <ImageView
+        android:id="@+id/img_language"
+        android:layout_width="@dimen/_15sdp"
+        android:layout_height="@dimen/_15sdp"
+        android:layout_gravity="center"
+        android:layout_marginEnd="@dimen/_20sdp"
+        app:srcCompat="@drawable/language"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/tv_back"
+        app:layout_constraintBottom_toBottomOf="@+id/tv_back"/>
+
+    <include
+        android:id="@+id/included_language"
+        layout="@layout/item_langauge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:elevation="2dp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="@+id/img_language"
+        app:layout_constraintTop_toBottomOf="@+id/img_language"
+        tools:visibility="visible" />
 
 
     <ScrollView
@@ -45,32 +67,10 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/_16sdp"
+            android:layout_margin="@dimen/_18sdp"
             android:background="@drawable/bg_rec_10rp">
 
-                <ImageView
-                    android:id="@+id/img_language"
-                    android:layout_width="@dimen/_20sdp"
-                    android:layout_height="@dimen/_20sdp"
-                    android:layout_gravity="center"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:background="@color/lightPink"
-                    app:srcCompat="@drawable/language"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"/>
 
-            <include
-                android:id="@+id/included_language"
-                layout="@layout/item_langauge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:elevation="2dp"
-                android:visibility="gone"
-                app:layout_constraintEnd_toEndOf="@+id/img_language"
-                app:layout_constraintTop_toBottomOf="@+id/img_language"
-                tools:visibility="visible" />
 
             <EditText
                 android:id="@+id/edt_email"
@@ -166,7 +166,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
                     android:padding="4dp"
-                    android:src="@drawable/ic_eye_on"
+                    android:src="@drawable/ic_eye_off"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -284,10 +284,10 @@
 
                 <ImageView
                     android:id="@+id/facebook"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
                     android:layout_marginEnd="@dimen/_20sdp"
-                    app:srcCompat="@drawable/ic_facebook" />
+                    app:srcCompat="@drawable/instagram" />
 
                 <ImageView
                     android:id="@+id/google"

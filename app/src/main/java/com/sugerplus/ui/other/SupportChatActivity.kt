@@ -71,6 +71,7 @@ class SupportChatActivity : BaseActivity<ActivityChatBinding>(),View.OnClickList
                 messgae = binding.mChatEditText.text.toString(),
                 timeStamp = System.currentTimeMillis().toString())
                 binding.mChatEditText.setText("")
+                binding.rvSupportChat.scrollToPosition(sArray.size)
             }
 
         }

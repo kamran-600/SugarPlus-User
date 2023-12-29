@@ -11,6 +11,7 @@ import com.sugerplus.databinding.ActivityHomeBinding
 import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
+import com.sugerplus.util.setStatusBarTransparentNew
 import com.sugerplus.util.showToastMessage
 
 class HomeActivity : BaseActivity<ActivityHomeBinding>() {
@@ -36,13 +37,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
     }
 
     override fun initViews() {
-        FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
-            if (task.isSuccessful) {
-                // Get new FCM registration token
-                val token = task.result
-                sharedPreference.deviceToken = token
-            }
-        })
+        setStatusBarTransparentNew()
         binding.bottomNavigationView.itemIconTintList = null
         redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
         if (redirected_from == Enums.buy_now.toString() || redirected_from == Enums.add_to_bag.toString()) {

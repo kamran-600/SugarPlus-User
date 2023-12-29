@@ -98,7 +98,7 @@
     <string name="enter_address">Enter address</string>
     <string name="plz_enter_password">Please enter Password</string>
     <string name="plz_enter_mobile_number">Please enter Mobile Number</string>
-    <string name="plz_enter_valid_mobile_number">Please enter Mobile Number atleast 6 character</string>
+    <string name="plz_enter_valid_mobile_number">Please enter Mobile Number atleast 6 character and maximum 16 character</string>
     <string name="plz_enter_valid_password">Please enter Password atleast 6 character</string>
     <string name="plz_enter_confirm_password">Please enter Confirm Password</string>
     <string name="match_password">Password and Confirm Password should be same</string>

@@ -38,9 +38,9 @@ class ContactUsActivity : BaseActivity<ActivityContactUsBinding>(), OnMapReadyCa
     override fun initControl() {
         setStatusBarTransparentNew()
         binding.ivTwitter.setOnClickListener(this)
-        binding.ivfacebook.setOnClickListener(this)
+     //   binding.ivfacebook.setOnClickListener(this)
         binding.ivinstragram.setOnClickListener(this)
-        binding.linkedIn.setOnClickListener(this)
+     //   binding.linkedIn.setOnClickListener(this)
         binding.tvBack.setOnClickListener { onBackPressed() }
         viewModel.contactUsApi(access_token = SharedPreferenceUtil.getInstance(this).accessToken, status = "4")
     }
@@ -83,15 +83,15 @@ class ContactUsActivity : BaseActivity<ActivityContactUsBinding>(), OnMapReadyCa
             R.id.ivTwitter -> {
                 twitter()
             }
-            R.id.ivfacebook -> {
+           /* R.id.ivfacebook -> {
                 faceBook()
-            }
+            }*/
             R.id.ivinstragram -> {
                 instraGram()
             }
-            R.id.linkedIn -> {
+            /*R.id.linkedIn -> {
                 linkedIn()
-            }
+            }*/
         }
     }
     private fun twitter() {

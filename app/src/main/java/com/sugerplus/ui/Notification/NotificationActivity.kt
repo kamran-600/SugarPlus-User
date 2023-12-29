@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.sugerplus.R
 import com.sugerplus.adapter.NotificationAdapter
 import com.sugerplus.databinding.ActivityNotificationBinding
+import com.sugerplus.response.NotificationListResponse
 import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.util.setStatusBarTransparentNew
@@ -41,8 +42,10 @@ class NotificationActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun observer() {
         viewModel.responseNotificationList.observe(this) {
+         it.response?.notification_list?.reverse()
+
             binding.rvNotification.adapter =
-                NotificationAdapter(it.response, object : NotificationAdapter.Readmessage {
+                NotificationAdapter( it.response?.notification_list, object : NotificationAdapter.Readmessage {
                     override fun readNotification(id: String) {
                         binding.ccMarkAllRead.visibility = View.GONE
                         viewModel.readMark(
