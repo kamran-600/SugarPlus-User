@@ -89,7 +89,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Packed"
+            android:text="@string/packed_"
             app:layout_constraintEnd_toEndOf="@+id/viewPicked"
             app:layout_constraintStart_toStartOf="@+id/viewPicked"
             app:layout_constraintTop_toBottomOf="@+id/viewPicked" />
@@ -100,7 +100,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Shipped"
+            android:text="@string/shipped_"
             app:layout_constraintEnd_toEndOf="@+id/viewShipped"
             app:layout_constraintStart_toEndOf="@+id/viewPickedOnGoing"
             app:layout_constraintTop_toBottomOf="@+id/viewShipped" />
@@ -111,7 +111,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Delivered"
+            android:text="@string/delivered_"
             app:layout_constraintEnd_toEndOf="@+id/viewDelivered"
             app:layout_constraintStart_toEndOf="@+id/viewShippedOngoing"
             app:layout_constraintTop_toBottomOf="@+id/viewDelivered" />
@@ -132,7 +132,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Order Id"
+            android:text="@string/order_id_"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/divider1" />
 
@@ -140,7 +140,7 @@
             android:id="@+id/orderIdTxtNumber"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="0123654"
+            android:text=""
             app:layout_constraintBottom_toBottomOf="@+id/orderIdTxt"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/orderIdTxt" />
@@ -152,7 +152,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Expected Delivery Date"
+            android:text="@string/expected_delivery_date_"
             app:layout_constraintStart_toStartOf="@+id/orderIdTxt"
             app:layout_constraintTop_toBottomOf="@id/orderIdTxt" />
 
@@ -171,7 +171,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Payment Method"
+            android:text="@string/payment_method_"
             app:layout_constraintStart_toStartOf="@+id/delivery_date_txt"
             app:layout_constraintTop_toBottomOf="@id/delivery_date_txt" />
 
@@ -179,7 +179,7 @@
             android:id="@+id/payment_method_number"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Credit Card"
+            android:text="@string/credit_card_"
             android:textColor="@color/projectcolor"
             app:layout_constraintBottom_toBottomOf="@+id/payment_method_txt"
             app:layout_constraintEnd_toEndOf="@+id/delivery_date_number"
@@ -192,7 +192,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Amount"
+            android:text="@string/amount"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="@+id/payment_method_txt"
             app:layout_constraintTop_toBottomOf="@id/payment_method_txt" />
@@ -202,7 +202,7 @@
             style="@style/_mont_medium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="$30"
+            android:text=""
             android:textColor="@color/projectcolor"
             app:layout_constraintBottom_toBottomOf="@+id/amount_txt"
             app:layout_constraintEnd_toEndOf="@+id/payment_method_number"

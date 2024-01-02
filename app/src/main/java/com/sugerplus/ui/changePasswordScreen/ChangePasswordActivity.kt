@@ -78,15 +78,15 @@ class ChangePasswordActivity : AppCompatActivity(), View.OnClickListener {
 
             R.id.btChangePassword -> {
                 if (binding.etCurrentPass.text.toString().isNullOrEmpty()) {
-                    showToastMessage("please enter current password")
+                    showToastMessage(getString(R.string.please_enter_current_password))
                 } else if (binding.etNewPass.text.toString().isNullOrEmpty()) {
-                    showToastMessage("please enter new password")
+                    showToastMessage(getString(R.string.please_enter_new_password))
                 } else if (!binding.etNewPass.text.toString().isValidPassword) {
                     showToastMessage(getString(R.string.valid_pass))
                 } else if (binding.etReNewPass.text.toString().isNullOrEmpty()) {
-                    showToastMessage("please re-enter new password")
+                    showToastMessage(getString(R.string.please_re_enter_new_password))
                 } else if (binding.etNewPass.text.toString() != binding.etReNewPass.text.toString()) {
-                    showToastMessage("password mismatch")
+                    showToastMessage(getString(R.string.password_mismatch))
                 } else {
                     viewModel.changePassword(
                         access_token = SharedPreferenceUtil.getInstance(this).accessToken,

@@ -120,7 +120,7 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
             ErrorUtil.handlerGeneralError(this, it)
 
             if (it.message?.trim() == "HTTP 400 Bad Request") {
-                showToastMessage("This email is already exist , Please use another Email ID.")
+                showToastMessage(getString(R.string.this_email_is_already_exist_please_use_another_email_id))
             }
 
         }

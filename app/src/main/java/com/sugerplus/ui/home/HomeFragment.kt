@@ -98,17 +98,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
                 binding.includedLanguage.mainLayout11.visibility = View.VISIBLE
             }
         }
-
         binding.includedLanguage.layoutArbic.setOnClickListener {
             binding.language.setImageDrawable(
                 ContextCompat.getDrawable(
                     requireContext(),
-                    R.drawable.language_flag_arabic
-                )
-            )
+                    R.drawable.language_flag_arabic))
             binding.includedLanguage.mainLayout11.visibility = View.GONE
         }
-
         binding.includedLanguage.layoutEnglish.setOnClickListener {
             binding.language.setImageDrawable(
                 ContextCompat.getDrawable(
@@ -117,9 +113,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
                 )
             )
             binding.includedLanguage.mainLayout11.visibility = View.GONE
-
         }
-
         binding.tvCatViewall.setOnClickListener {
             (activity as HomeActivity).movetoCat("")
         }

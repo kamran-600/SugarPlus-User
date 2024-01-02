@@ -73,7 +73,7 @@ class OrderCouponSheet : BaseBottomSheetFragment<FragmentOrderCouponSheetBinding
                 }
             }
 
-            requireContext().showToastMessage("Coupon code is not match")
+            requireContext().showToastMessage(getString(R.string.coupon_code_is_not_match))
         }
 
 

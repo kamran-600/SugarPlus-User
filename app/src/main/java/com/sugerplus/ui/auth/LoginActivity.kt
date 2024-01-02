@@ -227,7 +227,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
                     profile_image =account?.photoUrl.toString()
                 )
             } catch (e: ApiException) {
-                Log.e("TAG", "signInResult:failed code=" + e.message)
+                Log.e("TAG", getString(R.string.signinresult_failed_code) + e.message)
             }
         }
     }

@@ -295,7 +295,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             } else {
                 Toast.makeText(
                     requireContext(),
-                    "Please select delivery address",
+                    getString(R.string.please_select_delivery_address),
                     Toast.LENGTH_SHORT
                 ).show()
             }

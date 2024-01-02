@@ -61,15 +61,15 @@ class ContactUsFormActivity : BaseActivity<ActivityContactUsFormBinding>(), View
             }
             R.id.buttonSend -> {
                 if (binding.edtName.text.toString().isNullOrEmpty()) {
-                    showToastMessage("Please enter name")
+                    showToastMessage(getString(R.string.please_enter_name))
                 } else if (binding.edtEmail.text.toString().isNullOrEmpty()) {
-                    showToastMessage("Please enter email")
+                    showToastMessage(getString(R.string.please_enter_email))
                 } else if (binding.edtContactUs.text.toString().isNullOrEmpty()) {
-                    showToastMessage("Please enter contact us")
+                    showToastMessage(getString(R.string.please_enter_contact_us))
                 }else if  ((binding.edtContactUs.text.toString().length < 8) && (binding.edtContactUs.text.toString().length < 16)) {
-                    showToastMessage("Please enter contact minimum 8 maximum 16")
+                    showToastMessage(getString(R.string.please_enter_contact_minimum_8_maximum_16))
                     } else if (binding.edtMessage.text.toString().isNullOrEmpty()) {
-                    showToastMessage("Please enter message")
+                    showToastMessage(getString(R.string.please_enter_message))
                 } else {
                     viewModel.submitContact(
                         access_token = SharedPreferenceUtil.getInstance(this).accessToken,
@@ -89,7 +89,7 @@ class ContactUsFormActivity : BaseActivity<ActivityContactUsFormBinding>(), View
         myBuilder.setCanceledOnTouchOutside(false)
         myBuilder.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         binding.tvLogin.visibility=View.GONE
-        binding.tvPaswordChangeSucessfully.text="Message sent Successfully!"
+        binding.tvPaswordChangeSucessfully.text= getString(R.string.message_sent_successfully)
         binding.tvPaswordChangeSucessfully.setPadding(0,0,0,120)
         myBuilder.apply {
             setView(binding.root)

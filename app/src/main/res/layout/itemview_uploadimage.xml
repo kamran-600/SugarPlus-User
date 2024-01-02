@@ -45,7 +45,7 @@
         android:layout_marginStart="8dp"
         android:background="@drawable/rec_bg_10rsp"
         android:gravity="center"
-        android:text="Upload Images"
+        android:text="@string/upload_images"
         android:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toEndOf="@+id/cardView2"

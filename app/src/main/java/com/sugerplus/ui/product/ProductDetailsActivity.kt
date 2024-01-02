@@ -107,7 +107,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
 
         binding.btnBuyNow.setOnClickListener {
             if (size.isNullOrEmpty()) {
-                showToastMessage("Please Select Size")
+                showToastMessage(getString(R.string.please_select_size))
             } else {
                 val intent = Intent(this, HomeActivity::class.java)
                 intent.putExtra(Enums.redirected_from.toString(), Enums.buy_now.toString())

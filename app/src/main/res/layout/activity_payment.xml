@@ -257,7 +257,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="-3dp"
                     android:layout_marginEnd="16dp"
-                    android:text="100"
+                    android:text=""
                     android:textColor="@color/projectcolor"
 
                     app:drawableTint="@color/projectcolor"
@@ -273,7 +273,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="10"
+                    android:text=""
 
                     app:drawableTint="@color/lightBlack"
                     app:layout_constraintBottom_toTopOf="@+id/tv_seling_price"
@@ -286,7 +286,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="10"
+                    android:text=""
 
                     app:drawableTint="@color/lightBlack"
                     app:layout_constraintBottom_toTopOf="@+id/tv_coupon_discount1"
@@ -300,7 +300,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="0"
+                    android:text=""
 
                     app:drawableTint="@color/lightBlack"
                     app:layout_constraintBottom_toTopOf="@+id/view11"
@@ -313,7 +313,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="10"
+                    android:text=""
 
                     app:drawableTint="@color/lightBlack"
                     app:layout_constraintBottom_toTopOf="@+id/tv_tax"
@@ -348,7 +348,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="16dp"
-                    android:text="80"
+                    android:text=""
                     android:textColor="@color/projectcolor"
 
                     app:drawableTint="@color/projectcolor"

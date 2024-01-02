@@ -38,13 +38,14 @@
         android:fontFamily="@font/montserrat_regular"
         android:paddingHorizontal="6dp"
         android:paddingVertical="2dp"
-        android:text="4.5"
+        android:text=""
         android:gravity="center_vertical"
         android:textColor="@color/black"
         android:textSize="8sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/TVBESTSELLER"
-        app:layout_constraintBottom_toBottomOf="@+id/TVBESTSELLER"/>
+        app:layout_constraintBottom_toBottomOf="@+id/TVBESTSELLER"
+        tools:ignore="SmallSp" />
 
     <TextView
         android:visibility="invisible"
@@ -114,7 +115,7 @@
         android:layout_marginTop="5dp"
         android:background="@drawable/discount_cut_line"
         android:fontFamily="@font/montserrat_semi_bold"
-        android:text="$40"
+        android:text=""
         android:textColor="@color/black"
         android:textSize="12sp"
         app:layout_constraintStart_toStartOf="@+id/tvLorem"
@@ -126,7 +127,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="13dp"
         android:fontFamily="@font/montserrat_semi_bold"
-        android:text="$30"
+        android:text=""
         android:textColor="@color/projectcolor"
         android:textSize="12sp"
         app:layout_constraintBottom_toBottomOf="@+id/tvpriceFour"

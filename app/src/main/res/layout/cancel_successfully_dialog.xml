@@ -21,7 +21,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="25dp"
         android:layout_marginBottom="50dp"
-        android:text="Your Order has been cancelled Successfully!"
+        android:text="@string/your_order_has_been_cancelled_successfully"
         android:textColor="@color/black"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"

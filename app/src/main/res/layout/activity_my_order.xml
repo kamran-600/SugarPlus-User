@@ -14,7 +14,7 @@
         android:layout_marginStart="16dp"
         android:layout_marginTop="@dimen/_30sdp"
         android:drawableStart="@drawable/back"
-        android:text="Back"
+        android:text="@string/back"
         android:textColor="@color/projectcolor"
         android:textSize="14sp"
         app:layout_constraintStart_toStartOf="parent"
@@ -23,7 +23,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="My Order"
+        android:text="@string/my_order"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="@id/back_btn"

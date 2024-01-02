@@ -233,8 +233,4 @@
         <include android:id="@+id/included_sheet"
             layout="@layout/image_picker_sheet"/>
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
-
-
-
-
 </androidx.constraintlayout.widget.ConstraintLayout>

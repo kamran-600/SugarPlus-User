@@ -20,7 +20,7 @@
         android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@+id/success"
         android:layout_marginTop="20dp"
-        android:text="Thank you for shopping"
+        android:text="@string/thank_you_for_shopping"
         android:gravity="center"
         android:textSize="20sp"
         android:fontFamily="@font/montserrat_semi_bold"
@@ -40,7 +40,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             android:textSize="15sp"
-            android:text="Order Id"
+            android:text="@string/order_id"
             android:id="@+id/orderId"/>
         <TextView
             android:layout_width="wrap_content"
@@ -60,7 +60,7 @@
             app:layout_constraintTop_toBottomOf="@+id/orderId"
             android:layout_marginTop="10dp"
             android:textSize="15sp"
-            android:text="Expected Delivery Date"
+            android:text="@string/expected_delivery_date_"
             android:id="@+id/deliveryDate"/>
         <TextView
             android:layout_width="wrap_content"
@@ -80,7 +80,7 @@
             app:layout_constraintTop_toBottomOf="@+id/deliveryDate"
             android:layout_marginTop="10dp"
             android:textSize="15sp"
-            android:text="amount"
+            android:text="@string/amount"
             android:id="@+id/amount"/>
         <TextView
             android:layout_width="wrap_content"
@@ -104,7 +104,7 @@
         android:textSize="16sp"
         android:paddingVertical="15dp"
         android:gravity="center"
-        android:text="Continue Shopping"
+        android:text="@string/continue_shopping"
         android:textAllCaps="false"
         android:id="@+id/aa"/>
 

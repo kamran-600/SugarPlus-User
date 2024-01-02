@@ -26,7 +26,7 @@
             style="@style/_regular"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="AXIS Credit Card"
+            android:text="@string/axis_credit_card"
             app:layout_constraintBottom_toTopOf="@+id/textView35"
             app:layout_constraintStart_toEndOf="@+id/radioButton"
             app:layout_constraintTop_toTopOf="@+id/radioButton"
@@ -37,7 +37,7 @@
             style="@style/_regular"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="****** 7987"
+            android:text="@string/_7987"
             app:layout_constraintBottom_toBottomOf="@+id/radioButton"
             app:layout_constraintStart_toStartOf="@+id/textView32"
             app:layout_constraintTop_toBottomOf="@+id/textView32" />

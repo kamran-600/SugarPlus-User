@@ -55,7 +55,7 @@ class OrderItemAdapter(
             Glide.with(context).load(list[position].image ?: "").into(imageView10)
             rateProduct.setOnClickListener {
                 if (list[position]?.rating_id.toString() != "null") {
-                    context.showToastMessage("You have already rated this product")
+                    context.showToastMessage(context.getString(R.string.you_have_already_rated_this_product))
                 } else {
                     listener.rateOrderClick(
                         list[position]._id ?: "",

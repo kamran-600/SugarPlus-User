@@ -284,7 +284,7 @@ class ReteOrderDialog : BaseDialogFragment<RatingDialogBinding>(),
                     }
 
                     else -> {
-                        requireContext().showToastMessage("try again")
+                        requireContext().showToastMessage(getString(R.string.try_again))
                     }
                 }
             } catch (e: Exception) {
