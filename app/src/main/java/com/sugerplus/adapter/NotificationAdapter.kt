@@ -30,8 +30,7 @@ class NotificationAdapter(var list:ArrayList<NotificationListResponse.Response.N
             if (list != null) {
                 holder.binding.tvNotificationName.text =list?.get(position)?.notification?.title
                 holder.binding.tvdesc.text = list?.get(position)?.notification?.description
-                holder.binding.tvdatenotification.text =list?.get(position)?.createdAt
-                 //   getUtcTime2(list?.get(position)?.createdAt.toString())
+                holder.binding.tvdatenotification.text =  getUtcTime2(list?.get(position)?.createdAt.toString())
             }
             holder.binding.ccmain.setOnClickListener {
                readNotification.readNotification(id = list?.get(position)?._id.toString())

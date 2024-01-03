@@ -53,6 +53,9 @@ class OrderItemAdapter(
             tvSellingPrice.text = "$${list[position].selling_price ?: 0}"
             tvMrp.text = "$${list[position].mrp ?: 0}"
             Glide.with(context).load(list[position].image ?: "").into(imageView10)
+            ccOnGoingDet.setOnClickListener {
+                listener.clickImage(id = list[position].product_id.toString())
+            }
             rateProduct.setOnClickListener {
                 if (list[position]?.rating_id.toString() != "null") {
                     context.showToastMessage(context.getString(R.string.you_have_already_rated_this_product))
@@ -64,6 +67,7 @@ class OrderItemAdapter(
                     list[position].rating_id = "laxman12312"
                     notifyDataSetChanged()
                 }
+
             }
 
             rateProduct.isVisible = status == Status.DELIVERED.value
@@ -105,5 +109,6 @@ class OrderItemAdapter(
 
     interface OrderItemListener {
         fun rateOrderClick(id: String, position: Int)
+        fun clickImage(id:String)
     }
 }

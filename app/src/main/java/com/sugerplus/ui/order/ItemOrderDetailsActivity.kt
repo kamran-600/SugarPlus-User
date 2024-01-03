@@ -1,6 +1,7 @@
 package com.sugerplus.ui.order
 
 import android.app.AlertDialog
+import android.content.Intent
 import android.os.Build
 import android.util.Log
 import android.view.LayoutInflater
@@ -16,6 +17,7 @@ import com.sugerplus.adapter.OrderItemAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityItemOrderDetailsBinding
 import com.sugerplus.response.OrderHistoryData
+import com.sugerplus.ui.product.ProductDetailsActivity
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.Status
@@ -191,6 +193,13 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
         CommonUtils.removeFragment(supportFragmentManager, TAG)
         dialog.show(supportFragmentManager, TAG)
 
+    }
+
+    override fun clickImage(id: String) {
+        startActivity(
+            Intent(this, ProductDetailsActivity::class.java)
+                .putExtra(Enums.id.toString(), id)
+        )
     }
 
     override fun onCancelSuccess() {
