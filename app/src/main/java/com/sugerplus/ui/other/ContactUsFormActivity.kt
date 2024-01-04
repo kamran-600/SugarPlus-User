@@ -38,7 +38,7 @@ class ContactUsFormActivity : BaseActivity<ActivityContactUsFormBinding>(), View
 
     override fun observer() {
         viewModel.responseContactUS.observe(this) {
-            showToastMessage(it.message.toString())
+          //  showToastMessage(it.message.toString())
             passwordChangeDialog()
         }
         viewModel.progress.observe(this) {

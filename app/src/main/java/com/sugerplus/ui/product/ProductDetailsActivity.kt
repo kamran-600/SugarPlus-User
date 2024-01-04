@@ -217,16 +217,17 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
 
                     }
 
-
-
                     binding.tvName.text = product.name.toString()
                     binding.tvSubtitle.text = product.subtitle.toString()
 
                     binding.tvShade.text = product.varient?.first()?.shade
-                    binding.tvShade.setTextColor(Color.parseColor(product.varient?.first()?.color))
+
 
                     binding.tvSelingPrice.text = "$${product.selling_price}"
-                    binding.tvRating.text = "${product.avg_rating?.roundOffDecimalWithOne() ?: 0}"
+                    if (product.avg_rating!=null) {
+                        binding.tvRating.text =
+                            "${product.avg_rating?.roundOffDecimalWithOne() ?: 0}"
+                    }
                     binding.tvMrp.text = "$${product.mrp}"
                     binding.tvDiscount.text = "${product.discount}% OFF"
 
@@ -254,6 +255,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
 
                     Glide.with(this@ProductDetailsActivity).load(product.varient?.first()?.image)
                         .into(binding.imageView6)
+                     binding.tvShade.setTextColor(Color.parseColor(product.varient?.first()?.color))
                 }
             } catch (e: Exception) {
                 e.printStackTrace()

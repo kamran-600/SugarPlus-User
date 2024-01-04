@@ -30,7 +30,7 @@ private constructor(val context: Context) {
     }
 
     var deviceToken: String
-        get() = sharedPreferences["deviceToken"]!!
+        get() = sharedPreferences["deviceToken",""]!!
         set(value) = sharedPreferences.set("deviceToken", value)
 
 

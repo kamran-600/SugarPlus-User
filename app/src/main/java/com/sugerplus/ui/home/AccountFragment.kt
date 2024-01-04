@@ -32,7 +32,6 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
     }
 
     override fun initViews() {
-
         if (sharedPreference.isLogin) {
             binding.constraintLayout1.visibility = View.GONE
             binding.userLayout.visibility = View.VISIBLE
