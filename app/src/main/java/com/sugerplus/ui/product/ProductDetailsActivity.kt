@@ -27,8 +27,10 @@ import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.roundOffDecimalWithOne
+import com.sugerplus.util.showToast
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
+import okhttp3.internal.notifyAll
 
 
 class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
@@ -169,6 +171,10 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
     }
 
     override fun observer() {
+        viewModel.notifyRes.observe(this@ProductDetailsActivity){
+            showToast("Product notify successfully")
+
+        }
         viewModel.progress.observe(this@ProductDetailsActivity) {
             if (it) binding.progressCircular.visibility =
                 View.VISIBLE else binding.progressCircular.visibility = View.INVISIBLE
@@ -197,6 +203,15 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                         binding.btnBuyNow.isVisible = false
                         binding.btnAddToBag.isVisible = false
                         binding.btnNotify.isVisible = true
+                        if (binding.btnNotify.isVisible){
+                            binding.btnNotify.setOnClickListener {
+                                val params = HashMap<Any?, Any?>()
+                                params[Enums.product_id.toString()] = product_id
+                                params[Enums.email.toString()] = ""
+                                params[Enums.device_token.toString()] = sharedPreference.deviceToken
+                                viewModel.notifyProduct(sharedPreference.accessToken, params)
+                            }
+                        }
                     }
                     isFavorite = product.is_favourite ?: false
                     Log.e(TAG, "observer: ${product.is_favourite}")
@@ -306,6 +321,9 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         binding.rvSize.adapter = sizeAdapter
         Glide.with(this).load(variant.image.toString()).into(binding.imageView6)
         imagesAdapter.updateSelectedPosition(position)
+
+    }
+    fun onNotifyProduct(id: String) {
 
     }
 }

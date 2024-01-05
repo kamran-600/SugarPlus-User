@@ -143,7 +143,6 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
 
 
     override fun initControl() {
-
         binding.tvAddAddress.setOnClickListener {
             addAddressClick = true
             if (sharedPreference.isLogin) {

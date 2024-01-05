@@ -3,6 +3,7 @@ package com.sugerplus.ui.home
 import android.content.Intent
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.core.view.isVisible
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
@@ -20,15 +21,21 @@ import com.sugerplus.ui.other.ContactUsActivity
 import com.sugerplus.ui.other.ContactUsFormActivity
 import com.sugerplus.ui.other.FaqsActivity
 import com.sugerplus.ui.other.LegalActivity
+import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.ui.other.SupportChatActivity
+import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.setStatusBarTransparentNew
+import com.sugerplus.util.showToastMessage
 
 class AccountFragment : BaseFragment<FragmentAccountBinding>() {
     var TAG = AccountFragment::class.java.simpleName
 
     override fun getViewBinding(container: ViewGroup?): FragmentAccountBinding {
         return FragmentAccountBinding.inflate(layoutInflater, container, false)
+    }
+    private val messageDialog: MessageDialog by lazy {
+        MessageDialog.newInstance(Enums.recommendation.toString(), getString(R.string.login_first))
     }
 
     override fun initViews() {
@@ -122,7 +129,11 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
             }
 
             tvSupportChat.setOnClickListener {
-                startActivity(Intent(requireContext(), SupportChatActivity::class.java))
+               if (sharedPreference.isLogin) {
+                   startActivity(Intent(requireContext(), SupportChatActivity::class.java))
+               }else{
+                   messageDialog.show(requireActivity().supportFragmentManager, TAG)
+               }
             }
 
 

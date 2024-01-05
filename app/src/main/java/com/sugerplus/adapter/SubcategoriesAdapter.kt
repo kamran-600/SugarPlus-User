@@ -16,16 +16,11 @@ class SubcategoriesAdapter(
     val data: ArrayList<SubcategoriesDetails>
 ) : RecyclerView.Adapter<SubcategoriesAdapter.ViewHolder>() {
     private lateinit var listener: SubcategoriesListener
-
-
     inner class ViewHolder(val binding: SubcategiesItemBinding) :
         RecyclerView.ViewHolder(binding.root)
-
     fun setListener(listener1: SubcategoriesListener) {
         this.listener = listener1
-
     }
-
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding =
             SubcategiesItemBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -41,8 +36,6 @@ class SubcategoriesAdapter(
                 .placeholder(R.drawable.header_banner).into(imgMakeup)
             mainL.setOnClickListener { listener.onItemClick(holder.absoluteAdapterPosition) }
         }
-
-
     }
 
     // return the size of languageList

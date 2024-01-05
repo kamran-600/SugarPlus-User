@@ -66,8 +66,6 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
     }
 
     override fun initControl() {
-
-
         binding.bottomNavigationView.setOnNavigationItemSelectedListener {
             when (it.itemId) {
                 R.id.menu_item1 -> {

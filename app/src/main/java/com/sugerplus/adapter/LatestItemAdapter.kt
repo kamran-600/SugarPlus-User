@@ -3,6 +3,7 @@ package com.sugerplus.adapter
 import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.squareup.picasso.Picasso
@@ -37,6 +38,12 @@ class LatestItemAdapter(val context: Context, val data: ArrayList<ProductDetails
                 onSelectt.onClick(data[position]._id.toString())
 
             }
+            if (data[position].is_available == true) {
+                tvUnavailable.visibility = View.INVISIBLE
+            }else{
+                tvUnavailable.visibility = View.VISIBLE
+            }
+
         }
 
     }

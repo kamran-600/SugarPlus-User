@@ -163,10 +163,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
                                     .putExtra(Enums.id.toString(), id)
                             )
                         }
-
                     })
             }
-
             it.response?.category_list?.let {
                 binding.rvCategory.adapter = HomeCategoryAdapter(
                     requireContext(),
