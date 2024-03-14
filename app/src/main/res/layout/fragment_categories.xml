@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -12,14 +11,14 @@
         android:id="@+id/progress_bar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:indeterminateTint="@color/projectcolor"
         android:elevation="2dp"
+        android:indeterminateTint="@color/projectcolor"
         android:visibility="invisible"
-        tools:visibility="visible"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/topLayout"
@@ -39,9 +38,9 @@
             android:text="@string/categories"
             android:textColor="@color/black"
             android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
+            app:layout_constraintStart_toStartOf="parent" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -49,15 +48,17 @@
     <ScrollView
         android:id="@+id/scroll_V"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
         android:fillViewport="true"
         android:nestedScrollingEnabled="false"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/topLayout">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/cclmain"
             android:layout_width="match_parent"
+            android:background="#B3FFF3F4"
             android:layout_height="wrap_content">
 
             <TextView
@@ -68,7 +69,6 @@
                 android:layout_marginTop="15dp"
                 android:layout_marginEnd="16dp"
                 android:background="@drawable/search_box_drawable"
-                app:drawableStartCompat="@drawable/search"
                 android:drawablePadding="10dp"
                 android:elevation="2dp"
                 android:hint="@string/search_here"
@@ -76,41 +76,74 @@
                 android:paddingStart="12dp"
                 android:textColorHint="#B8B8B8"
                 android:textSize="12sp"
+                app:drawableStartCompat="@drawable/search"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvCategories"
-                android:layout_width="wrap_content"
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ccCategory"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:paddingEnd="@dimen/_5sdp"
-                android:orientation="vertical"
-                android:layout_marginEnd="10dp"
-                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-                app:layout_constraintTop_toBottomOf="@id/searchBox"
-                app:layout_constraintStart_toStartOf="parent"
-                tools:listitem="@layout/category_item" />
+                android:layout_marginTop="15dp"
+                android:background="#FFF3F4"
+                app:layout_constraintEnd_toEndOf="@+id/searchBox"
+                app:layout_constraintStart_toStartOf="@+id/searchBox"
+                app:layout_constraintTop_toBottomOf="@id/searchBox">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvCategories"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="2dp"
+                    android:orientation="horizontal"
+                    app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/ivNextCategory"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:listitem="@layout/category_item" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ivNextCategory"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginBottom="22dp"
+                    android:src="@drawable/forward"
+                    android:tint="#CE5476"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="@+id/rvCategories"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/rvCategories" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvSubcategories"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="155dp"
+                android:layout_marginTop="5dp"
+                android:background="#FFF3F4"
                 android:nestedScrollingEnabled="false"
                 android:orientation="vertical"
-                android:layout_marginStart="5dp"
                 android:paddingBottom="5dp"
-                app:layout_constraintEnd_toEndOf="@+id/searchBox"
-                app:layout_constraintStart_toEndOf="@+id/rvCategories"
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-                app:layout_constraintTop_toBottomOf="@id/searchBox"
-                tools:listitem="@layout/subcategies_item"
-                app:spanCount="3" />
-
-
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ccCategory"
+                tools:listitem="@layout/subcategies_item" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSubSubCategory"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="3"
+                android:layout_marginTop="-5dp"
+                android:layout_marginStart="20dp"
+                android:orientation="vertical"
+                android:nestedScrollingEnabled="false"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/rvSubcategories"
+                app:layout_constraintStart_toEndOf="@+id/rvSubcategories"
+                app:layout_constraintEnd_toEndOf="@+id/ccCategory"/>
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </ScrollView>

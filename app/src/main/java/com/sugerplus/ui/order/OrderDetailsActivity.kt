@@ -142,10 +142,7 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
                 binding.tvAddress.text = completeAddress
             }
             it.response?.paymentDetails?.let {
-
-            }
-        }
-
+            } }
         viewModel.placeOrderBuyNowRes.observe(this) {
             buttonClickAble = false
            // showToastMessage(it.message ?: "")
@@ -159,9 +156,7 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
                         .putExtra(Enums.redirected_from.toString(), redirected_from)
                 )
             }
-
         }
-
         viewModel.placeOrderRes.observe(this) {
             buttonClickAble = false
             //showToastMessage(it.message ?: "")

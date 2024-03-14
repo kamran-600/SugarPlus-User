@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="63dp"
+    android:layout_width="70dp"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     app:layout_constraintTop_toTopOf="parent"
     app:layout_constraintStart_toStartOf="parent"
@@ -15,8 +15,6 @@
         android:layout_width="63dp"
         android:layout_height="64dp"
         android:src="@drawable/makeup"
-        android:padding="10dp"
-        android:background="@drawable/subcategories_bg"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -26,16 +24,36 @@
         android:id="@+id/tvMakeup"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/raleway_regular"
+        android:fontFamily="@font/montserrat_medium"
         android:text="@string/makeup"
         android:textColor="@color/black"
         android:gravity="center"
         android:textSize="10dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imgMakeup"
         app:layout_constraintEnd_toEndOf="parent"
         />
+    <View
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="#EBEBEB"
+        android:layout_marginTop="4dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvMakeup"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+    <View
+        android:id="@+id/selectedView"
+        android:layout_width="2dp"
+        android:layout_height="0dp"
+        android:background="#CE5476"
+        android:visibility="visible"
+        android:layout_marginStart="3dp"
+        app:layout_constraintStart_toEndOf="@+id/imgMakeup"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
 
 
 

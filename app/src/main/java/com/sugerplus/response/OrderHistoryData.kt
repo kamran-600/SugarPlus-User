@@ -28,5 +28,7 @@ data class OrderHistoryData(
     val payment_id: String?,
     val cancle_reason: String?,
     val status: Int?,
+    val shipping_price:String?,
+    val shipping_company_data:shippingCompanyListResponse?
 
-    )
+)

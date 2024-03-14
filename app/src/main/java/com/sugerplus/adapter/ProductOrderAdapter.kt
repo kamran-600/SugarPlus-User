@@ -38,15 +38,16 @@ class ProductOrderAdapter(val context: Context) :
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         holder.binding.apply {
             val item = cartList[position]
-            val mrp = "$${item.quantity?.let { item.product_id?.mrp?.times(it) }}"
+            val mrp = "SAR ${item.quantity?.let { item.product_id?.mrp?.times(it) }}"
             val selling_price =
-                "$${item.quantity?.let { item.product_id?.selling_price?.times(it) }}"
+                "SAR ${item.quantity?.let { item.product_id?.selling_price?.times(it) }}"
             tvProductName.text = item.product_id?.name
             tvSubTitle.text = item.product_id?.subtitle
             tvMrp.text = mrp
             tvSellingPrice.text = selling_price
             tvSubDiscount.text = "Discount ${item.product_id?.discount} %"
             Glide.with(context).load(item.varient_id?.image).into(imageView10)
+
         }
 
     }

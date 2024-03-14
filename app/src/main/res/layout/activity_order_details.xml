@@ -41,7 +41,8 @@
         style="@style/_large"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/product_list"
+        android:text="@string/address_a"
+        android:textColor="#B65A23"
         app:layout_constraintBaseline_toBaselineOf="@+id/tv_back"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>

@@ -5,6 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/white"
     tools:context=".ui.auth.UserProfileActivity">
 
     <TextView
@@ -28,6 +29,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/my_profile"
+        android:textColor="#B65A23"
         app:layout_constraintBaseline_toBaselineOf="@+id/tv_back"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
@@ -89,6 +91,7 @@
         android:layout_marginTop="4dp"
         android:background="@drawable/rec_bg_10rsp"
         android:ems="1"
+        android:textSize="12sp"
         android:hint="@string/enter_first_name"
         android:inputType="textPersonName"
         android:padding="@dimen/_8sdp"
@@ -107,6 +110,7 @@
         android:hint="@string/enter_last_name"
         android:inputType="textPersonName"
         android:padding="@dimen/_8sdp"
+        android:textSize="12sp"
         app:layout_constraintEnd_toStartOf="@+id/guideline3"
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="@+id/guideline2"
@@ -128,6 +132,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:ccp_showFlag="true"
+            app:ccp_textSize="12sp"
             app:ccp_showNameCode="false"
             android:layout_marginStart="@dimen/_6sdp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -141,6 +146,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             android:padding="@dimen/_8sdp"
             android:ems="1"
+            android:textSize="12sp"
             android:hint="@string/enter_mobile_number"
             android:inputType="number"
             android:background="@android:color/transparent"
@@ -156,6 +162,7 @@
         android:hint="@string/enter_email_id"
         android:gravity="center_vertical"
         android:padding="@dimen/_8sdp"
+        android:textSize="12sp"
         app:layout_constraintEnd_toStartOf="@+id/guideline3"
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="@+id/guideline2"
@@ -229,8 +236,12 @@
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-        <include android:id="@+id/included_sheet"
-            layout="@layout/image_picker_sheet"/>
+        android:layout_height="match_parent"
+        tools:layout_editor_absoluteX="-130dp"
+        tools:layout_editor_absoluteY="-36dp">
+
+        <include
+            android:id="@+id/included_sheet"
+            layout="@layout/image_picker_sheet" />
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

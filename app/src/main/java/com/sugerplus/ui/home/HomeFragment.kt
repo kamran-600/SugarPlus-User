@@ -3,6 +3,7 @@ package com.sugerplus.ui.home
 import android.content.Intent
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
@@ -12,6 +13,9 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.viewpager2.widget.ViewPager2
+import com.dietstationrestaurant.Localization.LocaleHelper
+import com.google.android.gms.tasks.OnCompleteListener
+import com.google.firebase.messaging.FirebaseMessaging
 import com.sugerplus.R
 import com.sugerplus.adapter.HomeCategoryAdapter
 import com.sugerplus.adapter.LatestItemAdapter
@@ -31,11 +35,8 @@ import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.SharedPreferenceUtil
-import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 import com.sugerplus.viewmodel.M7ViewModel
-import java.text.FieldPosition
-
 
 class HomeFragment : BaseFragment<FragmentHomeBinding>(),
     RecommendationsItemAdapter.ProductItemClickListener {
@@ -46,7 +47,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
     private var numPages = 0
     var handler: Handler? = Handler(Looper.getMainLooper())
     private var currentPageBannerTop = 0
-    val DELAY_MS: Long = 3000
+    val DELAY_MS: Long = 2000
     val TAG = HomeFragment::class.java.simpleName
     val list = ArrayList<ProductDetails>()
     private val messageDialog: MessageDialog by lazy {
@@ -56,13 +57,20 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
         )
     }
 
-
     override fun getViewBinding(container: ViewGroup?): FragmentHomeBinding {
         return FragmentHomeBinding.inflate(layoutInflater, container, false)
     }
 
-
     override fun initViews() {
+        LocaleHelper.setLocale(requireActivity(), sharedPreference.language)
+        FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
+            if (task.isSuccessful) {
+                val token = task.result
+                Log.e(TAG, "DEVICE_TOKEN ==>> $token ")
+                SharedPreferenceUtil.getInstance(requireContext()).deviceToken = token
+            }
+        })
+
         m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         viewModel = ViewModelProvider(this)[M7ViewModel::class.java]
     }
@@ -72,9 +80,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
         m2ViewModel.homePage(sharedPreference.accessToken)
         binding.rvCourseFeatured.adapter =
             RecommendationsItemAdapter(requireContext(), list, Enums.product.toString())
-        viewModel.notificationList(access_token = SharedPreferenceUtil.getInstance(requireContext()).accessToken)
-
-
+        viewModel.notificationList(access_token = SharedPreferenceUtil.getInstance(requireContext()).accessToken,
+            language =SharedPreferenceUtil.getInstance(requireContext()).language)
     }
 
     override fun initControl() {
@@ -99,13 +106,25 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
             }
         }
         binding.includedLanguage.layoutArbic.setOnClickListener {
+            sharedPreference.language="ar"
+            startActivity(Intent(requireContext(),HomeActivity::class.java))
+            (activity as HomeActivity).finish()
+            LocaleHelper.setLocale(requireActivity(), sharedPreference.language)
+            m2ViewModel.homePage(sharedPreference.accessToken)
             binding.language.setImageDrawable(
                 ContextCompat.getDrawable(
                     requireContext(),
-                    R.drawable.language_flag_arabic))
+                    R.drawable.language_flag_arabic
+                )
+            )
             binding.includedLanguage.mainLayout11.visibility = View.GONE
         }
         binding.includedLanguage.layoutEnglish.setOnClickListener {
+            sharedPreference.language="en"
+            startActivity(Intent(requireContext(),HomeActivity::class.java))
+            (activity as HomeActivity).finish()
+            LocaleHelper.setLocale(requireActivity(), sharedPreference.language)
+            m2ViewModel.homePage(sharedPreference.accessToken)
             binding.language.setImageDrawable(
                 ContextCompat.getDrawable(
                     requireContext(),
@@ -118,26 +137,27 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
             (activity as HomeActivity).movetoCat("")
         }
         binding.imageView14.setOnClickListener {
-            startActivity(Intent(requireContext(),NotificationActivity::class.java))
+            if (sharedPreference.isLogin) {
+                startActivity(Intent(requireContext(), NotificationActivity::class.java))
+            } else {
+                messageDialog.show(requireActivity().supportFragmentManager, TAG)
+            }
         }
-
     }
 
-
     override fun observer() {
-        viewModel.responseNotificationList.observe(this){
-            if (it.response?.is_unread_count==0){
-                binding.tvCount.visibility=View.GONE
-            }else
-           binding.tvCount.text= (it.response?.is_unread_count?:"").toString()
+        viewModel.responseNotificationList.observe(this) {
+            if (it.response?.is_unread_count != 0) {
+                binding.tvCount.visibility = View.VISIBLE
+                binding.tvCount.text = (it.response?.is_unread_count ?: "").toString()
+            }
         }
         m2ViewModel.error.observe(requireActivity()) {
             ErrorUtil.handlerGeneralError(requireContext(), it)
         }
         m2ViewModel.addFavoritesRes.observe(viewLifecycleOwner) {
-          //  Toast.makeText(requireContext(), it.message, Toast.LENGTH_SHORT).show()
+              Toast.makeText(requireContext(), it.message, Toast.LENGTH_SHORT).show()
         }
-
         m2ViewModel.progress.observe(requireActivity()) {
             if (it) binding.progressBar11.visibility =
                 View.VISIBLE else binding.progressBar11.visibility = View.INVISIBLE
@@ -147,9 +167,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
             it.response?.banner_list?.let {
                 mBannerList.addAll(it)
                 viewPagerPlusIndicator(it)
-
             }
-
             it.response?.latest_product_list?.let {
                 binding.rvCourse.adapter = LatestItemAdapter(
                     requireContext(),
@@ -170,10 +188,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
                     requireContext(),
                     it,
                     object : HomeCategoryAdapter.onSelectCate {
-                        override fun onClick(id: String) {
-                            (activity as HomeActivity).movetoCat(id)
+                        override fun onClick(id: String,position: Int) {
+                            if (position != 0) {
+                                (activity as HomeActivity).movetoCat(id, position)
+                            }else
+                                (activity as HomeActivity).movetoCat(id, 0)
                         }
-
                     })
             }
 
@@ -189,7 +209,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
 
 
         m2ViewModel.notifyRes.observe(this) {
-          //  requireContext().showToastMessage(it.message ?: "")
+            //  requireContext().showToastMessage(it.message ?: "")
         }
 
 

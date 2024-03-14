@@ -1,9 +1,13 @@
 package com.sugerplus.ui.home
 
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.PorterDuff
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.Toast
+import android.widget.ToggleButton
 import androidx.core.view.isVisible
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
@@ -39,6 +43,21 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
     }
 
     override fun initViews() {
+        if (sharedPreference.language=="ar") {
+            binding.orderBack.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
+            binding.imgChange.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
+            binding.imgManage.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
+            binding.imgTerms.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
+            binding.imgPrivacy.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
+            binding.imgAbout.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
+            binding.imgHelp.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
+            binding.imgFaq.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
+            binding.imgSupportChat.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
+            binding.imgContactUs.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
+            binding.imgContactFrom.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
+            binding.imgChangeLanguage.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
+
+        }
         if (sharedPreference.isLogin) {
             binding.constraintLayout1.visibility = View.GONE
             binding.userLayout.visibility = View.VISIBLE
@@ -46,7 +65,6 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
             if (sharedPreference.profile_image.isNotEmpty()) {
                 Glide.with(requireContext()).load(sharedPreference.profile_image)
                     .placeholder(R.drawable.user).into(binding.imgProfile)
-
             }
             userJson?.let {
                 if (it.isNotEmpty()) {
@@ -58,6 +76,7 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
         } else {
             binding.layOne.isVisible = false
             binding.tvShareApp11.isVisible = false
+            binding.V11a.isVisible = false
             binding.switch1.isVisible = false
             binding.logout.isVisible = false
             binding.constraintLayout1.visibility = View.VISIBLE
@@ -123,11 +142,9 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
                 startActivity(Intent(requireContext(), LegalActivity::class.java)
                     .putExtra("Help","Help"))
             }
-
             tvFAQs.setOnClickListener {
                 startActivity(Intent(requireContext(), FaqsActivity::class.java))
             }
-
             tvSupportChat.setOnClickListener {
                if (sharedPreference.isLogin) {
                    startActivity(Intent(requireContext(), SupportChatActivity::class.java))
@@ -135,34 +152,25 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
                    messageDialog.show(requireActivity().supportFragmentManager, TAG)
                }
             }
-
-
             tvContactUs.setOnClickListener {
                 startActivity(Intent(requireContext(), ContactUsActivity::class.java))
             }
-
             tvContactUsForm.setOnClickListener {
                 startActivity(Intent(requireContext(), ContactUsFormActivity::class.java))
             }
-
             tvChangeLanguage.setOnClickListener {
                 startActivity(Intent(requireContext(), ChangeLanguageActivity::class.java))
-
             }
             tvShareApp1.setOnClickListener { shareApp() }
         }
-
     }
-
     override fun observer() {
     }
-
     override fun onResume() {
         super.onResume()
         if (sharedPreference.profile_image.isNotEmpty()) {
             Glide.with(requireContext()).load(sharedPreference.profile_image)
                 .placeholder(R.drawable.user).into(binding.imgProfile)
-
         }
     }
     private fun shareApp(){
@@ -171,7 +179,4 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
         intent.putExtra(Intent.EXTRA_SUBJECT, "My application name")
         intent.putExtra(Intent.EXTRA_TEXT, "This is my text")
         startActivity(Intent.createChooser(intent, "choose one"))
-    }
-
-
-}
+    } }

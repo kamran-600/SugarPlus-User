@@ -106,9 +106,11 @@
     android:layout_marginStart="-8dp"
     android:paddingStart="2.5dp"
     android:paddingEnd="2.5dp"
+    android:visibility="gone"
     android:fontFamily="@font/raleway_medium"
     app:layout_constraintStart_toEndOf="@+id/imageView14"
-    app:layout_constraintTop_toTopOf="@+id/imageView14" />
+    app:layout_constraintTop_toTopOf="@+id/imageView14"
+    tools:ignore="SmallSp" />
 
 
 
@@ -165,7 +167,7 @@
                 android:layout_marginTop="16dp"
                 android:fontFamily="@font/raleway_bold"
                 android:text="@string/latest"
-                android:textColor="@color/black"
+                android:textColor="#B65A23"
                 android:textSize="20sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -192,7 +194,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="15dp"
                 android:text="@string/recommendations"
-                android:textColor="@color/black"
+                android:textColor="#B65A23"
                 android:textSize="@dimen/_16sdp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -224,7 +226,6 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="@+id/tvRecommendations"
                 app:layout_constraintTop_toBottomOf="@id/tvRecommendations"
-                app:layout_constraintVertical_bias="0.0"
                 tools:listitem="@layout/recomendation_item" />
 
             <TextView
@@ -234,7 +235,7 @@
                 android:layout_marginTop="24dp"
                 android:fontFamily="@font/raleway_bold"
                 android:text="@string/categories_"
-                android:textColor="@color/black"
+                android:textColor="#B65A23"
                 android:textSize="20sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

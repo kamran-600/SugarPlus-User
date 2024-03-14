@@ -1,10 +1,17 @@
 package com.sugerplus.ui.product
 
+import android.annotation.SuppressLint
+import android.app.Dialog
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.util.Log
+import android.view.Gravity
 import android.view.View
+import android.view.Window
+import android.view.WindowManager
+import android.widget.TextView
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
@@ -30,7 +37,6 @@ import com.sugerplus.util.roundOffDecimalWithOne
 import com.sugerplus.util.showToast
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
-import okhttp3.internal.notifyAll
 
 
 class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
@@ -46,22 +52,18 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
     private val messageDialog: MessageDialog by lazy {
         MessageDialog.newInstance(Enums.recommendation.toString(), getString(R.string.login_first))
     }
-
     private lateinit var imagesAdapter: ProductImagesAdapter
-
     override fun getViewBinding(): ActivityProductDetailsBinding {
         return ActivityProductDetailsBinding.inflate(layoutInflater)
     }
-
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
         binding.imageView5.setOnClickListener {
-                val intent = Intent(Intent.ACTION_SEND)
-                intent.setType("text/plain")
-                intent.putExtra(Intent.EXTRA_SUBJECT, "My application name")
-                intent.putExtra(Intent.EXTRA_TEXT, "This is my text")
-                startActivity(Intent.createChooser(intent, "choose one"))
-            
+            val intent = Intent(Intent.ACTION_SEND)
+            intent.setType("text/plain")
+            intent.putExtra(Intent.EXTRA_SUBJECT, "My application name")
+            intent.putExtra(Intent.EXTRA_TEXT, "This is my text")
+            startActivity(Intent.createChooser(intent, "choose one"))
         }
         CommonUtils.changeStatusBar(this@ProductDetailsActivity)
         product_id = intent.getStringExtra(Enums.id.toString()).toString()
@@ -73,7 +75,9 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         // todo  viewpager
         val descriptionFragment = ProductDescriptionFragment.newInstance(product_id)
         val reviewFragment = ProductReviewFragment.newInstance(product_id)
-        binding.tableLayout.addTab(binding.tableLayout.newTab().setText(getString(R.string.product_description)))
+        binding.tableLayout.addTab(
+            binding.tableLayout.newTab().setText(getString(R.string.product_description))
+        )
         binding.tableLayout.addTab(binding.tableLayout.newTab().setText(getString(R.string.review)))
         val viewPagerAdapter = ProductViewPagerAdapter(this)
         viewPagerAdapter.addFragment(descriptionFragment)
@@ -83,25 +87,19 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
             override fun onTabSelected(tab: TabLayout.Tab) {
                 binding.viewPager2.currentItem = tab.position
             }
-
             override fun onTabUnselected(tab: TabLayout.Tab) {}
             override fun onTabReselected(tab: TabLayout.Tab) {}
         })
-
         binding.viewPager2.registerOnPageChangeCallback(object : OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 binding.tableLayout.selectTab(binding.tableLayout.getTabAt(position))
             }
         })
-
-
         // todo shade color adapter
         variantAdapter = ProductVariantAdapter(this@ProductDetailsActivity)
         binding.rvShadeColor.adapter = variantAdapter
 
     }
-
-
     override fun initControl() {
         binding.tvBack.setOnClickListener {
             finish()
@@ -165,15 +163,11 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                 params1[Enums.varient_id] = varient_id
                 params1[Enums.device_token.toString()] = sharedPreference.deviceToken
                 viewModel.addToCart(sharedPreference.accessToken, params1)
-            }
-
-        }
-    }
-
+            } } }
+    @SuppressLint("SuspiciousIndentation")
     override fun observer() {
-        viewModel.notifyRes.observe(this@ProductDetailsActivity){
+        viewModel.notifyRes.observe(this@ProductDetailsActivity) {
             showToast("Product notify successfully")
-
         }
         viewModel.progress.observe(this@ProductDetailsActivity) {
             if (it) binding.progressCircular.visibility =
@@ -182,11 +176,9 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         viewModel.addFavoritesRes.observe(this) {
             //   Toast.makeText(this,it.message, Toast.LENGTH_SHORT).show()
         }
-
         viewModel.error.observe(this@ProductDetailsActivity) {
             ErrorUtil.handlerGeneralError(this, it)
         }
-
         viewModel.productDetailsRes.observe(this@ProductDetailsActivity) {
             binding.apply {
                 layoutProduct.visibility = View.VISIBLE
@@ -203,47 +195,40 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                         binding.btnBuyNow.isVisible = false
                         binding.btnAddToBag.isVisible = false
                         binding.btnNotify.isVisible = true
-                        if (binding.btnNotify.isVisible){
+                        if (binding.btnNotify.isVisible) {
                             binding.btnNotify.setOnClickListener {
-                                val params = HashMap<Any?, Any?>()
-                                params[Enums.product_id.toString()] = product_id
-                                params[Enums.email.toString()] = ""
-                                params[Enums.device_token.toString()] = sharedPreference.deviceToken
-                                viewModel.notifyProduct(sharedPreference.accessToken, params)
+                                if (sharedPreference.accessToken.isEmpty()) {
+                                    messageDialog.show(supportFragmentManager, TAG)
+                                }else
+                                notifyBottomSheett()
+
                             }
                         }
                     }
                     isFavorite = product.is_favourite ?: false
                     Log.e(TAG, "observer: ${product.is_favourite}")
                     if (product.is_favourite == true) {
-                        binding.imgFavorite.setImageDrawable(
-                            ContextCompat.getDrawable(
-                                this,
-                                R.drawable.ic_heartfill_bg_on
-                            )
-                        )
+                        binding.imgFavorite.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_heartfill_bg_on))
                     } else {
-                        binding.imgFavorite.setImageDrawable(
-                            ContextCompat.getDrawable(
-                                this,
-                                R.drawable.ic_heart_bg_off
-                            )
-                        )
-
+                        binding.imgFavorite.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_heart_bg_off))
                     }
-
-                    binding.tvName.text = product.name.toString()
-                    binding.tvSubtitle.text = product.subtitle.toString()
-
+                    if (sharedPreference.language=="ar"){
+                        binding.tvName.text = product.name_ar
+                        binding.tvSubtitle.text = product.subtitle_ar.toString()
+                    }else {
+                        binding.tvName.text = product.name.toString()
+                        binding.tvSubtitle.text = product.subtitle.toString()
+                    }
                     binding.tvShade.text = product.varient?.first()?.shade
-
-
-                    binding.tvSelingPrice.text = "$${product.selling_price}"
-                    if (product.avg_rating!=null) {
+                    binding.tvSelingPrice.text = "SAR ${product.selling_price?.toInt()}"
+                    if (product.avg_rating != null) {
+                        if (product.avg_rating==0.0){
+                            binding.tvRating.text ="0"
+                        }else
                         binding.tvRating.text =
-                            "${product.avg_rating?.roundOffDecimalWithOne() ?: 0}"
+                            "${product.avg_rating.roundOffDecimalWithOne() ?: 0}"
                     }
-                    binding.tvMrp.text = "$${product.mrp}"
+                    binding.tvMrp.text = "SAR ${product.mrp?.toInt()}"
                     binding.tvDiscount.text = "${product.discount}% OFF"
 
                     product.varient?.let { it1 ->
@@ -257,7 +242,6 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                             binding.rvSize.adapter = sizeAdapter
                         }
                     }
-
                     product.varient?.let { it1 ->
                         imagesAdapter = ProductImagesAdapter(
                             this@ProductDetailsActivity,
@@ -270,7 +254,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
 
                     Glide.with(this@ProductDetailsActivity).load(product.varient?.first()?.image)
                         .into(binding.imageView6)
-                     binding.tvShade.setTextColor(Color.parseColor(product.varient?.first()?.color))
+                    binding.tvShade.setTextColor(Color.parseColor(product.varient?.first()?.color))
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -279,13 +263,13 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         }
 
         viewModel.addToCartRes.observe(this) {
-            // showToast(it.message.toString())
+            //showToast(it.message.toString())
             val intent = Intent(this, HomeActivity::class.java)
             intent.putExtra(Enums.redirected_from.toString(), Enums.add_to_bag.toString())
             intent.putExtra(Enums.category.toString(), "")
             startActivity(intent)
             finish()
-            //   showToastMessage(it.message ?: "Added successfully")
+            //showToastMessage(it.message ?: "Added successfully")
         }
     }
 
@@ -323,7 +307,38 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         imagesAdapter.updateSelectedPosition(position)
 
     }
-    fun onNotifyProduct(id: String) {
-
+    private fun notifyBottomSheett() {
+        val customDialog = Dialog(this)
+        customDialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        customDialog.setContentView(R.layout.notify_layout)
+        customDialog?.setCanceledOnTouchOutside(false)
+        customDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        val layoutParams = WindowManager.LayoutParams()
+        layoutParams.copyFrom(customDialog.window?.attributes)
+        layoutParams.width = WindowManager.LayoutParams.MATCH_PARENT
+        customDialog.window?.attributes = layoutParams
+        layoutParams.gravity = Gravity.BOTTOM
+        customDialog.window?.attributes = layoutParams
+        val back = customDialog.findViewById<TextView>(R.id.backNotify)
+        val tvSubmitNoty = customDialog.findViewById<TextView>(R.id.tvSubmitNoty)
+        val etEmailNoty = customDialog.findViewById<TextView>(R.id.etEmailNoty)
+        back?.setOnClickListener {
+            customDialog.dismiss()
+        }
+        tvSubmitNoty.setOnClickListener {
+            if (etEmailNoty.text.isNullOrEmpty()) {
+                showToast("please enter email")
+            } else {
+                val params = HashMap<Any?, Any?>()
+                params[Enums.product_id.toString()] = product_id
+                params[Enums.email.toString()] = etEmailNoty.text.toString()
+                params[Enums.device_token.toString()] = sharedPreference.deviceToken
+                viewModel.notifyProduct(sharedPreference.accessToken, params)
+                customDialog.dismiss()
+            }
+        }
+        customDialog.show()
     }
+
+
 }

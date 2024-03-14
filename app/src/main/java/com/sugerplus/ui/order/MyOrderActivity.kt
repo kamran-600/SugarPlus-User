@@ -5,6 +5,7 @@ import android.view.WindowInsetsController
 import androidx.annotation.RequiresApi
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayout
+import com.sugerplus.R
 import com.sugerplus.adapter.ProductViewPagerAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityMyOrderBinding
@@ -20,6 +21,10 @@ class MyOrderActivity : BaseActivity<ActivityMyOrderBinding>() {
 
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
+        if (sharedPreference.language=="ar"){
+            binding.backBtn.setCompoundDrawables(resources.getDrawable(R.drawable.forward_arrow),null,null,null)
+
+        }
         window.insetsController?.setSystemBarsAppearance(
             WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
             WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
@@ -42,13 +47,10 @@ class MyOrderActivity : BaseActivity<ActivityMyOrderBinding>() {
                      pastOrderFragment.callApi()
                  }*/
             }
-
             override fun onTabUnselected(tab: TabLayout.Tab) {}
             override fun onTabReselected(tab: TabLayout.Tab) {
-
             }
         })
-
         binding.myOrderViewPager.registerOnPageChangeCallback(object :
             ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
@@ -56,12 +58,9 @@ class MyOrderActivity : BaseActivity<ActivityMyOrderBinding>() {
                      pastOrderFragment.callApi()
                  }*/
                 binding.myOrderTableLayout.selectTab(binding.myOrderTableLayout.getTabAt(position))
-
             }
         })
-
     }
-
     override fun initControl() {
         binding.backBtn.setOnClickListener {
             finish()

@@ -8,6 +8,7 @@ enum class Enums {
     discount_upto,
     sub_category,
     sub_category_list,
+    sub_sub_category,
     id,
     _id,
     product_id,
@@ -64,7 +65,8 @@ enum class Enums {
     remove,
     apply,
     pincode,
-    promocode
+    promocode,
+    subCatId
 
 
 }

@@ -2,6 +2,7 @@ package com.sugerplus.viewmodel
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.sugerplus.request.subSubCategoryRequest
 import com.sugerplus.response.ChangePasswordResponse
 import com.sugerplus.response.ClearAllNotificationResponse
 import com.sugerplus.response.ContactUsResponse
@@ -12,6 +13,7 @@ import com.sugerplus.response.ReadMarkResponse
 import com.sugerplus.response.ResponsePrivacy
 import com.sugerplus.response.SocialLoginResponse
 import com.sugerplus.response.SubmitContact_UsResponse
+import com.sugerplus.response.subsubCategoryResponse
 import com.sugerplus.webservice.ApiInterface
 import com.sugerplus.webservice.Retrofit
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -87,8 +89,8 @@ open class M7ViewModel : ViewModel() {
     }
 
     val responseNotificationList = MutableLiveData<NotificationListResponse>()
-    fun notificationList(access_token:String) {
-        disposable = api.notificationList(access_token = access_token)
+    fun notificationList(access_token:String,language:String) {
+        disposable = api.notificationList(access_token = access_token, language =language )
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -186,4 +188,5 @@ open class M7ViewModel : ViewModel() {
             })
 
     }
+
 }

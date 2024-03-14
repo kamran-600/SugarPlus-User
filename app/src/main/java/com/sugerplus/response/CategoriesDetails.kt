@@ -10,6 +10,7 @@ data class CategoriesDetails(
     val image: String?,
     val is_delete: Int?,
     val name: String?,
+    val name_ar:String?,
     val status: Int?,
     var selected: Boolean?=false,
     val updatedAt: String?

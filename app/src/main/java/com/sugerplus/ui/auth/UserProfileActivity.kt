@@ -132,11 +132,7 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
                 }
                 hideSheet()
             }
-
         }
-
-
-
         binding.includedSheet.tvGallery.setOnClickListener {
             val intent = Intent()
             intent.type = "image/*"
@@ -146,13 +142,10 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
                 AppConstant.REQUEST_GALLERY_IMAGE_CODE
             )
             hideSheet()
-
         }
         binding.includedSheet.tvCancel.setOnClickListener {
             hideSheet()
         }
-
-
     }
 
     @SuppressLint("SimpleDateFormat")

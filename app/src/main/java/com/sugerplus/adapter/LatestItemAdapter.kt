@@ -10,6 +10,7 @@ import com.squareup.picasso.Picasso
 import com.sugerplus.R
 import com.sugerplus.databinding.LatestItemBinding
 import com.sugerplus.response.ProductDetails
+import com.sugerplus.util.SharedPreferenceUtil
 
 
 class LatestItemAdapter(val context: Context, val data: ArrayList<ProductDetails>,var onSelectt:onSelect) :
@@ -30,7 +31,11 @@ class LatestItemAdapter(val context: Context, val data: ArrayList<ProductDetails
     @SuppressLint("ResourceAsColor")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.binding.apply {
-            tvName.text = data[position].name.toString()
+            if (SharedPreferenceUtil.getInstance(context).language=="ar"){
+                tvName.text = data[position].name_ar
+            }else {
+                tvName.text = data[position].name.toString()
+            }
             data[position].title_image?.let {
                 Picasso.get().load(it).placeholder(R.drawable.header_banner).into(imglatestItem)
             }

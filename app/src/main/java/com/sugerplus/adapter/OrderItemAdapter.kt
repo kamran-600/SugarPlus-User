@@ -24,11 +24,8 @@ class OrderItemAdapter(
     val status: Int
 ) :
     RecyclerView.Adapter<OrderItemAdapter.MyViewHolder>() {
-
-    inner class MyViewHolder(val binding: OrderDetailItemLayoutBinding) :
+        inner class MyViewHolder(val binding: OrderDetailItemLayoutBinding) :
         RecyclerView.ViewHolder(binding.root)
-
-
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
         return MyViewHolder(
             OrderDetailItemLayoutBinding.inflate(
@@ -42,7 +39,7 @@ class OrderItemAdapter(
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         val formatter: DateFormat = SimpleDateFormat("dd | MMM | yyyy")
         val calendar: Calendar = Calendar.getInstance()
-        calendar.setTimeInMillis(deliver_date ?: 0)
+        calendar.timeInMillis = deliver_date ?: 0
         holder.binding.deliveredOnDate.text = "${formatter.format(calendar.getTime())}"
         holder.binding.apply {
             tvProductName.text = list[position].name ?: ""
@@ -50,8 +47,8 @@ class OrderItemAdapter(
 
             tvSubDiscount.text = "Discount ${list[position].discount ?: 0} %"
             tvQuantity.text = "Quantity- ${list[position].quantity ?: 0}"
-            tvSellingPrice.text = "$${list[position].selling_price ?: 0}"
-            tvMrp.text = "$${list[position].mrp ?: 0}"
+            tvSellingPrice.text = "SAR ${list[position].selling_price ?: 0}"
+            tvMrp.text = "SAR ${list[position].mrp ?: 0}"
             Glide.with(context).load(list[position].image ?: "").into(imageView10)
             ccOnGoingDet.setOnClickListener {
                 listener.clickImage(id = list[position].product_id.toString())
@@ -67,7 +64,6 @@ class OrderItemAdapter(
                     list[position].rating_id = "laxman12312"
                     notifyDataSetChanged()
                 }
-
             }
 
             rateProduct.isVisible = status == Status.DELIVERED.value

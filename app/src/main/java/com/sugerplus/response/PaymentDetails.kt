@@ -3,8 +3,8 @@ package com.sugerplus.response
 
 data class PaymentDetails(
     val totalMrp: Int?,
-    val discountOnMrp: Int?,
+    val discountOnMrp: Float?,
     val couponDiscount: Int?,
-    val totalAmount: Int?,
+    val totalAmount: Float?,
     val tax: Int?,
 )

@@ -13,9 +13,12 @@ import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.setStatusBarTransparentNew
 import com.sugerplus.util.showToastMessage
+import retrofit2.http.POST
+import java.text.FieldPosition
 
 class HomeActivity : BaseActivity<ActivityHomeBinding>() {
     var catId = ""
+    var position = 0
     private val homeFragment = HomeFragment()
     private val accountFragment = AccountFragment()
     private val categoriesFragment = CategoriesFragment()
@@ -57,14 +60,9 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
             binding.bottomNavigationView.menu.findItem(R.id.menu_item4).isChecked = true
         } else {
             replaceFragment(homeFragment)
-            bagFragment =
-                BagFragment.newInstance(redirected_from, product_id, variant_id, size)
-
+            bagFragment = BagFragment.newInstance(redirected_from, product_id, variant_id, size)
         }
-
-
     }
-
     override fun initControl() {
         binding.bottomNavigationView.setOnNavigationItemSelectedListener {
             when (it.itemId) {
@@ -72,13 +70,12 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
                     replaceFragment(homeFragment)
                     buNow = false
                 }
-
                 R.id.menu_item2 -> {
                     catId = ""
                     buNow = false
+                   position=0
                     replaceFragment(categoriesFragment)
                 }
-
                 R.id.menu_item3 -> {
                     buNow = false
                   /*  if (sharedPreference.accessToken.isEmpty()) {
@@ -88,7 +85,6 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
                     }*/
                     replaceFragment(favoriteProductFragment)
                 }
-
                 R.id.menu_item4 -> {
                     buNow = false
                     replaceFragment(bagFragment)
@@ -101,39 +97,32 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
             }
             true
         }
-
-
     }
-
     override fun observer() {
     }
-
-
     private fun replaceFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction().replace(binding.framelHome.id, fragment)
             .commitAllowingStateLoss()
     }
-
-    fun movetoCat(catId: String) {
+    fun movetoCat(catId: String,position: Int = 0) {
         this.catId = catId
+        this.position = position
         replaceFragment(categoriesFragment)
         binding.bottomNavigationView.menu.findItem(R.id.menu_item2).isChecked = true
     }
-
     override fun onBackPressed() {
         if (doubleClick) {
             finish()
         } else {
-            var fragment = supportFragmentManager.findFragmentById(R.id.framelHome)
+            val fragment = supportFragmentManager.findFragmentById(R.id.framelHome)
             when (fragment) {
                 is CategoriesFragment -> {
+
                     replaceFragment(homeFragment)
                 }
-
                 is AccountFragment -> {
                     replaceFragment(homeFragment)
                 }
-
                 is FavoriteProductFragment -> {
                     replaceFragment(homeFragment)
                 }
@@ -143,8 +132,4 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
             }, 2000)
             showToastMessage(getString(R.string.pl_double_click))
         }
-
-    }
-
-
-}
+    } }

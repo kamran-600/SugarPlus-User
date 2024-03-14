@@ -12,8 +12,6 @@ import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import com.sugerplus.R
 import java.lang.ref.WeakReference
-
-
 class MyFirebaseMessagingService : FirebaseMessagingService() {
     private val contextRef: WeakReference<Context> = WeakReference(this)
     /*
@@ -22,20 +20,26 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
     */
     override fun onMessageReceived(p0: RemoteMessage) {
-        if (p0.notification != null) {
-            val title = p0.notification?.title
-            val body = p0.notification?.body
-            val type = p0.data["notificationType"]
-            sendNotificationData(contextRef.get(), body, title)
+        if (SharedPreferenceUtil.getInstance(this).language == "ar") {
+            if (p0.data != null) {
+                val title = p0.data["title_ar"]
+                val body =p0.data["body_ar"]
+                val type = p0.data["notificationType"]
+                sendNotificationData(contextRef.get(), body, title)
+            } else {
+                sendNotificationData(contextRef.get(), "hello", resources.getString(R.string.app_name),)
+            }
         } else {
-            sendNotificationData(
-                contextRef.get(),
-                "hello",
-                resources.getString(R.string.app_name),
-            )
+            if (p0.notification != null) {
+                val title = p0.notification?.title
+                val body = p0.notification?.body
+                val type = p0.data["notificationType"]
+                sendNotificationData(contextRef.get(), body, title)
+            } else {
+                sendNotificationData(contextRef.get(), "hello", resources.getString(R.string.app_name))
+            }
         }
     }
-
     @SuppressLint("SuspiciousIndentation")
     private fun sendNotificationData(
         context: Context?,
@@ -55,13 +59,11 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 //                        + context.getPackageName() + "/" + R.raw.silvido_mp3)
         //               )
         val notificationManager = context.getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-        {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 channelId, getString(R.string.app_name), NotificationManager.IMPORTANCE_HIGH)
             notificationManager.createNotificationChannel(channel)
         }
         notificationManager.notify(0, notificationBuilder.build())
     }
-
 }

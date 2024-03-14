@@ -53,7 +53,7 @@ class OrderPastHistoryAdapter(val context: Context) :
         holder.binding.apply {
             val history = orderList[position]
             orderIdTxtNumber.text = "${orderList[position].order_id ?: 0L}"
-            amountNumber.text = "$${orderList[position].total_amount?.roundOffDecimalWithTwo() ?: 0}"
+            amountNumber.text = "SAR ${orderList[position].total_amount?.roundOffDecimalWithTwo() ?: 0}"
             mainLayout122.setOnClickListener {
                 pastListener.onItemClick(orderList[position])
             }

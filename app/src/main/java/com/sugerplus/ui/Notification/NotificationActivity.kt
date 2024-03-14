@@ -22,7 +22,6 @@ class NotificationActivity : AppCompatActivity(), View.OnClickListener {
         setContentView(binding.root)
         setStatusBarTransparentNew()
         initView()
-        initControl()
         observer()
     }
     private fun initView() {
@@ -34,16 +33,13 @@ class NotificationActivity : AppCompatActivity(), View.OnClickListener {
         binding.tvallMark.setOnClickListener(this)
         binding.tvClearAll.setOnClickListener(this)
         viewModel = ViewModelProvider(this)[M7ViewModel::class.java]
-        viewModel.notificationList(access_token = SharedPreferenceUtil.getInstance(this).accessToken)
+        viewModel.notificationList(access_token = SharedPreferenceUtil.getInstance(this).accessToken,
+            language =SharedPreferenceUtil.getInstance(this).language
+        )
     }
-    private fun initControl() {
-
-    }
-
     private fun observer() {
         viewModel.responseNotificationList.observe(this) {
          it.response?.notification_list?.reverse()
-
             binding.rvNotification.adapter =
                 NotificationAdapter( it.response?.notification_list, object : NotificationAdapter.Readmessage {
                     override fun readNotification(id: String) {
@@ -57,18 +53,21 @@ class NotificationActivity : AppCompatActivity(), View.OnClickListener {
         }
         /*.................READ UnREAD OBSERVER.................................*/
         viewModel.responseReadMark.observe(this) {
-            viewModel.notificationList(access_token = SharedPreferenceUtil.getInstance(this).accessToken)
+            viewModel.notificationList(access_token = SharedPreferenceUtil.getInstance(this).accessToken,
+                language =SharedPreferenceUtil.getInstance(this).language)
         }
         /*.....................Mark All Read...........................................................*/
         viewModel.responseMarkAllRead.observe(this) {
-            viewModel.notificationList(access_token = SharedPreferenceUtil.getInstance(this).accessToken)
+            viewModel.notificationList(access_token = SharedPreferenceUtil.getInstance(this).accessToken,
+                language =SharedPreferenceUtil.getInstance(this).language)
             binding.ccMarkAllRead.visibility = View.GONE
            // binding.rvNotification.adapter?.notifyDataSetChanged()
         }
         /*.............Clear all notification...............................................................*/
         viewModel.responseClearAllNotification.observe(this){
             binding.ccMarkAllRead.visibility = View.GONE
-            viewModel.notificationList(access_token = SharedPreferenceUtil.getInstance(this).accessToken)
+            viewModel.notificationList(access_token = SharedPreferenceUtil.getInstance(this).accessToken,
+                language =SharedPreferenceUtil.getInstance(this).language)
         }
         viewModel.progress.observe(this) {
             if (it) {

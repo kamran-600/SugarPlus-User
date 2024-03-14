@@ -26,7 +26,7 @@
                 android:layout_marginBottom="15dp"
                 android:fontFamily="@font/raleway_bold"
                 android:text="@string/app_settings"
-                android:textColor="@color/black"
+                android:textColor="#B65A23"
                 android:textSize="20sp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -133,7 +133,7 @@
                         app:layout_constraintStart_toStartOf="@+id/tv_name"
                         app:layout_constraintTop_toBottomOf="@+id/img_profile" />
 
-                    <View
+                   <!-- <View
                         android:layout_width="0dp"
                         android:layout_height="1dp"
                         android:layout_marginHorizontal="@dimen/_6sdp"
@@ -143,7 +143,7 @@
                         app:layout_constraintEnd_toStartOf="@+id/tv_edit"
                         app:layout_constraintStart_toEndOf="@+id/tv_email"
                         app:layout_constraintTop_toTopOf="@+id/tv_email" />
-
+-->
                     <TextView
                         android:id="@+id/tv_edit"
                         style="@style/_regular_16"
@@ -156,7 +156,7 @@
                         android:textSize="10sp"
                         app:drawableEndCompat="@drawable/profile_edit"
                         app:layout_constraintBottom_toBottomOf="@+id/tv_email"
-                        app:layout_constraintEnd_toStartOf="@+id/img_profile"
+                       app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="@+id/tv_email"
                         tools:ignore="SmallSp" />
 
@@ -174,7 +174,7 @@
                 android:layout_marginTop="20dp"
                 android:background="@drawable/item_bg"
                 android:elevation="5dp"
-                android:padding="18dp"
+                android:padding="16dp"
                 app:layout_constraintEnd_toEndOf="@+id/ttlay"
                 app:layout_constraintStart_toStartOf="@+id/ttlay"
                 app:layout_constraintTop_toBottomOf="@+id/ttlay">
@@ -197,6 +197,7 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <ImageView
+                    android:id="@+id/orderBack"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/forward"
@@ -232,6 +233,7 @@
                     app:layout_constraintTop_toBottomOf="@+id/V1" />
 
                 <ImageView
+                    android:id="@+id/imgChange"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/forward"
@@ -257,7 +259,6 @@
                     android:drawablePadding="10dp"
                     android:fontFamily="@font/raleway_medium"
                     android:gravity="center_vertical"
-                    android:paddingBottom="12dp"
                     android:text="@string/manage_saved_address"
                     android:textColor="@color/black"
                     android:textSize="13sp"
@@ -269,6 +270,7 @@
                     app:layout_constraintTop_toBottomOf="@+id/V1a" />
 
                 <ImageView
+                    android:id="@+id/imgManage"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/forward"
@@ -286,7 +288,6 @@
                 android:layout_marginTop="20dp"
                 android:background="@drawable/item_bg"
                 android:elevation="5dp"
-                android:padding="18dp"
                 app:layout_constraintEnd_toEndOf="@+id/lay_one"
                 app:layout_constraintStart_toStartOf="@+id/lay_one"
                 app:layout_constraintTop_toBottomOf="@+id/lay_one">
@@ -300,6 +301,8 @@
                     android:gravity="center_vertical"
                     android:paddingBottom="12dp"
                     android:text="@string/rate_app"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginStart="16dp"
                     android:textColor="@color/black"
                     android:textSize="13sp"
                     app:drawableStartCompat="@drawable/rate_app"
@@ -310,16 +313,16 @@
 
                 <View
                     android:id="@+id/V11"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:background="@color/lightGray1"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="@+id/tvRateApp1"
+                    app:layout_constraintStart_toStartOf="@+id/tvRateApp1"
                     app:layout_constraintTop_toBottomOf="@+id/tvRateApp1" />
 
                 <TextView
                     android:id="@+id/tvShareApp1"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:drawablePadding="10dp"
@@ -331,17 +334,17 @@
                     android:textSize="13sp"
                     app:drawableStartCompat="@drawable/share_app"
                     app:drawableTint="@color/projectcolor"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="@+id/tvRateApp1"
+                    app:layout_constraintStart_toStartOf="@+id/tvRateApp1"
                     app:layout_constraintTop_toBottomOf="@+id/V11" />
 
                 <View
                     android:id="@+id/V11a"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:background="@color/lightGray1"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="@+id/tvRateApp1"
+                    app:layout_constraintStart_toStartOf="@+id/tvRateApp1"
                     app:layout_constraintTop_toBottomOf="@+id/tvShareApp1" />
 
                 <TextView
@@ -352,11 +355,12 @@
                     android:drawablePadding="10dp"
                     android:fontFamily="@font/raleway_medium"
                     android:gravity="center_vertical"
-                    android:paddingBottom="12dp"
                     android:text="@string/push_notification"
                     android:textColor="@color/black"
                     android:textSize="13sp"
                     app:drawableTint="@color/projectcolor"
+                    android:layout_marginBottom="16dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@+id/switch1"
                     app:layout_constraintHorizontal_bias="0.0"
                     app:layout_constraintStart_toStartOf="@+id/tvShareApp1"
@@ -388,7 +392,7 @@
                 android:layout_marginTop="20dp"
                 android:background="@drawable/item_bg"
                 android:elevation="5dp"
-                android:padding="18dp"
+                android:padding="16dp"
                 app:layout_constraintEnd_toEndOf="@+id/lay_one1"
                 app:layout_constraintStart_toStartOf="@+id/lay_one1"
                 app:layout_constraintTop_toBottomOf="@+id/lay_one1">
@@ -411,6 +415,7 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <ImageView
+                    android:id="@+id/imgTerms"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/forward"
@@ -447,6 +452,7 @@
                     app:layout_constraintTop_toBottomOf="@+id/V2" />
 
                 <ImageView
+                    android:id="@+id/imgPrivacy"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/forward"
@@ -469,11 +475,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:layout_marginBottom="15dp"
                     android:drawablePadding="10dp"
                     android:fontFamily="@font/raleway_medium"
                     android:gravity="center_vertical"
-                    android:paddingBottom="12dp"
                     android:text="@string/legal_1"
                     android:textColor="@color/black"
                     android:textSize="13sp"
@@ -483,13 +487,6 @@
                     app:layout_constraintTop_toBottomOf="@+id/Vabout"
                     />
 
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:src="@drawable/forward"
-                    app:layout_constraintBottom_toBottomOf="@+id/tvLegal"
-                    app:layout_constraintEnd_toEndOf="@+id/tvLegal"
-                    app:layout_constraintTop_toTopOf="@+id/tvLegal" />
                 <View
                     android:id="@+id/Vabout"
                     android:layout_width="0dp"
@@ -521,6 +518,7 @@
                     />
 
                 <ImageView
+                    android:id="@+id/imgAbout"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/forward"
@@ -537,7 +535,7 @@
                 android:layout_marginTop="20dp"
                 android:background="@drawable/item_bg"
                 android:elevation="5dp"
-                android:padding="18dp"
+                android:padding="16dp"
                 app:layout_constraintEnd_toEndOf="@+id/lay_two"
                 app:layout_constraintStart_toStartOf="@+id/lay_two"
                 app:layout_constraintTop_toBottomOf="@+id/lay_two">
@@ -558,6 +556,7 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <ImageView
+                    android:id="@+id/imgHelp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/forward"
@@ -594,6 +593,7 @@
 
 
                 <ImageView
+                    android:id="@+id/imgFaq"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/forward"
@@ -629,6 +629,7 @@
                     app:layout_constraintTop_toBottomOf="@+id/V5" />
 
                 <ImageView
+                    android:id="@+id/imgSupportChat"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/forward"
@@ -664,6 +665,7 @@
                     app:layout_constraintTop_toBottomOf="@+id/V6" />
 
                 <ImageView
+                    android:id="@+id/imgContactUs"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/forward"
@@ -700,6 +702,7 @@
 
 
                 <ImageView
+                    android:id="@+id/imgContactFrom"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/forward"
@@ -722,10 +725,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:layout_marginBottom="15dp"
                     android:drawablePadding="10dp"
                     android:fontFamily="@font/raleway_medium"
-                    android:paddingBottom="12dp"
                     android:text="@string/change_language_"
                     android:textColor="@color/black"
                     android:textSize="13sp"
@@ -735,6 +736,7 @@
                     app:layout_constraintTop_toBottomOf="@+id/V8" />
 
                 <ImageView
+                    android:id="@+id/imgChangeLanguage"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/forward"
@@ -759,6 +761,7 @@
                 android:paddingHorizontal="20dp"
                 android:paddingVertical="@dimen/_12sdp"
                 android:text="@string/log_out"
+                android:fontFamily="@font/raleway_medium"
                 app:drawableStartCompat="@drawable/ic_logout"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="@+id/lay_three"

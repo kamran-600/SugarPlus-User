@@ -111,7 +111,7 @@ object CommonUtils {
         val data = date.split("T")
         val inputFormat = SimpleDateFormat("yyyy-MM-dd")
         val date1 = inputFormat.parse(data[0])
-        val outputFormat = SimpleDateFormat("dd/MMM/yyyy")
+        val outputFormat = SimpleDateFormat("dd/MM/yyyy")
         return outputFormat.format(date1).toString()
     }
 }

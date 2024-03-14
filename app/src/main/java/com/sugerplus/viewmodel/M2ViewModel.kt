@@ -6,6 +6,8 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.sugerplus.model.PlaceOrderModel
 import com.sugerplus.request.RequestPayment
+import com.sugerplus.request.checkout_url
+import com.sugerplus.request.subSubCategoryRequest
 import com.sugerplus.response.*
 import com.sugerplus.ui.order.PaymentActivity
 import com.sugerplus.util.Enums
@@ -15,6 +17,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import okhttp3.MultipartBody
+import org.intellij.lang.annotations.Language
 
 
 open class M2ViewModel : ViewModel() {
@@ -71,7 +74,6 @@ open class M2ViewModel : ViewModel() {
     }
 
     val subcategoryResponse = MutableLiveData<CommonRes<SubcategoriesDetails>>()
-
     fun sub_category_list(token: String, catId: String) {
         val params = HashMap<Any?, Any?>()
         params[Enums.category_id.toString()] = catId
@@ -93,8 +95,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val productListResponse = MutableLiveData<CommonRes<ProductDetails>>()
-    fun getProductList(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.getProductList(token, params)
+    fun getProductList(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.getProductList(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -277,7 +279,7 @@ open class M2ViewModel : ViewModel() {
 
     }
 
-    val clearRecentSearch = MutableLiveData<CommonRes<RecentSearch>>()
+    val clearRecentSearch = MutableLiveData<clearResponse>()
     fun clearRecentSearch(token: String) {
         disposable = api.searchClear(token)
             .subscribeOn(Schedulers.io())
@@ -631,6 +633,56 @@ open class M2ViewModel : ViewModel() {
                 progress.value = false
             }.subscribe({
                 responseSocialLogin.value = it
+            }, {
+                error.value = it
+            })
+
+    }
+    val subsubCategoryresponse = MutableLiveData<subsubCategoryResponse>()
+    fun subsubCategoryAPi(access_token: String, request: subSubCategoryRequest) {
+        disposable = api.subsubCategory(access_token = access_token,request)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                subsubCategoryresponse.value = it
+            }, {
+                error.value = it
+            })
+
+    }
+
+    val checkoutresponse = MutableLiveData<checkout_urlResponse>()
+    fun checkoutAPi(request: checkout_url) {
+        disposable = api.checkout( request)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                checkoutresponse.value = it
+            }, {
+                error.value = it
+            })
+
+    }
+
+    val NotificationSendAdminResponse = MutableLiveData<NotificationAdminForChatResponse>()
+    fun notificationSendAdmin(access_token:String) {
+        disposable = api.notificationSendAdmin(access_token = access_token)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                NotificationSendAdminResponse.value = it
             }, {
                 error.value = it
             })

@@ -32,6 +32,9 @@ private constructor(val context: Context) {
     var deviceToken: String
         get() = sharedPreferences["deviceToken",""]!!
         set(value) = sharedPreferences.set("deviceToken", value)
+    var companyName: String
+        get() = sharedPreferences["companyName", ""]!!
+        set(value) = sharedPreferences.set("companyName", value)
 
 
     var isLogin: Boolean

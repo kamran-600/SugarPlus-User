@@ -16,31 +16,25 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
 
     lateinit var cartListener: CartListener
     private val cartList = ArrayList<CartData>()
-
     fun setListener(listt: CartListener) {
         cartListener = listt
     }
-
     fun updateCount(position: Int, quantity: Int) {
         cartList[position].quantity = quantity
         notifyItemChanged(position)
     }
-
     fun setData(list: List<CartData>) {
         cartList.addAll(list)
         notifyItemRangeChanged(0, cartList.size)
     }
-
     fun clearData() {
         cartList.clear()
         notifyItemRangeChanged(0, cartList.size)
     }
-
     fun deleteItem(position: Int) {
         cartList.removeAt(position)
         notifyItemRemoved(position)
     }
-
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
         return MyViewHolder(
             ItemviewCartBinding.inflate(
@@ -50,13 +44,12 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
             )
         )
     }
-
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         holder.binding.apply {
             val item = cartList[position]
-            val mrp = "$${item.quantity?.let { item.product_id?.mrp?.times(it) }}"
+            val mrp = "SAR ${item.quantity?.let { item.product_id?.mrp?.times(it)?.toInt()}}"
             val selling_price =
-                "$${item.quantity?.let { item.product_id?.selling_price?.times(it) }}"
+                "SAR ${item.quantity?.let { item.product_id?.selling_price?.times(it)?.toInt()}}"
             tvProductName.text = item.product_id?.name
             tvSubTitle.text = item.product_id?.subtitle
             tvMrp.text = mrp

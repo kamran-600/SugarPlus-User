@@ -1,0 +1,63 @@
+package com.sugerplus.adapter
+
+import android.annotation.SuppressLint
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
+import com.sugerplus.R
+import com.sugerplus.databinding.CategoryItemBinding
+import com.sugerplus.databinding.LayoutShippingBinding
+import com.sugerplus.databinding.SubSubCategoryLayoutBinding
+import com.sugerplus.databinding.SubcategiesItemBinding
+import com.sugerplus.response.BaseReponse2
+import com.sugerplus.response.CartRes
+import com.sugerplus.response.SubcategoriesDetails
+import com.sugerplus.response.shippingCompanyListResponse
+import com.sugerplus.response.subsubCategoryResponse
+
+
+class ShippingCompanyAdapter(
+    val data: ArrayList<shippingCompanyListResponse>,
+    private val shippingAddres:ShippingCompany
+) : RecyclerView.Adapter<ShippingCompanyAdapter.ViewHolder>() {
+    inner class ViewHolder(val binding: LayoutShippingBinding) :
+        RecyclerView.ViewHolder(binding.root)
+    private var selectedPosition = RecyclerView.NO_POSITION
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val binding =
+            LayoutShippingBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return ViewHolder(binding)
+    }
+    @SuppressLint("ResourceAsColor", "SetTextI18n")
+    override fun onBindViewHolder(holder: ViewHolder, @SuppressLint("RecyclerView") position: Int) {
+        holder.binding.apply {
+            rbDelivery.isChecked = position == selectedPosition
+            rbDelivery.text= data[position].vendor_name.toString()
+            if (data[position].total_charge!=null) {
+                tvcharge.text = "Shipping Charges SAR " + data[position].total_charge.toString()
+            }else{
+                tvcharge.text = "Shipping Charges SAR "+0
+            }
+            rbDelivery.setOnClickListener {
+                if (position != selectedPosition) {
+                    selectedPosition = position
+                    notifyDataSetChanged()
+                }
+                shippingAddres.selectShippingCompany(
+                    shippingName = data[position].vendor_name.toString(),
+                    shippingCharge = data[position].total_charge?.toInt()?:0,
+                    position=selectedPosition,
+                    selectShipCompany=data[position])
+            }
+        }
+    }
+    override fun getItemCount(): Int {
+        return data.size
+    }
+    interface ShippingCompany{
+        fun selectShippingCompany(shippingName:String,shippingCharge:Int?=0,position: Int,selectShipCompany:shippingCompanyListResponse)
+    }
+}
+
+

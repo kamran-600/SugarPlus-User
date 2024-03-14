@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_layout"
-    android:layout_width="150dp"
+    android:layout_width="160dp"
     android:layout_height="wrap_content"
     android:layout_marginStart="10dp"
-    android:layout_marginEnd="16dp"
+    android:layout_marginEnd="30dp"
     android:paddingBottom="@dimen/_10sdp"
     android:layout_marginBottom="@dimen/_10sdp"
     android:background="@drawable/item_bg"
@@ -31,7 +32,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="10dp"
-        android:background="@drawable/item_bg2"
+        android:background="@drawable/item_bg"
         app:drawableStartCompat="@drawable/user_rating_yellow"
         android:drawablePadding="3dp"
         android:elevation="3dp"
@@ -100,11 +101,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
-        android:layout_marginStart="8dp"
         android:fontFamily="@font/raleway_regular"
         android:text="@string/search_here"
         android:textColor="@color/black"
-        android:textSize="8dp"
+        android:textSize="8sp"
         app:layout_constraintStart_toStartOf="@+id/tvProductname"
         app:layout_constraintTop_toBottomOf="@+id/tvProductname" />
 
@@ -117,19 +117,21 @@
         android:fontFamily="@font/montserrat_semi_bold"
         android:text=""
         android:textColor="@color/black"
-        android:textSize="12sp"
+        android:textSize="10sp"
         app:layout_constraintStart_toStartOf="@+id/tvLorem"
-        app:layout_constraintTop_toBottomOf="@+id/tvLorem" />
+        app:layout_constraintTop_toBottomOf="@+id/tvLorem"
+        tools:ignore="SmallSp" />
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tv_seling_price"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="13dp"
         android:fontFamily="@font/montserrat_semi_bold"
         android:text=""
         android:textColor="@color/projectcolor"
-        android:textSize="12sp"
+        android:textSize="10sp"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="@+id/tvpriceFour"
         app:layout_constraintStart_toEndOf="@+id/tvpriceFour"
         app:layout_constraintTop_toTopOf="@+id/tvpriceFour" />
@@ -164,6 +166,4 @@
         app:layout_constraintBottom_toBottomOf="@+id/tvAdd"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/tvAdd" />
-
-
 </androidx.constraintlayout.widget.ConstraintLayout>

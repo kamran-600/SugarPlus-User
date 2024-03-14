@@ -1,8 +1,4 @@
 package com.sugerplus.response
-
-import java.time.chrono.HijrahDate
-
-
 data class OrderDetails(
     val _id: String?,
     val user: String?,

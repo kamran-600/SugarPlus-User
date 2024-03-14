@@ -21,18 +21,14 @@ class OrderCancelSheet : BaseBottomSheetFragment<CancelOrderItemLayoutBinding>()
     override fun getViewBinding(container: ViewGroup?): CancelOrderItemLayoutBinding {
         return CancelOrderItemLayoutBinding.inflate(layoutInflater, container, false)
     }
-
     fun setId(id: String) {
         orderId = id
-    }
-
-    fun setListener(litt: CancelOrderListener) {
+    }fun setListener(litt: CancelOrderListener) {
         listenerCancel = litt
     }
 
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
-
     }
 
     override fun initControl() {
@@ -51,10 +47,7 @@ class OrderCancelSheet : BaseBottomSheetFragment<CancelOrderItemLayoutBinding>()
                 params[Enums.order_id.toString()] = orderId
                 params[Enums.cancle_reason.toString()] = reason
                 viewModel.cancelOrder(sharedPreference.accessToken, params)
-            }
-
-        }
-
+            } }
         binding.radioGroup3.setOnCheckedChangeListener { radioGroup, checkedId ->
             when (checkedId) {
                 binding.rb1.id -> {

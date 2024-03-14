@@ -30,8 +30,8 @@
         android:layout_marginTop="@dimen/_30sdp"
         android:gravity="center_vertical"
         android:text="@string/back"
-        android:textSize="12sp"
         android:textColor="@color/projectcolor"
+        android:textSize="12sp"
         app:drawableStartCompat="@drawable/back"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -41,7 +41,8 @@
         style="@style/_large"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/product_list"
+        android:text="@string/payment_a"
+        android:textColor="#B65A23"
         app:layout_constraintBaseline_toBaselineOf="@+id/tv_back"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
@@ -158,19 +159,128 @@
                 app:layout_constraintStart_toEndOf="@+id/viewShippedOngoing"
                 app:layout_constraintTop_toBottomOf="@+id/viewDelivered" />
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rv_card"
-                android:layout_width="0dp"
+            <RadioGroup
+                android:id="@+id/rgPayment"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:orientation="vertical"
-                android:paddingHorizontal="16dp"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                android:layout_marginHorizontal="20dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/textView29"
-                tools:listitem="@layout/itemview_card" />
+                app:layout_constraintTop_toBottomOf="@+id/textView29">
 
+                <androidx.appcompat.widget.AppCompatRadioButton
+                    android:id="@+id/rbFatoorah"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="1dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/item_bg"
+                    android:button="@null"
+                    android:checked="false"
+                    android:drawableStart="@drawable/bg_card"
+                    android:drawableEnd="@drawable/payment_knet"
+                    android:drawablePadding="7dp"
+                    android:elevation="2dp"
+                    android:fontFamily="@font/raleway_semibold"
+                    android:paddingStart="5dp"
+                    android:paddingEnd="10dp"
+                    android:text="@string/knet"
+                    android:textSize="12sp" />
+
+                <androidx.appcompat.widget.AppCompatRadioButton
+                    android:id="@+id/rbVisaMaster"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="1dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/item_bg"
+                    android:button="@null"
+                    android:checked="false"
+                    android:drawableStart="@drawable/bg_card"
+                    android:drawableEnd="@drawable/visa_master_card"
+                    android:drawablePadding="7dp"
+                    android:elevation="2dp"
+                    android:fontFamily="@font/raleway_semibold"
+                    android:paddingStart="5dp"
+                    android:paddingEnd="10dp"
+                    android:text="@string/visa_master"
+                    android:textSize="12sp" />
+                    <androidx.appcompat.widget.AppCompatRadioButton
+                    android:id="@+id/rbMada"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="1dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/item_bg"
+                    android:button="@null"
+                    android:checked="false"
+                    android:drawableStart="@drawable/bg_card"
+                    android:drawableEnd="@drawable/mada_logo"
+                    android:drawablePadding="7dp"
+                    android:elevation="2dp"
+                    android:fontFamily="@font/raleway_semibold"
+                    android:paddingStart="5dp"
+                    android:paddingEnd="10dp"
+                    android:text="@string/mada"
+                    android:textSize="12sp" />
+
+                <androidx.appcompat.widget.AppCompatRadioButton
+                    android:id="@+id/rbTamara"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="1dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/item_bg"
+                    android:button="@null"
+                    android:layout_marginBottom="1dp"
+                    android:checked="false"
+                    android:drawableStart="@drawable/bg_card"
+                    android:drawableEnd="@drawable/tamara"
+                    android:drawablePadding="7dp"
+                    android:elevation="2dp"
+                    android:fontFamily="@font/raleway_semibold"
+                    android:padding="2dp"
+                    android:paddingStart="5dp"
+                    android:paddingEnd="10dp"
+                    android:text="@string/tamara"
+                    android:textSize="12sp" />
+
+                <androidx.appcompat.widget.AppCompatRadioButton
+                    android:id="@+id/rbGooglePay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="1dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="1dp"
+                    android:background="@drawable/item_bg"
+                    android:button="@null"
+                    android:checked="false"
+                    android:drawableStart="@drawable/bg_card"
+                    android:drawableEnd="@drawable/tabby"
+                    android:drawablePadding="7dp"
+                    android:elevation="2dp"
+                    android:fontFamily="@font/raleway_semibold"
+                    android:padding="2dp"
+                    android:paddingStart="5dp"
+                    android:paddingEnd="10dp"
+                    android:text="Google Pay"
+                    android:textSize="12sp" />
+            </RadioGroup>
+
+
+            <!-- <androidx.recyclerview.widget.RecyclerView
+                 android:id="@+id/rv_card"
+                 android:layout_width="0dp"
+                 android:layout_height="wrap_content"
+                 android:layout_marginTop="16dp"
+                 android:orientation="vertical"
+                 android:paddingHorizontal="16dp"
+                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                 app:layout_constraintEnd_toEndOf="parent"
+                 app:layout_constraintStart_toStartOf="parent"
+                 app:layout_constraintTop_toBottomOf="@+id/textView29"
+                 tools:listitem="@layout/itemview_card" />
+ -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/constraintLayout8"
                 android:layout_width="0dp"
@@ -179,8 +289,7 @@
                 android:background="@color/white"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/rv_card">
-
+                app:layout_constraintTop_toBottomOf="@+id/rgPayment">
                 <TextView
                     android:id="@+id/textView62"
                     style="@style/_semi_bold"
@@ -188,7 +297,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="16dp"
-                    android:text="@string/product_details"
+                    android:text="@string/payment_details_"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -198,45 +307,42 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="@string/total_MRP"
-                    app:layout_constraintBottom_toTopOf="@+id/textView64"
+                    android:text="@string/items_sub_total"
                     app:layout_constraintStart_toStartOf="@+id/textView62"
                     app:layout_constraintTop_toBottomOf="@+id/textView62"
                     app:layout_constraintVertical_chainStyle="packed" />
 
-
                 <TextView
-                    android:id="@+id/textView64"
+                    android:id="@+id/tvShippingExp"
                     style="@style/_regular"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="@string/discount_on_MPR"
-                    app:layout_constraintBottom_toTopOf="@+id/textView667"
+                    android:text="@string/shipping"
                     app:layout_constraintStart_toStartOf="@+id/textView63"
                     app:layout_constraintTop_toBottomOf="@+id/textView63" />
 
                 <TextView
-                    android:id="@+id/textView667"
-                    style="@style/_regular"
+                    android:id="@+id/tvShippingCom"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="@string/selling_price"
-                    app:layout_constraintBottom_toTopOf="@+id/textView65"
-                    app:layout_constraintStart_toStartOf="@+id/textView64"
-                    app:layout_constraintTop_toBottomOf="@+id/textView64" />
+                    android:fontFamily="@font/raleway_semibold"
+                    android:text=""
+                    android:textColor="@color/black"
+                    app:layout_constraintStart_toStartOf="@+id/tvShippingExp"
+                    app:layout_constraintTop_toBottomOf="@+id/tvShippingExp" />
 
                 <TextView
-                    android:id="@+id/textView65"
-                    style="@style/_regular"
+                    android:id="@+id/tvShippingAmt"
+                    style="@style/_mon_regular"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="@string/coupon_discount"
-                    app:layout_constraintBottom_toTopOf="@+id/textView651"
-                    app:layout_constraintStart_toStartOf="@+id/textView667"
-                    app:layout_constraintTop_toBottomOf="@+id/textView667" />
+                    android:text=""
+                    app:drawableTint="@color/lightBlack"
+                    app:layout_constraintBottom_toBottomOf="@+id/tvShippingExp"
+                    app:layout_constraintEnd_toEndOf="@+id/total_mrp"
+                    app:layout_constraintTop_toTopOf="@+id/tvShippingExp" />
 
                 <TextView
                     android:id="@+id/textView651"
@@ -244,10 +350,19 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="@string/tax"
-                    app:layout_constraintBottom_toTopOf="@+id/view11"
-                    app:layout_constraintStart_toStartOf="@+id/textView65"
-                    app:layout_constraintTop_toBottomOf="@+id/textView65" />
+                    android:text="@string/duties_amp_taxes"
+                    app:layout_constraintStart_toStartOf="@+id/tvShippingExp"
+                    app:layout_constraintTop_toBottomOf="@+id/tvShippingCom" />
+                <TextView
+                    android:id="@+id/tv_tax"
+                    style="@style/_mon_regular"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    app:drawableTint="@color/lightBlack"
+                    app:layout_constraintBottom_toBottomOf="@+id/textView651"
+                    app:layout_constraintEnd_toEndOf="@+id/total_mrp"
+                    app:layout_constraintTop_toTopOf="@+id/textView651" />
 
 
                 <TextView
@@ -255,70 +370,14 @@
                     style="@style/_mont_medium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="-3dp"
                     android:layout_marginEnd="16dp"
                     android:text=""
                     android:textColor="@color/projectcolor"
-
                     app:drawableTint="@color/projectcolor"
-                    app:layout_constraintBottom_toTopOf="@+id/tv_discount"
+                    app:layout_constraintBottom_toBottomOf="@+id/textView63"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/textView63"
-                    app:layout_constraintVertical_bias="0.0"
                     app:layout_constraintVertical_chainStyle="packed" />
-
-                <TextView
-                    android:id="@+id/tv_discount"
-                    style="@style/_mon_regular"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text=""
-
-                    app:drawableTint="@color/lightBlack"
-                    app:layout_constraintBottom_toTopOf="@+id/tv_seling_price"
-                    app:layout_constraintEnd_toEndOf="@+id/total_mrp"
-                    app:layout_constraintTop_toBottomOf="@+id/total_mrp" />
-
-                <TextView
-                    android:id="@+id/tv_seling_price"
-                    style="@style/_mon_regular"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text=""
-
-                    app:drawableTint="@color/lightBlack"
-                    app:layout_constraintBottom_toTopOf="@+id/tv_coupon_discount1"
-                    app:layout_constraintEnd_toEndOf="@+id/tv_discount"
-                    app:layout_constraintTop_toBottomOf="@+id/tv_discount" />
-
-
-                <TextView
-                    android:id="@+id/tv_tax"
-                    style="@style/_mon_regular"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text=""
-
-                    app:drawableTint="@color/lightBlack"
-                    app:layout_constraintBottom_toTopOf="@+id/view11"
-                    app:layout_constraintEnd_toEndOf="@+id/tv_coupon_discount1"
-                    app:layout_constraintTop_toBottomOf="@+id/tv_coupon_discount1" />
-
-                <TextView
-                    android:id="@+id/tv_coupon_discount1"
-                    style="@style/_mon_regular"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text=""
-
-                    app:drawableTint="@color/lightBlack"
-                    app:layout_constraintBottom_toTopOf="@+id/tv_tax"
-                    app:layout_constraintEnd_toEndOf="@+id/tv_seling_price"
-                    app:layout_constraintTop_toBottomOf="@+id/tv_seling_price" />
 
                 <View
                     android:id="@+id/view11"
@@ -337,7 +396,7 @@
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="8dp"
                     android:layout_marginBottom="8dp"
-                    android:text="@string/total_amount"
+                    android:text="@string/total"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/view11" />
@@ -350,9 +409,9 @@
                     android:layout_marginEnd="16dp"
                     android:text=""
                     android:textColor="@color/projectcolor"
-
                     app:drawableTint="@color/projectcolor"
-                    app:layout_constraintBaseline_toBaselineOf="@+id/textView69"
+                    app:layout_constraintTop_toTopOf="@+id/textView69"
+                    app:layout_constraintBottom_toBottomOf="@+id/textView69"
                     app:layout_constraintEnd_toEndOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 

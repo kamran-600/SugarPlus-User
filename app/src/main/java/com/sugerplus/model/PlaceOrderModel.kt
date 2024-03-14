@@ -1,5 +1,7 @@
 package com.sugerplus.model
 
+import com.sugerplus.response.shippingCompanyListResponse
+
 /*{
     "delivery_address":"",
     "billing_address":"",
@@ -19,7 +21,7 @@ package com.sugerplus.model
     "size":"",
     "quantity":2
 }*/
-class PlaceOrderModel (
+class PlaceOrderModel(
     val delivery_address:String,
     val billing_address:String,
     val promocode_id:String,
@@ -33,5 +35,7 @@ class PlaceOrderModel (
     val varient_id:String,
     val size:String,
     val quantity:Int,
+    val shipping_price:String,
+    val shipping_company_data: shippingCompanyListResponse
 
 )

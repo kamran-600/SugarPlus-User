@@ -40,7 +40,8 @@
         style="@style/_large"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/product_list"
+        android:text="Search Product"
+        android:textColor="#B65A23"
         app:layout_constraintBaseline_toBaselineOf="@+id/tv_back"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="@+id/tv_back" />
@@ -92,6 +93,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:textColor="#B65A23"
             android:text="@string/recommended_suggestions"
             app:layout_constraintStart_toStartOf="@+id/searchBox"
             app:layout_constraintTop_toBottomOf="@+id/searchBox" />
@@ -128,6 +130,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginTop="24dp"
+            android:textColor="#B65A23"
             android:text="@string/recent_search"
             app:layout_constraintStart_toStartOf="@+id/rv_search"
             app:layout_constraintTop_toBottomOf="@+id/view5" />
@@ -146,11 +149,12 @@
             android:id="@+id/tv_clear"
             style="@style/_regular"
             android:layout_width="wrap_content"
-            android:layout_height="13dp"
+            android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
             android:text="@string/clear"
             android:textColor="#DE0E61"
-            app:layout_constraintBaseline_toBaselineOf="@+id/textView28"
+            app:layout_constraintTop_toTopOf="@+id/textView28"
+            app:layout_constraintBottom_toBottomOf="@+id/textView28"
             app:layout_constraintEnd_toEndOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

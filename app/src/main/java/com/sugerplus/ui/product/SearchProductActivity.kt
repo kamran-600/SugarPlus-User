@@ -105,7 +105,7 @@ class SearchProductActivity : BaseActivity<ActivitySearchProductBinding>(),Recen
         }
 
         viewModel.clearRecentSearch.observe(this){
-            it.message?.let { it1 -> showToastMessage(it1) }
+            it.message?.let { it1 -> showToastMessage("Recent search clear sucessfully") }
         }
 
         viewModel.deleteRecentSearch.observe(this){

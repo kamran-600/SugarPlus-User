@@ -3,6 +3,8 @@ package com.sugerplus.webservice
 
 import com.sugerplus.model.PlaceOrderModel
 import com.sugerplus.request.RequestPayment
+import com.sugerplus.request.checkout_url
+import com.sugerplus.request.subSubCategoryRequest
 import com.sugerplus.response.*
 import com.sugerplus.util.AppConstant
 import io.reactivex.Observable
@@ -71,6 +73,7 @@ interface ApiInterface {
     @POST(AppConstant.product_list)
     fun getProductList(
         @Header("access_token") access_token: String,
+        @Header("language")language:String,
         @Body params: HashMap<Any?, Any?>
     ): Observable<CommonRes<ProductDetails>>
 
@@ -106,7 +109,7 @@ interface ApiInterface {
     @GET(AppConstant.clear_resent_search)
     fun searchClear(
         @Header("access_token") access_token: String,
-    ): Observable<CommonRes<RecentSearch>>
+    ): Observable<clearResponse>
 
     @POST(AppConstant.delete_resent_search)
     fun searchDelete(
@@ -286,7 +289,8 @@ interface ApiInterface {
 
     @GET(AppConstant.notificationList)
     fun notificationList(
-        @Header("access_token") access_token: String
+        @Header("access_token") access_token: String,
+        @Header("language")language:String,
     ): Observable<NotificationListResponse>
 
     @GET(AppConstant.markAllReadNotification)
@@ -319,6 +323,22 @@ interface ApiInterface {
         @Header("access_token") access_token: String,
         @Field("status") status: String
     ): Observable<ResponsePrivacy>
+
+    @POST(AppConstant.subsubCategorylist)
+    fun subsubCategory(
+        @Header("access_token") access_token: String,
+        @Body request: subSubCategoryRequest
+    ): Observable<subsubCategoryResponse>
+
+    @POST("https://api-sandbox.tamara.co/checkout")
+    fun checkout(
+        @Body request:checkout_url
+    ):Observable<checkout_urlResponse>
+
+    @GET(AppConstant.notificationSendForAdmin)
+    fun notificationSendAdmin(
+        @Header("access_token")access_token:String
+    ):Observable<NotificationAdminForChatResponse>
 }
 
 

@@ -50,28 +50,43 @@ class RecommendationsItemAdapter(
             RecomendationItemBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return ViewHolder(binding)
     }
-
-
     @SuppressLint("ResourceAsColor")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
         holder.binding.apply {
             //Picasso.get().load(list[position].title_image).into(imglatestItem)
+            if (SharedPreferenceUtil.getInstance(context).language=="ar"){
+                if (list[position].name_ar!=null){
+                    tvProductname.text = list[position].name_ar ?: ""
+                }else{
+                    tvProductname.text = list[position].name ?: ""
+                }
+              if (list[position].subtitle_ar!=null) {
+                  tvLorem.text = list[position].subtitle_ar
+              }else{
+                  tvLorem.text = list[position].subtitle
+              }
+            }else{
+                tvProductname.text = list[position].name ?: ""
+                tvLorem.text = list[position].subtitle
+            }
             Glide.with(context).load(list[position].title_image).placeholder(R.drawable.item_img_bg)
                 .into(imglatestItem)
-            tvProductname.text = list[position].name ?: ""
-            tvpriceFour.text = "$${list[position].mrp.toString()}"
-            tvSelingPrice.text = "$${list[position].selling_price.toString()}"
-            tvRating.text = "${list[position].avg_rating?.roundOffDecimalWithOne() ?: 0}"
-            tvLorem.text = list[position].subtitle
+            tvpriceFour.text = "SAR ${list[position].mrp?.toInt()}"
+            tvSelingPrice.text = "SAR ${list[position].selling_price?.toInt()}"
+            if (list[position].avg_rating!=null) {
+                if (list[position].avg_rating == 0.0) {
+                    tvRating.text = "0"
+                } else {
+                    tvRating.text =
+                        { list[position].avg_rating?.roundOffDecimalWithOne() ?: 0 }.toString()
+                }
+            }
             mainLayout.setOnClickListener {
                 list[position]._id?.let { it1 ->
                     listener22.onProductItemClick(it1)
                 }
             }
-
-
-
             if (type == Enums.favorites.toString()) {
                 favorite.setImageDrawable(ContextCompat.getDrawable(context, R.drawable.ic_delete))
                 favorite.setOnClickListener {
@@ -133,7 +148,15 @@ class RecommendationsItemAdapter(
                 tvAdd.text = context.getString(R.string.notify)
                 tvAdd.setTextColor(context.getColor(R.color.red))
                 tvUnavailable.visibility = View.VISIBLE
-                tvAdd.setOnClickListener { listener22.onNotifyProduct(list[position]._id ?: "") }
+                tvAdd.setOnClickListener {
+                    if (SharedPreferenceUtil.getInstance(context).accessToken.isEmpty()) {
+                        listener22.showMessage()
+                    } else {
+                        listener22.onNotifyProduct(
+                            list[position]._id ?: ""
+                        )
+                    }
+                }
             }
 
         }

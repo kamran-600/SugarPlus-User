@@ -23,6 +23,7 @@ import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.util.moveActivity
+import com.sugerplus.util.setStatusBarTransparentNew
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 
@@ -37,6 +38,7 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
     }
 
     override fun initViews() {
+        setStatusBarTransparentNew()
         binding.included2.btnAction.text = getString(R.string.sign_up)
         viewModel = ViewModelProvider(this@SignupActivity)[M2ViewModel::class.java]
         /*....................LastSignedInAccount........Google SignIn -----------------------------------------------------*/

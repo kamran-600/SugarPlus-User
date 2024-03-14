@@ -6,6 +6,7 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
+import com.dietstationrestaurant.Localization.LocaleHelper
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
@@ -23,6 +24,7 @@ import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.util.moveActivity
+import com.sugerplus.util.setStatusBarTransparentNew
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 
@@ -37,6 +39,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
     }
 
     override fun initViews() {
+        setStatusBarTransparentNew()
         viewModel = ViewModelProvider(this@LoginActivity)[M2ViewModel::class.java]
         SharedPreferenceUtil.getInstance(this)
         FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
@@ -56,7 +59,6 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
         if (acct != null) {
             /*socialImage = acct.photoUrl.toString()*/
         }
-
     }
 
     override fun initControl() {
@@ -80,6 +82,9 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
             }
         }
         binding.includedLanguage.layoutArbic.setOnClickListener {
+            sharedPreference.language = "ar"
+            recreate()
+            LocaleHelper.setLocale(this, sharedPreference.language)
             binding.imgLanguage.setImageDrawable(
                 ContextCompat.getDrawable(
                     this,
@@ -89,6 +94,9 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
             binding.includedLanguage.mainLayout11.visibility = View.GONE
         }
         binding.includedLanguage.layoutEnglish.setOnClickListener {
+            sharedPreference.language = "en"
+            recreate()
+            LocaleHelper.setLocale(this, sharedPreference.language)
             binding.imgLanguage.setImageDrawable(
                 ContextCompat.getDrawable(
                     this,
@@ -96,7 +104,6 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
                 )
             )
             binding.includedLanguage.mainLayout11.visibility = View.GONE
-
         }
     }
 
@@ -115,18 +122,14 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
             params[Enums.password.toString()] = password
             params[Enums.latitude.toString()] = "28.2233"
             params[Enums.longitude.toString()] = "77.23243"
-
-
             params[Enums.device_token.toString()] =
                 SharedPreferenceUtil.getInstance(this).deviceToken
-
             viewModel.doLogin(params)
         }
     }
 
     override fun observer() {
         viewModel.responseSocialLogin.observe(this) {
-
             startActivity(Intent(this, HomeActivity::class.java))
             it.response?.let { it ->
                 val jsonString = Gson().toJson(it)
@@ -138,8 +141,8 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
                     sharedPreference.email_id = it.email ?: ""
                     sharedPreference.accessToken = it.accessToken ?: ""
                     sharedPreference.mobileNumber = it.mobileNumber ?: ""
-                    sharedPreference.profile_image=it.profileImage
-                    sharedPreference.id=it.id.toString()
+                    sharedPreference.profile_image = it.profileImage
+                    sharedPreference.id = it.id.toString()
                     sharedPreference.isLogin = true
                     finish()
                 } else {
@@ -183,7 +186,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
                     sharedPreference.lastName = it.last_name ?: ""
                     sharedPreference.email_id = it.email ?: ""
                     sharedPreference.mobileNumber = it.mobile_number ?: ""
-                    sharedPreference.id=it._id.toString()
+                    sharedPreference.id = it._id.toString()
                     sharedPreference.isLogin = true
                     finish()
                 } else {
@@ -224,7 +227,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
                     email = account?.email.toString(),
                     first_name = account?.givenName.toString(),
                     last_name = account?.familyName.toString(),
-                    profile_image =account?.photoUrl.toString()
+                    profile_image = account?.photoUrl.toString()
                 )
             } catch (e: ApiException) {
                 Log.e("TAG", getString(R.string.signinresult_failed_code) + e.message)
