@@ -1,5 +1,6 @@
 package com.sugerplus.ui.other
 
+import android.annotation.SuppressLint
 import android.view.View
 import androidx.lifecycle.ViewModelProvider
 import com.sugerplus.R
@@ -15,7 +16,12 @@ class FaqsActivity : BaseActivity<ActivityFaqsBinding>(){
     override fun getViewBinding(): ActivityFaqsBinding {
         return ActivityFaqsBinding.inflate(layoutInflater)
     }
+    @SuppressLint("UseCompatLoadingForDrawables")
     override fun initViews() {
+        if (sharedPreference.language=="ar"){
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(
+                R.drawable.pink_arrow),null)
+        }
         setStatusBarTransparentNew()
         viewModel = ViewModelProvider(this)[M7ViewModel::class.java]
         binding.tvBack.setOnClickListener { onBackPressed() }

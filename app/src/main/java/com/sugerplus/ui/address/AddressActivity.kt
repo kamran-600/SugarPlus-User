@@ -1,5 +1,6 @@
 package com.sugerplus.ui.address
 
+import android.annotation.SuppressLint
 import android.os.Build
 import android.util.Log
 import android.widget.TextView
@@ -27,8 +28,13 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
         return ActivityAdressBinding.inflate(layoutInflater)
     }
 
+    @SuppressLint("UseCompatLoadingForDrawables")
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
+        if (sharedPreference.language=="ar"){
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(
+                R.drawable.pink_arrow),null)
+        }
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         binding.included2.btnAction.text = getString(R.string.add_address)
         CommonUtils.changeStatusBar(this@AddressActivity)
@@ -117,9 +123,9 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
             params[Enums._id.toString()] = _id
             Log.e(TAG, "addAddressApi: ${redirected_from} ")
             if (redirected_from == Enums.edit.toString()) {
-                viewModel.editAddress(sharedPreference.accessToken, params)
+                viewModel.editAddress(sharedPreference.accessToken,sharedPreference.language, params)
             } else {
-                viewModel.addAddress(sharedPreference.accessToken, params)
+                viewModel.addAddress(sharedPreference.accessToken,sharedPreference.language, params)
             }
 
         }

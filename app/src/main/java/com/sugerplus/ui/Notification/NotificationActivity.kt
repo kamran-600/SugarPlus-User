@@ -25,6 +25,10 @@ class NotificationActivity : AppCompatActivity(), View.OnClickListener {
         observer()
     }
     private fun initView() {
+        if (SharedPreferenceUtil.getInstance(this).language=="ar"){
+            binding.tvback.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(
+                R.drawable.pink_arrow),null)
+        }
         binding.ccNoty.setOnClickListener {
             binding.ccMarkAllRead.visibility = View.GONE
         }
@@ -46,6 +50,7 @@ class NotificationActivity : AppCompatActivity(), View.OnClickListener {
                         binding.ccMarkAllRead.visibility = View.GONE
                         viewModel.readMark(
                             access_token = SharedPreferenceUtil.getInstance(this@NotificationActivity).accessToken,
+                            SharedPreferenceUtil.getInstance(this@NotificationActivity).language,
                             id = id
                         )
                     }
@@ -93,11 +98,12 @@ class NotificationActivity : AppCompatActivity(), View.OnClickListener {
                 viewModel.markAllReadNotification(
                     access_token = SharedPreferenceUtil.getInstance(
                         this
-                    ).accessToken
+                    ).accessToken,
+                    SharedPreferenceUtil.getInstance(this).language
                 )
             }
             R.id.tvClearAll -> {
-                viewModel.clearAllNotification(access_token = SharedPreferenceUtil.getInstance(this).accessToken)
+                viewModel.clearAllNotification(access_token = SharedPreferenceUtil.getInstance(this).accessToken,SharedPreferenceUtil.getInstance(this).language)
             }
         }
     }

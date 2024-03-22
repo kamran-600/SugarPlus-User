@@ -97,7 +97,7 @@ class ReteOrderDialog : BaseDialogFragment<RatingDialogBinding>(),
                 params[Enums.images.toString()] = imageList
                 params[Enums.rating.toString()] = rating
                 params[Enums.review.toString()] = comment
-                viewModel.rateProduct(sharedPreference.accessToken, params)
+                viewModel.rateProduct(sharedPreference.accessToken,sharedPreference.language, params)
             }
         }
     }

@@ -36,6 +36,6 @@ class PlaceOrderModel(
     val size:String,
     val quantity:Int,
     val shipping_price:String,
-    val shipping_company_data: shippingCompanyListResponse
+    val shipping_company_data: shippingCompanyListResponse?
 
 )

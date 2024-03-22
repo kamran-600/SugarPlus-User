@@ -32,17 +32,22 @@ class ContactUsActivity : BaseActivity<ActivityContactUsBinding>(), OnMapReadyCa
     }
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M7ViewModel::class.java]
-        loadMap()
+      //  loadMap()
     }
     override fun initControl() {
+        if (sharedPreference.language=="ar"){
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(
+                R.drawable.pink_arrow),null)
+        }
         setStatusBarTransparentNew()
         binding.ivTwitter.setOnClickListener(this)
         binding.textView59.setOnClickListener(this)
-        binding.textView60.setOnClickListener(this)
+       // binding.textView60.setOnClickListener(this)
         binding.ivinstragram.setOnClickListener(this)
         binding.tvBack.setOnClickListener { onBackPressed() }
         viewModel.contactUsApi(
             access_token = SharedPreferenceUtil.getInstance(this).accessToken,
+            SharedPreferenceUtil.getInstance(this).language,
             status = "4"
         )}
     override fun onMapReady(googleMap: GoogleMap) {
@@ -53,13 +58,21 @@ class ContactUsActivity : BaseActivity<ActivityContactUsBinding>(), OnMapReadyCa
     override fun observer() {
         viewModel.responseContactUs.observe(this) {
             if (it.response != null) {
+                if (sharedPreference.language=="ar"){
+                    if (it.response.contact_us?.address_ar!="") {
+                        binding.textView66.text = it.response.contact_us?.address_ar
+                    }else{
+                        binding.textView66.text = it.response.contact_us?.address
+                    }
+                }else{
+                    binding.textView66.text = it.response.contact_us?.address
+                }
                 binding.textView59.text = it.response.contact_us?.email
                 emailSend = it.response.contact_us?.email
                 phoneSend = it.response.contact_us?.contact_number
-                binding.textView60.text = it.response.contact_us?.contact_number
+              //  binding.textView60.text = it.response.contact_us?.contact_number
                 latitute = it.response.contact_us?.latitude
                 longitute = it.response.contact_us?.longitude
-                binding.textView66.text = it.response.contact_us?.address
                 instragram = it.response.contact_us?.social_media_links?.insta
                 facebook = it.response.contact_us?.social_media_links?.facebook
                 twitter = it.response.contact_us?.social_media_links?.twitter
@@ -78,9 +91,9 @@ class ContactUsActivity : BaseActivity<ActivityContactUsBinding>(), OnMapReadyCa
     }
 
     private fun loadMap() {
-        supportMapFragment =
+       /* supportMapFragment =
             supportFragmentManager.findFragmentById(com.sugerplus.R.id.mapView) as SupportMapFragment
-        supportMapFragment!!.getMapAsync(this)
+        supportMapFragment!!.getMapAsync(this)*/
     }
 
     override fun onClick(p0: View?) {
@@ -99,9 +112,11 @@ class ContactUsActivity : BaseActivity<ActivityContactUsBinding>(), OnMapReadyCa
                 emailOpen()
             }
 
+/*
             R.id.textView60 -> {
                 openPhone()
             }
+*/
         }
     }
 

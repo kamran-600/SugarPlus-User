@@ -1,5 +1,4 @@
 package com.sugerplus.ui.home
-
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -19,10 +18,8 @@ import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
-
 private const val ARG_PARAM1 = "param1"
 private const val ARG_PARAM2 = "param2"
-
 
 class FavoriteProductFragment : BaseFragment<FragmentFavoriteProductBinding>(),
     RecommendationsItemAdapter.ProductItemClickListener {
@@ -34,13 +31,9 @@ class FavoriteProductFragment : BaseFragment<FragmentFavoriteProductBinding>(),
     private val messageDialog: MessageDialog by lazy {
         MessageDialog.newInstance(
             Enums.recommendation.toString(),
-            requireContext().getString(R.string.login_first)
-        )
+            requireContext().getString(R.string.login_first))
     }
-
     val TAG = FavoriteProductFragment::class.java.simpleName
-
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
@@ -48,7 +41,6 @@ class FavoriteProductFragment : BaseFragment<FragmentFavoriteProductBinding>(),
             param2 = it.getString(ARG_PARAM2)
         }
     }
-
     override fun getViewBinding(container: ViewGroup?): FragmentFavoriteProductBinding {
         return FragmentFavoriteProductBinding.inflate(layoutInflater, container, false)
     }
@@ -56,20 +48,17 @@ class FavoriteProductFragment : BaseFragment<FragmentFavoriteProductBinding>(),
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         if (sharedPreference.isLogin)
-            viewModel.favoriteList(sharedPreference.accessToken)
+            viewModel.favoriteList(sharedPreference.accessToken,sharedPreference.language)
         else {
             CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
             messageDialog.show(requireActivity().supportFragmentManager, TAG)
         }
-
     }
-
     override fun initControl() {
         binding.root.setOnClickListener {
             messageDialog.dismiss()
         }
     }
-
     override fun observer() {
         viewModel.progress.observe(this) {
             if (it) binding.progressBar11.visibility = View.VISIBLE
@@ -99,8 +88,6 @@ class FavoriteProductFragment : BaseFragment<FragmentFavoriteProductBinding>(),
           //  requireContext().showToastMessage(it.message ?: "")
         }
     }
-
-
     companion object {
         // TODO: Rename and change types and number of parameters
         @JvmStatic
@@ -124,7 +111,7 @@ class FavoriteProductFragment : BaseFragment<FragmentFavoriteProductBinding>(),
     override fun onFavoriteClick(id: String, position: Int) {
         val params = HashMap<Any?, Any?>()
         params[Enums.product_id.toString()] = id
-        viewModel.addRemoveFavorite(sharedPreference.accessToken, params)
+        viewModel.addRemoveFavorite(sharedPreference.accessToken,sharedPreference.language, params)
         if (this::list.isInitialized) {
             list.removeAt(position)
             adapter.notifyDataSetChanged()
@@ -137,7 +124,7 @@ class FavoriteProductFragment : BaseFragment<FragmentFavoriteProductBinding>(),
         params[Enums.product_id.toString()] = id
         params[Enums.email.toString()] = sharedPreference.email_id
         params[Enums.device_token.toString()] = sharedPreference.deviceToken
-        viewModel.notifyProduct(sharedPreference.accessToken, params)
+        viewModel.notifyProduct(sharedPreference.accessToken,sharedPreference.language, params)
 
     }
 

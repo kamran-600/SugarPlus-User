@@ -52,7 +52,9 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
                 "SAR ${item.quantity?.let { item.product_id?.selling_price?.times(it)?.toInt()}}"
             tvProductName.text = item.product_id?.name
             tvSubTitle.text = item.product_id?.subtitle
-            tvMrp.text = mrp
+            if (mrp!=selling_price) {
+                tvMrp.text = mrp
+            }
             tvCount.text = item.quantity.toString()
             tvSellingPrice.text = selling_price
             tvSubDiscount.text = "Discount ${item.product_id?.discount} %"

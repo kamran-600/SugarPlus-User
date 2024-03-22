@@ -61,13 +61,13 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
                 params[Enums.varient_id.toString()] = placeOrderModel.varient_id
                 params[Enums.quantity.toString()] = placeOrderModel.quantity
                 /*  params[Enums.device_token.toString()] = sharedPreference.deviceToken*/
-                viewModel.getBuyNow(sharedPreference.accessToken, params)
+                viewModel.getBuyNow(sharedPreference.accessToken,sharedPreference.language, params)
             }
 
         } else {
             val params = HashMap<Any?, Any?>()
             params[Enums.device_token.toString()] = sharedPreference.deviceToken
-            viewModel.getCartItem(sharedPreference.accessToken, params)
+            viewModel.getCartItem(sharedPreference.accessToken,sharedPreference.language, params)
         }
     }
 
@@ -88,9 +88,9 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
             val params = Gson().fromJson(data, PlaceOrderModel::class.java)
             buttonClickAble = true
             if (redirected_from == Enums.buy_now.toString()) {
-                viewModel.placeOrderBuyNow(sharedPreference.accessToken, params)
+                viewModel.placeOrderBuyNow(sharedPreference.accessToken,sharedPreference.language, params)
             } else {
-                viewModel.placeOrder(sharedPreference.accessToken, params)
+                viewModel.placeOrder(sharedPreference.accessToken,sharedPreference.language, params)
             }
         }
     }

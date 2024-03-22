@@ -73,6 +73,6 @@ class ProductReviewFragment : BaseFragment<FragmentProductReviewBinding>() {
         super.onResume()
         val parms = HashMap<Any?, Any?>()
         parms[Enums.product_id.toString()] = product_id
-        viewModel.getProductDetails(token = sharedPreference.accessToken, parms)
+        viewModel.getProductDetails(token = sharedPreference.accessToken,sharedPreference.language, parms)
     }
 }

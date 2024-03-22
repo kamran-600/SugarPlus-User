@@ -19,30 +19,40 @@ class LegalActivity : BaseActivity<ActivityLegalBinding>(), View.OnClickListener
         setStatusBarTransparentNew()
     }
     override fun initViews() {
+        if (sharedPreference.language=="ar"){
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(
+                R.drawable.pink_arrow),null)
+
+        }
         viewModel = ViewModelProvider(this)[M7ViewModel::class.java]
         if (intent.hasExtra("TermsCondition")) {
             binding.tvName.text = getString(R.string.terms_conditions)
             viewModel.privacyPolicy(
                 access_token = SharedPreferenceUtil.getInstance(this).accessToken,
+                sharedPreference.language,
                 status = "0")
         } else if (intent.hasExtra("PrivacyPolicy")) {
             binding.tvName.text = getString(R.string.privacy_policy_)
             viewModel.privacyPolicy(
                 access_token = SharedPreferenceUtil.getInstance(this).accessToken,
+                sharedPreference.language,
                 status = "1")
         } else if (intent.hasExtra("Legal")) {
             viewModel.privacyPolicy(
                 access_token = SharedPreferenceUtil.getInstance(this).accessToken,
+                sharedPreference.language,
                 status = "2")
         } else if (intent.hasExtra("Help")) {
             binding.tvName.text = getString(R.string.help_setting)
             viewModel.privacyPolicy(
                 access_token = SharedPreferenceUtil.getInstance(this).accessToken,
+                sharedPreference.language,
                 status = "3")
         } else if (intent.hasExtra("AboutUs")) {
             binding.tvName.text = getString(R.string.about_us)
             viewModel.privacyPolicy(
                 access_token = SharedPreferenceUtil.getInstance(this).accessToken,
+                sharedPreference.language,
                 status = "5")
         }
         binding.tvBack.setOnClickListener { onBackPressed() }

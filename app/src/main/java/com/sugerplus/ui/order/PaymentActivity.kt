@@ -52,15 +52,12 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
     var finalPrice: Float? = 0f
     var radioPosition: Int? = 0
     var newUrl: String? = ""
-
     override fun getViewBinding(): ActivityPaymentBinding {
         return ActivityPaymentBinding.inflate(layoutInflater)
     }
-
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
-        val tokenTest =
-            MFSDK.init(AppConstant.tokenTest, MFCountry.SAUDI_ARABIA, MFEnvironment.TEST)
+        MFSDK.init(AppConstant.tokenTest, MFCountry.SAUDI_ARABIA, MFEnvironment.TEST)
         MFSDK.setUpActionBar("MyFatoorah Payment", R.color.white, R.color.white, true)
         CommonUtils.changeStatusBar(this@PaymentActivity)
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
@@ -116,7 +113,7 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
             binding.tvTax.text = "+SAR " + place.tax
             binding.tvShippingAmt.text = "+SAR" + place.shipping_price
             finalPrice = place.total_amount.toFloat()
-            binding.tvShippingCom.text = place.shipping_company_data.vendor_name
+            binding.tvShippingCom.text = place.shipping_company_data?.vendor_name
         }
     }
 
@@ -201,7 +198,11 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
                 val params = HashMap<Any?, Any?>()
                 params[Enums.order_id.toString()] = intent.getStringExtra("orderid").toString()
                 params[Enums.cancle_reason.toString()] = "Cancel Payment"
-                viewModel.cancelOrder(sharedPreference.accessToken, params)
+                viewModel.cancelOrder(
+                    sharedPreference.accessToken,
+                    sharedPreference.language,
+                    params
+                )
                 dialog.dismiss()
             }
         }.show()
@@ -212,7 +213,7 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
         showCancelDialog()
     }
 
-/*..........MyFatoorah..Payment..GateWay .....................................*/
+    /*..........MyFatoorah..Payment..GateWay .....................................*/
     @SuppressLint("SuspiciousIndentation")
     private fun myFatoorahPaymentGateway() {
         val request1 =
@@ -223,7 +224,7 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
         ) { result: MFResult<MFInitiatePaymentResponse> ->
             when (result) {
                 is MFResult.Success -> {
-/*....................................GoneProgressBar..........................................*/
+                    /*....................................GoneProgressBar..........................................*/
                     binding.progressBar1233.visibility = View.GONE
                     Log.d(TAG, "Response: " + Gson().toJson(result.response))
                 }
@@ -247,7 +248,7 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
             ) { _: String, result: MFResult<MFGetPaymentStatusResponse> ->
                 when (result) {
                     is MFResult.Success -> {
-/*...............Sucess Api.........Api hit eventPayment..................................*/
+                        /*...............Sucess Api.........Api hit eventPayment..................................*/
                         val req =
                             RequestPayment(
                                 "card",
@@ -256,20 +257,23 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
                                 result.response.invoiceTransactions?.get(0)?.transactionId.toString(),
                                 order_type = "1",
                                 0,
-                                payment_gateway_response_my_fatoorah =result.response,
-                                payment_gateway_response_tamara =null
+                                payment_gateway_response_my_fatoorah = result.response,
+                                payment_gateway_response_tamara = null
                             )
                         viewModel.confirmOrder(
                             SharedPreferenceUtil.getInstance(this).accessToken,
+                            sharedPreference.language,
                             req
                         )
-/*............................DialogPayment Sucess.................................*/
+                        /*............................DialogPayment Sucess.................................*/
                         Log.d(TAG, "Response: " + Gson().toJson(result.response))
                     }
+
                     is MFResult.Fail -> {
                         showToast(result.error.message.toString())
                         Log.d(TAG, "Fail: " + Gson().toJson(result.error))
                     }
+
                     else -> {}
                 }
             }
@@ -285,7 +289,7 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
             ) { _: String, result: MFResult<MFGetPaymentStatusResponse> ->
                 when (result) {
                     is MFResult.Success -> {
-/*...............Sucess Api.........Api hit eventPayment..................................*/
+                        /*...............Sucess Api.........Api hit eventPayment..................................*/
                         val req =
                             RequestPayment(
                                 "card",
@@ -294,11 +298,12 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
                                 result.response.invoiceTransactions?.get(0)?.transactionId.toString(),
                                 order_type = "1",
                                 0,
-                                payment_gateway_response_my_fatoorah =result.response,
-                                payment_gateway_response_tamara =null
-                            ) 
+                                payment_gateway_response_my_fatoorah = result.response,
+                                payment_gateway_response_tamara = null
+                            )
                         viewModel.confirmOrder(
                             SharedPreferenceUtil.getInstance(this).accessToken,
+                            sharedPreference.language,
                             req
                         )
                         /*............................DialogPayment Sucess.................................*/
@@ -335,12 +340,13 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
                                 result.response.invoiceTransactions?.get(0)?.transactionId.toString(),
                                 order_type = "1",
                                 0,
-                                payment_gateway_response_my_fatoorah =result.response,
-                                payment_gateway_response_tamara =null,
-                               
-                            )
+                                payment_gateway_response_my_fatoorah = result.response,
+                                payment_gateway_response_tamara = null,
+
+                                )
                         viewModel.confirmOrder(
                             SharedPreferenceUtil.getInstance(this).accessToken,
+                            sharedPreference.language,
                             req
                         )
                         /*............................DialogPayment Sucess.................................*/
@@ -367,6 +373,7 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
                 PaymentResult.STATUS_CANCEL -> {
                     Toast.makeText(this, "Payment cancelled!", Toast.LENGTH_LONG).show()
                 }
+
                 PaymentResult.STATUS_FAILURE -> {
                     Toast.makeText(
                         this,
@@ -374,6 +381,7 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
                         Toast.LENGTH_LONG
                     ).show()
                 }
+
                 PaymentResult.STATUS_SUCCESS -> {
                     val checkoutSession = TamaraPaymentHelper.checkOutSession(data)
                     Log.d("TAG", "checkoutSession>>>>>: ${checkoutSession?.order_id}")
@@ -387,12 +395,15 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
                             checkoutSession?.order_id ?: "",
                             order_type = "1",
                             1,
-                            payment_gateway_response_my_fatoorah =null ,
-                            payment_gateway_response_tamara =TamaraPaymentHelper.checkOutSession(data),
-                            
-                        )
+                            payment_gateway_response_my_fatoorah = null,
+                            payment_gateway_response_tamara = TamaraPaymentHelper.checkOutSession(
+                                data
+                            ),
+
+                            )
                     viewModel.confirmOrder(
                         SharedPreferenceUtil.getInstance(this).accessToken,
+                        sharedPreference.language,
                         req
                     )
                 }

@@ -32,6 +32,10 @@ class ContactUsFormActivity : BaseActivity<ActivityContactUsFormBinding>(), View
     }
 
     override fun initControl() {
+        if (sharedPreference.language=="ar"){
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(
+                R.drawable.pink_arrow),null)
+        }
         binding.tvBack.setOnClickListener(this)
         binding.buttonSend.setOnClickListener(this)
     }
@@ -73,6 +77,7 @@ class ContactUsFormActivity : BaseActivity<ActivityContactUsFormBinding>(), View
                 } else {
                     viewModel.submitContact(
                         access_token = SharedPreferenceUtil.getInstance(this).accessToken,
+                        sharedPreference.language,
                         full_name = binding.edtName.text.toString(),
                         email = binding.edtEmail.text.toString(),
                         contact_number = binding.edtContactUs.text.toString(),

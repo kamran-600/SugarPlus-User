@@ -40,6 +40,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/contact_us"
+        android:textColor="#B65A23"
         app:layout_constraintBaseline_toBaselineOf="@+id/tv_back"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
@@ -72,6 +73,7 @@
         app:layout_constraintTop_toBottomOf="@+id/view2"/>
 
 
+<!--
     <TextView
         android:id="@+id/textView60"
         style="@style/_regular"
@@ -87,6 +89,7 @@
         app:layout_constraintEnd_toEndOf="@+id/textView59"
         app:layout_constraintStart_toStartOf="@+id/textView59"
         app:layout_constraintTop_toBottomOf="@+id/textView59" />
+-->
 
     <TextView
         android:id="@+id/textView61"
@@ -95,8 +98,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="@string/address_"
-        app:layout_constraintStart_toStartOf="@+id/textView60"
-        app:layout_constraintTop_toBottomOf="@+id/textView60" />
+        app:layout_constraintStart_toStartOf="@+id/textView59"
+        app:layout_constraintTop_toBottomOf="@+id/textView59" />
 
     <TextView
         android:id="@+id/textView66"
@@ -107,10 +110,11 @@
         android:maxLines="2"
         android:text=""
         android:textColor="#AFAFAF"
-        app:layout_constraintEnd_toEndOf="@+id/textView60"
-        app:layout_constraintStart_toStartOf="@+id/textView61"
+        app:layout_constraintEnd_toEndOf="@+id/textView59"
+        app:layout_constraintStart_toStartOf="@+id/textView59"
         app:layout_constraintTop_toBottomOf="@+id/textView61" />
 
+<!--
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/mapView"
         android:layout_width="0dp"
@@ -123,6 +127,7 @@
         app:layout_constraintStart_toStartOf="@+id/textView66"
         app:layout_constraintTop_toBottomOf="@+id/textView66"
         app:srcCompat="@drawable/img_map" />
+-->
 
     <TextView
         android:id="@+id/textView67"
@@ -131,8 +136,8 @@
         android:layout_marginTop="16dp"
         style="@style/_semi_bold"
         android:text="@string/social_media_page_links"
-        app:layout_constraintStart_toStartOf="@+id/mapView"
-        app:layout_constraintTop_toBottomOf="@+id/mapView" />
+        app:layout_constraintStart_toStartOf="@+id/textView66"
+        app:layout_constraintTop_toBottomOf="@+id/textView66" />
 
     <ImageView
         android:id="@+id/ivTwitter"
@@ -140,7 +145,6 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         app:layout_constraintEnd_toStartOf="@+id/ivinstragram"
-        app:layout_constraintHorizontal_chainStyle="packed"
         app:layout_constraintStart_toStartOf="@+id/textView67"
         app:layout_constraintTop_toBottomOf="@+id/textView67"
         app:srcCompat="@drawable/twitter" />
@@ -162,9 +166,9 @@
         android:id="@+id/ivinstragram"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="30dp"
         app:layout_constraintBottom_toBottomOf="@+id/ivTwitter"
         app:layout_constraintStart_toEndOf="@+id/ivTwitter"
+        app:layout_constraintEnd_toEndOf="@+id/textView66"
         app:layout_constraintTop_toTopOf="@+id/ivTwitter"
         app:srcCompat="@drawable/instagram" />
 

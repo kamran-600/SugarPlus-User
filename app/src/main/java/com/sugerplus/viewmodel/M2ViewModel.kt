@@ -31,8 +31,8 @@ open class M2ViewModel : ViewModel() {
 
 
     val homePageRes = MutableLiveData<BaseReponse2<HomePageRes>>()
-    fun homePage(token: String) {
-        disposable = api.homePage(token)
+    fun homePage(token: String,language: String) {
+        disposable = api.homePage(token, language =language)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -51,8 +51,8 @@ open class M2ViewModel : ViewModel() {
 
     val categoryListResponse = MutableLiveData<CommonRes<SubcategoriesDetails>>()
 
-    fun category_list(token: String) {
-        disposable = api.category_list(token)
+    fun category_list(token: String,language: String) {
+        disposable = api.category_list(token, language =language)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -74,10 +74,10 @@ open class M2ViewModel : ViewModel() {
     }
 
     val subcategoryResponse = MutableLiveData<CommonRes<SubcategoriesDetails>>()
-    fun sub_category_list(token: String, catId: String) {
+    fun sub_category_list(token: String,language: String, catId: String) {
         val params = HashMap<Any?, Any?>()
         params[Enums.category_id.toString()] = catId
-        disposable = api.sub_category_list(access_token = token, params)
+        disposable = api.sub_category_list(access_token = token,language, params,)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -111,8 +111,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val productDetailsRes = MutableLiveData<BaseReponse2<ProductDetails>>()
-    fun getProductDetails(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.getProductDetails(token, params)
+    fun getProductDetails(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.getProductDetails(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -127,8 +127,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val signupRes = MutableLiveData<BaseReponse2<UserDetails>>()
-    fun doSignup(params: HashMap<Any?, Any?>) {
-        disposable = api.doSignup(params)
+    fun doSignup(params: HashMap<Any?, Any?>,language: String) {
+        disposable = api.doSignup(params, language = language)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -143,8 +143,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val loginRes = MutableLiveData<BaseReponse2<UserDetails>>()
-    fun doLogin(params: HashMap<Any?, Any?>) {
-        disposable = api.doLogin(params)
+    fun doLogin(params: HashMap<Any?, Any?>,language: String) {
+        disposable = api.doLogin(params, language = language)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -159,8 +159,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val forgetRes = MutableLiveData<BaseReponse2<UserDetails>>()
-    fun forgetPassword(params: HashMap<Any?, Any?>) {
-        disposable = api.forgotPassword(params)
+    fun forgetPassword(params: HashMap<Any?, Any?>,language: String) {
+        disposable = api.forgotPassword(params, language = language)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -177,8 +177,8 @@ open class M2ViewModel : ViewModel() {
 
 
     val updateRes = MutableLiveData<BaseReponse2<UserDetails>>()
-    fun doUpdate(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.doUpdate(token, params)
+    fun doUpdate(token: String, params: HashMap<Any?, Any?>,language: String) {
+        disposable = api.doUpdate(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -194,8 +194,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val getProfileRes = MutableLiveData<BaseReponse2<UserDetails>>()
-    fun getProfile(token: String) {
-        disposable = api.getProfile(token)
+    fun getProfile(token: String,language: String) {
+        disposable = api.getProfile(token, language =language)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -210,8 +210,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val addFavoritesRes = MutableLiveData<BaseReponse2<AddRemoveFavoriteRes>>()
-    fun addRemoveFavorite(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.addRemoveFavorite(token, params)
+    fun addRemoveFavorite(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.addRemoveFavorite(token, language =language , params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -228,8 +228,8 @@ open class M2ViewModel : ViewModel() {
 
 
     val favoriteListRes = MutableLiveData<CommonRes<ProductDetails>>()
-    fun favoriteList(token: String) {
-        disposable = api.favoriteList(token)
+    fun favoriteList(token: String,language: String) {
+        disposable = api.favoriteList(token, language =language )
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -245,8 +245,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val searchRes = MutableLiveData<BaseReponse2<ProductData>>()
-    fun search(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.search(token, params)
+    fun search(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.search(token, language =language , params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -263,8 +263,8 @@ open class M2ViewModel : ViewModel() {
 
 
     val recentSearchRes = MutableLiveData<CommonRes<RecentSearch>>()
-    fun recentSearchList(token: String) {
-        disposable = api.searchList(token)
+    fun recentSearchList(token: String,language: String) {
+        disposable = api.searchList(token, language = language)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -280,8 +280,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val clearRecentSearch = MutableLiveData<clearResponse>()
-    fun clearRecentSearch(token: String) {
-        disposable = api.searchClear(token)
+    fun clearRecentSearch(token: String,language: String) {
+        disposable = api.searchClear(token, language = language)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -297,8 +297,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val deleteRecentSearch = MutableLiveData<BaseReponse2<RecentSearch>>()
-    fun deleteRecentSearch(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.searchDelete(token, params)
+    fun deleteRecentSearch(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.searchDelete(token, language = language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -314,8 +314,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val notifyRes = MutableLiveData<BaseReponse2<RecentSearch>>()
-    fun notifyProduct(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.notifyProduct(token, params)
+    fun notifyProduct(token: String, language: String,params: HashMap<Any?, Any?>) {
+        disposable = api.notifyProduct(token, language = language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -347,8 +347,8 @@ open class M2ViewModel : ViewModel() {
 
 
     val cartResponse = MutableLiveData<BaseReponse2<CartRes>>()
-    fun getCartItem(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.getCart(token, params)
+    fun getCartItem(token: String, language: String,params: HashMap<Any?, Any?>) {
+        disposable = api.getCart(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -363,8 +363,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val buyNowResponse = MutableLiveData<BaseReponse2<CartRes>>()
-    fun getBuyNow(token: String? = null, params: HashMap<Any?, Any?>) {
-        disposable = api.getBuyNow(token, params)
+    fun getBuyNow(token: String? = null, language: String,params: HashMap<Any?, Any?>) {
+        disposable = api.getBuyNow(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -379,8 +379,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val addToCartRes = MutableLiveData<BaseReponse2<AddToCartData>>()
-    fun addToCart(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.addToCart(token, params)
+    fun addToCart(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.addToCart(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe { progress.value = true }
@@ -389,8 +389,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val incrementRes = MutableLiveData<BaseReponse2<AddRemoveCartRes>>()
-    fun incrementCartItem(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.incrementCartItem(token, params)
+    fun incrementCartItem(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.incrementCartItem(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe { progress.value = true }
@@ -399,8 +399,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val decrementRes = MutableLiveData<BaseReponse2<AddRemoveCartRes>>()
-    fun decrementCartItem(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.decreaseCartItem(token, params)
+    fun decrementCartItem(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.decreaseCartItem(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe { progress.value = true }
@@ -409,8 +409,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val deleteCartRes = MutableLiveData<BaseReponse2<AddRemoveCartRes>>()
-    fun deleteCartItem(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.deleteCartItem(token, params)
+    fun deleteCartItem(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.deleteCartItem(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe { progress.value = true }
@@ -419,8 +419,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val addAddressRes = MutableLiveData<BaseReponse2<AddressData>>()
-    fun addAddress(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.addAddress(token, params)
+    fun addAddress(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.addAddress(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe { progress.value = true }
@@ -429,8 +429,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val editAddressRes = MutableLiveData<BaseReponse2<AddressData>>()
-    fun editAddress(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.editAddress(token, params)
+    fun editAddress(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.editAddress(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe { progress.value = true }
@@ -439,8 +439,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val getAddressListRes = MutableLiveData<CommonRes<AddressData>>()
-    fun getAddress(token: String) {
-        disposable = api.getAddress(token)
+    fun getAddress(token: String,language: String) {
+        disposable = api.getAddress(token,language)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe { progress.value = true }
@@ -449,8 +449,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val deleteAddressRes = MutableLiveData<BaseReponse2<AddressData>>()
-    fun deleteAddress(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.deleteAddress(token, params)
+    fun deleteAddress(token: String,language: String ,params: HashMap<Any?, Any?>) {
+        disposable = api.deleteAddress(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe { progress.value = true }
@@ -460,8 +460,8 @@ open class M2ViewModel : ViewModel() {
 
 
     val makePrimaryRes = MutableLiveData<BaseReponse2<AddressData>>()
-    fun makePrimary(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.makePrimary(token, params)
+    fun makePrimary(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.makePrimary(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe { progress.value = true }
@@ -470,8 +470,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val getCouponRes = MutableLiveData<CommonRes<CouponData>>()
-    fun getCoupon(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.getCoupon(token, params)
+    fun getCoupon(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.getCoupon(token, language,params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe { progress.value = true }
@@ -480,8 +480,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val placeOrderRes = MutableLiveData<BaseReponse2<PlaceOrderRes>>()
-    fun placeOrder(token: String, params: PlaceOrderModel) {
-        disposable = api.placeOrder(token, params)
+    fun placeOrder(token: String,language: String, params: PlaceOrderModel) {
+        disposable = api.placeOrder(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe { progress.value = true }
@@ -490,8 +490,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val placeOrderBuyNowRes = MutableLiveData<BaseReponse2<PlaceOrderRes>>()
-    fun placeOrderBuyNow(token: String, params: PlaceOrderModel) {
-        disposable = api.placeOrderBuyNow(token, params)
+    fun placeOrderBuyNow(token: String,language: String, params: PlaceOrderModel) {
+        disposable = api.placeOrderBuyNow(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe { progress.value = true }
@@ -500,8 +500,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val confirmOrderRes = MutableLiveData<ResponsePayment>()
-    fun confirmOrder(token: String, request: RequestPayment) {
-        disposable = api.confirmOrder(token, request)
+    fun confirmOrder(token: String,language: String, request: RequestPayment) {
+        disposable = api.confirmOrder(token,language, request)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -517,8 +517,8 @@ open class M2ViewModel : ViewModel() {
 
 
     val reviewRes = MutableLiveData<ResponsePayment>()
-    fun getReviewList(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.getReview(token, params)
+    fun getReviewList(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.getReview(token, language,params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -533,8 +533,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val orderHistoryRes = MutableLiveData<CommonRes<OrderHistoryData>>()
-    fun orderHistory(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.orderHistory(token, params)
+    fun orderHistory(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.orderHistory(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -549,8 +549,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val cancelOrderRes = MutableLiveData<BaseReponse2<CancelData>>()
-    fun cancelOrder(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.cancelOrder(token, params)
+    fun cancelOrder(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.cancelOrder(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -565,8 +565,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val rateProductRes = MutableLiveData<BaseReponse2<OrderHistoryData>>()
-    fun rateProduct(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.giveRating(token, params)
+    fun rateProduct(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.giveRating(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -581,8 +581,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val invoiceRes = MutableLiveData<BaseReponse2<InvoiceRes>>()
-    fun generateInvoice(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.generateInvoice(token, params)
+    fun generateInvoice(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.generateInvoice(token, language,params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -597,8 +597,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val applyPromocodeRes = MutableLiveData<BaseReponse2<CouponData>>()
-    fun applyPromocode(token: String, params: HashMap<Any?, Any?>) {
-        disposable = api.applyPromocode(token, params)
+    fun applyPromocode(token: String,language: String, params: HashMap<Any?, Any?>) {
+        disposable = api.applyPromocode(token,language, params)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -613,8 +613,9 @@ open class M2ViewModel : ViewModel() {
 
     }
     val responseSocialLogin = MutableLiveData<SocialLoginResponse>()
-    fun socialLogin(social_id:String,social_type:String,device_token:String,device_type:String,full_name:String,email:String,first_name:String,last_name:String,profile_image:String) {
+    fun socialLogin(language: String,social_id:String,social_type:String,device_token:String,device_type:String,full_name:String,email:String,first_name:String,last_name:String,profile_image:String) {
         disposable = api.socialLogin(
+            language,
             social_id = social_id,
             social_type =social_type,
             device_token = device_token,
@@ -639,8 +640,8 @@ open class M2ViewModel : ViewModel() {
 
     }
     val subsubCategoryresponse = MutableLiveData<subsubCategoryResponse>()
-    fun subsubCategoryAPi(access_token: String, request: subSubCategoryRequest) {
-        disposable = api.subsubCategory(access_token = access_token,request)
+    fun subsubCategoryAPi(access_token: String, language: String,request: subSubCategoryRequest) {
+        disposable = api.subsubCategory(access_token = access_token,language,request)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -673,8 +674,8 @@ open class M2ViewModel : ViewModel() {
     }
 
     val NotificationSendAdminResponse = MutableLiveData<NotificationAdminForChatResponse>()
-    fun notificationSendAdmin(access_token:String) {
-        disposable = api.notificationSendAdmin(access_token = access_token)
+    fun notificationSendAdmin(access_token:String,language: String) {
+        disposable = api.notificationSendAdmin(access_token = access_token,language)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -683,6 +684,23 @@ open class M2ViewModel : ViewModel() {
                 progress.value = false
             }.subscribe({
                 NotificationSendAdminResponse.value = it
+            }, {
+                error.value = it
+            })
+
+    }
+
+    val changeLanguageResponse = MutableLiveData<changeLanguageResponse>()
+    fun changeLanguage(access_token:String,language: String) {
+        disposable = api.changeLanguage(access_token = access_token,language)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                changeLanguageResponse.value = it
             }, {
                 error.value = it
             })

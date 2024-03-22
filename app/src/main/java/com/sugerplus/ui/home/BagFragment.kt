@@ -35,6 +35,7 @@ import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
+import java.util.Locale
 
 private const val REDIRECTED_FROM = "redirected_from"
 private const val PRODUCT_ID = "product_id"
@@ -87,11 +88,9 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             }
         }
     }
-
     override fun getViewBinding(container: ViewGroup?): FragmentBagBinding {
         return FragmentBagBinding.inflate(layoutInflater, container, false)
     }
-
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         cartAdapter = CartAdapter(requireContext())
@@ -125,11 +124,11 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             }
             params[Enums.size.toString()] = size
             /*   params[Enums.device_token.toString()] = sharedPreference.deviceToken*/
-            viewModel.getBuyNow(sharedPreference.accessToken, params)
+            viewModel.getBuyNow(sharedPreference.accessToken,sharedPreference.language, params)
         } else {
             val params = HashMap<Any?, Any?>()
             params[Enums.device_token.toString()] = sharedPreference.deviceToken
-            viewModel.getCartItem(sharedPreference.accessToken, params)
+            viewModel.getCartItem(sharedPreference.accessToken,sharedPreference.language, params)
         }
     }
     override fun initControl() {
@@ -239,7 +238,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 if (shippingList == 0) {
                     Toast.makeText(
                         requireContext(),
-                        "Sugar Plus Delivery is not available at this location at the moment. Please Select a different location.",
+                        getString(R.string.delivery_not_location),
                         Toast.LENGTH_SHORT
                     ).show()
                     return@setOnClickListener
@@ -247,7 +246,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 if (selectedPossitiom == RecyclerView.NO_POSITION) {
                     Toast.makeText(
                         requireContext(),
-                        "Please select shipping company",
+                        getString(R.string.please_select_shipping_company),
                         Toast.LENGTH_SHORT
                     ).show()
                     return@setOnClickListener
@@ -354,7 +353,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             params[Enums.category.toString()] = categoryList
             params[Enums.sub_category.toString()] = subCategory
             params[Enums.promocode.toString()] = promocode
-            viewModel.applyPromocode(sharedPreference.accessToken, params)
+            viewModel.applyPromocode(sharedPreference.accessToken,sharedPreference.language, params)
         }
     }
 
@@ -377,7 +376,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                                 position: Int,
                                 selectShipCompany: shippingCompanyListResponse
                             ) {
-                                selectCompany = selectShipCompany
+                               selectCompany = selectShipCompany
                                 selectedPossitiom = position
                                 shipCharge = shippingCharge.toString()
                                 binding.tvShippingCom.text = shippingName
@@ -522,7 +521,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                                 position: Int,
                                 selectShipCompany: shippingCompanyListResponse
                             ) {
-                                selectCompany = selectShipCompany
+                               selectCompany = selectShipCompany
                                 selectedPossitiom = position
                                 shipCharge = shippingCharge.toString()
                                 binding.tvShippingCom.text = shippingName
@@ -601,7 +600,9 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             }
             it.response?.let {
                 binding.edtPromocode.setText("", TextView.BufferType.EDITABLE)
+
                 discountAmount = calculatePercentage(it.discount ?: 0, total.toDouble())
+
                 total -= discountAmount
                 binding.btnApply.text = getString(R.string.remove)
                 binding.tvCouponDiscount.text = "-SAR $discountAmount"
@@ -620,9 +621,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         binding.tvSellingPrice.text = "SAR " + it.totalAmount.toString()
         binding.tvTax.text = "+SAR "+it.tax
         texAmount=it.tax
-
     }
-
     private fun getModify2(cartData: List<CartData>): ArrayList<String> {
         val category = ArrayList<String>()
         cartData.forEach {
@@ -660,14 +659,14 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             params[Enums.quantity.toString()] = 0
             params[Enums.size.toString()] = size
             /*   params[Enums.device_token.toString()] = sharedPreference.deviceToken*/
-            viewModel.getBuyNow(sharedPreference.accessToken, params)
+            viewModel.getBuyNow(sharedPreference.accessToken,sharedPreference.language, params)
             binding.emptyBag.mainLayout.visibility = View.VISIBLE
             binding.itemLayout.visibility = View.GONE
         } else {
             val params = HashMap<Any?, Any?>()
             params[Enums._id.toString()] = cartId
             params[Enums.device_token.toString()] = sharedPreference.deviceToken
-            viewModel.deleteCartItem(sharedPreference.accessToken, params)
+            viewModel.deleteCartItem(sharedPreference.accessToken,sharedPreference.language, params)
             cartAdapter.deleteItem(position)
             if (cartAdapter.getCartSize() == 0) {
                 binding.emptyBag.mainLayout.visibility = View.VISIBLE
@@ -694,12 +693,12 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 params[Enums.quantity.toString()] = quantity
                 params[Enums.size.toString()] = size
                 /*   params[Enums.device_token.toString()] = sharedPreference.deviceToken*/
-                viewModel.getBuyNow(sharedPreference.accessToken, params)
+                viewModel.getBuyNow(sharedPreference.accessToken,sharedPreference.language, params)
             } else {
                 val params = HashMap<Any?, Any?>()
                 params[Enums.cart_id.toString()] = cartId
                 params[Enums.device_token.toString()] = sharedPreference.deviceToken
-                viewModel.incrementCartItem(sharedPreference.accessToken, params)
+                viewModel.incrementCartItem(sharedPreference.accessToken,sharedPreference.language, params)
             }
         } else {
             if (redirected_from == Enums.buy_now.toString()) {
@@ -709,13 +708,13 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 params[Enums.quantity.toString()] = quantity
                 params[Enums.size.toString()] = size
                 /*  params[Enums.device_token.toString()] = sharedPreference.deviceToken*/
-                viewModel.getBuyNow(sharedPreference.accessToken, params)
+                viewModel.getBuyNow(sharedPreference.accessToken,sharedPreference.language, params)
             } else {
                 if (quantity < 1) {
                     val params = HashMap<Any?, Any?>()
                     params[Enums._id.toString()] = cartId
                     params[Enums.device_token.toString()] = sharedPreference.deviceToken
-                    viewModel.deleteCartItem(sharedPreference.accessToken, params)
+                    viewModel.deleteCartItem(sharedPreference.accessToken,sharedPreference.language, params)
                     cartAdapter.deleteItem(position)
                     if (cartAdapter.getCartSize() == 0) {
                         binding.emptyBag.mainLayout.visibility = View.VISIBLE
@@ -725,7 +724,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                     val params = HashMap<Any?, Any?>()
                     params[Enums.cart_id.toString()] = cartId
                     params[Enums.device_token.toString()] = sharedPreference.deviceToken
-                    viewModel.decrementCartItem(sharedPreference.accessToken, params)
+                    viewModel.decrementCartItem(sharedPreference.accessToken,sharedPreference.language, params)
                 }
             }
         }
@@ -875,13 +874,12 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         binding.totalFinally.text = "SAR $total"
         promocode_id = id
     }
-
     private fun calculatePercentage(original: Int, per: Double): Double {
         val originalValue = original
         val percentage = per
         val result = (percentage / 100.0) * originalValue
-        val formattedResult = String.format("%.1f", result)
+        val formattedResult = String.format(Locale.US, "%.1f", result)
         return formattedResult.toDouble()
-        Toast.makeText(requireContext(), result.toString(), Toast.LENGTH_SHORT).show()
     }
+
 }

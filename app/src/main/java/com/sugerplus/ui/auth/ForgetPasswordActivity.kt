@@ -34,7 +34,7 @@ class ForgetPasswordActivity : BaseActivity<ActivityForgetPasswordBinding>() {
             }else{
                 val params = HashMap<Any?,Any?>()
                 params[Enums.email.toString()] =email
-                viewModel.forgetPassword(params)
+                viewModel.forgetPassword(params, language = sharedPreference.language)
 
             }
 

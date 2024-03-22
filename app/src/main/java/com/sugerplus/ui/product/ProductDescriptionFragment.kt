@@ -104,7 +104,7 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
     override fun onFavoriteClick(id: String, position: Int) {
         val params = HashMap<Any?, Any?>()
         params[Enums.product_id.toString()] = id
-        viewModel.addRemoveFavorite(sharedPreference.accessToken, params)
+        viewModel.addRemoveFavorite(sharedPreference.accessToken,sharedPreference.language, params)
 
     }
 
@@ -113,7 +113,7 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
         params[Enums.product_id.toString()] = id
         params[Enums.email.toString()] = sharedPreference.email_id
         params[Enums.device_token.toString()] = sharedPreference.deviceToken
-        viewModel.notifyProduct(sharedPreference.accessToken, params)
+        viewModel.notifyProduct(sharedPreference.accessToken,sharedPreference.language, params)
 
     }
 
@@ -126,6 +126,6 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
         super.onResume()
         val parms = HashMap<Any?, Any?>()
         parms[Enums.product_id.toString()] = product_id
-        viewModel.getProductDetails(token = sharedPreference.accessToken, parms)
+        viewModel.getProductDetails(token = sharedPreference.accessToken,sharedPreference.language, parms,)
     }
 }

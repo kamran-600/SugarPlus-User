@@ -10,6 +10,7 @@ data class ContactUsResponse(
     ) {
         data class ContactUs(
             val address: String?, // MMRM+4XQ, King Fahd Rd, Al Olaya, Riyadh 30194, Saudi Arabia
+            val address_ar:String?,
             val contact_number: String?, // 9090909090
             val email: String?, // admin@gmail.com
             val latitude: Double?, // 0

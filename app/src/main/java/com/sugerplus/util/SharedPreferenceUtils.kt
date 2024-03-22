@@ -9,7 +9,7 @@ import com.sugerplus.util.AppConstant.PERSISTABLE_PREFRENCE_NAME
 
 class SharedPreferenceUtil
 private constructor(val context: Context) {
-    val TAG = SharedPreferenceUtil::class.java.simpleName!!
+    val TAG = SharedPreferenceUtil::class.java.simpleName
 
     private val sharedPreferences: SharedPreferences =
         context.getSharedPreferences(PERSISTABLE_PREFRENCE_NAME, Context.MODE_PRIVATE)

@@ -1,5 +1,6 @@
 package com.sugerplus.ui.order
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
@@ -49,12 +50,16 @@ class OrderCouponSheet : BaseBottomSheetFragment<FragmentOrderCouponSheetBinding
         return FragmentOrderCouponSheetBinding.inflate(layoutInflater, container, false)
     }
 
+    @SuppressLint("UseCompatLoadingForDrawables")
     override fun initViews() {
+        if (sharedPreference.language=="ar"){
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(R.drawable.pink_arrow),null)
+        }
         viewModel = ViewModelProvider(requireActivity())[M2ViewModel::class.java]
         val params = HashMap<Any?, Any?>()
         params[Enums.category.toString()] = category
         params[Enums.sub_category.toString()] = sub_category
-        viewModel.getCoupon(sharedPreference.accessToken, params)
+        viewModel.getCoupon(sharedPreference.accessToken, sharedPreference.language,params)
 
     }
 
@@ -68,17 +73,10 @@ class OrderCouponSheet : BaseBottomSheetFragment<FragmentOrderCouponSheetBinding
                     if (it.promocode.toString() == promocode) {
                         listener.onApply1(it.discount ?: 0, promocode, promocode_id = it._id ?: "")
                         dismiss()
-                        return@setOnClickListener
-                    }
-                }
-            }
-
+                        return@setOnClickListener } } }
             requireContext().showToastMessage(getString(R.string.coupon_code_is_not_match))
         }
-
-
     }
-
     override fun observer() {
         viewModel.progress.observe(this) {
             if (it) binding.progressBar2323.visibility = View.VISIBLE

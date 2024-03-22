@@ -1,6 +1,7 @@
 package com.sugerplus.ui.home
 
 import android.content.Intent
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
@@ -9,13 +10,28 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.Toast
+import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.viewpager2.widget.ViewPager2
+import co.tamara.sdk.PaymentResult
+import co.tamara.sdk.TamaraPayment
+import co.tamara.sdk.TamaraPaymentHelper
 import com.dietstationrestaurant.Localization.LocaleHelper
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.messaging.FirebaseMessaging
+import com.google.gson.Gson
+import com.myfatoorah.sdk.entity.executepayment.MFExecutePaymentRequest
+import com.myfatoorah.sdk.entity.initiatepayment.MFInitiatePaymentRequest
+import com.myfatoorah.sdk.entity.initiatepayment.MFInitiatePaymentResponse
+import com.myfatoorah.sdk.entity.paymentstatus.MFGetPaymentStatusResponse
+import com.myfatoorah.sdk.enums.MFAPILanguage
+import com.myfatoorah.sdk.enums.MFCountry
+import com.myfatoorah.sdk.enums.MFCurrencyISO
+import com.myfatoorah.sdk.enums.MFEnvironment
+import com.myfatoorah.sdk.views.MFResult
+import com.myfatoorah.sdk.views.MFSDK
 import com.sugerplus.R
 import com.sugerplus.adapter.HomeCategoryAdapter
 import com.sugerplus.adapter.LatestItemAdapter
@@ -24,6 +40,7 @@ import com.sugerplus.adapter.ViewPagerBannerAdapter
 import com.sugerplus.adapter.clickBanner
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentHomeBinding
+import com.sugerplus.request.RequestPayment
 import com.sugerplus.response.BannerData
 import com.sugerplus.response.ProductDetails
 import com.sugerplus.ui.Notification.NotificationActivity
@@ -31,10 +48,13 @@ import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.ui.product.ProductDetailsActivity
 import com.sugerplus.ui.product.ProductListActivity
 import com.sugerplus.ui.product.SearchProductActivity
+import com.sugerplus.util.AppConstant
 import com.sugerplus.util.CommonUtils
+import com.sugerplus.util.Const.showToast
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.SharedPreferenceUtil
+import com.sugerplus.util.showToast
 import com.sugerplus.viewmodel.M2ViewModel
 import com.sugerplus.viewmodel.M7ViewModel
 
@@ -61,7 +81,15 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
         return FragmentHomeBinding.inflate(layoutInflater, container, false)
     }
 
+    @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
+        val tokenTest =
+            MFSDK.init(AppConstant.tokenTest, MFCountry.SAUDI_ARABIA, MFEnvironment.TEST)
+        MFSDK.setUpActionBar("MyFatoorah Payment", R.color.white, R.color.white, true)
+        CommonUtils.changeStatusBar(requireActivity())
+
+
+
         LocaleHelper.setLocale(requireActivity(), sharedPreference.language)
         FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
             if (task.isSuccessful) {
@@ -70,21 +98,24 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
                 SharedPreferenceUtil.getInstance(requireContext()).deviceToken = token
             }
         })
-
         m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         viewModel = ViewModelProvider(this)[M7ViewModel::class.java]
     }
-
     override fun onResume() {
         super.onResume()
-        m2ViewModel.homePage(sharedPreference.accessToken)
+        m2ViewModel.homePage(sharedPreference.accessToken, language = sharedPreference.language)
         binding.rvCourseFeatured.adapter =
             RecommendationsItemAdapter(requireContext(), list, Enums.product.toString())
-        viewModel.notificationList(access_token = SharedPreferenceUtil.getInstance(requireContext()).accessToken,
-            language =SharedPreferenceUtil.getInstance(requireContext()).language)
+        viewModel.notificationList(
+            access_token = SharedPreferenceUtil.getInstance(requireContext()).accessToken,
+            language = SharedPreferenceUtil.getInstance(requireContext()).language
+        )
     }
 
     override fun initControl() {
+        binding.imglocation.setOnClickListener {
+            myFatoorahPaymentGateway()
+        }
         binding.searchBox.setOnClickListener {
             startActivity(Intent(requireContext(), SearchProductActivity::class.java))
             /*  if (sharedPreference.isLogin)
@@ -95,8 +126,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
             startActivity(
                 Intent(requireContext(), ProductListActivity::class.java)
                     .putExtra(Enums.category.toString(), "")
-                    .putExtra(Enums.redirected_from.toString(), Enums.recommendation.toString())
-            )
+                    .putExtra(Enums.redirected_from.toString(), Enums.recommendation.toString()))
         }
         binding.language.setOnClickListener {
             if (binding.includedLanguage.mainLayout11.isVisible) {
@@ -106,11 +136,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
             }
         }
         binding.includedLanguage.layoutArbic.setOnClickListener {
-            sharedPreference.language="ar"
-            startActivity(Intent(requireContext(),HomeActivity::class.java))
+           // m2ViewModel.changeLanguage(access_token = sharedPreference.accessToken,language = "ar")
+
+            sharedPreference.language = "ar"
+            startActivity(Intent(requireContext(), HomeActivity::class.java))
             (activity as HomeActivity).finish()
             LocaleHelper.setLocale(requireActivity(), sharedPreference.language)
-            m2ViewModel.homePage(sharedPreference.accessToken)
+            m2ViewModel.homePage(sharedPreference.accessToken, language = sharedPreference.language)
             binding.language.setImageDrawable(
                 ContextCompat.getDrawable(
                     requireContext(),
@@ -120,11 +152,15 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
             binding.includedLanguage.mainLayout11.visibility = View.GONE
         }
         binding.includedLanguage.layoutEnglish.setOnClickListener {
-            sharedPreference.language="en"
-            startActivity(Intent(requireContext(),HomeActivity::class.java))
+          //  m2ViewModel.changeLanguage(access_token = sharedPreference.accessToken,language = "en")
+
+
+
+            sharedPreference.language = "en"
+            startActivity(Intent(requireContext(), HomeActivity::class.java))
             (activity as HomeActivity).finish()
             LocaleHelper.setLocale(requireActivity(), sharedPreference.language)
-            m2ViewModel.homePage(sharedPreference.accessToken)
+            m2ViewModel.homePage(sharedPreference.accessToken, language = sharedPreference.language)
             binding.language.setImageDrawable(
                 ContextCompat.getDrawable(
                     requireContext(),
@@ -146,6 +182,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
     }
 
     override fun observer() {
+        m2ViewModel.changeLanguageResponse.observe(this){
+         //   sharedPreference.language = it.response?.language.toString()
+            showToast(requireContext(),it.message.toString())
+        }
         viewModel.responseNotificationList.observe(this) {
             if (it.response?.is_unread_count != 0) {
                 binding.tvCount.visibility = View.VISIBLE
@@ -156,7 +196,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
             ErrorUtil.handlerGeneralError(requireContext(), it)
         }
         m2ViewModel.addFavoritesRes.observe(viewLifecycleOwner) {
-              Toast.makeText(requireContext(), it.message, Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), it.message, Toast.LENGTH_SHORT).show()
         }
         m2ViewModel.progress.observe(requireActivity()) {
             if (it) binding.progressBar11.visibility =
@@ -188,10 +228,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
                     requireContext(),
                     it,
                     object : HomeCategoryAdapter.onSelectCate {
-                        override fun onClick(id: String,position: Int) {
+                        override fun onClick(id: String, position: Int) {
                             if (position != 0) {
                                 (activity as HomeActivity).movetoCat(id, position)
-                            }else
+                            } else
                                 (activity as HomeActivity).movetoCat(id, 0)
                         }
                     })
@@ -294,7 +334,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
     override fun onFavoriteClick(id: String, position: Int) {
         val params = HashMap<Any?, Any?>()
         params[Enums.product_id.toString()] = id
-        m2ViewModel.addRemoveFavorite(sharedPreference.accessToken, params)
+        m2ViewModel.addRemoveFavorite(
+            sharedPreference.accessToken,
+            sharedPreference.language,
+            params
+        )
     }
 
     override fun onNotifyProduct(id: String) {
@@ -302,13 +346,59 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
         params[Enums.product_id.toString()] = id
         params[Enums.email.toString()] = sharedPreference.email_id
         params[Enums.device_token.toString()] = sharedPreference.deviceToken
-        m2ViewModel.notifyProduct(sharedPreference.accessToken, params)
+        m2ViewModel.notifyProduct(sharedPreference.accessToken, sharedPreference.language, params)
     }
 
     override fun showMessage() {
         CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
         messageDialog.show(requireActivity().supportFragmentManager, TAG)
     }
+    private fun myFatoorahPaymentGateway() {
+        val request1 =
+            MFInitiatePaymentRequest(250.0, MFCurrencyISO.SAUDI_ARABIA_SAR)
+        MFSDK.initiatePayment(
+            request1,
+            MFAPILanguage.EN
+        ) { result: MFResult<MFInitiatePaymentResponse> ->
+            when (result) {
+                is MFResult.Success -> {
+                    /*....................................GoneProgressBar..........................................*/
+                   // binding.progressBar1233.visibility = View.GONE
+                    Log.d(ErrorUtil.TAG, "Response: " + Gson().toJson(result.response))
+                }
+                is MFResult.Fail ->
+                    Log.d(ErrorUtil.TAG, "Fail: " + Gson().toJson(result.error))
+
+                else -> {
+                }
+            }
+        }
+            val request: MFExecutePaymentRequest =
+                MFExecutePaymentRequest(2, 250.0)
+            request.userDefinedField = "CK-123455"
+            MFSDK.executePayment(
+                requireActivity(),
+                request,
+                MFAPILanguage.EN,
+                onInvoiceCreated = { Log.d(ErrorUtil.TAG, "invoiceId: $it") }
+            ) { _: String, result: MFResult<MFGetPaymentStatusResponse> ->
+                when (result) {
+                    is MFResult.Success -> {
+                        /*...............Sucess Api.........Api hit eventPayment..................................*/
+
+
+                        /*............................DialogPayment Sucess.................................*/
+                        Log.d(ErrorUtil.TAG, "Response: " + Gson().toJson(result.response))
+                    }
+                    is MFResult.Fail -> {
+
+                        Log.d(ErrorUtil.TAG, "Fail: " + Gson().toJson(result.error))
+                    }
+                    else -> {}
+                }
+
+        } }
+
 
 
 }

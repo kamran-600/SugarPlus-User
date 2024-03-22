@@ -55,7 +55,7 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
         val params = HashMap<Any?, Any?>()
         params[Enums.order_type.toString()] = 0
         params[Enums.limit.toString()] = 20
-        viewModel.orderHistory(sharedPreference.accessToken, params)
+        viewModel.orderHistory(sharedPreference.accessToken,sharedPreference.language, params)
     }
 
     override fun observer() {

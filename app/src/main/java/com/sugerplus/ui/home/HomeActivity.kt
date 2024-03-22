@@ -3,6 +3,7 @@ package com.sugerplus.ui.home
 import android.util.Log
 import androidx.core.view.get
 import androidx.fragment.app.Fragment
+import com.dietstationrestaurant.Localization.LocaleHelper
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.messaging.FirebaseMessaging
 import com.sugerplus.R
@@ -38,7 +39,6 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
     override fun getViewBinding(): ActivityHomeBinding {
         return ActivityHomeBinding.inflate(layoutInflater)
     }
-
     override fun initViews() {
         setStatusBarTransparentNew()
         binding.bottomNavigationView.itemIconTintList = null
@@ -58,7 +58,17 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
             replaceFragment(bagFragment)
             Log.e(TAG, "initViews: $size, $product_id, $variant_id")
             binding.bottomNavigationView.menu.findItem(R.id.menu_item4).isChecked = true
-        } else {
+        }else if (intent.hasExtra("Account")){
+            val ft = supportFragmentManager.beginTransaction()
+            ft.replace(R.id.framelHome, accountFragment, "NewFragmentTag")
+            ft.commit()
+            ft.addToBackStack(null)
+            val menuItem = binding.bottomNavigationView.menu.findItem(R.id.menu_item5)
+            menuItem.isChecked = true
+            bagFragment = BagFragment.newInstance(redirected_from, product_id, variant_id, size)
+
+        }
+        else {
             replaceFragment(homeFragment)
             bagFragment = BagFragment.newInstance(redirected_from, product_id, variant_id, size)
         }
@@ -97,6 +107,12 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
             }
             true
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        LocaleHelper.setLocale(this, sharedPreference.language)
+
     }
     override fun observer() {
     }

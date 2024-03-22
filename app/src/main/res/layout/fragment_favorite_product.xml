@@ -33,6 +33,7 @@
             android:fontFamily="@font/raleway_bold"
             android:text="@string/favorites"
             android:textSize="20sp"
+            android:textColor="#B65A23"
             android:layout_marginBottom="@dimen/_15sdp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -52,6 +53,4 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/constraintLayout"
         app:spanCount="2" />
-
-
 </androidx.constraintlayout.widget.ConstraintLayout>

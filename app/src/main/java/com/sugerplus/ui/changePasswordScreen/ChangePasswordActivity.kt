@@ -38,6 +38,9 @@ class ChangePasswordActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun initview() {
+        if (SharedPreferenceUtil.getInstance(this).language=="ar"){
+            binding.changeBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(R.drawable.pink_arrow),null)
+        }
         binding.changeBack.setOnClickListener(this)
         binding.btChangePassword.setOnClickListener(this)
         viewModel = ViewModelProvider(this)[M7ViewModel::class.java]
@@ -90,6 +93,7 @@ class ChangePasswordActivity : AppCompatActivity(), View.OnClickListener {
                 } else {
                     viewModel.changePassword(
                         access_token = SharedPreferenceUtil.getInstance(this).accessToken,
+                        SharedPreferenceUtil.getInstance(this).language,
                         current_password = binding.etCurrentPass.text.toString(),
                         new_password = binding.etNewPass.text.toString()
                     )

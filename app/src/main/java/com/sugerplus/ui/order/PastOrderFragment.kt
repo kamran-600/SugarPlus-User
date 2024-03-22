@@ -43,7 +43,7 @@ class PastOrderFragment : BaseFragment<FragmentPastOrderBinding>(),
         val params = HashMap<Any?, Any?>()
         params[Enums.order_type.toString()] = 1
         params[Enums.limit.toString()] = 20
-        viewModel.orderHistory(sharedPreference.accessToken, params)
+        viewModel.orderHistory(sharedPreference.accessToken,sharedPreference.language, params)
 
     }
 
@@ -87,7 +87,7 @@ class PastOrderFragment : BaseFragment<FragmentPastOrderBinding>(),
         orderId2 = orderId
         val params = HashMap<Any?, Any?>()
         params[Enums.order_id.toString()] = orderId
-        viewModel.generateInvoice(sharedPreference.accessToken, params)
+        viewModel.generateInvoice(sharedPreference.accessToken,sharedPreference.language, params)
 
     }
 

@@ -10,6 +10,7 @@ import android.widget.Toast
 import android.widget.ToggleButton
 import androidx.core.view.isVisible
 import com.bumptech.glide.Glide
+import com.dietstationrestaurant.Localization.LocaleHelper
 import com.google.gson.Gson
 import com.sugerplus.R
 import com.sugerplus.base.BaseFragment

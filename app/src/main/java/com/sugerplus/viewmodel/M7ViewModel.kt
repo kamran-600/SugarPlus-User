@@ -29,8 +29,9 @@ open class M7ViewModel : ViewModel() {
     var error = MutableLiveData<Throwable>()
     var progress = MutableLiveData<Boolean>()
     val responseChangePassword = MutableLiveData<ChangePasswordResponse>()
-    fun changePassword(access_token: String, current_password: String,new_password:String) {
+    fun changePassword(access_token: String,language: String, current_password: String,new_password:String) {
         disposable = api.changePassword(access_token = access_token,
+            language,
             current_password = current_password,
             new_password = new_password)
             .subscribeOn(Schedulers.io())
@@ -48,9 +49,10 @@ open class M7ViewModel : ViewModel() {
     }
 
     val responseContactUS = MutableLiveData<SubmitContact_UsResponse>()
-    fun submitContact(access_token: String, full_name: String, email: String,contact_number:String,message:String) {
+    fun submitContact(access_token: String,language: String, full_name: String, email: String,contact_number:String,message:String) {
         disposable = api.submitContact(
             access_token = access_token,
+            language,
             full_name = full_name,
             email =email,
             contact_number =contact_number,
@@ -106,8 +108,8 @@ open class M7ViewModel : ViewModel() {
     }
 
     val responseReadMark = MutableLiveData<ReadMarkResponse>()
-    fun readMark(access_token: String,id:String) {
-        disposable = api.readNotification(access_token = access_token, _id = id)
+    fun readMark(access_token: String,language: String,id:String) {
+        disposable = api.readNotification(access_token = access_token,language, _id = id)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -122,8 +124,8 @@ open class M7ViewModel : ViewModel() {
 
     }
     val responseMarkAllRead = MutableLiveData<MarkAllReadNotificationResponse>()
-    fun markAllReadNotification(access_token: String) {
-        disposable = api.markAllReadNotification(access_token = access_token)
+    fun markAllReadNotification(access_token: String,language: String) {
+        disposable = api.markAllReadNotification(access_token = access_token, language =language )
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -139,8 +141,8 @@ open class M7ViewModel : ViewModel() {
     }
 
     val responseClearAllNotification = MutableLiveData<ClearAllNotificationResponse>()
-    fun clearAllNotification(access_token: String) {
-        disposable = api.clearAllNotification(access_token = access_token)
+    fun clearAllNotification(access_token: String,language: String) {
+        disposable = api.clearAllNotification(access_token = access_token,language)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -156,8 +158,8 @@ open class M7ViewModel : ViewModel() {
     }
 
     val responseContactUs = MutableLiveData<ContactUsResponse>()
-    fun contactUsApi(access_token: String,status:String) {
-        disposable = api.contactUS(access_token = access_token, status = status)
+    fun contactUsApi(access_token: String,language: String,status:String) {
+        disposable = api.contactUS(access_token = access_token,language, status = status)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -173,8 +175,8 @@ open class M7ViewModel : ViewModel() {
     }
 
     val responsePrvacy = MutableLiveData<ResponsePrivacy>()
-    fun privacyPolicy(access_token: String, status: String) {
-        disposable = api.privacyPolicy(access_token = access_token, status = status)
+    fun privacyPolicy(access_token: String,language: String, status: String) {
+        disposable = api.privacyPolicy(access_token = access_token,language, status = status)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {

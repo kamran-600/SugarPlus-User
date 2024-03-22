@@ -39,6 +39,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                 sendNotificationData(contextRef.get(), "hello", resources.getString(R.string.app_name))
             }
         }
+
     }
     @SuppressLint("SuspiciousIndentation")
     private fun sendNotificationData(

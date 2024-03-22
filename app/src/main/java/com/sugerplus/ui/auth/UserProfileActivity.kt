@@ -55,7 +55,7 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
     override fun initViews() {
         setStatusBarTransparentNew()
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
-        viewModel.getProfile(sharedPreference.accessToken)
+        viewModel.getProfile(sharedPreference.accessToken, language = sharedPreference.language)
         binding.included2.btnAction.text = getString(R.string.save)
         imageSheet = BottomSheetBehavior.from(binding.includedSheet.mainLayout)
 
@@ -199,7 +199,7 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
             params[Enums.mobile_number.toString()] = mobileNumber
             params[Enums.country_code.toString()] = "+91"
             params[Enums.profile_image.toString()] = profile_image
-            viewModel.doUpdate(sharedPreference.accessToken, params)
+            viewModel.doUpdate(sharedPreference.accessToken, params, language = sharedPreference.language)
         }
     }
 

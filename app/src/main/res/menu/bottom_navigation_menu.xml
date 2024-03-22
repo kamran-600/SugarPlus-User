@@ -2,22 +2,22 @@
     <item
         android:id="@+id/menu_item1"
         android:icon="@drawable/home_f"
-        android:title="Home" />
+        android:title="@string/home" />
     <item
         android:id="@+id/menu_item2"
         android:icon="@drawable/cate"
-        android:title="Categories" />
+        android:title="@string/categories" />
     <item
         android:id="@+id/menu_item3"
         android:icon="@drawable/favorite"
-        android:title="Favorite" />
+        android:title="@string/favorite" />
     <item
         android:id="@+id/menu_item4"
         android:icon="@drawable/bag"
-        android:title="Bag" />
+        android:title="@string/bag" />
     <item
         android:id="@+id/menu_item5"
         android:icon="@drawable/acccount"
-        android:title="Account" />
+        android:title="@string/account" />
 
 </menu>

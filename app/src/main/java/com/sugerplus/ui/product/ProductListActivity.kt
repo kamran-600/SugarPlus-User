@@ -67,9 +67,9 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(), ProductS
         m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
 
         if (redirected_from == Enums.banner.toString()) {
-            m2ViewModel.sub_category_list(sharedPreference.accessToken, catId?:"")
+            m2ViewModel.sub_category_list(sharedPreference.accessToken, sharedPreference.language,catId?:"")
         } else if (redirected_from == Enums.recommendation.toString() || redirected_from ==Enums.add_to_bag.toString()) {
-            m2ViewModel.category_list(sharedPreference.accessToken)
+            m2ViewModel.category_list(sharedPreference.accessToken,sharedPreference.language)
             binding.textView2.text="Product List"
         } else {
             subCatId = intent.getStringExtra(Enums.sub_category.toString())?:""
@@ -112,6 +112,7 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(), ProductS
 /*.....SUB-SUB CATEGORY..........................................................................*/
         m2ViewModel.subsubCategoryAPi(
             access_token = SharedPreferenceUtil.getInstance(this).accessToken,
+            SharedPreferenceUtil.getInstance(this).language,
             request = subSubCategoryRequest(
                 category_id = catId?:"",
                 sub_category_id = intent.getStringExtra(Enums.sub_category.toString())?:""
@@ -351,7 +352,7 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(), ProductS
     override fun onFavoriteClick(id: String, position: Int) {
         val params = HashMap<Any?, Any?>()
         params[Enums.product_id.toString()] = id
-        m2ViewModel.addRemoveFavorite(sharedPreference.accessToken, params)
+        m2ViewModel.addRemoveFavorite(sharedPreference.accessToken,sharedPreference.language, params)
     }
 
     override fun onNotifyProduct(id: String) {
@@ -389,7 +390,7 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(), ProductS
                 params[Enums.product_id.toString()] = id
                 params[Enums.email.toString()] = sharedPreference.email_id
                 params[Enums.device_token.toString()] = sharedPreference.deviceToken
-                m2ViewModel.notifyProduct(sharedPreference.accessToken, params)
+                m2ViewModel.notifyProduct(sharedPreference.accessToken,sharedPreference.language, params)
                 customDialog.dismiss()
             }
         }

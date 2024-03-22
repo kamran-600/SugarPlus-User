@@ -42,7 +42,7 @@
         android:text="@string/faqs"
         android:textSize="16sp"
         android:fontFamily="@font/raleway_semibold"
-        android:textColor="@color/black"
+        android:textColor="#B65A23"
         app:layout_constraintBaseline_toBaselineOf="@+id/tv_back"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

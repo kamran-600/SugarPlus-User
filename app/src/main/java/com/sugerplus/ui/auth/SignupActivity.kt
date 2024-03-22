@@ -1,5 +1,6 @@
 package com.sugerplus.ui.auth
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.util.Log
 import android.util.Patterns
@@ -37,11 +38,15 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
         return ActivitySignupBinding.inflate(layoutInflater)
     }
 
+    @SuppressLint("UseCompatLoadingForDrawables")
     override fun initViews() {
         setStatusBarTransparentNew()
+        if (sharedPreference.language=="ar"){
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(
+                R.drawable.pink_arrow),null) }
         binding.included2.btnAction.text = getString(R.string.sign_up)
         viewModel = ViewModelProvider(this@SignupActivity)[M2ViewModel::class.java]
-        /*....................LastSignedInAccount........Google SignIn -----------------------------------------------------*/
+/*....................LastSignedInAccount........Google SignIn -----------------------------------------------------*/
         val gso =
             GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN).requestEmail().build()
         mGoogleSignInClient = GoogleSignIn.getClient(this, gso)
@@ -120,11 +125,9 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
         }
         viewModel.error.observe(this@SignupActivity) {
             ErrorUtil.handlerGeneralError(this, it)
-
             if (it.message?.trim() == "HTTP 400 Bad Request") {
                 showToastMessage(getString(R.string.this_email_is_already_exist_please_use_another_email_id))
             }
-
         }
         viewModel.signupRes.observe(this@SignupActivity) {
             Log.e(TAG, "laxman: ${it.message}")
@@ -139,11 +142,7 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
                 sharedPreference.email_id = it.email ?: ""
                 sharedPreference.mobileNumber = it.mobile_number ?: ""
                 sharedPreference.id=it._id.toString()
-            }
-        }
-
-    }
-
+            } } }
     private fun signup() {
         val firstName = binding.edtFirstName.text.toString()
         val lastName = binding.edtLastName.text.toString()
@@ -176,19 +175,15 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
             params[Enums.longitude.toString()] = "77.4354"
             params[Enums.device_token.toString()] = sharedPreference.deviceToken
             params[Enums.confirm_password.toString()] = confirmPassword
-            viewModel.doSignup(params)
-        }
-
-
-    }
+            viewModel.doSignup(params, language = sharedPreference.language)
+        } }
     private fun signIn() {
         val intent = mGoogleSignInClient!!.signInIntent
         startActivityForResult(intent, 1000)
     }
     /*.....................GoogleSignIn onActivityResult................................*/
     override fun onActivityResult(
-        requestCode: Int, resultCode: Int, data: Intent?
-    ) {
+        requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 1000) {
             val task = GoogleSignIn.getSignedInAccountFromIntent(data)
@@ -196,6 +191,7 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
                 val account: GoogleSignInAccount? = task.getResult(ApiException::class.java)
                 /*   ............Api   hit social login .......................*/
                 viewModel.socialLogin(
+                    sharedPreference.language,
                     social_id = account?.id.toString(),
                     social_type = socialType.toString(),
                     device_token = SharedPreferenceUtil.getInstance(this).deviceToken,
@@ -204,11 +200,7 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
                     email = account?.email.toString(),
                     first_name = account?.givenName.toString(),
                     last_name = account?.familyName.toString(),
-                    profile_image =account?.photoUrl.toString()
-                )
+                    profile_image =account?.photoUrl.toString())
             } catch (e: ApiException) {
                 Log.e("TAG", "signInResult:failed code=" + e.message)
-            }
-        }
-    }
-}
+            } } } }

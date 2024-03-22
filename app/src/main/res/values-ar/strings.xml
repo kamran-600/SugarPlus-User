@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">sugerplus</string>
     <string name="something_went_wrong">حدث خطأ ما\n</string>
     <string name="create_an_account">إنشاء حساب</string>
@@ -11,7 +11,7 @@
     <string name="last_name2">الاسم الأخير*</string>
     <string name="email_id2">البريد الإلكتروني*</string>
     <string name="email_address">عنوان البريد الإلكتروني*</string>
-    <string name="locality">المحلية/ المدينة</string>
+    <string name="locality">يصرف</string>
     <string name="mobile_number2">رقم الجوال*</string>
     <string name="address_house">العنوان (رقم المنزل، المبنى، منطقة الشارع)</string>
     <string name="create_password">إنشاء كلمة مرور</string>
@@ -146,7 +146,7 @@
     <string name="name">الاسم</string>
     <string name="city">المدينة</string>
     <string name="state">الولاية</string>
-    <string name="pin_code">الرمز البريدي</string>
+    <string name="pin_code">شفرة البريد</string>
     <string name="region">المنطقة</string>
     <string name="work">العمل</string>
     <string name="home">المنزل</string>
@@ -375,4 +375,15 @@
     <string name="shipping_charges_0">رسوم الشحن $ 0</string>
     <string name="notify_request">طلب إشعار</string>
     <string name="manage_addresses">إدارة العناوين</string>
+    <string name="please_select_shipping_company" tools:ignore="ExtraTranslation">الرجاء اختيار شركة الشحن</string>
+    <string name="delivery_not_location" tools:ignore="ExtraTranslation">خدمة توصيل Sugar Plus غير متوفرة في هذا الموقع في الوقت الحالي. الرجاء تحديد موقع مختلف.</string>
+    <string name="termscondition" tools:ignore="MissingTranslation">الشروط و الأحكام</string>
+    <string name="privacypolicy" tools:ignore="MissingTranslation">سياسة الخصوصية</string>
+    <string name="legal_c" tools:ignore="MissingTranslation">قانوني</string>
+    <string name="help_c" tools:ignore="MissingTranslation">يساعد</string>
+    <string name="aboutus" tools:ignore="MissingTranslation">معلومات عنا</string>
+    <string name="sar" tools:ignore="MissingTranslation">ريال</string>
+    <string name="account" tools:ignore="MissingTranslation">حساب</string>
+    <string name="favorite" tools:ignore="MissingTranslation">مفضل</string>
+
 </resources>

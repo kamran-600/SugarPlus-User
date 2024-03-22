@@ -35,13 +35,14 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
     override fun getViewBinding(): ActivityItemOrderDetailsBinding {
         return ActivityItemOrderDetailsBinding.inflate(layoutInflater)
     }
-
     private val cancelSheet: OrderCancelSheet by lazy {
         OrderCancelSheet.newInstance()
     }
-
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun initViews() {
+        if (sharedPreference.language=="ar"){
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(R.drawable.pink_arrow),null)
+        }
         CommonUtils.changeStatusBar(this@ItemOrderDetailsActivity)
         val redierected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
         val data = intent.getStringExtra(Enums.data.toString()).toString()

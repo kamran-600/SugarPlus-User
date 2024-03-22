@@ -22,7 +22,7 @@ class MyOrderActivity : BaseActivity<ActivityMyOrderBinding>() {
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
         if (sharedPreference.language=="ar"){
-            binding.backBtn.setCompoundDrawables(resources.getDrawable(R.drawable.forward_arrow),null,null,null)
+            binding.backBtn.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(R.drawable.pink_arrow),null)
 
         }
         window.insetsController?.setSystemBarsAppearance(

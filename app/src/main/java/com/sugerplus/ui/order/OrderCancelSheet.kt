@@ -46,7 +46,7 @@ class OrderCancelSheet : BaseBottomSheetFragment<CancelOrderItemLayoutBinding>()
                 val params = HashMap<Any?, Any?>()
                 params[Enums.order_id.toString()] = orderId
                 params[Enums.cancle_reason.toString()] = reason
-                viewModel.cancelOrder(sharedPreference.accessToken, params)
+                viewModel.cancelOrder(sharedPreference.accessToken,sharedPreference.language, params)
             } }
         binding.radioGroup3.setOnCheckedChangeListener { radioGroup, checkedId ->
             when (checkedId) {

@@ -58,6 +58,10 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
     }
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
+        if (sharedPreference.language=="ar"){
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(
+                R.drawable.pink_arrow),null)
+        }
         binding.imageView5.setOnClickListener {
             val intent = Intent(Intent.ACTION_SEND)
             intent.setType("text/plain")
@@ -70,7 +74,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         val params = HashMap<Any?, Any?>()
         params[Enums.product_id.toString()] = product_id
-        viewModel.getProductDetails(sharedPreference.accessToken, params)
+        viewModel.getProductDetails(sharedPreference.accessToken,sharedPreference.language, params)
 
         // todo  viewpager
         val descriptionFragment = ProductDescriptionFragment.newInstance(product_id)
@@ -130,7 +134,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
             }
             val params = HashMap<Any?, Any?>()
             params[Enums.product_id.toString()] = product_id
-            viewModel.addRemoveFavorite(sharedPreference.accessToken, params)
+            viewModel.addRemoveFavorite(sharedPreference.accessToken,sharedPreference.language, params)
 
             if (isFavorite) {
                 binding.imgFavorite.setImageDrawable(
@@ -162,7 +166,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                 params1[Enums.size] = size
                 params1[Enums.varient_id] = varient_id
                 params1[Enums.device_token.toString()] = sharedPreference.deviceToken
-                viewModel.addToCart(sharedPreference.accessToken, params1)
+                viewModel.addToCart(sharedPreference.accessToken,sharedPreference.language, params1)
             } } }
     @SuppressLint("SuspiciousIndentation")
     override fun observer() {
@@ -220,7 +224,8 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                         binding.tvSubtitle.text = product.subtitle.toString()
                     }
                     binding.tvShade.text = product.varient?.first()?.shade
-                    binding.tvSelingPrice.text = "SAR ${product.selling_price?.toInt()}"
+                    binding.tvSelingPrice.text =
+                        getString(R.string.sar, product.selling_price?.toInt())
                     if (product.avg_rating != null) {
                         if (product.avg_rating==0.0){
                             binding.tvRating.text ="0"
@@ -228,7 +233,9 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                         binding.tvRating.text =
                             "${product.avg_rating.roundOffDecimalWithOne() ?: 0}"
                     }
-                    binding.tvMrp.text = "SAR ${product.mrp?.toInt()}"
+                    if (product.mrp!=product.selling_price) {
+                        binding.tvMrp.text = "SAR ${product.mrp?.toInt()}"
+                    }
                     binding.tvDiscount.text = "${product.discount}% OFF"
 
                     product.varient?.let { it1 ->
@@ -333,7 +340,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                 params[Enums.product_id.toString()] = product_id
                 params[Enums.email.toString()] = etEmailNoty.text.toString()
                 params[Enums.device_token.toString()] = sharedPreference.deviceToken
-                viewModel.notifyProduct(sharedPreference.accessToken, params)
+                viewModel.notifyProduct(sharedPreference.accessToken,sharedPreference.language, params)
                 customDialog.dismiss()
             }
         }

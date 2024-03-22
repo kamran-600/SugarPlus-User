@@ -72,7 +72,9 @@ class RecommendationsItemAdapter(
             }
             Glide.with(context).load(list[position].title_image).placeholder(R.drawable.item_img_bg)
                 .into(imglatestItem)
-            tvpriceFour.text = "SAR ${list[position].mrp?.toInt()}"
+            if (list[position].mrp!=list[position].selling_price) {
+                tvpriceFour.text = "SAR ${list[position].mrp?.toInt()}"
+            }
             tvSelingPrice.text = "SAR ${list[position].selling_price?.toInt()}"
             if (list[position].avg_rating!=null) {
                 if (list[position].avg_rating == 0.0) {
@@ -80,8 +82,7 @@ class RecommendationsItemAdapter(
                 } else {
                     tvRating.text =
                         { list[position].avg_rating?.roundOffDecimalWithOne() ?: 0 }.toString()
-                }
-            }
+                } }
             mainLayout.setOnClickListener {
                 list[position]._id?.let { it1 ->
                     listener22.onProductItemClick(it1)

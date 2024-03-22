@@ -30,6 +30,10 @@ class SupportChatActivity : BaseActivity<ActivityChatBinding>(), View.OnClickLis
     }
 
     override fun initControl() {
+        if (sharedPreference.language=="ar"){
+            binding.tvSupportBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(
+                R.drawable.pink_arrow),null)
+        }
         m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         binding.tvSupportBack.setOnClickListener(this)
         binding.ivSendMessage.setOnClickListener(this)
@@ -84,7 +88,7 @@ class SupportChatActivity : BaseActivity<ActivityChatBinding>(), View.OnClickLis
                         unoqueId = SharedPreferenceUtil.getInstance(this).id + "_" + "admin",
                         messgae = binding.mChatEditText.text.toString(),
                         timeStamp = System.currentTimeMillis().toString())
-                    m2ViewModel.notificationSendAdmin(access_token = SharedPreferenceUtil.getInstance(this).accessToken)
+                    m2ViewModel.notificationSendAdmin(access_token = SharedPreferenceUtil.getInstance(this).accessToken,SharedPreferenceUtil.getInstance(this).language)
                     binding.mChatEditText.setText("")
                     binding.rvSupportChat.scrollToPosition(sArray.size)
                 }

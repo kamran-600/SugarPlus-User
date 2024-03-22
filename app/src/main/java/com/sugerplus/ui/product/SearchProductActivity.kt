@@ -12,6 +12,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.google.android.flexbox.FlexDirection
 import com.google.android.flexbox.FlexboxLayoutManager
 import com.google.android.flexbox.JustifyContent
+import com.sugerplus.R
 import com.sugerplus.adapter.RecentSearchAdapter
 import com.sugerplus.adapter.SearchProductAdapter
 import com.sugerplus.base.BaseActivity
@@ -35,6 +36,10 @@ class SearchProductActivity : BaseActivity<ActivitySearchProductBinding>(),Recen
 
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
+        if (sharedPreference.language=="ar"){
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(
+                R.drawable.pink_arrow),null)
+        }
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         window.insetsController?.setSystemBarsAppearance(
             WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
@@ -44,7 +49,7 @@ class SearchProductActivity : BaseActivity<ActivitySearchProductBinding>(),Recen
         layoutManager.flexDirection = FlexDirection.ROW
         layoutManager.justifyContent = JustifyContent.FLEX_START
         binding.rvRecentSearch.layoutManager = layoutManager
-        viewModel.recentSearchList(sharedPreference.accessToken)
+        viewModel.recentSearchList(sharedPreference.accessToken,sharedPreference.language)
         binding.textView27.visibility= View.GONE
 
     }
@@ -60,7 +65,7 @@ class SearchProductActivity : BaseActivity<ActivitySearchProductBinding>(),Recen
                 val  text = binding.searchBox.text.toString().trim()
                 val params = HashMap<Any?,Any?>()
                 params[Enums.search_text.toString()]= text
-                viewModel.search(sharedPreference.accessToken,params)
+                viewModel.search(sharedPreference.accessToken,sharedPreference.language,params)
                 return@setOnEditorActionListener true
             }else{
                 return@setOnEditorActionListener false
@@ -68,7 +73,7 @@ class SearchProductActivity : BaseActivity<ActivitySearchProductBinding>(),Recen
         }
 
         binding.tvClear.setOnClickListener {
-            viewModel.clearRecentSearch(sharedPreference.accessToken)
+            viewModel.clearRecentSearch(sharedPreference.accessToken,sharedPreference.language)
         }
     }
 
@@ -117,16 +122,16 @@ class SearchProductActivity : BaseActivity<ActivitySearchProductBinding>(),Recen
     override fun onItemClick(text: String) {
         val params = HashMap<Any?,Any?>()
         params[Enums.search_text.toString()]= text
-        viewModel.search(sharedPreference.accessToken,params)
+        viewModel.search(sharedPreference.accessToken,sharedPreference.language,params)
 
     }
 
     override fun onItemDelete(position: Int,id:String) {
         val params = HashMap<Any?,Any?>()
         params[Enums._id.toString()] = id
-        viewModel.deleteRecentSearch(sharedPreference.accessToken, params)
+        viewModel.deleteRecentSearch(sharedPreference.accessToken,sharedPreference.language, params)
 
-        viewModel.recentSearchList(sharedPreference.accessToken)
+        viewModel.recentSearchList(sharedPreference.accessToken,sharedPreference.language)
     }
 
     override fun onSearchItemClick(id: String) {

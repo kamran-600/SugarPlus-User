@@ -19,15 +19,12 @@ class ChatAdapter(var supportArray: ArrayList<Chats>? = null) :
     RecyclerView.Adapter<ChatAdapter.ViewHolder>() {
     inner class ViewHolder(val binding: ItemChatBinding) :
         RecyclerView.ViewHolder(binding.root)
-
     var day = ""
-
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding =
             ItemChatBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return ViewHolder(binding)
     }
-
     @RequiresApi(Build.VERSION_CODES.O)
     @SuppressLint("ResourceAsColor")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {

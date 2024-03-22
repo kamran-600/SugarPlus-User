@@ -58,7 +58,7 @@ class CouponAdapter(val context: Context, val couponList: ArrayList<CouponData>)
             tvDate.text = "Valid till :${formatter.format(calendar.getTime())}"
             btnApply.setOnClickListener {
                 couponListener.onApply(
-                    couponList[position].discount ?: 0,
+                    couponList[position].discount?:0,
                     couponList[position].promocode ?: "",
                     couponList[position]._id ?: ""
                 )

@@ -7,6 +7,7 @@ import androidx.annotation.RequiresApi
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.Gson
+import com.sugerplus.R
 import com.sugerplus.adapter.AddressListAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityAddressListBinding
@@ -29,6 +30,11 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
 
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
+        if (sharedPreference.language=="ar"){
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(
+                R.drawable.pink_arrow),null)
+
+        }
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
         CommonUtils.changeStatusBar(this@AddressListActivity)
@@ -40,7 +46,7 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
 
     override fun onResume() {
         super.onResume()
-        viewModel.getAddress(sharedPreference.accessToken)
+        viewModel.getAddress(sharedPreference.accessToken,sharedPreference.language)
         adapter = AddressListAdapter(this)
         adapter.setRedirectedFrom(redirected_from)
     }
@@ -83,7 +89,7 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
         }
         viewModel.deleteAddressRes.observe(this) {
             // showToastMessage(it.message ?: "")
-            viewModel.getAddress(sharedPreference.accessToken)
+            viewModel.getAddress(sharedPreference.accessToken,sharedPreference.language)
         }
 
         viewModel.makePrimaryRes.observe(this) {
@@ -104,14 +110,14 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
     override fun deleteAddress(position: Int, _id: String) {
         val params = HashMap<Any?, Any?>()
         params[Enums._id.toString()] = _id
-        viewModel.deleteAddress(sharedPreference.accessToken, params)
+        viewModel.deleteAddress(sharedPreference.accessToken,sharedPreference.language, params)
         adapter.deleteItem(position)
     }
 
     override fun makePrimary(id: String) {
         val params = HashMap<Any?, Any?>()
         params[Enums._id.toString()] = id
-        viewModel.makePrimary(sharedPreference.accessToken, params)
+        viewModel.makePrimary(sharedPreference.accessToken,sharedPreference.language, params)
     }
 
 

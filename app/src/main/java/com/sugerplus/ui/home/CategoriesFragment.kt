@@ -5,6 +5,7 @@ import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.ViewModelProvider
+import com.sugerplus.R
 import com.sugerplus.adapter.CategoriesAdapter
 import com.sugerplus.adapter.SubSubCategoriesAdapter
 import com.sugerplus.adapter.SubcategoriesAdapter
@@ -38,9 +39,13 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
     }
 
     override fun initViews() {
+        if (sharedPreference.language=="ar"){
+            binding.ivNextCategory.setImageDrawable(resources.getDrawable(
+                R.drawable.back))
+        }
         token = sharedPreference.accessToken
         m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
-        m2ViewModel.category_list(token)
+        m2ViewModel.category_list(token, language = sharedPreference.language)
     }
 
     override fun initControl() {
@@ -83,14 +88,14 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
         m2ViewModel.categoryListResponse.observe(viewLifecycleOwner) {
             if ((activity as HomeActivity).catId.isNullOrEmpty()) {
                 catId = it.response?.get(0)?._id.toString()
-                m2ViewModel.sub_category_list(token,catId)
+                m2ViewModel.sub_category_list(token,sharedPreference.language,catId)
             } else {
                 it.response?.find { it._id == (activity as HomeActivity).catId }?.isSelected = true
                 if (it.response?.map { it._id }?.contains((activity as HomeActivity).catId) == true) {
-                    m2ViewModel.sub_category_list(token, (activity as HomeActivity).catId)
+                    m2ViewModel.sub_category_list(token,sharedPreference.language, (activity as HomeActivity).catId)
                 }
                 else{
-                    m2ViewModel.sub_category_list(token, it.response?.get(0)?._id.toString())
+                    m2ViewModel.sub_category_list(token,sharedPreference.language, it.response?.get(0)?._id.toString())
                 }
             }
             binding.ivNextCategory.visibility=View.VISIBLE
@@ -101,7 +106,7 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
                 object : selectCat {
                     override fun onSelectCat(id: String, position: Int) {
                         categoryPosition=position
-                        m2ViewModel.sub_category_list(token,id)
+                        m2ViewModel.sub_category_list(token,sharedPreference.language,id)
                         catId = id
                         subCatList.clear()
                     }
@@ -113,6 +118,7 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
             it.response?.let { subCateList ->
                 m2ViewModel.subsubCategoryAPi(
                     access_token = SharedPreferenceUtil.getInstance(requireContext()).accessToken,
+                    SharedPreferenceUtil.getInstance(requireContext()).language,
                     request = subSubCategoryRequest(
                         category_id = catId,
                         sub_category_id = it.response[0]._id
@@ -128,6 +134,7 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
                              subCatId = subcategoryId
                             m2ViewModel.subsubCategoryAPi(
                                 access_token = SharedPreferenceUtil.getInstance(requireContext()).accessToken,
+                                SharedPreferenceUtil.getInstance(requireContext()).language,
                                 request = subSubCategoryRequest(
                                     category_id = catId,
                                     sub_category_id = subcategoryId

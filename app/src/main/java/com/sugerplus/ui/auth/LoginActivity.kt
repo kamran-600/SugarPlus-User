@@ -1,5 +1,6 @@
 package com.sugerplus.ui.auth
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.util.Log
 import android.view.View
@@ -25,6 +26,7 @@ import com.sugerplus.util.Enums
 import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.util.moveActivity
 import com.sugerplus.util.setStatusBarTransparentNew
+import com.sugerplus.util.showToast
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 
@@ -38,10 +40,14 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
         return ActivityLoginBinding.inflate(layoutInflater)
     }
 
+    @SuppressLint("UseCompatLoadingForDrawables")
     override fun initViews() {
         setStatusBarTransparentNew()
         viewModel = ViewModelProvider(this@LoginActivity)[M2ViewModel::class.java]
         SharedPreferenceUtil.getInstance(this)
+        if (sharedPreference.language=="ar"){
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(
+                R.drawable.pink_arrow),null) }
         FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
             if (task.isSuccessful) {
                 val token = task.result
@@ -83,6 +89,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
         }
         binding.includedLanguage.layoutArbic.setOnClickListener {
             sharedPreference.language = "ar"
+           // viewModel.changeLanguage(access_token = sharedPreference.accessToken, language = "ar")
             recreate()
             LocaleHelper.setLocale(this, sharedPreference.language)
             binding.imgLanguage.setImageDrawable(
@@ -95,6 +102,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
         }
         binding.includedLanguage.layoutEnglish.setOnClickListener {
             sharedPreference.language = "en"
+          //  viewModel.changeLanguage(access_token = sharedPreference.accessToken, language = "en")
             recreate()
             LocaleHelper.setLocale(this, sharedPreference.language)
             binding.imgLanguage.setImageDrawable(
@@ -124,11 +132,15 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
             params[Enums.longitude.toString()] = "77.23243"
             params[Enums.device_token.toString()] =
                 SharedPreferenceUtil.getInstance(this).deviceToken
-            viewModel.doLogin(params)
+            viewModel.doLogin(params, language = sharedPreference.language)
         }
     }
 
     override fun observer() {
+        viewModel.changeLanguageResponse.observe(this){
+          //  sharedPreference.language =it.response?.language.toString()
+            showToast(it.message.toString())
+        }
         viewModel.responseSocialLogin.observe(this) {
             startActivity(Intent(this, HomeActivity::class.java))
             it.response?.let { it ->
@@ -219,6 +231,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
                 val account: GoogleSignInAccount? = task.getResult(ApiException::class.java)
                 /*   ............Api   hit social login .......................*/
                 viewModel.socialLogin(
+                    sharedPreference.language,
                     social_id = account?.id.toString(),
                     social_type = socialType.toString(),
                     device_token = SharedPreferenceUtil.getInstance(this).deviceToken,
