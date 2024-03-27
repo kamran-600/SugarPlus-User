@@ -30,6 +30,7 @@ import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.ui.other.SupportChatActivity
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
+import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.util.setStatusBarTransparentNew
 import com.sugerplus.util.showToastMessage
 
@@ -92,7 +93,8 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
                 requireActivity().finish()
             }
             logout.setOnClickListener {
-                sharedPreference.clearPreferences()
+                sharedPreference.accessToken=""
+                sharedPreference.isLogin=false
                 startActivity(Intent(requireContext(), HomeActivity::class.java))
                 requireActivity().finishAffinity()
             }

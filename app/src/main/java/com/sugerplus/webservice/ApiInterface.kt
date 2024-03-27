@@ -5,6 +5,7 @@ import com.sugerplus.model.PlaceOrderModel
 import com.sugerplus.request.RequestPayment
 import com.sugerplus.request.checkout_url
 import com.sugerplus.request.subSubCategoryRequest
+import com.sugerplus.request.tamaraPaymentGatewayRequest
 import com.sugerplus.response.*
 import com.sugerplus.util.AppConstant
 import io.reactivex.Observable
@@ -393,6 +394,12 @@ interface ApiInterface {
         @Header("access_token")access_token:String,
         @Field("language")language:String
     ):Observable<changeLanguageResponse>
+
+    @POST(AppConstant.getTamaraPaymentGateway)
+    fun getTamaraPaymentGateway(
+        @Header("access_token")access_token:String,
+        @Body request: tamaraPaymentGatewayRequest
+    ):Observable<TamaraPaymentGatewayResponse>
 }
 
 

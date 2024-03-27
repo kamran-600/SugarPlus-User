@@ -19,6 +19,16 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         tools:visibility="visible" />
+    <WebView
+        android:id="@+id/mWebView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:elevation="@dimen/_20sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
 
 
     <TextView
@@ -168,6 +178,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/textView29">
 
+<!--
                 <androidx.appcompat.widget.AppCompatRadioButton
                     android:id="@+id/rbFatoorah"
                     android:layout_width="match_parent"
@@ -186,6 +197,7 @@
                     android:paddingEnd="10dp"
                     android:text="@string/knet"
                     android:textSize="12sp" />
+-->
 
                 <androidx.appcompat.widget.AppCompatRadioButton
                     android:id="@+id/rbVisaMaster"

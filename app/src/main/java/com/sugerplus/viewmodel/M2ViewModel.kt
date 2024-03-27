@@ -8,6 +8,7 @@ import com.sugerplus.model.PlaceOrderModel
 import com.sugerplus.request.RequestPayment
 import com.sugerplus.request.checkout_url
 import com.sugerplus.request.subSubCategoryRequest
+import com.sugerplus.request.tamaraPaymentGatewayRequest
 import com.sugerplus.response.*
 import com.sugerplus.ui.order.PaymentActivity
 import com.sugerplus.util.Enums
@@ -701,6 +702,23 @@ open class M2ViewModel : ViewModel() {
                 progress.value = false
             }.subscribe({
                 changeLanguageResponse.value = it
+            }, {
+                error.value = it
+            })
+
+    }
+    val tamaraPaymentgatewayResponse = MutableLiveData<TamaraPaymentGatewayResponse>()
+    fun tamaraPaymentgateway(access_token: String, language: String,request: tamaraPaymentGatewayRequest) {
+        disposable = api.getTamaraPaymentGateway(access_token = access_token,
+            request = request
+        ).subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                tamaraPaymentgatewayResponse.value = it
             }, {
                 error.value = it
             })
