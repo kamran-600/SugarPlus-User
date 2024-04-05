@@ -45,9 +45,13 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
         setStatusBarTransparentNew()
         viewModel = ViewModelProvider(this@LoginActivity)[M2ViewModel::class.java]
         SharedPreferenceUtil.getInstance(this)
-        if (sharedPreference.language=="ar"){
-            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(
-                R.drawable.pink_arrow),null) }
+        if (sharedPreference.language == "ar") {
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(
+                null, null, resources.getDrawable(
+                    R.drawable.pink_arrow
+                ), null
+            )
+        }
         FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
             if (task.isSuccessful) {
                 val token = task.result
@@ -89,7 +93,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
         }
         binding.includedLanguage.layoutArbic.setOnClickListener {
             sharedPreference.language = "ar"
-           // viewModel.changeLanguage(access_token = sharedPreference.accessToken, language = "ar")
+            // viewModel.changeLanguage(access_token = sharedPreference.accessToken, language = "ar")
             recreate()
             LocaleHelper.setLocale(this, sharedPreference.language)
             binding.imgLanguage.setImageDrawable(
@@ -102,7 +106,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
         }
         binding.includedLanguage.layoutEnglish.setOnClickListener {
             sharedPreference.language = "en"
-          //  viewModel.changeLanguage(access_token = sharedPreference.accessToken, language = "en")
+            //  viewModel.changeLanguage(access_token = sharedPreference.accessToken, language = "en")
             recreate()
             LocaleHelper.setLocale(this, sharedPreference.language)
             binding.imgLanguage.setImageDrawable(
@@ -130,6 +134,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
             params[Enums.password.toString()] = password
             params[Enums.latitude.toString()] = "28.2233"
             params[Enums.longitude.toString()] = "77.23243"
+            params[Enums.language.toString()] = sharedPreference.language
             params[Enums.device_token.toString()] =
                 SharedPreferenceUtil.getInstance(this).deviceToken
             viewModel.doLogin(params, language = sharedPreference.language)
@@ -137,8 +142,8 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
     }
 
     override fun observer() {
-        viewModel.changeLanguageResponse.observe(this){
-          //  sharedPreference.language =it.response?.language.toString()
+        viewModel.changeLanguageResponse.observe(this) {
+            //  sharedPreference.language =it.response?.language.toString()
             showToast(it.message.toString())
         }
         viewModel.responseSocialLogin.observe(this) {

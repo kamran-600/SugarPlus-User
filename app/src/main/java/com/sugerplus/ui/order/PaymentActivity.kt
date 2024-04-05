@@ -17,6 +17,8 @@ import android.widget.RadioButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.RequiresApi
+import androidx.browser.customtabs.CustomTabsIntent
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import co.tamara.sdk.PaymentResult
@@ -53,13 +55,14 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+
 class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
     lateinit var viewModel: M2ViewModel
     var finalPrice: Float? = 0f
     var radioPosition: Int? = 0
     var newUrl: String? = ""
     var checkoutUrl: String? = ""
-    var successUrl:String?=""
+    var successUrl: String? = ""
     override fun getViewBinding(): ActivityPaymentBinding {
         return ActivityPaymentBinding.inflate(layoutInflater)
     }
@@ -82,17 +85,28 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
             if (binding.rgPayment.checkedRadioButtonId === -1) {
                 showToast("Please select payment options")
             } else if (radioPosition == 2) {
-               /* TamaraPayment.startPayment(
+                /*TamaraPayment.startPayment(
                     this,
                     checkoutUrl ?: "",
                     "tamara://success",
                     "tamara://failure",
                     "tamara://cancel"
                 )*/
-                binding.mWebView.visibility=View.VISIBLE
+                binding.mWebView.visibility = View.VISIBLE
+                binding.ccTesting.visibility = View.GONE
 
 
-                webView()
+                binding.mWebView.settings.javaScriptEnabled = true
+                binding.mWebView.loadUrl("http://checkout-sandbox.tamara.co/404?locale=ar_SA&orderId=2b34bc46-0a1e-4b59-988d-bc44409b25a3&pay_the_difference_disclaimer=yellow&id_match_another_user=changing_phone&pay_in_full_value=full_values&payment_plan_content=new&payment_fee_popup=detail&checkoutId=d462331a-3c11-4f4b-ac78-700a84c54790")
+                binding.mWebView.webViewClient = object : WebViewClient() {
+                    override fun onPageFinished(view: WebView?, url: String?) {
+                        super.onPageFinished(view, url)
+                        Log.d("WebViewClient", "Page loaded successfully: $url")
+                        // Perform actions accordingly
+                    }
+                }
+             //  openWebView()
+
             } else {
                 binding.progressBar1233.visibility = View.VISIBLE
                 myFatoorahPaymentGateway()
@@ -131,6 +145,7 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
         }
     }
 
+
     override fun initControl() {
         TamaraPayment.initialize(
             AppConstant.AUTH_TOKEN,
@@ -149,6 +164,7 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
             )
         )
     }
+
 
     override fun observer() {
         viewModel.tamaraPaymentgatewayResponse.observe(this) {
@@ -237,6 +253,7 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
     override fun onBackPressed() {
         showCancelDialog()
     }
+
 
     /*..........MyFatoorah..Payment..GateWay .....................................*/
     @SuppressLint("SuspiciousIndentation")
@@ -419,43 +436,33 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
         }
     }
 
-    fun webView() {
-        binding.mWebView.loadUrl(checkoutUrl?:"");
-      // binding. mWebView.loadUrl(intent.getStringExtra("url").toString())
-        binding.mWebView.settings.javaScriptEnabled = true
-        binding. mWebView.settings.loadWithOverviewMode = true
-        binding. mWebView.settings.useWideViewPort = true
-        binding. mWebView.settings.builtInZoomControls = true
-        binding. mWebView.settings.pluginState = WebSettings.PluginState.ON
-        binding. mWebView.webViewClient = object : WebViewClient() {
+    fun openWebView() {
+        binding.mWebView.webViewClient = object : WebViewClient() {
             override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                 successUrl = url
                 val srt = successUrl.toString()
+                showToast("started")
                 //https://restaurants.theplace.com.ng/userpanel/payment
-                if (url!!.contains("https://sugar-plus.co/admin_panel/tamara-payment/success")
+                if (url!!.contains("https://sugar-plus.co/admin_panel/tamara-payment/success") || url!!.toString()
+                        .contains("https://restaurants.theplace.com.ng/userpanel/payment")
                 ) {
                     Handler().postDelayed({
                         //confirmationDialog()
 //                            finish()
-                        Toast.makeText(
-                            applicationContext, "Payment successful", Toast.LENGTH_LONG
-                        ).show()
-                       // mailto:sharedpreferenceutility.getinstance(this@webviewactivity).isfromwebview = true
-                        var intent = Intent()
-                        setResult(-1, intent)
-                        finish()
+
                     }, 3000)
+
                 }
             }
 
             override fun shouldOverrideUrlLoading(view: WebView?, url: String): Boolean {
                 return false
             }
+
             override fun onPageFinished(view: WebView?, url: String?) {
+                showToast("finish")
             }
         }
-
     }
-
 
 }

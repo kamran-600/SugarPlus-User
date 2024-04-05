@@ -311,7 +311,7 @@ interface ApiInterface {
     ): Observable<SubmitContact_UsResponse>
 
     @GET(AppConstant.faqList)
-    fun faq(): Observable<FaqResponse>
+    fun faq(@Header("language")language:String): Observable<FaqResponse>
 
     @FormUrlEncoded
     @POST(AppConstant.socialSingUp)

@@ -711,7 +711,7 @@
                             app:layout_constraintStart_toStartOf="@+id/tvShippingExp"
                             app:layout_constraintTop_toBottomOf="@+id/tvShippingCom" />
 
-                        <TextView
+                        <!--<TextView
                             android:id="@+id/textView651"
                             style="@style/_regular"
                             android:layout_width="wrap_content"
@@ -721,7 +721,7 @@
                             app:layout_constraintBottom_toTopOf="@+id/view11"
                             app:layout_constraintStart_toStartOf="@+id/textView65"
                             app:layout_constraintTop_toBottomOf="@+id/textView65" />
-
+-->
                         <TextView
                             android:id="@+id/total_mrp"
                             style="@style/_mont_medium"
@@ -759,7 +759,7 @@
                             app:layout_constraintTop_toTopOf="@+id/textView667" />
 
 
-                        <TextView
+                      <!--  <TextView
                             android:id="@+id/tv_tax"
                             style="@style/_mon_regular"
                             android:layout_width="wrap_content"
@@ -769,7 +769,7 @@
                             app:layout_constraintTop_toTopOf="@+id/textView651"
                             app:layout_constraintEnd_toEndOf="@+id/tv_coupon_discount"
                             app:layout_constraintBottom_toBottomOf="@+id/textView651" />
-
+-->
                         <TextView
                             android:id="@+id/tvShippingAmt"
                             style="@style/_mon_regular"
@@ -799,7 +799,7 @@
                             android:layout_marginTop="8dp"
                             android:background="@drawable/dash_line"
                             android:elevation="@dimen/_2sdp"
-                            app:layout_constraintTop_toBottomOf="@+id/textView651" />
+                            app:layout_constraintTop_toBottomOf="@+id/textView65" />
 
                         <TextView
                             android:id="@+id/textView69"

@@ -9,8 +9,9 @@ import com.sugerplus.R
 import com.sugerplus.databinding.FaqItemBinding
 import com.sugerplus.response.FaqResponse
 
-class FaqAdapter(var list:ArrayList<FaqResponse.Response>) : RecyclerView.Adapter<FaqAdapter.ViewHolder>() {
-    var selectedPosition=-1
+class FaqAdapter(var list: ArrayList<FaqResponse.Response>) :
+    RecyclerView.Adapter<FaqAdapter.ViewHolder>() {
+    var selectedPosition = -1
 
     inner class ViewHolder(val binding: FaqItemBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -24,26 +25,43 @@ class FaqAdapter(var list:ArrayList<FaqResponse.Response>) : RecyclerView.Adapte
     @SuppressLint("ResourceAsColor")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.itemView.apply {
-            holder.binding.tvQuestion.text= list[position].question
-            holder.binding.tvAnswer.text=list[position].answer
+            holder.binding.tvQuestion.text = list[position].question
+            holder.binding.tvAnswer.text = list[position].answer
+
         }
-        if (selectedPosition==position){
-                if (holder.binding.tvAnswer.visibility == View.VISIBLE) {
-                    holder.binding.tvAnswer.visibility = View.GONE
-                    holder.binding.tvQuestion.setCompoundDrawablesWithIntrinsicBounds(0,0, R.drawable.faq_forward, 0);
-                }else{
-                    holder.binding.tvAnswer.visibility = View.VISIBLE
-                    holder.binding.tvQuestion.setCompoundDrawablesWithIntrinsicBounds(0,0, R.drawable.faq_dropdown_pink, 0);
-                }
-        }else{
+        if (selectedPosition == position) {
+            if (holder.binding.tvAnswer.visibility == View.VISIBLE) {
+                holder.binding.tvAnswer.visibility = View.GONE
+                holder.binding.tvQuestion.setCompoundDrawablesWithIntrinsicBounds(
+                    0,
+                    0,
+                    R.drawable.faq_forward,
+                    0
+                );
+            } else {
+                holder.binding.tvAnswer.visibility = View.VISIBLE
+                holder.binding.tvQuestion.setCompoundDrawablesWithIntrinsicBounds(
+                    0,
+                    0,
+                    R.drawable.faq_dropdown_pink,
+                    0
+                );
+            }
+        } else {
             holder.binding.tvAnswer.visibility = View.GONE
-            holder.binding.tvQuestion.setCompoundDrawablesWithIntrinsicBounds(0,0, R.drawable.faq_forward, 0);
+            holder.binding.tvQuestion.setCompoundDrawablesWithIntrinsicBounds(
+                0,
+                0,
+                R.drawable.faq_forward,
+                0
+            );
         }
         holder.binding.ccfaq.setOnClickListener {
-            selectedPosition=position
+            selectedPosition = position
             notifyDataSetChanged()
         }
     }
+
     override fun getItemCount(): Int {
         return list.size
     }

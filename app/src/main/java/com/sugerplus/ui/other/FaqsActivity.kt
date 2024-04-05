@@ -27,7 +27,7 @@ class FaqsActivity : BaseActivity<ActivityFaqsBinding>(){
         binding.tvBack.setOnClickListener { onBackPressed() }
     }
     override fun initControl() {
-      viewModel.faqApi()
+      viewModel.faqApi(sharedPreference.language)
     }
     override fun observer() {
         viewModel.responseFaq.observe(this) {

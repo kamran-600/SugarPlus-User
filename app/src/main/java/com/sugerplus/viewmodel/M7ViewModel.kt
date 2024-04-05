@@ -74,8 +74,8 @@ open class M7ViewModel : ViewModel() {
     }
 
     val responseFaq = MutableLiveData<FaqResponse>()
-    fun faqApi() {
-        disposable = api.faq()
+    fun faqApi(language: String) {
+        disposable = api.faq(language = language)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {

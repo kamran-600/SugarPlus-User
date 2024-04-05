@@ -18,6 +18,7 @@ enum class Enums {
     password,
     latitude,
     longitude,
+    language,
     device_token,
     confirm_password,
     banner,

@@ -616,11 +616,11 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         binding.totalMrp.text = "SAR ${it.totalMrp}"
         binding.tvDiscount.text = "-SAR ${it.discountOnMrp}"
         binding.tvCouponDiscount.text = "-SAR ${it.couponDiscount}"
-        binding.totalFinally.text = "SAR ${ it.totalAmount?.toInt()?.plus(it.tax?.toInt()?:0)?.plus(shipCharge?.toInt()?:0)}"
+        binding.totalFinally.text = "SAR ${ it.totalAmount?.toInt()/*?.plus(it.tax?.toInt()?:0)*/?.plus(shipCharge?.toInt()?:0)}"
         totalAmountTest=it.totalAmount
         binding.tvSellingPrice.text = "SAR " + it.totalAmount.toString()
-        binding.tvTax.text = "+SAR "+it.tax
-        texAmount=it.tax
+     ////   binding.tvTax.text = "+SAR "+it.tax
+       // texAmount=it.tax
     }
     private fun getModify2(cartData: List<CartData>): ArrayList<String> {
         val category = ArrayList<String>()

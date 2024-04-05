@@ -100,7 +100,7 @@ private constructor(val context: Context) {
 
 
     var language: String
-        get() = sharedPreferences["language", ""]!!
+        get() = sharedPreferences["language", "en"]!!
         set(value) = sharedPreferences.set("language", value)
 
 
