@@ -93,5 +93,6 @@ object AppConstant {
     const val notificationSendForAdmin="api/user/send_notification_to_admin_for_support_chat"
     const val changeLanguage="api/user/change_language"
     const val getTamaraPaymentGateway ="api/user/get_tamara_paymentgateway_link"
+    const val shipmentOrderTrack="api/user/shipment_order_track"
 
 }

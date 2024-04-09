@@ -17,8 +17,6 @@ import android.widget.RadioButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.RequiresApi
-import androidx.browser.customtabs.CustomTabsIntent
-import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import co.tamara.sdk.PaymentResult
@@ -92,12 +90,26 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
                     "tamara://failure",
                     "tamara://cancel"
                 )*/
+
                 binding.mWebView.visibility = View.VISIBLE
                 binding.ccTesting.visibility = View.GONE
 
 
-                binding.mWebView.settings.javaScriptEnabled = true
-                binding.mWebView.loadUrl("http://checkout-sandbox.tamara.co/404?locale=ar_SA&orderId=2b34bc46-0a1e-4b59-988d-bc44409b25a3&pay_the_difference_disclaimer=yellow&id_match_another_user=changing_phone&pay_in_full_value=full_values&payment_plan_content=new&payment_fee_popup=detail&checkoutId=d462331a-3c11-4f4b-ac78-700a84c54790")
+                val webSettings: WebSettings = binding.mWebView.settings
+                webSettings.javaScriptEnabled = true
+                webSettings.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+                WebView.setWebContentsDebuggingEnabled(true)
+                webSettings.userAgentString = "your_custom_user_agent"
+                binding.mWebView.webViewClient = WebViewClient()
+                binding.mWebView.loadUrl("https://checkout-sandbox.tamara.co/checkout/c0126c36-140c-48e7-893b-21b6a9a008c9?locale=ar_SA&orderId=ab389d63-58e6-47ea-99bd-3057f744e1c4&pay_the_difference_disclaimer=gray_replacement&id_match_another_user=changing_phone&pay_in_full_value=value_support&ivr=ivr_enabled&payment_plan_content=new&payment_fee_popup=detail");
+
+
+
+
+                /* binding.mWebView.settings.javaScriptEnabled = true
+                binding.mWebView.loadUrl(checkoutUrl?:"")
+                binding.mWebView.webViewClient = WebViewClient()*/
+/*
                 binding.mWebView.webViewClient = object : WebViewClient() {
                     override fun onPageFinished(view: WebView?, url: String?) {
                         super.onPageFinished(view, url)
@@ -105,7 +117,8 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
                         // Perform actions accordingly
                     }
                 }
-             //  openWebView()
+*/
+             // openWebView()
 
             } else {
                 binding.progressBar1233.visibility = View.VISIBLE
@@ -144,7 +157,6 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
             binding.tvShippingCom.text = place.shipping_company_data?.vendor_name
         }
     }
-
 
     override fun initControl() {
         TamaraPayment.initialize(
@@ -280,7 +292,7 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
         }
         if (radioPosition == 0) {
             val request: MFExecutePaymentRequest =
-                MFExecutePaymentRequest(1, finalPrice?.toDouble())
+                MFExecutePaymentRequest(2, finalPrice?.toDouble())
             request.userDefinedField = "CK-123455"
             MFSDK.executePayment(
                 this,

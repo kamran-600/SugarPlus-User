@@ -1,7 +1,6 @@
 package com.sugerplus.ui.order
 
 import android.app.AlertDialog
-import android.app.Dialog
 import android.content.Intent
 import android.os.Build
 import android.view.LayoutInflater
@@ -11,37 +10,52 @@ import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
+import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.gson.Gson
 import com.sugerplus.R
 import com.sugerplus.adapter.OrderItemAdapter
+import com.sugerplus.adapter.OrderTrackAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityItemOrderDetailsBinding
 import com.sugerplus.databinding.FragmentTrackOrderBinding
 import com.sugerplus.response.OrderHistoryData
+import com.sugerplus.response.shipmentOrderTrackResponse
 import com.sugerplus.ui.product.ProductDetailsActivity
-import com.sugerplus.ui.product.TrackOrderFragment
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.Status
 import com.sugerplus.util.roundOffDecimalWithTwo
+import com.sugerplus.viewmodel.M2ViewModel
 
 class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>(),
     OrderItemAdapter.OrderItemListener, OrderCancelSheet.CancelOrderListener {
     val TAG = ItemOrderDetailsActivity::class.java.simpleName
     lateinit var dialog: ReteOrderDialog
     lateinit var orderId: String
+    lateinit var viewModel: M2ViewModel
+    lateinit var bindingbottom: FragmentTrackOrderBinding
+    var listTrackOrder=ArrayList<shipmentOrderTrackResponse.Response.TrackEvents.JD014600009918363463>()
     private val dialogSuccess: AlertDialog by lazy { AlertDialog.Builder(this).create() }
     override fun getViewBinding(): ActivityItemOrderDetailsBinding {
         return ActivityItemOrderDetailsBinding.inflate(layoutInflater)
     }
+
     private val cancelSheet: OrderCancelSheet by lazy {
         OrderCancelSheet.newInstance()
     }
+    var dialogBottom:BottomSheetDialog?=null
+
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun initViews() {
-        if (sharedPreference.language=="ar"){
-            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(R.drawable.pink_arrow),null)
+        viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
+        if (sharedPreference.language == "ar") {
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(
+                null,
+                null,
+                resources.getDrawable(R.drawable.pink_arrow),
+                null
+            )
         }
         CommonUtils.changeStatusBar(this@ItemOrderDetailsActivity)
         val redierected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
@@ -58,12 +72,14 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                 binding.tvShippingCom.visibility = View.VISIBLE
                 binding.tvShippingCom.text = orderHistoryData.shipping_company_data?.vendor_name
             }
-            binding.tvShippingAmt.text="+SAR "+orderHistoryData?.shipping_price.toString()
+            binding.tvShippingAmt.text = "+SAR " + orderHistoryData?.shipping_price.toString()
             orderId = orderHistoryData._id ?: ""
             binding.orderId.text = orderHistoryData.order_id.toString()
-            binding.totalAmount.text = "SAR ${orderHistoryData.total_amount?.roundOffDecimalWithTwo()}"
+            binding.totalAmount.text =
+                "SAR ${orderHistoryData.total_amount?.roundOffDecimalWithTwo()}"
 
-            binding.tvItemTotalNum.text = "SAR ${orderHistoryData.total_mrp?.roundOffDecimalWithTwo()}"
+            binding.tvItemTotalNum.text =
+                "SAR ${orderHistoryData.total_mrp?.roundOffDecimalWithTwo()}"
             binding.tvDiscountAmt.text =
                 "-SAR ${orderHistoryData.discount_on_mrp?.roundOffDecimalWithTwo()}"
             binding.paymentMethod.text = orderHistoryData.payment_method ?: "Credit Card"
@@ -73,7 +89,7 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
             }
             binding.tvRewardAmt.text =
                 "-SAR ${orderHistoryData.coupon_discount?.roundOffDecimalWithTwo()}"
-            binding.tvDutiesTaxesAmt.text = "+SAR ${orderHistoryData.tax}"
+            // binding.tvDutiesTaxesAmt.text = "+SAR ${orderHistoryData.tax}"
             //binding.tvShippingAmt.text = "$0"
 
             orderHistoryData.order_details?.let {
@@ -202,12 +218,16 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
             cancelSheet.show(supportFragmentManager, TAG)
         }
         binding.btTrackOrder.setOnClickListener {
-            trackOrder()
+            DialogtrackOrder()
         }
+        viewModel.shipmentOrderTrack(access_token = sharedPreference.accessToken, _id = orderId)
     }
 
     override fun observer() {
+        viewModel.shipmentOrderTrackResponse.observe(this) {
+            listTrackOrder.addAll(it.response?.track_events?.data?: arrayListOf())
 
+        }
     }
 
     override fun rateOrderClick(id: String, position: Int) {
@@ -224,16 +244,20 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                 .putExtra(Enums.id.toString(), id)
         )
     }
-    private fun trackOrder(){
-        val orderBinding =FragmentTrackOrderBinding.inflate(layoutInflater)
-        val dialog = BottomSheetDialog(this)
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog.setCancelable(false)
-        dialog.setContentView(orderBinding.root)
-        orderBinding.tvBackTrack.setOnClickListener {
-            dialog.dismiss()
+
+    private fun DialogtrackOrder() {
+        bindingbottom = FragmentTrackOrderBinding.inflate(layoutInflater)
+         dialogBottom = BottomSheetDialog(this)
+        dialogBottom?.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialogBottom?.setCancelable(false)
+        dialogBottom?.setContentView(bindingbottom.root)
+        bindingbottom.rvTrackOrder.adapter = OrderTrackAdapter(
+            listTrackOrder
+        )
+        bindingbottom.tvBackTrack.setOnClickListener {
+            dialogBottom?.dismiss()
         }
-        dialog.show()
+        dialogBottom?.show()
     }
 
     override fun onCancelSuccess() {

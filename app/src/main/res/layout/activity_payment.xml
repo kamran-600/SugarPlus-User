@@ -372,7 +372,8 @@
                     android:text="@string/duties_amp_taxes"
                     app:layout_constraintStart_toStartOf="@+id/tvShippingExp"
                     app:layout_constraintTop_toBottomOf="@+id/tvShippingCom" />
-               --> <TextView
+               -->
+                <TextView
                     android:id="@+id/tv_tax"
                     style="@style/_mon_regular"
                     android:layout_width="wrap_content"

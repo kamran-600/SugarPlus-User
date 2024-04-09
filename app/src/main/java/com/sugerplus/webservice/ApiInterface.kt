@@ -400,6 +400,13 @@ interface ApiInterface {
         @Header("access_token")access_token:String,
         @Body request: tamaraPaymentGatewayRequest
     ):Observable<TamaraPaymentGatewayResponse>
+
+   @FormUrlEncoded
+   @POST(AppConstant.shipmentOrderTrack)
+    fun shipmentOrderTrack(
+        @Header("access_token")access_token:String,
+        @Field("_id")_id:String
+    ):Observable<shipmentOrderTrackResponse>
 }
 
 

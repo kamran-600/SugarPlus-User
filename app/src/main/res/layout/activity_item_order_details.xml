@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.order.ItemOrderDetailsActivity">
+
     <TextView
         android:id="@+id/tv_back"
         android:layout_width="wrap_content"
@@ -23,9 +24,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/past_order"
+        android:textColor="#B65A23"
         android:textSize="16sp"
         android:textStyle="bold"
-        android:textColor="#B65A23"
         app:layout_constraintBottom_toBottomOf="@id/tv_back"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -38,6 +39,7 @@
         android:layout_marginTop="12dp"
         android:background="@color/tabBar"
         app:layout_constraintTop_toBottomOf="@id/tv_back" />
+
     <TextView
         android:id="@+id/tv_status"
         style="@style/_regular_16"
@@ -61,6 +63,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/view">
+
         <TextView
             android:id="@+id/order_status"
             android:layout_width="wrap_content"
@@ -222,7 +225,8 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:listitem="@layout/order_detail_item_layout" />
- <View
+
+            <View
                 android:id="@+id/dash_view"
                 android:layout_width="match_parent"
                 android:layout_height="2dp"
@@ -322,9 +326,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="8dp"
+                android:fontFamily="@font/montserrat_semi_bold"
                 android:text="@string/payment_method"
                 android:textAllCaps="false"
-                android:fontFamily="@font/montserrat_semi_bold"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/total_amount_txt" />
 
@@ -333,12 +337,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="16dp"
+                android:fontFamily="@font/montserrat_semi_bold"
                 android:text="@string/credit_card"
                 android:textAllCaps="false"
-                android:fontFamily="@font/montserrat_semi_bold"
                 app:layout_constraintBottom_toBottomOf="@id/payment_method_txt"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@id/payment_method_txt" />
+
             <TextView
                 android:id="@+id/tvItemTotal"
                 style="@style/_regular"
@@ -363,6 +368,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/tvItemTotal"
                 app:layout_constraintVertical_chainStyle="packed" />
+
             <TextView
                 android:id="@+id/tvDiscount"
                 style="@style/_regular"
@@ -372,6 +378,7 @@
                 android:text="@string/discounts"
                 app:layout_constraintStart_toStartOf="@+id/tvItemTotal"
                 app:layout_constraintTop_toBottomOf="@+id/tvItemTotal" />
+
             <TextView
                 android:id="@+id/tvDiscountAmt"
                 style="@style/_mon_regular"
@@ -382,6 +389,7 @@
                 app:layout_constraintBottom_toBottomOf="@+id/tvDiscount"
                 app:layout_constraintEnd_toEndOf="@+id/tvItemTotalNum"
                 app:layout_constraintTop_toTopOf="@+id/tvDiscount" />
+
             <TextView
                 android:id="@+id/tvSubTotal"
                 style="@style/_regular"
@@ -391,6 +399,7 @@
                 android:text="@string/subtotal"
                 app:layout_constraintStart_toStartOf="@+id/tvDiscount"
                 app:layout_constraintTop_toBottomOf="@+id/tvDiscount" />
+
             <TextView
                 android:id="@+id/tvShippingExp"
                 style="@style/_regular"
@@ -400,6 +409,7 @@
                 android:text="@string/shipping"
                 app:layout_constraintStart_toStartOf="@+id/tvSubTotal"
                 app:layout_constraintTop_toBottomOf="@+id/tvSubTotal" />
+
             <TextView
                 android:id="@+id/tvShippingAmt"
                 style="@style/_mon_regular"
@@ -408,16 +418,17 @@
                 android:text=""
                 app:drawableTint="@color/lightBlack"
                 app:layout_constraintBottom_toBottomOf="@+id/tvShippingExp"
-                app:layout_constraintEnd_toEndOf="@+id/tvDutiesTaxesAmt"
+                app:layout_constraintEnd_toEndOf="@+id/tvDiscountAmt"
                 app:layout_constraintTop_toTopOf="@+id/tvShippingExp" />
+
             <TextView
                 android:id="@+id/tvShippingCom"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:textColor="@color/black"
                 android:fontFamily="@font/raleway_semibold"
                 android:text=""
+                android:textColor="@color/black"
                 android:visibility="gone"
                 app:layout_constraintStart_toStartOf="@+id/tvShippingExp"
                 app:layout_constraintTop_toBottomOf="@+id/tvShippingExp" />
@@ -430,9 +441,10 @@
                 android:layout_height="wrap_content"
                 android:text=""
                 app:drawableTint="@color/lightBlack"
+                app:layout_constraintBottom_toBottomOf="@+id/tvSubTotal"
                 app:layout_constraintEnd_toEndOf="@+id/tvDiscountAmt"
-                app:layout_constraintTop_toTopOf="@+id/tvSubTotal"
-                app:layout_constraintBottom_toBottomOf="@+id/tvSubTotal"/>
+                app:layout_constraintTop_toTopOf="@+id/tvSubTotal" />
+
             <TextView
                 android:id="@+id/tvReward"
                 style="@style/_regular"
@@ -442,6 +454,7 @@
                 android:text="@string/rewards_credit"
                 app:layout_constraintStart_toStartOf="@+id/tvShippingCom"
                 app:layout_constraintTop_toBottomOf="@+id/tvShippingCom" />
+
             <TextView
                 android:id="@+id/tvRewardAmt"
                 style="@style/_mon_regular"
@@ -452,7 +465,7 @@
                 app:layout_constraintBottom_toBottomOf="@+id/tvReward"
                 app:layout_constraintEnd_toEndOf="@+id/tvSubTotalAmt"
                 app:layout_constraintTop_toTopOf="@+id/tvReward" />
-            <TextView
+            <!--<TextView
                 android:id="@+id/tvDutiesTaxes"
                 style="@style/_regular"
                 android:layout_width="wrap_content"
@@ -461,30 +474,30 @@
                 android:text="@string/duties_amp_taxes"
                 app:layout_constraintStart_toStartOf="@+id/tvReward"
                 app:layout_constraintTop_toBottomOf="@+id/tvReward" />
-
-            <TextView
-                android:id="@+id/tvDutiesTaxesAmt"
-                style="@style/_mon_regular"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=""
-                app:drawableTint="@color/lightBlack"
-                app:layout_constraintTop_toTopOf="@+id/tvDutiesTaxes"
-                app:layout_constraintEnd_toEndOf="@+id/tvRewardAmt"
-                app:layout_constraintBottom_toBottomOf="@+id/tvDutiesTaxes" />
+-->
+            <!-- <TextView
+                 android:id="@+id/tvDutiesTaxesAmt"
+                 style="@style/_mon_regular"
+                 android:layout_width="wrap_content"
+                 android:layout_height="wrap_content"
+                 android:text=""
+                 app:drawableTint="@color/lightBlack"
+                 app:layout_constraintTop_toTopOf="@+id/tvDutiesTaxes"
+                 app:layout_constraintEnd_toEndOf="@+id/tvRewardAmt"
+                 app:layout_constraintBottom_toBottomOf="@+id/tvDutiesTaxes" />
+         -->
             <TextView
                 android:id="@+id/total_amount_txt"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="8dp"
+                android:fontFamily="@font/raleway_semibold"
                 android:text="@string/total"
                 android:textAllCaps="false"
                 android:textColor="@color/black"
-                android:fontFamily="@font/raleway_semibold"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvDutiesTaxes" />
-
+                app:layout_constraintTop_toBottomOf="@+id/tvReward" />
             <TextView
                 android:id="@+id/total_amount"
                 style="@style/_mon_semi_bold"
@@ -532,37 +545,36 @@
             android:textAllCaps="false"
             android:textColor="@color/white"
             app:layout_constraintBottom_toBottomOf="parent" />
-<LinearLayout
-    android:id="@+id/llCancelButton"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:weightSum="2"
-    android:layout_marginHorizontal="20dp"
-    android:layout_marginBottom="15dp">
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/download_cancel"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:background="@drawable/bg_notify2"
-        android:text="@string/cancel_order"
-        android:textAllCaps="false"
-        android:layout_marginEnd="9dp"
-        android:textColor="@color/projectcolor" />
- <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btTrackOrder"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-     android:layout_marginStart="9dp"
-        android:background="@drawable/add_bg"
-        android:text="@string/track_order"
-        android:textAllCaps="false"
-        android:textColor="@color/white" />
 
-</LinearLayout>
+        <LinearLayout
+            android:id="@+id/llCancelButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginBottom="15dp"
+            android:weightSum="2">
 
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/download_cancel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="9dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_notify2"
+                android:text="@string/cancel_order"
+                android:textAllCaps="false"
+                android:textColor="@color/projectcolor" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btTrackOrder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="9dp"
+                android:layout_weight="1"
+                android:background="@drawable/add_bg"
+                android:text="@string/track_order"
+                android:textAllCaps="false"
+                android:textColor="@color/white" />
+        </LinearLayout>
     </LinearLayout>
-
-
 </androidx.constraintlayout.widget.ConstraintLayout>

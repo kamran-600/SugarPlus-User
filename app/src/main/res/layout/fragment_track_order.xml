@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingBottom="@dimen/_20sdp"
     android:background="@drawable/bg_sheet"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:paddingBottom="@dimen/_20sdp"
     tools:context=".ui.product.TrackOrderFragment">
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvBackTrack"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/back"
-        android:textSize="14sp"
-        android:layout_marginTop="15dp"
         android:layout_marginStart="27dp"
+        android:layout_marginTop="15dp"
         android:drawableStart="@drawable/back"
-        android:gravity="fill"
         android:drawablePadding="8dp"
-        android:textColor="@color/projectcolor"
         android:fontFamily="@font/raleway_medium"
+        android:gravity="fill"
+        android:text="@string/back"
+        android:textColor="@color/projectcolor"
+        android:textSize="14sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -32,117 +32,160 @@
         android:text="@string/track_order"
         android:textColor="@color/black"
         android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@+id/tvBackTrack"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/tvBackTrack" />
+    <!--
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvOrderConfirm"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/order_confirm"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/raleway_regular"
+            app:layout_constraintStart_toEndOf="@+id/viewOrderConfirm"
+            app:layout_constraintTop_toTopOf="@+id/viewOrderConfirm"/>
+    -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:weightSum="1"
+        android:layout_marginTop="3dp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/tvBackTrack"
-        app:layout_constraintBottom_toBottomOf="@+id/tvBackTrack"/>
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvOrderConfirm"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/order_confirm"
-        android:textColor="@color/black"
-        android:textSize="14sp"
-        android:layout_marginStart="12dp"
-        android:layout_marginTop="2dp"
-        android:fontFamily="@font/raleway_regular"
-        app:layout_constraintStart_toEndOf="@+id/viewOrderConfirm"
-        app:layout_constraintTop_toTopOf="@+id/viewOrderConfirm"/>
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/view">
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvOrderConfirmDate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/raleway_regular"
-        android:text="Thu, 1st Jan '23"
-        android:textColor="#ABA5A5"
-        android:textSize="10sp"
-        app:layout_constraintStart_toStartOf="@+id/tvOrderConfirm"
-        app:layout_constraintTop_toBottomOf="@+id/tvOrderConfirm"
-        tools:ignore="SmallSp" />
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvShipped"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/shipped"
-        android:textColor="@color/black"
-        android:textSize="14sp"
-        android:layout_marginStart="12dp"
-        android:layout_marginTop="2dp"
-        android:fontFamily="@font/raleway_regular"
-        app:layout_constraintStart_toEndOf="@+id/viewShipped"
-        app:layout_constraintTop_toTopOf="@+id/viewShipped"/>
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvLogistics"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/raleway_regular"
-        android:text="Lorem Logistics- GH4546456646"
-        android:textColor="#ABA5A5"
-        android:textSize="10sp"
-        app:layout_constraintStart_toStartOf="@+id/tvShipped"
-        app:layout_constraintTop_toBottomOf="@+id/tvShipped" />
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvShippedDate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/raleway_regular"
-        android:text="Thu, 1st Jan '23"
-        android:textColor="#ABA5A5"
-        android:textSize="10sp"
-        android:layout_marginTop="2dp"
-        app:layout_constraintStart_toStartOf="@+id/tvLogistics"
-        app:layout_constraintTop_toBottomOf="@+id/tvLogistics" />
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvOutDelivered"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/out_for_delivery"
-        android:textColor="@color/black"
-        android:textSize="14sp"
-        android:layout_marginStart="12dp"
-        android:layout_marginTop="2dp"
-        android:fontFamily="@font/raleway_regular"
-        app:layout_constraintStart_toEndOf="@+id/viewOutDeliver"
-        app:layout_constraintTop_toTopOf="@+id/viewOutDeliver"/>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvTrackOrder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="15dp"
+            android:nestedScrollingEnabled="true"
+            android:orientation="vertical"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:listitem="@layout/layout_track_order" />
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvDelivered"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginTop="2dp"
-        android:fontFamily="@font/raleway_regular"
-        android:text="@string/delivered"
-        android:textColor="@color/black"
-        android:textSize="14sp"
-        app:layout_constraintStart_toEndOf="@+id/viewDelivered"
-        app:layout_constraintTop_toTopOf="@+id/viewDelivered" />
+    </RelativeLayout>
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvShippingCompany"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="40dp"
-        android:fontFamily="@font/raleway_regular"
-        android:text="@string/lorem_ipsum_shipping_company"
-        android:textColor="@color/black"
-        android:textSize="14sp"
-        app:layout_constraintStart_toStartOf="@+id/viewDelivered"
-        app:layout_constraintTop_toBottomOf="@+id/viewDelivered" />
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvMoreInfo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/raleway_regular"
-        android:text="@string/more_info"
-        android:textColor="@color/projectcolor"
-        android:textSize="12sp"
-        android:layout_marginEnd="20dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/tvShippingCompany"
-        app:layout_constraintBottom_toBottomOf="@+id/tvShippingCompany"/>
+    <!--
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvOrderConfirmDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/raleway_regular"
+            android:text="Thu, 1st Jan '23"
+            android:textColor="#ABA5A5"
+            android:textSize="10sp"
+            app:layout_constraintStart_toStartOf="@+id/tvOrderConfirm"
+            app:layout_constraintTop_toBottomOf="@+id/tvOrderConfirm"
+            tools:ignore="SmallSp" />
+    -->
+    <!--
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvShipped"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/shipped"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/raleway_regular"
+            app:layout_constraintStart_toEndOf="@+id/viewShipped"
+            app:layout_constraintTop_toTopOf="@+id/viewShipped"/>
+    -->
+    <!--
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvLogistics"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/raleway_regular"
+            android:text="Lorem Logistics- GH4546456646"
+            android:textColor="#ABA5A5"
+            android:textSize="10sp"
+            app:layout_constraintStart_toStartOf="@+id/tvShipped"
+            app:layout_constraintTop_toBottomOf="@+id/tvShipped" />
+    -->
+    <!--
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvShippedDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/raleway_regular"
+            android:text="Thu, 1st Jan '23"
+            android:textColor="#ABA5A5"
+            android:textSize="10sp"
+            android:layout_marginTop="2dp"
+            app:layout_constraintStart_toStartOf="@+id/tvLogistics"
+            app:layout_constraintTop_toBottomOf="@+id/tvLogistics" />
+    -->
+    <!--
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvOutDelivered"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/out_for_delivery"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/raleway_regular"
+            app:layout_constraintStart_toEndOf="@+id/viewOutDeliver"
+            app:layout_constraintTop_toTopOf="@+id/viewOutDeliver"/>
+    -->
+
+    <!--
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvDelivered"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/raleway_regular"
+            android:text="@string/delivered"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            app:layout_constraintStart_toEndOf="@+id/viewDelivered"
+            app:layout_constraintTop_toTopOf="@+id/viewDelivered" />
+    -->
+
+    <!--
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvShippingCompany"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:fontFamily="@font/raleway_regular"
+            android:text="@string/lorem_ipsum_shipping_company"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+    -->
+
+    <!--
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvMoreInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/raleway_regular"
+            android:text="@string/more_info"
+            android:textColor="@color/projectcolor"
+            android:textSize="12sp"
+            android:layout_marginEnd="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/tvShippingCompany"
+            app:layout_constraintBottom_toBottomOf="@+id/tvShippingCompany"/>
+    -->
 
     <View
         android:id="@+id/view"
@@ -151,75 +194,89 @@
         android:layout_marginTop="12dp"
         android:background="#C4C4C4"
         app:layout_constraintTop_toBottomOf="@id/tvBackTrack" />
-    <View
-        android:id="@+id/viewOrderConfirm"
-        android:layout_width="@dimen/_16sdp"
-        android:layout_height="@dimen/_16sdp"
-        android:layout_marginStart="28dp"
-        android:layout_marginTop="16dp"
-        android:background="@drawable/profile_bg2"
-        android:elevation="2dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/view" />
-    <View
-        android:id="@+id/lineOrderConfirm"
-        android:layout_width="2.5dp"
-        android:layout_height="100dp"
-        android:background="@color/lightGray1"
-        android:elevation="2dp"
-        android:orientation="vertical"
-        app:layout_constraintEnd_toEndOf="@+id/viewOrderConfirm"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="@+id/viewOrderConfirm"
-        app:layout_constraintTop_toBottomOf="@+id/viewOrderConfirm" />
-    <View
-        android:id="@+id/viewShipped"
-        android:layout_width="@dimen/_16sdp"
-        android:layout_height="@dimen/_16sdp"
-        android:background="@drawable/profile_bg2"
-        android:elevation="2dp"
-        app:layout_constraintStart_toStartOf="@+id/lineOrderConfirm"
-        app:layout_constraintEnd_toEndOf="@+id/lineOrderConfirm"
-        app:layout_constraintTop_toBottomOf="@+id/lineOrderConfirm" />
-    <View
-        android:id="@+id/lineShipped"
-        android:layout_width="2.5dp"
-        android:layout_height="100dp"
-        android:background="@color/lightGray1"
-        android:elevation="2dp"
-        android:orientation="vertical"
-        app:layout_constraintEnd_toEndOf="@+id/viewShipped"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="@+id/viewShipped"
-        app:layout_constraintTop_toBottomOf="@+id/viewShipped" />
-    <View
-        android:id="@+id/viewOutDeliver"
-        android:layout_width="@dimen/_16sdp"
-        android:layout_height="@dimen/_16sdp"
-        android:background="@drawable/profile_bg2"
-        android:elevation="2dp"
-        app:layout_constraintStart_toStartOf="@+id/lineShipped"
-        app:layout_constraintEnd_toEndOf="@+id/lineShipped"
-        app:layout_constraintTop_toBottomOf="@+id/lineShipped" />
-    <View
-        android:id="@+id/lineOutDeliver"
-        android:layout_width="2.5dp"
-        android:layout_height="100dp"
-        android:background="@color/lightGray1"
-        android:elevation="2dp"
-        android:orientation="vertical"
-        app:layout_constraintEnd_toEndOf="@+id/viewOutDeliver"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="@+id/viewOutDeliver"
-        app:layout_constraintTop_toBottomOf="@+id/viewOutDeliver" />
-    <View
-        android:id="@+id/viewDelivered"
-        android:layout_width="@dimen/_16sdp"
-        android:layout_height="@dimen/_16sdp"
-        android:background="@drawable/profile_bg2"
-        android:elevation="2dp"
-        app:layout_constraintStart_toStartOf="@+id/lineOutDeliver"
-        app:layout_constraintEnd_toEndOf="@+id/lineOutDeliver"
-        app:layout_constraintTop_toBottomOf="@+id/lineOutDeliver" />
+    <!--
+        <View
+            android:id="@+id/viewOrderConfirm"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:layout_marginStart="28dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/profile_bg2"
+            android:elevation="2dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/view" />
+    -->
+    <!--
+        <View
+            android:id="@+id/lineOrderConfirm"
+            android:layout_width="2.5dp"
+            android:layout_height="100dp"
+            android:background="@color/lightGray1"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="@+id/viewOrderConfirm"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="@+id/viewOrderConfirm"
+            app:layout_constraintTop_toBottomOf="@+id/viewOrderConfirm" />
+    -->
+    <!--
+        <View
+            android:id="@+id/viewShipped"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:background="@drawable/profile_bg2"
+            android:elevation="2dp"
+            app:layout_constraintStart_toStartOf="@+id/lineOrderConfirm"
+            app:layout_constraintEnd_toEndOf="@+id/lineOrderConfirm"
+            app:layout_constraintTop_toBottomOf="@+id/lineOrderConfirm" />
+    -->
+    <!--
+        <View
+            android:id="@+id/lineShipped"
+            android:layout_width="2.5dp"
+            android:layout_height="100dp"
+            android:background="@color/lightGray1"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="@+id/viewShipped"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="@+id/viewShipped"
+            app:layout_constraintTop_toBottomOf="@+id/viewShipped" />
+    -->
+    <!--
+        <View
+            android:id="@+id/viewOutDeliver"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:background="@drawable/profile_bg2"
+            android:elevation="2dp"
+            app:layout_constraintStart_toStartOf="@+id/lineShipped"
+            app:layout_constraintEnd_toEndOf="@+id/lineShipped"
+            app:layout_constraintTop_toBottomOf="@+id/lineShipped" />
+    -->
+    <!--
+        <View
+            android:id="@+id/lineOutDeliver"
+            android:layout_width="2.5dp"
+            android:layout_height="100dp"
+            android:background="@color/lightGray1"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="@+id/viewOutDeliver"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="@+id/viewOutDeliver"
+            app:layout_constraintTop_toBottomOf="@+id/viewOutDeliver" />
+    -->
+    <!--
+        <View
+            android:id="@+id/viewDelivered"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:background="@drawable/profile_bg2"
+            android:elevation="2dp"
+            app:layout_constraintStart_toStartOf="@+id/lineOutDeliver"
+            app:layout_constraintEnd_toEndOf="@+id/lineOutDeliver"
+            app:layout_constraintTop_toBottomOf="@+id/lineOutDeliver" />
+    -->
 
 </androidx.constraintlayout.widget.ConstraintLayout>

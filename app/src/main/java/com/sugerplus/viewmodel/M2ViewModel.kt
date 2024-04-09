@@ -725,4 +725,20 @@ open class M2ViewModel : ViewModel() {
 
     }
 
+    val shipmentOrderTrackResponse = MutableLiveData<shipmentOrderTrackResponse>()
+    fun shipmentOrderTrack(access_token: String, _id: String) {
+        disposable = api.shipmentOrderTrack(
+            access_token = access_token, _id =_id,
+        ).subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                shipmentOrderTrackResponse.value = it
+            }, {
+                error.value = it
+            }) }
+
 }
