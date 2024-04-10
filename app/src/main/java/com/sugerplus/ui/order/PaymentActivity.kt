@@ -9,7 +9,8 @@ import android.os.Handler
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
-import android.webkit.WebSettings
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Button
@@ -49,6 +50,8 @@ import com.sugerplus.util.ErrorUtil.TAG
 import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.util.showToast
 import com.sugerplus.viewmodel.M2ViewModel
+import okhttp3.OkHttpClient
+import okhttp3.Request
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -61,6 +64,9 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
     var newUrl: String? = ""
     var checkoutUrl: String? = ""
     var successUrl: String? = ""
+    var tamaraOrderID:String?=""
+    var tamaraDate:String?=""
+    var tamarAmount:String?=""
     override fun getViewBinding(): ActivityPaymentBinding {
         return ActivityPaymentBinding.inflate(layoutInflater)
     }
@@ -73,7 +79,6 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
         CommonUtils.changeStatusBar(this@PaymentActivity)
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         binding.included55.btnAction.text = getString(R.string.pay_now)
-        // binding.rvCard.adapter = CardAdapter(this, arrayListOf("Rama", "Syam"))
         binding.rgPayment.setOnCheckedChangeListener { group, checkedId ->
             val radioButton = findViewById<RadioButton>(checkedId)
             radioPosition = group.indexOfChild(radioButton)
@@ -83,42 +88,12 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
             if (binding.rgPayment.checkedRadioButtonId === -1) {
                 showToast("Please select payment options")
             } else if (radioPosition == 2) {
-                /*TamaraPayment.startPayment(
-                    this,
-                    checkoutUrl ?: "",
-                    "tamara://success",
-                    "tamara://failure",
-                    "tamara://cancel"
-                )*/
-
                 binding.mWebView.visibility = View.VISIBLE
                 binding.ccTesting.visibility = View.GONE
-
-
-                val webSettings: WebSettings = binding.mWebView.settings
-                webSettings.javaScriptEnabled = true
-                webSettings.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
-                WebView.setWebContentsDebuggingEnabled(true)
-                webSettings.userAgentString = "your_custom_user_agent"
-                binding.mWebView.webViewClient = WebViewClient()
-                binding.mWebView.loadUrl("https://checkout-sandbox.tamara.co/checkout/c0126c36-140c-48e7-893b-21b6a9a008c9?locale=ar_SA&orderId=ab389d63-58e6-47ea-99bd-3057f744e1c4&pay_the_difference_disclaimer=gray_replacement&id_match_another_user=changing_phone&pay_in_full_value=value_support&ivr=ivr_enabled&payment_plan_content=new&payment_fee_popup=detail");
-
-
-
-
-                /* binding.mWebView.settings.javaScriptEnabled = true
-                binding.mWebView.loadUrl(checkoutUrl?:"")
-                binding.mWebView.webViewClient = WebViewClient()*/
-/*
-                binding.mWebView.webViewClient = object : WebViewClient() {
-                    override fun onPageFinished(view: WebView?, url: String?) {
-                        super.onPageFinished(view, url)
-                        Log.d("WebViewClient", "Page loaded successfully: $url")
-                        // Perform actions accordingly
-                    }
-                }
-*/
-             // openWebView()
+                binding.mWebView.settings.javaScriptEnabled = true
+                binding.mWebView.settings.domStorageEnabled = true
+                binding.mWebView.loadUrl(checkoutUrl ?: "")
+                openWebView()
 
             } else {
                 binding.progressBar1233.visibility = View.VISIBLE
@@ -149,6 +124,7 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
         val data = intent.getStringExtra(Enums.place_order.toString()).toString()
         if (data.isNotEmpty() && data != "null") {
             val place = Gson().fromJson(data, PlaceOrderModel::class.java)
+            tamaraOrderID= place.product_id.toString()
             binding.totalMrp.text = "SAR${place.total_mrp}"
             binding.totalFinally.text = "SAR${place.total_amount}"
             binding.tvTax.text = "+SAR " + place.tax
@@ -168,6 +144,7 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
             true
         )
         binding.tvBack.setOnClickListener { showCancelDialog() }
+        intent.getStringExtra("")
         viewModel.tamaraPaymentgateway(
             access_token = sharedPreference.accessToken,
             language = sharedPreference.language,
@@ -208,6 +185,8 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
             val tvamount = v.findViewById<TextView>(R.id.tvAmount)
             val btn = v.findViewById<TextView>(R.id.aa)
             order.text = "# ${data.order_id}"
+            tamaraDate=date.toString()
+            tamarAmount=tvamount.toString()
             getdata(order, tvamount, date)
             btn.setOnClickListener {
                 dialog.dismiss()
@@ -265,7 +244,6 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
     override fun onBackPressed() {
         showCancelDialog()
     }
-
 
     /*..........MyFatoorah..Payment..GateWay .....................................*/
     @SuppressLint("SuspiciousIndentation")
@@ -448,33 +426,64 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
         }
     }
 
-    fun openWebView() {
+    private fun openWebView() {
         binding.mWebView.webViewClient = object : WebViewClient() {
             override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                 successUrl = url
                 val srt = successUrl.toString()
-                showToast("started")
-                //https://restaurants.theplace.com.ng/userpanel/payment
-                if (url!!.contains("https://sugar-plus.co/admin_panel/tamara-payment/success") || url!!.toString()
-                        .contains("https://restaurants.theplace.com.ng/userpanel/payment")
-                ) {
+                if (url!!.contains("https://sugar-plus.co/admin_panel/tamara-payment/success")) {
                     Handler().postDelayed({
-                        //confirmationDialog()
-//                            finish()
-
+                        showDialogTamara()
+                        showToast("payment success")
                     }, 3000)
 
+                } else if (url!!.contains("https://sugar-plus.co/admin_panel/tamara-payment/cancel")) {
+                    showToast("payment cancel")
+                    finish()
+
+                } else if (url!!.contains("https://sugar-plus.co/admin_panel/tamara-payment/failure")) {
+                    showToast("payment failure")
+                    finish()
                 }
             }
-
             override fun shouldOverrideUrlLoading(view: WebView?, url: String): Boolean {
                 return false
             }
-
             override fun onPageFinished(view: WebView?, url: String?) {
-                showToast("finish")
+
+            }
+
+            override fun shouldInterceptRequest(
+                view: WebView?,
+                request: WebResourceRequest?
+            ): WebResourceResponse? {
+                return super.shouldInterceptRequest(view, request)
+                return super.shouldInterceptRequest(view, request)
             }
         }
     }
-
+    private fun showDialogTamara() {
+        val dialog = AlertDialog.Builder(this).create()
+        val v = LayoutInflater.from(this).inflate(R.layout.payment_success, null)
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        dialog.apply {
+            dialog.setView(v)
+            setCancelable(false)
+            val order = v.findViewById<TextView>(R.id.tvOrderId)
+            val date = v.findViewById<TextView>(R.id.tvdeliveryDate)
+            val tvamount = v.findViewById<TextView>(R.id.tvAmount)
+            val btn = v.findViewById<TextView>(R.id.aa)
+            order.text = "# ${intent.getStringExtra("paymentOrderID").toString()}"
+            tamaraDate=date.toString()
+            tamarAmount=tvamount.toString()
+            getdata(order, tvamount, date)
+            btn.setOnClickListener {
+                dialog.dismiss()
+                startActivity(Intent(this@PaymentActivity, HomeActivity::class.java))
+                finishAffinity()
+            }
+        }.show()
+    }
 }
+
+

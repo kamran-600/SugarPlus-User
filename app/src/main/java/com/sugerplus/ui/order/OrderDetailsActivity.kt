@@ -153,6 +153,7 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
                         .putExtra("orderid", it._id.toString())
                         .putExtra("date", it.expected_delivery_date.toString())
                         .putExtra("amount", it.total_amount.toString())
+                        .putExtra("paymentOrderID",it.order_id.toString())
                         .putExtra(Enums.redirected_from.toString(), redirected_from)
                 )
             }
@@ -167,6 +168,7 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
                         .putExtra("orderid", it._id.toString())
                         .putExtra("date", it.expected_delivery_date.toString())
                         .putExtra("amount", it.total_amount.toString())
+                        .putExtra("paymentOrderID",it.order_id.toString())
                 )
             }
         }

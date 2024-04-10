@@ -1,5 +1,6 @@
 package com.sugerplus.ui.home
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Build
 import android.os.Handler
@@ -81,6 +82,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
         return FragmentHomeBinding.inflate(layoutInflater, container, false)
     }
 
+    @SuppressLint("SetJavaScriptEnabled")
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
         val tokenTest =
