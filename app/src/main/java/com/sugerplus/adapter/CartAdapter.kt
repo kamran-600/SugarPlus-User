@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.sugerplus.R
 import com.sugerplus.databinding.ItemviewCartBinding
 import com.sugerplus.response.CartData
 import com.sugerplus.util.Enums
@@ -47,16 +48,28 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         holder.binding.apply {
             val item = cartList[position]
-            val mrp = "SAR ${item.quantity?.let { item.product_id?.mrp?.times(it)?.toInt()}}"
+            val mrp = "SAR ${item.quantity?.let { item.product_id?.mrp?.times(it)?.toFloat()}}"
             val selling_price =
-                "SAR ${item.quantity?.let { item.product_id?.selling_price?.times(it)?.toInt()}}"
+                "SAR ${item.quantity?.let { item.product_id?.selling_price?.times(it)?.toFloat()}}"
             tvProductName.text = item.product_id?.name
             tvSubTitle.text = item.product_id?.subtitle
             if (mrp!=selling_price) {
-                tvMrp.text = mrp
+
             }
+
+            if ((item.product_id?.mrp!! > item.product_id.selling_price!!)) {
+                tvMrp.text = mrp
+                tvSellingPrice.text = selling_price
+
+            } else {
+                tvSellingPrice.text = selling_price
+                tvSellingPrice.setTextColor(context.resources.getColor(R.color.black))
+
+            }
+
+
+
             tvCount.text = item.quantity.toString()
-            tvSellingPrice.text = selling_price
             tvSubDiscount.text = "Discount ${item.product_id?.discount} %"
             Glide.with(context).load(item.varient_id?.image).into(imageView10)
 

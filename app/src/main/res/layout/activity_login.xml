@@ -33,16 +33,42 @@
         app:drawableStartCompat="@drawable/back"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/img_language"
+        android:layout_width="@dimen/_20sdp"
+        android:layout_height="@dimen/_20sdp"
+        android:background="@color/lightPink"
+        android:padding="5dp"
+        android:layout_marginEnd="5dp"
+        app:layout_constraintEnd_toStartOf="@+id/tvLang"
+        app:layout_constraintTop_toTopOf="@+id/tvLang"
+        app:layout_constraintBottom_toBottomOf="@+id/tvLang"
+        app:srcCompat="@drawable/english_flag_sign_up" />
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvLang"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="EN"
+        android:textColor="@color/black"
+        android:textSize="12sp"
+        android:layout_marginEnd="20dp"
+        android:fontFamily="@font/raleway_semibold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/tv_back"
+        app:layout_constraintBottom_toBottomOf="@+id/tv_back"/>
+<!--
     <ImageView
         android:id="@+id/img_language"
         android:layout_width="@dimen/_15sdp"
         android:layout_height="@dimen/_15sdp"
         android:layout_gravity="center"
         android:layout_marginEnd="@dimen/_20sdp"
-        app:srcCompat="@drawable/language"
+        app:srcCompat="@drawable/english_flag_sign_up"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/tv_back"
         app:layout_constraintBottom_toBottomOf="@+id/tv_back"/>
+-->
 
     <include
         android:id="@+id/included_language"

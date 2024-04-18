@@ -188,7 +188,7 @@
     <string name="credit_card">بطاقة الائتمان</string>
     <string name="order_status">حالة الطلب</string>
     <string name="order_id">حالة الطلب</string>
-    <string name="delivered_on">تم التسليم في</string>
+    <string name="delivered_on">اطلب على</string>
     <string name="cancelled_on">تم الإلغاء في</string>
     <string name="rejected_on">تم الرفض في</string>
     <string name="review_amp_rating"><![CDATA[ المراجعة والتقييم]]></string>
@@ -310,8 +310,7 @@
     <string name="ok">نعم</string>
     <string name="no_specification_found">لم يتم العثور على المواصفات</string>
     <string name="no_similar_products_available">لا توجد منتجات مماثلة متاحة</string>
-    <string name="ar">AR</string>
-    <string name="en">EN</string>
+
     <string name="axis_credit_card">AXIS Credit Card</string>
     <string name="_7987">****** 7987</string>
     <string name="upload_images">تحميل الصور</string>
@@ -321,7 +320,7 @@
     <string name="shipped_">شحنها</string>
     <string name="delivered_">تم التوصيل</string>
     <string name="order_id_">رقم الطلب</string>
-    <string name="expected_delivery_date_">تاريخ التسليم المتوقع</string>
+    <string name="expected_delivery_date_">اطلب على</string>
     <string name="payment_method_">طريقة الدفع او السداد</string>
     <string name="credit_card_">بطاقة إئتمان</string>
     <string name="amount">كمية</string>
@@ -385,5 +384,9 @@
     <string name="sar" tools:ignore="MissingTranslation">ريال</string>
     <string name="account" tools:ignore="MissingTranslation">حساب</string>
     <string name="favorite" tools:ignore="MissingTranslation">مفضل</string>
+    <string name="eng">إن</string>
+    <string name="arr">ع</string>
+    <string name="ar">ع</string>
+    <string name="en">إن</string>
 
 </resources>

@@ -1,18 +1,12 @@
 package com.sugerplus.ui.product
 
 import android.os.Bundle
-import android.text.Html
-import android.util.Log
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
-import com.sugerplus.adapter.RecommendationsItemAdapter
 import com.sugerplus.adapter.ReviewAdapter
-import com.sugerplus.adapter.SpecificationAdapter
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentProductReviewBinding
-import com.sugerplus.response.ProductId
 import com.sugerplus.util.Enums
 import com.sugerplus.viewmodel.M2ViewModel
 
@@ -73,6 +67,10 @@ class ProductReviewFragment : BaseFragment<FragmentProductReviewBinding>() {
         super.onResume()
         val parms = HashMap<Any?, Any?>()
         parms[Enums.product_id.toString()] = product_id
-        viewModel.getProductDetails(token = sharedPreference.accessToken,sharedPreference.language, parms)
+        viewModel.getProductDetails(
+            token = sharedPreference.accessToken,
+            sharedPreference.language,
+            parms
+        )
     }
 }

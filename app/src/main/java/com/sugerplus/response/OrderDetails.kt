@@ -20,5 +20,6 @@ data class OrderDetails(
     val size: String?,
     val quantity: Int?,
     var rating_id: String?,
-    val delivery_date:Long?
+    val delivery_date:Long?,
+    val createdAt:String
     )

@@ -122,6 +122,7 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
         messageDialog.show(requireActivity().supportFragmentManager, TAG)
     }
 
+
     override fun onResume() {
         super.onResume()
         val parms = HashMap<Any?, Any?>()

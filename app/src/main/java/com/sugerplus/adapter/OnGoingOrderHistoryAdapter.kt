@@ -11,10 +11,13 @@ import com.sugerplus.R
 import com.sugerplus.databinding.OnGoingOrderItemLayoutBinding
 import com.sugerplus.response.OrderHistoryData
 import com.sugerplus.util.Status
+import com.sugerplus.util.formatDate
 import com.sugerplus.util.roundOffDecimalWithTwo
 import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 
 
 class OnGoingOrderHistoryAdapter(val context: Context, val list: List<OrderHistoryData>) :
@@ -57,7 +60,8 @@ class OnGoingOrderHistoryAdapter(val context: Context, val list: List<OrderHisto
 
             orderIdTxtNumber.text = "${history.order_id}"
             calendar.setTimeInMillis(list[position].expected_delivery_date ?: 0)
-            deliveryDateNumber.text = "${formatter.format(calendar.getTime())}"
+           // deliveryDateNumber.text = "${formatter.format(calendar.getTime())}"
+            deliveryDateNumber.text="${formatDate(list[position].createdAt)}"
             paymentMethodNumber.text = history.payment_method ?: "Credit Card"
             amountNumber.text = "SAR ${history.total_amount?.roundOffDecimalWithTwo() ?: 0}"
             mainLayout1222.setOnClickListener {

@@ -3,6 +3,8 @@ package com.sugerplus.ui.product
 
 import android.content.Intent
 import android.os.Build
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.Log
 import android.view.View
 import android.view.WindowInsetsController
@@ -60,7 +62,7 @@ class SearchProductActivity : BaseActivity<ActivitySearchProductBinding>(),Recen
         }
 
 
-        binding.searchBox.setOnEditorActionListener { v, actionId, event ->
+    /*    binding.searchBox.setOnEditorActionListener { v, actionId, event ->
             if (actionId ==EditorInfo.IME_ACTION_SEARCH){
                 val  text = binding.searchBox.text.toString().trim()
                 val params = HashMap<Any?,Any?>()
@@ -70,18 +72,27 @@ class SearchProductActivity : BaseActivity<ActivitySearchProductBinding>(),Recen
             }else{
                 return@setOnEditorActionListener false
             }
-        }
-
+        }*/
+        binding.searchBox.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {}
+            override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                val  text = binding.searchBox.text.toString().trim()
+                val params = HashMap<Any?,Any?>()
+                params[Enums.search_text.toString()]= text
+                viewModel.search(sharedPreference.accessToken,sharedPreference.language,params)
+            }
+            override fun afterTextChanged(p0: Editable?) {}
+        })
         binding.tvClear.setOnClickListener {
             viewModel.clearRecentSearch(sharedPreference.accessToken,sharedPreference.language)
         }
     }
 
     override fun observer() {
-        viewModel.progress.observe(this){
+        /*viewModel.progress.observe(this){
             if (it)binding.progressBar23323.visibility = View.VISIBLE
             else binding.progressBar23323.visibility =View.INVISIBLE
-        }
+        }*/
         viewModel.error.observe(this){
             ErrorUtil.handlerGeneralError(this,it)
         }

@@ -54,7 +54,9 @@ object ErrorUtil {
                         }
 
                         405 -> {
+                            displayError(context, throwable)
                             CommonUtils.logoutUser(context)
+                            Toast.makeText(context, "Your Id has been blocked", Toast.LENGTH_LONG).show()
                         }
 
                         else -> {

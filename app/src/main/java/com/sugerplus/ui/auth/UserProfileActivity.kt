@@ -46,7 +46,7 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
     var image: MultipartBody.Part? = null
     private var isImageLoading = false
     private var profile_image = ""
-    private  var mobileNumber=""
+    private var mobileNumber = ""
 
     override fun getViewBinding(): ActivityUserProfileBinding {
         return ActivityUserProfileBinding.inflate(layoutInflater)
@@ -61,28 +61,30 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
 
         hideSheet()
 
-        if (!checkCameraGalleryPermission()) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                ActivityCompat.requestPermissions(
-                    this,
-                    arrayOf(
-                        android.Manifest.permission.CAMERA,
-                        android.Manifest.permission.READ_MEDIA_IMAGES
-                    ),
-                    200
-                )
-            } else {
-                ActivityCompat.requestPermissions(
-                    this,
-                    arrayOf(
-                        android.Manifest.permission.CAMERA,
-                        android.Manifest.permission.READ_EXTERNAL_STORAGE,
-                        android.Manifest.permission.WRITE_EXTERNAL_STORAGE
-                    ),
-                    200
-                )
-            }
-        }
+        /*
+                if (!checkCameraGalleryPermission()) {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        ActivityCompat.requestPermissions(
+                            this,
+                            arrayOf(
+                                android.Manifest.permission.CAMERA,
+                                android.Manifest.permission.READ_MEDIA_IMAGES
+                            ),
+                            200
+                        )
+                    } else {
+                        ActivityCompat.requestPermissions(
+                            this,
+                            arrayOf(
+                                android.Manifest.permission.CAMERA,
+                                android.Manifest.permission.READ_EXTERNAL_STORAGE,
+                                android.Manifest.permission.WRITE_EXTERNAL_STORAGE
+                            ),
+                            200
+                        )
+                    }
+                }
+        */
     }
 
     fun <T> T?.getRequestBody(): RequestBody {
@@ -95,6 +97,7 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
         throw Exception("Invalid Format !! Pass String and File Only")
     }
 
+
     override fun initControl() {
         binding.included2.btnAction.setOnClickListener {
             doUpdate()
@@ -103,7 +106,29 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
         binding.tvBack.setOnClickListener { finish() }
 
         binding.imgChoose.setOnClickListener {
-            imageSheet.state = BottomSheetBehavior.STATE_EXPANDED
+            if (!checkCameraGalleryPermission()) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    ActivityCompat.requestPermissions(
+                        this,
+                        arrayOf(
+                            android.Manifest.permission.CAMERA,
+                            android.Manifest.permission.READ_MEDIA_IMAGES
+                        ),
+                        200
+                    )
+                } else {
+                    ActivityCompat.requestPermissions(
+                        this,
+                        arrayOf(
+                            android.Manifest.permission.CAMERA,
+                            android.Manifest.permission.READ_EXTERNAL_STORAGE,
+                            android.Manifest.permission.WRITE_EXTERNAL_STORAGE
+                        ),
+                        200
+                    )
+                }
+            } else
+                imageSheet.state = BottomSheetBehavior.STATE_EXPANDED
         }
 
         binding.includedSheet.tvCamera.setOnClickListener {
@@ -199,7 +224,11 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
             params[Enums.mobile_number.toString()] = mobileNumber
             params[Enums.country_code.toString()] = "+91"
             params[Enums.profile_image.toString()] = profile_image
-            viewModel.doUpdate(sharedPreference.accessToken, params, language = sharedPreference.language)
+            viewModel.doUpdate(
+                sharedPreference.accessToken,
+                params,
+                language = sharedPreference.language
+            )
         }
     }
 
@@ -214,11 +243,11 @@ class UserProfileActivity : BaseActivity<ActivityUserProfileBinding>() {
         }
 
         viewModel.error.observe(this) {
-            ErrorUtil.handlerGeneralError(this,it)
+            ErrorUtil.handlerGeneralError(this, it)
         }
 
         viewModel.updateRes.observe(this) {
-           // showToastMessage(it.message ?: "Update Success")
+            // showToastMessage(it.message ?: "Update Success")
             it.response?.let {
                 sharedPreference.mobileNumber = it.mobile_number ?: ""
                 sharedPreference.firstName = it.first_name ?: ""

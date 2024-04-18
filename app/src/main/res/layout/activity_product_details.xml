@@ -30,6 +30,7 @@
         android:layout_height="wrap_content"
         android:text="@string/product_details"
         android:textSize="15sp"
+        android:textColor="#B65A23"
         app:layout_constraintBaseline_toBaselineOf="@+id/tv_back"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
@@ -164,7 +165,7 @@
                     style="@style/_mon_large"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="5dp"
                     android:layout_marginTop="16dp"
                     android:text=""
                     android:textColor="@color/projectcolor"

@@ -102,6 +102,9 @@ private constructor(val context: Context) {
     var language: String
         get() = sharedPreferences["language", "en"]!!
         set(value) = sharedPreferences.set("language", value)
+    var termCondition: Boolean
+        get() = sharedPreferences["termCondition", false]!!
+        set(value) = sharedPreferences.set("termCondition", value)
 
 
     var cartCount: Int?

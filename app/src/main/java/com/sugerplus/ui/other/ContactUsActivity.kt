@@ -60,12 +60,12 @@ class ContactUsActivity : BaseActivity<ActivityContactUsBinding>(), OnMapReadyCa
             if (it.response != null) {
                 if (sharedPreference.language=="ar"){
                     if (it.response.contact_us?.address_ar!="") {
-                        binding.textView66.text = it.response.contact_us?.address_ar
+                       // binding.textView66.text = it.response.contact_us?.address_ar
                     }else{
-                        binding.textView66.text = it.response.contact_us?.address
+                       // binding.textView66.text = it.response.contact_us?.address
                     }
                 }else{
-                    binding.textView66.text = it.response.contact_us?.address
+                   // binding.textView66.text = it.response.contact_us?.address
                 }
                 binding.textView59.text = it.response.contact_us?.email
                 emailSend = it.response.contact_us?.email

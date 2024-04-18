@@ -373,6 +373,7 @@
                     app:layout_constraintStart_toStartOf="@+id/tvShippingExp"
                     app:layout_constraintTop_toBottomOf="@+id/tvShippingCom" />
                -->
+<!--
                 <TextView
                     android:id="@+id/tv_tax"
                     style="@style/_mon_regular"
@@ -383,6 +384,7 @@
                     app:layout_constraintBottom_toBottomOf="@+id/textView651"
                     app:layout_constraintEnd_toEndOf="@+id/total_mrp"
                     app:layout_constraintTop_toTopOf="@+id/textView651" />
+-->
 
 
                 <TextView

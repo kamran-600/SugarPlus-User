@@ -49,7 +49,7 @@
             <TextView
                 android:id="@+id/mSenderMessage"
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
+                android:layout_height="wrap_content"
                 android:fontFamily="@font/raleway_regular"
                 android:text=""
                 android:textColor="@color/white"
@@ -91,7 +91,7 @@
         <TextView
             android:id="@+id/mReciverMessage"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
+            android:layout_height="wrap_content"
             android:fontFamily="@font/raleway_regular"
             android:text=""
             android:textColor="#5B6163"

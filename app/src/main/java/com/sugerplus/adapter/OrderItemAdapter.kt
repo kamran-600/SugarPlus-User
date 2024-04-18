@@ -15,6 +15,8 @@ import com.sugerplus.util.showToastMessage
 import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 
 class OrderItemAdapter(
     val context: Context,
@@ -24,8 +26,9 @@ class OrderItemAdapter(
     val status: Int
 ) :
     RecyclerView.Adapter<OrderItemAdapter.MyViewHolder>() {
-        inner class MyViewHolder(val binding: OrderDetailItemLayoutBinding) :
+    inner class MyViewHolder(val binding: OrderDetailItemLayoutBinding) :
         RecyclerView.ViewHolder(binding.root)
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
         return MyViewHolder(
             OrderDetailItemLayoutBinding.inflate(
@@ -40,18 +43,30 @@ class OrderItemAdapter(
         val formatter: DateFormat = SimpleDateFormat("dd | MMM | yyyy")
         val calendar: Calendar = Calendar.getInstance()
         calendar.timeInMillis = deliver_date ?: 0
-        holder.binding.deliveredOnDate.text = "${formatter.format(calendar.getTime())}"
+        //  holder.binding.deliveredOnDate.text = "${formatter.format(calendar.getTime())}"
+        holder.binding.deliveredOnDate.text = formatDateFunction(list[position].createdAt)
+
+
+
         holder.binding.apply {
             tvProductName.text = list[position].name ?: ""
+
             tvSubTitle.text = "${list[position].subtitle ?: ""} - ${list[position].size}"
 
             tvSubDiscount.text = "Discount ${list[position].discount ?: 0} %"
             tvQuantity.text = "Quantity- ${list[position].quantity ?: 0}"
-            tvSellingPrice.text = "SAR ${list[position].selling_price ?: 0}"
-            tvMrp.text = "SAR ${list[position].mrp ?: 0}"
+
             Glide.with(context).load(list[position].image ?: "").into(imageView10)
             ccOnGoingDet.setOnClickListener {
                 listener.clickImage(id = list[position].product_id.toString())
+            }
+            if ((list[position].mrp!! > list[position].selling_price!!)) {
+                tvSellingPrice.text = "SAR ${list[position].selling_price ?: 0}"
+                tvMrp.text = "SAR ${list[position].mrp ?: 0}"
+            } else {
+                tvSellingPrice.text = "SAR ${list[position].selling_price?.toFloat()}"
+                tvSellingPrice.setTextColor(context.resources.getColor(R.color.black))
+
             }
             rateProduct.setOnClickListener {
                 if (list[position]?.rating_id.toString() != "null") {
@@ -59,7 +74,8 @@ class OrderItemAdapter(
                 } else {
                     listener.rateOrderClick(
                         list[position]._id ?: "",
-                        holder.absoluteAdapterPosition
+                        holder.absoluteAdapterPosition,
+                        orderId = list[position]?.rating_id.toString()
                     )
                     list[position].rating_id = "laxman12312"
                     notifyDataSetChanged()
@@ -75,7 +91,7 @@ class OrderItemAdapter(
                 }
 
                 Status.DELIVERED.value -> {
-                    rateProduct.text="Rate Product"
+                    rateProduct.text = "Rate Product"
                     deliveredOnTxt.text = context.getString(R.string.delivered_on)
                     deliveredOnTxt.setTextColor(context.getColor(R.color.darkGreen))
                 }
@@ -100,12 +116,21 @@ class OrderItemAdapter(
 
     }
 
+
     override fun getItemCount(): Int {
         return list.size
     }
 
     interface OrderItemListener {
-        fun rateOrderClick(id: String, position: Int)
-        fun clickImage(id:String)
+        fun rateOrderClick(id: String, position: Int,orderId:String)
+        fun clickImage(id: String)
+
+    }
+
+    fun formatDateFunction(inputDate: String): String {
+        val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
+        val outputFormat = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
+        val date: Date = inputFormat.parse(inputDate) ?: return ""
+        return outputFormat.format(date)
     }
 }

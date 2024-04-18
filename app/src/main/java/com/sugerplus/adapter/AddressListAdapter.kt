@@ -31,6 +31,7 @@ class AddressListAdapter(val context: Context) :
     }
 
     fun setData(list: ArrayList<AddressData>) {
+        addressList.clear()
         addressList.addAll(list)
         notifyItemRangeChanged(0, addressList.size)
     }

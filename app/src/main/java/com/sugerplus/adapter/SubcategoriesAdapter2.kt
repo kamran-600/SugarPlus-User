@@ -7,13 +7,14 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.sugerplus.R
 import com.sugerplus.databinding.TextSubcatogaryBinding
+import com.sugerplus.response.categoryListRespnse
 import com.sugerplus.response.subsubCategoryResponse
 import com.sugerplus.util.SharedPreferenceUtil
 
 class SubcategoriesAdapter2(
     val context: Context,
     var click: ItemClickListener,
-    val list: ArrayList<subsubCategoryResponse.Response>,
+    val list: ArrayList<categoryListRespnse.Response>,
     var subCatId: String
 ) :
     RecyclerView.Adapter<SubcategoriesAdapter2.MyViewHolder>() {

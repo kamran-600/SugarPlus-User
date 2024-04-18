@@ -6,6 +6,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/sign_up_bg"
     tools:context=".ui.auth.SignupActivity">
+
     <ProgressBar
         android:id="@+id/progress_circular11"
         android:layout_width="@dimen/_22sdp"
@@ -25,9 +26,9 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_16sdp"
         android:layout_marginTop="@dimen/_30sdp"
+        android:fontFamily="@font/raleway_medium"
         android:gravity="center_vertical"
         android:text="@string/back"
-        android:fontFamily="@font/raleway_medium"
         android:textColor="@color/projectcolor"
         android:textSize="12sp"
         app:drawableStartCompat="@drawable/back"
@@ -45,37 +46,37 @@
         app:layout_constraintVertical_bias="0.609"
         tools:layout_editor_absoluteX="20dp">
 
-       <!-- <androidx.cardview.widget.CardView
-            android:id="@+id/language"
-            android:layout_width="@dimen/_20sdp"
-            android:layout_height="@dimen/_20sdp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="@dimen/_12sdp"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="@dimen/_5sdp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+        <!-- <androidx.cardview.widget.CardView
+             android:id="@+id/language"
+             android:layout_width="@dimen/_20sdp"
+             android:layout_height="@dimen/_20sdp"
+             android:layout_marginTop="16dp"
+             android:layout_marginEnd="@dimen/_12sdp"
+             app:cardBackgroundColor="@color/white"
+             app:cardCornerRadius="@dimen/_5sdp"
+             app:layout_constraintEnd_toEndOf="parent"
+             app:layout_constraintTop_toTopOf="parent">
 
-            <ImageView
-                android:id="@+id/img_language"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_margin="@dimen/_5sdp"
-                app:srcCompat="@drawable/language" />
-        </androidx.cardview.widget.CardView>
+             <ImageView
+                 android:id="@+id/img_language"
+                 android:layout_width="wrap_content"
+                 android:layout_height="wrap_content"
+                 android:layout_gravity="center"
+                 android:layout_margin="@dimen/_5sdp"
+                 app:srcCompat="@drawable/language" />
+         </androidx.cardview.widget.CardView>
 
-        <include
-            android:id="@+id/included_language"
-            layout="@layout/item_langauge"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:elevation="2dp"
-            android:visibility="gone"
-            app:layout_constraintEnd_toEndOf="@+id/language"
-            app:layout_constraintTop_toBottomOf="@+id/language"
-            tools:visibility="visible" />-->
+         <include
+             android:id="@+id/included_language"
+             layout="@layout/item_langauge"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:layout_marginTop="4dp"
+             android:elevation="2dp"
+             android:visibility="gone"
+             app:layout_constraintEnd_toEndOf="@+id/language"
+             app:layout_constraintTop_toBottomOf="@+id/language"
+             tools:visibility="visible" />-->
 
         <ImageView
             android:id="@+id/imageView"
@@ -103,11 +104,11 @@
                     android:layout_marginTop="4dp"
                     android:background="@drawable/rec_bg_10rsp"
                     android:ems="1"
+                    android:fontFamily="@font/raleway_regular"
                     android:hint="@string/enter_first_name"
                     android:inputType="textPersonName"
                     android:padding="@dimen/_8sdp"
                     android:textSize="12sp"
-                    android:fontFamily="@font/raleway_regular"
                     app:layout_constraintEnd_toStartOf="@+id/guideline3"
                     app:layout_constraintHorizontal_bias="1.0"
                     app:layout_constraintStart_toStartOf="@+id/guideline2"
@@ -120,11 +121,11 @@
                     android:layout_marginTop="4dp"
                     android:background="@drawable/rec_bg_10rsp"
                     android:ems="1"
+                    android:fontFamily="@font/raleway_regular"
                     android:hint="@string/last_name"
                     android:inputType="textPersonName"
                     android:padding="@dimen/_8sdp"
                     android:textSize="12sp"
-                    android:fontFamily="@font/raleway_regular"
                     app:layout_constraintEnd_toStartOf="@+id/guideline3"
                     app:layout_constraintHorizontal_bias="1.0"
                     app:layout_constraintStart_toStartOf="@+id/guideline2"
@@ -137,11 +138,11 @@
                     android:layout_marginTop="4dp"
                     android:background="@drawable/rec_bg_10rsp"
                     android:ems="1"
+                    android:fontFamily="@font/raleway_regular"
                     android:hint="@string/email_id"
                     android:inputType="textEmailAddress"
                     android:padding="@dimen/_8sdp"
                     android:textSize="12sp"
-                    android:fontFamily="@font/raleway_regular"
                     app:layout_constraintEnd_toStartOf="@+id/guideline3"
                     app:layout_constraintHorizontal_bias="0.0"
                     app:layout_constraintStart_toStartOf="@+id/guideline2"
@@ -164,11 +165,11 @@
                         android:layout_height="0dp"
                         android:background="@android:color/transparent"
                         android:ems="1"
+                        android:fontFamily="@font/raleway_regular"
                         android:hint="@string/enter_password"
                         android:inputType="textPassword"
                         android:padding="@dimen/_8sdp"
                         android:textSize="12sp"
-                        android:fontFamily="@font/raleway_regular"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toStartOf="@+id/imageView15"
                         app:layout_constraintStart_toStartOf="parent"
@@ -239,11 +240,11 @@
                         android:layout_height="0dp"
                         android:background="@android:color/transparent"
                         android:ems="1"
+                        android:fontFamily="@font/raleway_regular"
                         android:hint="@string/enter_confirm_password"
                         android:inputType="textPassword"
                         android:padding="@dimen/_8sdp"
                         android:textSize="12sp"
-                        android:fontFamily="@font/raleway_regular"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toStartOf="@+id/imageView16"
                         app:layout_constraintStart_toStartOf="parent"
@@ -320,18 +321,20 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/confirm_password1" />
 
-                <TextView
-                    android:id="@+id/textView10"
+                <androidx.appcompat.widget.AppCompatCheckBox
+                    android:id="@+id/tvCheckBox"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
+                    android:button="@null"
+                    android:drawableStart="@drawable/ic_check"
                     android:drawablePadding="@dimen/_8sdp"
-                    android:gravity="center_vertical"
-                    android:textSize="14sp"
                     android:fontFamily="@font/raleway_regular"
-                    android:textColor="@color/black"
+                    android:gravity="center_vertical"
                     android:text="@string/terms_and_condition"
-                    app:drawableStartCompat="@drawable/ic_checked_true"
+                    android:textColor="@color/black"
+                    android:textSize="14sp"
+                    android:paddingStart="12dp"
                     app:layout_constraintEnd_toStartOf="@+id/guideline3"
                     app:layout_constraintStart_toStartOf="@+id/guideline2"
                     app:layout_constraintTop_toBottomOf="@+id/confirm_password1" />
@@ -344,7 +347,7 @@
                     android:layout_marginTop="24dp"
                     app:layout_constraintEnd_toStartOf="@+id/guideline3"
                     app:layout_constraintStart_toStartOf="@+id/guideline2"
-                    app:layout_constraintTop_toBottomOf="@+id/textView10" />
+                    app:layout_constraintTop_toBottomOf="@+id/tvCheckBox" />
 
                 <View
                     android:id="@+id/view"

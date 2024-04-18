@@ -741,4 +741,39 @@ open class M2ViewModel : ViewModel() {
                 error.value = it
             }) }
 
+
+    val tamaraPaymentResponse = MutableLiveData<TamaraPaymentResponse>()
+    fun tamaraPaymentSucessApi(access_token: String, order_id: String) {
+        disposable = api.tamaraPaymentSucess(
+            access_token = access_token, order_id =order_id ,
+        ).subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                tamaraPaymentResponse.value = it
+            }, {
+                error.value = it
+            })
+    }
+
+    val categoryListTestResponse = MutableLiveData<categoryListRespnse>()
+    fun categoryListTestApi(access_token: String, language: String) {
+        disposable = api.category_listTest(
+            access_token = access_token, language =language
+        ).subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                categoryListTestResponse.value = it
+            }, {
+                error.value = it
+            })
+    }
+
 }

@@ -14,14 +14,22 @@ import com.sugerplus.viewmodel.M7ViewModel
 class LegalActivity : BaseActivity<ActivityLegalBinding>(), View.OnClickListener {
     private lateinit var viewModel: M7ViewModel
     override fun getViewBinding(): ActivityLegalBinding {
-        return ActivityLegalBinding.inflate(layoutInflater) }
+        return ActivityLegalBinding.inflate(layoutInflater)
+    }
+
     override fun initControl() {
         setStatusBarTransparentNew()
     }
+
     override fun initViews() {
-        if (sharedPreference.language=="ar"){
-            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(
-                R.drawable.pink_arrow),null)
+        binding.tvReject.setOnClickListener(this)
+        binding.tvAccept.setOnClickListener(this)
+        if (sharedPreference.language == "ar") {
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(
+                null, null, resources.getDrawable(
+                    R.drawable.pink_arrow
+                ), null
+            )
 
         }
         viewModel = ViewModelProvider(this)[M7ViewModel::class.java]
@@ -30,33 +38,49 @@ class LegalActivity : BaseActivity<ActivityLegalBinding>(), View.OnClickListener
             viewModel.privacyPolicy(
                 access_token = SharedPreferenceUtil.getInstance(this).accessToken,
                 sharedPreference.language,
-                status = "0")
+                status = "0"
+            )
         } else if (intent.hasExtra("PrivacyPolicy")) {
             binding.tvName.text = getString(R.string.privacy_policy_)
             viewModel.privacyPolicy(
                 access_token = SharedPreferenceUtil.getInstance(this).accessToken,
                 sharedPreference.language,
-                status = "1")
+                status = "1"
+            )
         } else if (intent.hasExtra("Legal")) {
             viewModel.privacyPolicy(
                 access_token = SharedPreferenceUtil.getInstance(this).accessToken,
                 sharedPreference.language,
-                status = "2")
+                status = "2"
+            )
         } else if (intent.hasExtra("Help")) {
             binding.tvName.text = getString(R.string.help_setting)
             viewModel.privacyPolicy(
                 access_token = SharedPreferenceUtil.getInstance(this).accessToken,
                 sharedPreference.language,
-                status = "3")
+                status = "3"
+            )
         } else if (intent.hasExtra("AboutUs")) {
             binding.tvName.text = getString(R.string.about_us)
             viewModel.privacyPolicy(
                 access_token = SharedPreferenceUtil.getInstance(this).accessToken,
                 sharedPreference.language,
-                status = "5")
+                status = "5"
+            )
+        } else if (intent.hasExtra("signUpLegal")) {
+            binding.ll.visibility = View.VISIBLE
+            binding.tvBack.visibility = View.INVISIBLE
+            binding.tvName.text = getString(R.string.terms_conditions)
+            viewModel.privacyPolicy(
+                access_token = SharedPreferenceUtil.getInstance(this).accessToken,
+                sharedPreference.language,
+                status = "0"
+            )
         }
         binding.tvBack.setOnClickListener { onBackPressed() }
+
     }
+
     override fun observer() {
         viewModel.responsePrvacy.observe(this) {
             if (!it.response?.terms_and_condition.isNullOrEmpty()) {
@@ -88,6 +112,21 @@ class LegalActivity : BaseActivity<ActivityLegalBinding>(), View.OnClickListener
             R.id.tvBack -> {
                 onBackPressed()
             }
+            R.id.tvReject -> {
+                sharedPreference.termCondition = false
+                finish()
+            }
+            R.id.tvAccept -> {
+                sharedPreference.termCondition = true
+                finish()
+            }
         }
+    }
+
+    fun htmlToString(html: String): String {
+        // Replace line breaks and extra white spaces with a single space
+        val cleanedHtml = html.replace(Regex("\\s+"), " ")
+            .replace(Regex("(\\n|\\r)+"), "")
+        return android.text.Html.fromHtml(cleanedHtml).toString()
     }
 }

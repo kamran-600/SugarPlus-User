@@ -141,7 +141,6 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                         PackedTxt.typeface = typeface
                         ShippedTxt.typeface = typeface
                     }
-
                     Status.DELIVERED.value -> {
                         viewPicked.background = ContextCompat.getDrawable(
                             this@ItemOrderDetailsActivity,
@@ -230,9 +229,9 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
         }
     }
 
-    override fun rateOrderClick(id: String, position: Int) {
+    override fun rateOrderClick(id: String, position: Int, orderId: String) {
         dialog = ReteOrderDialog.newInstance(id)
-        dialog.setId(id)
+        dialog.setId(id, orderId = orderId)
         CommonUtils.removeFragment(supportFragmentManager, TAG)
         dialog.show(supportFragmentManager, TAG)
 
@@ -273,6 +272,8 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
             setCancelable(true)
         }.show()
     }
+
+
 
 
 }

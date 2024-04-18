@@ -48,7 +48,7 @@ class ChatAdapter(var supportArray: ArrayList<Chats>? = null) :
             } else {
                 holder.binding.mSenderMessage.text = supportArray?.get(position)?.message
                 Glide.with(context).load(supportArray?.get(position)?.senderImage)
-                    .placeholder(R.drawable.user).into(holder.binding.ivSenderImage)
+                    .placeholder(R.drawable.profile).into(holder.binding.ivSenderImage)
                 holder.binding.ccReciver.visibility = View.GONE
                 holder.binding.ccSender.visibility = View.VISIBLE
             }

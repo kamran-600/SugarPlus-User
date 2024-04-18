@@ -94,5 +94,6 @@ object AppConstant {
     const val changeLanguage="api/user/change_language"
     const val getTamaraPaymentGateway ="api/user/get_tamara_paymentgateway_link"
     const val shipmentOrderTrack="api/user/shipment_order_track"
+    const val tamaraPaymentSucess="api/user/tamara_payent_authorise_order"
 
 }

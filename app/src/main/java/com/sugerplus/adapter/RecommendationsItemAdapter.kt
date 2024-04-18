@@ -2,28 +2,18 @@ package com.sugerplus.adapter
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.content.Intent
-import android.content.SharedPreferences
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
-import androidx.core.content.contentValuesOf
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.squareup.picasso.Picasso
 import com.sugerplus.R
-import com.sugerplus.databinding.FragmentMessageDialogBinding
 import com.sugerplus.databinding.RecomendationItemBinding
 import com.sugerplus.response.ProductDetails
 import com.sugerplus.ui.other.MessageDialog
-import com.sugerplus.ui.product.ProductDetailsActivity
 import com.sugerplus.util.Enums
 import com.sugerplus.util.SharedPreferenceUtil
-import com.sugerplus.util.roundOffDecimalWithOne
-import com.sugerplus.util.showToastMessage
-import kotlin.reflect.typeOf
 
 
 class RecommendationsItemAdapter(
@@ -50,39 +40,47 @@ class RecommendationsItemAdapter(
             RecomendationItemBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return ViewHolder(binding)
     }
+
     @SuppressLint("ResourceAsColor")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
         holder.binding.apply {
             //Picasso.get().load(list[position].title_image).into(imglatestItem)
-            if (SharedPreferenceUtil.getInstance(context).language=="ar"){
-                if (list[position].name_ar!=null){
+            if (SharedPreferenceUtil.getInstance(context).language == "ar") {
+                if (list[position].name_ar != null) {
                     tvProductname.text = list[position].name_ar ?: ""
-                }else{
+                } else {
                     tvProductname.text = list[position].name ?: ""
                 }
-              if (list[position].subtitle_ar!=null) {
-                  tvLorem.text = list[position].subtitle_ar
-              }else{
-                  tvLorem.text = list[position].subtitle
-              }
-            }else{
+                if (list[position].subtitle_ar != null) {
+                    tvLorem.text = list[position].subtitle_ar
+                } else {
+                    tvLorem.text = list[position].subtitle
+                }
+            } else {
                 tvProductname.text = list[position].name ?: ""
                 tvLorem.text = list[position].subtitle
             }
             Glide.with(context).load(list[position].title_image).placeholder(R.drawable.item_img_bg)
                 .into(imglatestItem)
-            if (list[position].mrp!=list[position].selling_price) {
+            if ((list[position].mrp!! > list[position].selling_price!!)) {
                 tvpriceFour.text = "SAR ${list[position].mrp?.toInt()}"
+                tvSelingPrice.text = "SAR ${list[position].selling_price?.toFloat()}"
+
+            } else {
+                tvSelingPrice.text = "SAR ${list[position].selling_price?.toFloat()}"
+                tvSelingPrice.setTextColor(context.resources.getColor(R.color.black))
+
             }
-            tvSelingPrice.text = "SAR ${list[position].selling_price?.toInt()}"
-            if (list[position].avg_rating!=null) {
+            if (list[position].avg_rating != null) {
                 if (list[position].avg_rating == 0.0) {
                     tvRating.text = "0"
                 } else {
-                    tvRating.text =
-                        { list[position].avg_rating?.roundOffDecimalWithOne() ?: 0 }.toString()
-                } }
+                    tvRating.text = String.format("%.1f", list[position].avg_rating)
+                }
+            }else{
+                tvRating.text = "0"
+            }
             mainLayout.setOnClickListener {
                 list[position]._id?.let { it1 ->
                     listener22.onProductItemClick(it1)
@@ -138,7 +136,6 @@ class RecommendationsItemAdapter(
                     }
                 }
             }
-
             if (list[position].is_available == true) {
                 tvAdd.background = ContextCompat.getDrawable(context, R.drawable.add_bg)
                 tvAdd.text = context.getString(R.string.add)
@@ -167,6 +164,15 @@ class RecommendationsItemAdapter(
 
     override fun getItemCount(): Int {
         return list.size
+    }
+
+    override fun getItemId(position: Int): Long {
+        return super.getItemId(position)
+
+    }
+
+    override fun getItemViewType(position: Int): Int {
+        return super.getItemViewType(position)
     }
 
     interface ProductItemClickListener {

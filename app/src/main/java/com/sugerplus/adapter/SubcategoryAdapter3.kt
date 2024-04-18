@@ -9,10 +9,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.sugerplus.R
 import com.sugerplus.databinding.TextSubcategory2Binding
 import com.sugerplus.response.SubcategoriesDetails
+import com.sugerplus.response.categoryListRespnse
 import com.sugerplus.response.subsubCategoryResponse
 
 
-class SubcategoryAdapter3(val context: Context, val lis: ArrayList<subsubCategoryResponse.Response>) :
+class SubcategoryAdapter3(val context: Context, val lis: ArrayList<categoryListRespnse.Response>) :
     RecyclerView.Adapter<SubcategoryAdapter3.MyViewHolder>() {
     var selectedPosition = -1
     var previousPosition = -1

@@ -5,8 +5,6 @@ import android.content.Intent
 import android.util.Log
 import android.util.Patterns
 import android.view.View
-import androidx.core.content.ContextCompat
-import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
@@ -18,6 +16,7 @@ import com.sugerplus.R
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivitySignupBinding
 import com.sugerplus.ui.home.HomeActivity
+import com.sugerplus.ui.other.LegalActivity
 import com.sugerplus.ui.splash.SplashActivity
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
@@ -28,7 +27,7 @@ import com.sugerplus.util.setStatusBarTransparentNew
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 
-class SignupActivity : BaseActivity<ActivitySignupBinding>() {
+class SignupActivity : BaseActivity<ActivitySignupBinding>(), View.OnClickListener {
     private lateinit var viewModel: M2ViewModel
     private var mGoogleSignInClient: GoogleSignInClient? = null
     var socialType: String? = ""
@@ -37,16 +36,24 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
     override fun getViewBinding(): ActivitySignupBinding {
         return ActivitySignupBinding.inflate(layoutInflater)
     }
+    override fun onResume() {
+        super.onResume()
+        binding.tvCheckBox.isChecked = sharedPreference.termCondition
+    }
 
     @SuppressLint("UseCompatLoadingForDrawables")
     override fun initViews() {
         setStatusBarTransparentNew()
-        if (sharedPreference.language=="ar"){
-            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(
-                R.drawable.pink_arrow),null) }
+        if (sharedPreference.language == "ar") {
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(
+                null, null, resources.getDrawable(
+                    R.drawable.pink_arrow
+                ), null
+            )
+        }
         binding.included2.btnAction.text = getString(R.string.sign_up)
         viewModel = ViewModelProvider(this@SignupActivity)[M2ViewModel::class.java]
-/*....................LastSignedInAccount........Google SignIn -----------------------------------------------------*/
+        /*....................LastSignedInAccount........Google SignIn -----------------------------------------------------*/
         val gso =
             GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN).requestEmail().build()
         mGoogleSignInClient = GoogleSignIn.getClient(this, gso)
@@ -55,7 +62,10 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
             /*socialImage = acct.photoUrl.toString()*/
         }
     }
+
     override fun initControl() {
+
+        binding.tvCheckBox.setOnClickListener(this)
         binding.google.setOnClickListener {
             socialType = "1"
             signIn()
@@ -65,35 +75,35 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
         CommonUtils.showHidePass(binding.imageView15, binding.edtPassword, this)
         CommonUtils.showHidePass(binding.imageView16, binding.confirmPassword, this)
 
-       /* binding.language.setOnClickListener {
-            if (binding.includedLanguage.mainLayout11.isVisible) {
-                binding.includedLanguage.mainLayout11.visibility = View.GONE
-            } else {
-                binding.includedLanguage.mainLayout11.visibility = View.VISIBLE
-            }
-        }
+        /* binding.language.setOnClickListener {
+             if (binding.includedLanguage.mainLayout11.isVisible) {
+                 binding.includedLanguage.mainLayout11.visibility = View.GONE
+             } else {
+                 binding.includedLanguage.mainLayout11.visibility = View.VISIBLE
+             }
+         }
 
 
-        binding.includedLanguage.layoutArbic.setOnClickListener {
-            binding.imgLanguage.setImageDrawable(
-                ContextCompat.getDrawable(
-                    this,
-                    R.drawable.language_flag_arabic
-                )
-            )
-            binding.includedLanguage.mainLayout11.visibility = View.GONE
-        }
+         binding.includedLanguage.layoutArbic.setOnClickListener {
+             binding.imgLanguage.setImageDrawable(
+                 ContextCompat.getDrawable(
+                     this,
+                     R.drawable.language_flag_arabic
+                 )
+             )
+             binding.includedLanguage.mainLayout11.visibility = View.GONE
+         }
 
-        binding.includedLanguage.layoutEnglish.setOnClickListener {
-            binding.imgLanguage.setImageDrawable(
-                ContextCompat.getDrawable(
-                    this,
-                    R.drawable.language_flag_english
-                )
-            )
-            binding.includedLanguage.mainLayout11.visibility = View.GONE
+         binding.includedLanguage.layoutEnglish.setOnClickListener {
+             binding.imgLanguage.setImageDrawable(
+                 ContextCompat.getDrawable(
+                     this,
+                     R.drawable.language_flag_english
+                 )
+             )
+             binding.includedLanguage.mainLayout11.visibility = View.GONE
 
-        }*/
+         }*/
     }
 
     override fun observer() {
@@ -109,8 +119,8 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
                 sharedPreference.email_id = it.email ?: ""
                 sharedPreference.accessToken = it.accessToken ?: ""
                 sharedPreference.mobileNumber = it.mobileNumber ?: ""
-                sharedPreference.profile_image=it.profileImage
-                sharedPreference.id=it.id.toString()
+                sharedPreference.profile_image = it.profileImage
+                sharedPreference.id = it.id.toString()
             }
         }
         viewModel.progress.observe(this) {
@@ -141,8 +151,11 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
                 sharedPreference.lastName = it.last_name ?: ""
                 sharedPreference.email_id = it.email ?: ""
                 sharedPreference.mobileNumber = it.mobile_number ?: ""
-                sharedPreference.id=it._id.toString()
-            } } }
+                sharedPreference.id = it._id.toString()
+            }
+        }
+    }
+
     private fun signup() {
         val firstName = binding.edtFirstName.text.toString()
         val lastName = binding.edtLastName.text.toString()
@@ -176,14 +189,18 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
             params[Enums.device_token.toString()] = sharedPreference.deviceToken
             params[Enums.confirm_password.toString()] = confirmPassword
             viewModel.doSignup(params, language = sharedPreference.language)
-        } }
+        }
+    }
+
     private fun signIn() {
         val intent = mGoogleSignInClient!!.signInIntent
         startActivityForResult(intent, 1000)
     }
+
     /*.....................GoogleSignIn onActivityResult................................*/
     override fun onActivityResult(
-        requestCode: Int, resultCode: Int, data: Intent?) {
+        requestCode: Int, resultCode: Int, data: Intent?
+    ) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 1000) {
             val task = GoogleSignIn.getSignedInAccountFromIntent(data)
@@ -200,7 +217,24 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>() {
                     email = account?.email.toString(),
                     first_name = account?.givenName.toString(),
                     last_name = account?.familyName.toString(),
-                    profile_image =account?.photoUrl.toString())
+                    profile_image = account?.photoUrl.toString()
+                )
             } catch (e: ApiException) {
                 Log.e("TAG", "signInResult:failed code=" + e.message)
-            } } } }
+            }
+        }
+    }
+
+    override fun onClick(v: View?) {
+        when (v?.id) {
+            R.id.tvCheckBox -> {
+                binding.tvCheckBox.isChecked = sharedPreference.termCondition
+                val intent = Intent(this, LegalActivity::class.java)
+                    .putExtra("signUpLegal", "signUpLegal")
+                startActivityForResult(intent, 2)
+
+
+            }
+        }
+    }
+}

@@ -55,7 +55,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/raleway_semibold"
         android:text="@string/contact_us_form"
-        android:textColor="@color/black"
+        android:textColor="#B65A23"
         android:textSize="16sp"
         app:layout_constraintBaseline_toBaselineOf="@+id/tv_back"
         app:layout_constraintEnd_toEndOf="parent"

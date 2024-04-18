@@ -507,6 +507,7 @@
                                 android:text="@string/apply"
                                 android:textAllCaps="false"
                                 android:textColor="@color/white"
+                                android:layout_marginEnd="5dp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintHorizontal_bias="0.5"
@@ -822,7 +823,6 @@
                             android:layout_marginEnd="16dp"
                             android:text=""
                             android:textColor="@color/projectcolor"
-
                             app:drawableTint="@color/projectcolor"
                             app:layout_constraintBaseline_toBaselineOf="@+id/textView69"
                             app:layout_constraintEnd_toEndOf="parent" />

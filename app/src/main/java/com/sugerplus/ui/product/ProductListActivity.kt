@@ -22,6 +22,7 @@ import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityProductListBinding
 import com.sugerplus.request.subSubCategoryRequest
 import com.sugerplus.response.SubcategoriesDetails
+import com.sugerplus.response.categoryListRespnse
 import com.sugerplus.response.subsubCategoryResponse
 import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.util.CommonUtils
@@ -54,6 +55,10 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(), ProductS
         return ActivityProductListBinding.inflate(layoutInflater)
     }
 
+    override fun onResume() {
+        super.onResume()
+        m2ViewModel.categoryListTestApi(access_token = sharedPreference.accessToken, language = sharedPreference.language)
+    }
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
         window.insetsController?.setSystemBarsAppearance(
@@ -153,41 +158,42 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(), ProductS
     }
 
     override fun observer() {
-        m2ViewModel.subsubCategoryresponse.observe(this){
+        m2ViewModel.categoryListTestResponse.observe(this){
             it?.response?.let {
-                val subCatList = ArrayList<subsubCategoryResponse.Response>()
+                val subCatList = ArrayList<categoryListRespnse.Response>()
                 subCatList.addAll(it)
                 val subcategoriesAdapter =
-                    SubcategoriesAdapter2(this@ProductListActivity,object :SubcategoriesAdapter2.ItemClickListener{
-                        override fun onItemClick(subsubCatId: String) {
-                            val params = HashMap<Any?, Any?>()
-                            params[Enums.category.toString()] = ""
-                            params[Enums.discount_upto.toString()] = disUpto
-                            params[Enums.max_price.toString()] = maxPrice
-                            params[Enums.sort_by.toString()] = sortBy
-                            params[Enums.min_price] = minPrice
-                            params[Enums.sub_category] = ""
-                            params[Enums.sub_sub_category]=subsubCatId?:""
-                            m2ViewModel.getProductList(sharedPreference.accessToken,sharedPreference.language, params)
-                        }
-                    }, subCatList, sub_sub_category?:"")
-             //   subcategoriesAdapter.click(this@ProductListActivity)
+                    SubcategoriesAdapter2(
+                        this@ProductListActivity,
+                        object : SubcategoriesAdapter2.ItemClickListener {
+                            override fun onItemClick(subsubCatId: String) {
+                                val params = HashMap<Any?, Any?>()
+                                params[Enums.category.toString()] = ""
+                                params[Enums.discount_upto.toString()] = disUpto
+                                params[Enums.max_price.toString()] = maxPrice
+                                params[Enums.sort_by.toString()] = sortBy
+                                params[Enums.min_price] = minPrice
+                                params[Enums.sub_category] = ""
+                                params[Enums.sub_sub_category] = subsubCatId ?: ""
+                                m2ViewModel.getProductList(
+                                    sharedPreference.accessToken,
+                                    sharedPreference.language,
+                                    params
+                                )
+                            }
+                        },
+                        subCatList,
+                        sub_sub_category ?: ""
+                    )
+                //   subcategoriesAdapter.click(this@ProductListActivity)
                 binding.rvSubcategories.adapter = subcategoriesAdapter
                 filterSheet = ProductFilterSheet.newInstance(subCatList, "hffhh")
                 filterSheet.setListener(this@ProductListActivity)
             }
-/*
-            it?.response?.let {
-                var subCatList = ArrayList<subsubCategoryResponse.Response>()
-            //    subCatList.addAll(it)
-                val subcategoriesAdapter =
-                    SubcategoriesAdapter2(this@ProductListActivity, it, sub_sub_category?:"")
-                subcategoriesAdapter.setListener(this@ProductListActivity)
-                binding.rvSubcategories.adapter = subcategoriesAdapter
-                filterSheet = ProductFilterSheet.newInstance(it, "hffhh")
-                filterSheet.setListener(this@ProductListActivity)
-            }
-*/
+
+        }
+        m2ViewModel.subsubCategoryresponse.observe(this){
+
 
         }
         m2ViewModel.progress.observe(this@ProductListActivity) {
@@ -195,6 +201,7 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(), ProductS
                 View.VISIBLE else binding.progressCircular.visibility = View.INVISIBLE
         }
         m2ViewModel.addFavoritesRes.observe(this){
+            showToast(it.message.toString())
            // Toast.makeText(this,it.message, Toast.LENGTH_SHORT).show()
         }
         m2ViewModel.error.observe(this@ProductListActivity) {
@@ -214,6 +221,7 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(), ProductS
                 )
                 adapter.setListener(this@ProductListActivity)
                 binding.productList.adapter = adapter
+                binding.productList.setItemViewCacheSize(item.size)
                 adapter.notifyDataSetChanged()
             } ?: kotlin.run {
                 Log.e(TAG, "No Data")
@@ -364,6 +372,7 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(), ProductS
         CommonUtils.removeFragment(supportFragmentManager, TAG)
         messageDialog.show(supportFragmentManager, TAG)
     }
+
     private fun notifyBottomSheett(id:String) {
         val customDialog = Dialog(this)
         customDialog.requestWindowFeature(Window.FEATURE_NO_TITLE)

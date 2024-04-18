@@ -49,6 +49,7 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
         viewModel.getAddress(sharedPreference.accessToken,sharedPreference.language)
         adapter = AddressListAdapter(this)
         adapter.setRedirectedFrom(redirected_from)
+
     }
 
     override fun onBillingAddress(data: AddressData) {
@@ -80,7 +81,9 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
                 adapter.setData(addressData)
                 adapter.setListener(this)
                 binding.rvAddressList.adapter = adapter
+                binding.rvAddressList.setItemViewCacheSize(addressData.size)
             }
+            binding.rvAddressList.adapter?.notifyDataSetChanged()
             if (it.response?.size==0){
                 binding.saveBtn.visibility=View.GONE
             }else{
@@ -89,6 +92,7 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
         }
         viewModel.deleteAddressRes.observe(this) {
             // showToastMessage(it.message ?: "")
+
             viewModel.getAddress(sharedPreference.accessToken,sharedPreference.language)
         }
 

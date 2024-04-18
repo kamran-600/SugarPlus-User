@@ -80,6 +80,8 @@
                 android:layout_marginTop="4dp"
                 android:background="@drawable/discount_cut_line"
                 android:text=""
+                android:textSize="12sp"
+                android:fontFamily="@font/raleway_semibold"
                 app:layout_constraintStart_toStartOf="@+id/tv_sub_discount"
                 app:layout_constraintTop_toBottomOf="@+id/tv_sub_discount" />
 
@@ -88,8 +90,10 @@
                 style="@style/_mon_regular"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="5dp"
                 android:text=""
+                android:textSize="12sp"
+                android:fontFamily="@font/raleway_semibold"
                 android:textColor="@color/projectcolor"
                 app:layout_constraintBaseline_toBaselineOf="@+id/tv_mrp"
                 app:layout_constraintStart_toEndOf="@+id/tv_mrp" />

@@ -11,12 +11,14 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import java.text.SimpleDateFormat
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Date
+import java.util.Locale
 
 
 fun myLog(string :String){
@@ -35,7 +37,7 @@ fun checkDate(timestam:Long):String {
     val yesterday = today.minusDays(1)
 
     when {
-        date == today -> return "today"
+        date == today -> return "Today"
         date == yesterday -> return "Yesterday"
         else -> {
             val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
@@ -180,6 +182,13 @@ fun AppCompatActivity.statusBarTransparent() {
     }
 
 
+
+}
+fun formatDate(inputDate: String): String {
+    val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
+    val outputFormat = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
+    val date: Date = inputFormat.parse(inputDate) ?: return ""
+    return outputFormat.format(date)
 }
 
 

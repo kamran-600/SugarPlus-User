@@ -51,6 +51,22 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
                     R.drawable.pink_arrow
                 ), null
             )
+            binding.imgLanguage.setImageDrawable(
+                ContextCompat.getDrawable(
+                    this,
+                    R.drawable.language_flag_arabic
+                )
+            )
+            binding.tvLang.text =getString(R.string.arr)
+        }else{
+            binding.imgLanguage.setImageDrawable(
+                ContextCompat.getDrawable(
+                    this,
+                    R.drawable.language_flag_english
+                )
+            )
+            binding.tvLang.text = getString(R.string.eng)
+
         }
         FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
             if (task.isSuccessful) {
@@ -102,6 +118,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
                     R.drawable.language_flag_arabic
                 )
             )
+            binding.tvLang.text = getString(R.string.arr)
             binding.includedLanguage.mainLayout11.visibility = View.GONE
         }
         binding.includedLanguage.layoutEnglish.setOnClickListener {
@@ -115,6 +132,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
                     R.drawable.language_flag_english
                 )
             )
+            binding.tvLang.text = getString(R.string.eng)
             binding.includedLanguage.mainLayout11.visibility = View.GONE
         }
     }

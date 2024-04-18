@@ -5,7 +5,6 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Build
-import android.os.Handler
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -50,8 +49,6 @@ import com.sugerplus.util.ErrorUtil.TAG
 import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.util.showToast
 import com.sugerplus.viewmodel.M2ViewModel
-import okhttp3.OkHttpClient
-import okhttp3.Request
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -61,12 +58,11 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
     lateinit var viewModel: M2ViewModel
     var finalPrice: Float? = 0f
     var radioPosition: Int? = 0
-    var newUrl: String? = ""
     var checkoutUrl: String? = ""
     var successUrl: String? = ""
-    var tamaraOrderID:String?=""
-    var tamaraDate:String?=""
-    var tamarAmount:String?=""
+    var tamaraOrderID: String? = ""
+    var tamaraDate: String? = ""
+    var tamarAmount: String? = ""
     override fun getViewBinding(): ActivityPaymentBinding {
         return ActivityPaymentBinding.inflate(layoutInflater)
     }
@@ -94,7 +90,6 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
                 binding.mWebView.settings.domStorageEnabled = true
                 binding.mWebView.loadUrl(checkoutUrl ?: "")
                 openWebView()
-
             } else {
                 binding.progressBar1233.visibility = View.VISIBLE
                 myFatoorahPaymentGateway()
@@ -124,11 +119,11 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
         val data = intent.getStringExtra(Enums.place_order.toString()).toString()
         if (data.isNotEmpty() && data != "null") {
             val place = Gson().fromJson(data, PlaceOrderModel::class.java)
-            tamaraOrderID= place.product_id.toString()
-            binding.totalMrp.text = "SAR${place.total_mrp}"
-            binding.totalFinally.text = "SAR${place.total_amount}"
-            binding.tvTax.text = "+SAR " + place.tax
-            binding.tvShippingAmt.text = "+SAR" + place.shipping_price
+            tamaraOrderID = place.product_id.toString()
+            binding.totalMrp.text = "SAR ${place.total_mrp.toFloat()}"
+            binding.totalFinally.text = "SAR ${place.total_amount.toFloat()}"
+          //  binding.tvTax.text = "+SAR " + place.tax
+            binding.tvShippingAmt.text = "+SAR " + place.shipping_price.toFloat()
             finalPrice = place.total_amount.toFloat()
             binding.tvShippingCom.text = place.shipping_company_data?.vendor_name
         }
@@ -153,9 +148,10 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
             )
         )
     }
-
-
     override fun observer() {
+        viewModel.tamaraPaymentResponse.observe(this) {
+            showDialogTamara()
+        }
         viewModel.tamaraPaymentgatewayResponse.observe(this) {
             checkoutUrl = it.response?.checkout_url
         }
@@ -185,8 +181,8 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
             val tvamount = v.findViewById<TextView>(R.id.tvAmount)
             val btn = v.findViewById<TextView>(R.id.aa)
             order.text = "# ${data.order_id}"
-            tamaraDate=date.toString()
-            tamarAmount=tvamount.toString()
+            tamaraDate = date.toString()
+            tamarAmount = tvamount.toString()
             getdata(order, tvamount, date)
             btn.setOnClickListener {
                 dialog.dismiss()
@@ -268,129 +264,136 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
                 }
             }
         }
-        if (radioPosition == 0) {
-            val request: MFExecutePaymentRequest =
-                MFExecutePaymentRequest(2, finalPrice?.toDouble())
-            request.userDefinedField = "CK-123455"
-            MFSDK.executePayment(
-                this,
-                request,
-                MFAPILanguage.EN,
-                onInvoiceCreated = { Log.d(TAG, "invoiceId: $it") }
-            ) { _: String, result: MFResult<MFGetPaymentStatusResponse> ->
-                when (result) {
-                    is MFResult.Success -> {
-                        /*...............Sucess Api.........Api hit eventPayment..................................*/
-                        val req =
-                            RequestPayment(
-                                "card",
-                                "1",
-                                intent.getStringExtra("orderid").toString(),
-                                result.response.invoiceTransactions?.get(0)?.transactionId.toString(),
-                                order_type = "1",
-                                0,
-                                payment_gateway_response_my_fatoorah = result.response,
-                                payment_gateway_response_tamara = null
-                            )
-                        viewModel.confirmOrder(
-                            SharedPreferenceUtil.getInstance(this).accessToken,
-                            sharedPreference.language,
-                            req
-                        )
-                        /*............................DialogPayment Sucess.................................*/
-                        Log.d(TAG, "Response: " + Gson().toJson(result.response))
-                    }
-
-                    is MFResult.Fail -> {
-                        showToast(result.error.message.toString())
-                        Log.d(TAG, "Fail: " + Gson().toJson(result.error))
-                    }
-
-                    else -> {}
-                }
-            }
-        } else if (radioPosition == 4) {
-            val request: MFExecutePaymentRequest =
-                MFExecutePaymentRequest(32, finalPrice?.toDouble())
-            request.userDefinedField = "CK-123455"
-            MFSDK.executePayment(
-                this,
-                request,
-                MFAPILanguage.EN,
-                onInvoiceCreated = { Log.d(TAG, "invoiceId: $it") }
-            ) { _: String, result: MFResult<MFGetPaymentStatusResponse> ->
-                when (result) {
-                    is MFResult.Success -> {
-                        /*...............Sucess Api.........Api hit eventPayment..................................*/
-                        val req =
-                            RequestPayment(
-                                "card",
-                                "1",
-                                intent.getStringExtra("orderid").toString(),
-                                result.response.invoiceTransactions?.get(0)?.transactionId.toString(),
-                                order_type = "1",
-                                0,
-                                payment_gateway_response_my_fatoorah = result.response,
-                                payment_gateway_response_tamara = null
-                            )
-                        viewModel.confirmOrder(
-                            SharedPreferenceUtil.getInstance(this).accessToken,
-                            sharedPreference.language,
-                            req
-                        )
-                        /*............................DialogPayment Sucess.................................*/
-                        Log.d(TAG, "Response: " + Gson().toJson(result.response))
-                    }
-
-                    is MFResult.Fail -> {
-                        showToast(result.error.message.toString())
-                        Log.d(TAG, "Fail: " + Gson().toJson(result.error))
-                    }
-
-                    else -> {}
-                }
-            }
-        } else {
-            val request: MFExecutePaymentRequest =
-                MFExecutePaymentRequest(2, finalPrice?.toDouble())
-            request.userDefinedField = "CK-123455"
-            MFSDK.executePayment(
-                this,
-                request,
-                MFAPILanguage.EN,
-                onInvoiceCreated = { Log.d(TAG, "invoiceId: $it") }
-            ) { invoiceId: String, result: MFResult<MFGetPaymentStatusResponse> ->
-                when (result) {
-                    is MFResult.Success -> {
-                        Log.d(TAG, "Response: " + Gson().toJson(result.response))
-                        /*...............Sucess Api.........Api hit eventPayment..................................*/
-                        val req =
-                            RequestPayment(
-                                "card",
-                                "1",
-                                intent.getStringExtra("orderid").toString(),
-                                result.response.invoiceTransactions?.get(0)?.transactionId.toString(),
-                                order_type = "1",
-                                0,
-                                payment_gateway_response_my_fatoorah = result.response,
-                                payment_gateway_response_tamara = null,
-
+        when (radioPosition) {
+            0 -> {
+                val request: MFExecutePaymentRequest =
+                    MFExecutePaymentRequest(2, finalPrice?.toDouble())
+                request.userDefinedField = "CK-123455"
+                MFSDK.executePayment(
+                    this,
+                    request,
+                    MFAPILanguage.EN,
+                    onInvoiceCreated = { Log.d(TAG, "invoiceId: $it") }
+                ) { _: String, result: MFResult<MFGetPaymentStatusResponse> ->
+                    when (result) {
+                        is MFResult.Success -> {
+                            /*...............Sucess Api.........Api hit eventPayment..................................*/
+                            val req =
+                                RequestPayment(
+                                    result.response.invoiceTransactions?.get(0)?.paymentGateway?:"card",
+                                    "1",
+                                    intent.getStringExtra("orderid").toString(),
+                                    result.response.invoiceTransactions?.get(0)?.transactionId.toString(),
+                                    order_type = "1",
+                                    0,
+                                    payment_gateway_response_my_fatoorah = result.response,
+                                    payment_gateway_response_tamara = null
                                 )
-                        viewModel.confirmOrder(
-                            SharedPreferenceUtil.getInstance(this).accessToken,
-                            sharedPreference.language,
-                            req
-                        )
-                        /*............................DialogPayment Sucess.................................*/
-                        Log.d(TAG, "Response: " + Gson().toJson(result.response))
-                    }
+                            viewModel.confirmOrder(
+                                SharedPreferenceUtil.getInstance(this).accessToken,
+                                sharedPreference.language,
+                                req
+                            )
+                            /*............................DialogPayment Sucess.................................*/
+                            Log.d(TAG, "Response: " + Gson().toJson(result.response))
+                        }
 
-                    is MFResult.Fail -> {
-                        showToast(result.error.message.toString())
-                        Log.d(TAG, "Fail: " + Gson().toJson(result.error))
-                    }
+                        is MFResult.Fail -> {
+                            showToast(result.error.message.toString())
+                            Log.d(TAG, "Fail: " + Gson().toJson(result.error))
+                        }
 
-                    else -> {}
+                        else -> {}
+                    }
+                }
+            }
+
+            4 -> {
+                val request: MFExecutePaymentRequest =
+                    MFExecutePaymentRequest(32, finalPrice?.toDouble())
+                request.userDefinedField = "CK-123455"
+                MFSDK.executePayment(
+                    this,
+                    request,
+                    MFAPILanguage.EN,
+                    onInvoiceCreated = { Log.d(TAG, "invoiceId: $it") }
+                ) { _: String, result: MFResult<MFGetPaymentStatusResponse> ->
+                    when (result) {
+                        is MFResult.Success -> {
+                            /*...............Sucess Api.........Api hit eventPayment..................................*/
+                            val req =
+                                RequestPayment(
+                                    result.response.invoiceTransactions?.get(0)?.paymentGateway?:"card",
+                                    "1",
+                                    intent.getStringExtra("orderid").toString(),
+                                    result.response.invoiceTransactions?.get(0)?.transactionId.toString(),
+                                    order_type = "1",
+                                    0,
+                                    payment_gateway_response_my_fatoorah = result.response,
+                                    payment_gateway_response_tamara = null
+                                )
+                            viewModel.confirmOrder(
+                                SharedPreferenceUtil.getInstance(this).accessToken,
+                                sharedPreference.language,
+                                req
+                            )
+                            /*............................DialogPayment Sucess.................................*/
+                            Log.d(TAG, "Response: " + Gson().toJson(result.response))
+                        }
+
+                        is MFResult.Fail -> {
+                            showToast(result.error.message.toString())
+                            Log.d(TAG, "Fail: " + Gson().toJson(result.error))
+                        }
+
+                        else -> {}
+                    }
+                }
+            }
+
+            else -> {
+                val request: MFExecutePaymentRequest =
+                    MFExecutePaymentRequest(2, finalPrice?.toDouble())
+                request.userDefinedField = "CK-123455"
+                MFSDK.executePayment(
+                    this,
+                    request,
+                    MFAPILanguage.EN,
+                    onInvoiceCreated = { Log.d(TAG, "invoiceId: $it") }
+                ) { invoiceId: String, result: MFResult<MFGetPaymentStatusResponse> ->
+                    when (result) {
+                        is MFResult.Success -> {
+                            result.response.invoiceTransactions?.get(0)?.paymentGateway
+                            Log.d(TAG, "Response: " + Gson().toJson(result.response))
+                            /*...............Sucess Api.........Api hit eventPayment..................................*/
+                            val req =
+                                RequestPayment(
+                                    result.response.invoiceTransactions?.get(0)?.paymentGateway?:"card",
+                                    "1",
+                                    intent.getStringExtra("orderid").toString(),
+                                    result.response.invoiceTransactions?.get(0)?.transactionId.toString(),
+                                    order_type = "1",
+                                    0,
+                                    payment_gateway_response_my_fatoorah = result.response,
+                                    payment_gateway_response_tamara = null,
+
+                                    )
+                            viewModel.confirmOrder(
+                                SharedPreferenceUtil.getInstance(this).accessToken,
+                                sharedPreference.language,
+                                req
+                            )
+                            /*............................DialogPayment Sucess.................................*/
+                            Log.d(TAG, "Response: " + Gson().toJson(result.response))
+                        }
+
+                        is MFResult.Fail -> {
+                            showToast(result.error.message.toString())
+                            Log.d(TAG, "Fail: " + Gson().toJson(result.error))
+                        }
+
+                        else -> {}
+                    }
                 }
             }
         }
@@ -432,10 +435,10 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
                 successUrl = url
                 val srt = successUrl.toString()
                 if (url!!.contains("https://sugar-plus.co/admin_panel/tamara-payment/success")) {
-                    Handler().postDelayed({
-                        showDialogTamara()
-                        showToast("payment success")
-                    }, 3000)
+                    viewModel.tamaraPaymentSucessApi(
+                        access_token = sharedPreference.accessToken,
+                        order_id = intent.getStringExtra("orderid").toString()
+                    )
 
                 } else if (url!!.contains("https://sugar-plus.co/admin_panel/tamara-payment/cancel")) {
                     showToast("payment cancel")
@@ -446,11 +449,12 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
                     finish()
                 }
             }
+
             override fun shouldOverrideUrlLoading(view: WebView?, url: String): Boolean {
                 return false
             }
-            override fun onPageFinished(view: WebView?, url: String?) {
 
+            override fun onPageFinished(view: WebView?, url: String?) {
             }
 
             override fun shouldInterceptRequest(
@@ -462,6 +466,7 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
             }
         }
     }
+
     private fun showDialogTamara() {
         val dialog = AlertDialog.Builder(this).create()
         val v = LayoutInflater.from(this).inflate(R.layout.payment_success, null)
@@ -474,8 +479,8 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
             val tvamount = v.findViewById<TextView>(R.id.tvAmount)
             val btn = v.findViewById<TextView>(R.id.aa)
             order.text = "# ${intent.getStringExtra("paymentOrderID").toString()}"
-            tamaraDate=date.toString()
-            tamarAmount=tvamount.toString()
+            tamaraDate = date.toString()
+            tamarAmount = tvamount.toString()
             getdata(order, tvamount, date)
             btn.setOnClickListener {
                 dialog.dismiss()

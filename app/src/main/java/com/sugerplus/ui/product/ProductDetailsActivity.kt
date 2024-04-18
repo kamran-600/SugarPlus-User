@@ -168,7 +168,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                 params1[Enums.device_token.toString()] = sharedPreference.deviceToken
                 viewModel.addToCart(sharedPreference.accessToken,sharedPreference.language, params1)
             } } }
-    @SuppressLint("SuspiciousIndentation")
+    @SuppressLint("SuspiciousIndentation", "StringFormatMatches", "StringFormatInvalid")
     override fun observer() {
         viewModel.notifyRes.observe(this@ProductDetailsActivity) {
             showToast("Product notify successfully")
@@ -224,8 +224,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                         binding.tvSubtitle.text = product.subtitle.toString()
                     }
                     binding.tvShade.text = product.varient?.first()?.shade
-                    binding.tvSelingPrice.text =
-                        getString(R.string.sar, product.selling_price?.toInt())
+
                     if (product.avg_rating != null) {
                         if (product.avg_rating==0.0){
                             binding.tvRating.text ="0"
@@ -235,8 +234,18 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                     }
                     if (product.mrp!=product.selling_price) {
                         binding.tvMrp.text = "SAR ${product.mrp?.toInt()}"
+                        binding.tvSelingPrice.text =
+                            getString(R.string.sar, product.selling_price?.toFloat())
+                    }else{
+                        binding.tvSelingPrice.text =
+                            getString(R.string.sar, product.selling_price?.toFloat())
+                        binding.tvSelingPrice.setTextColor(resources.getColor(R.color.black))
                     }
-                    binding.tvDiscount.text = "${product.discount}% OFF"
+                    if (product.discount?.toInt()!=0) {
+                        binding.tvDiscount.text = "${product.discount}% OFF"
+                    }else{
+                        binding.tvDiscount.visibility=View.GONE
+                    }
 
                     product.varient?.let { it1 ->
                         variantAdapter.setData(it1)

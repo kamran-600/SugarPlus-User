@@ -1,37 +1,33 @@
 package com.sugerplus.ui.home
 
 import android.annotation.SuppressLint
+import android.app.Dialog
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.view.Window
+import android.view.WindowManager
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.viewpager2.widget.ViewPager2
-import co.tamara.sdk.PaymentResult
-import co.tamara.sdk.TamaraPayment
-import co.tamara.sdk.TamaraPaymentHelper
 import com.dietstationrestaurant.Localization.LocaleHelper
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.messaging.FirebaseMessaging
-import com.google.gson.Gson
-import com.myfatoorah.sdk.entity.executepayment.MFExecutePaymentRequest
-import com.myfatoorah.sdk.entity.initiatepayment.MFInitiatePaymentRequest
-import com.myfatoorah.sdk.entity.initiatepayment.MFInitiatePaymentResponse
-import com.myfatoorah.sdk.entity.paymentstatus.MFGetPaymentStatusResponse
-import com.myfatoorah.sdk.enums.MFAPILanguage
 import com.myfatoorah.sdk.enums.MFCountry
-import com.myfatoorah.sdk.enums.MFCurrencyISO
 import com.myfatoorah.sdk.enums.MFEnvironment
-import com.myfatoorah.sdk.views.MFResult
 import com.myfatoorah.sdk.views.MFSDK
 import com.sugerplus.R
 import com.sugerplus.adapter.HomeCategoryAdapter
@@ -41,7 +37,6 @@ import com.sugerplus.adapter.ViewPagerBannerAdapter
 import com.sugerplus.adapter.clickBanner
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentHomeBinding
-import com.sugerplus.request.RequestPayment
 import com.sugerplus.response.BannerData
 import com.sugerplus.response.ProductDetails
 import com.sugerplus.ui.Notification.NotificationActivity
@@ -55,7 +50,6 @@ import com.sugerplus.util.Const.showToast
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.SharedPreferenceUtil
-import com.sugerplus.util.showToast
 import com.sugerplus.viewmodel.M2ViewModel
 import com.sugerplus.viewmodel.M7ViewModel
 
@@ -68,7 +62,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
     private var numPages = 0
     var handler: Handler? = Handler(Looper.getMainLooper())
     private var currentPageBannerTop = 0
-    val DELAY_MS: Long = 2000
+    val DELAY_MS: Long = 3000
     val TAG = HomeFragment::class.java.simpleName
     val list = ArrayList<ProductDetails>()
     private val messageDialog: MessageDialog by lazy {
@@ -103,8 +97,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
         m2ViewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         viewModel = ViewModelProvider(this)[M7ViewModel::class.java]
     }
+
     override fun onResume() {
         super.onResume()
+        binding.rvCourseFeatured.isNestedScrollingEnabled = false
+
         m2ViewModel.homePage(sharedPreference.accessToken, language = sharedPreference.language)
         binding.rvCourseFeatured.adapter =
             RecommendationsItemAdapter(requireContext(), list, Enums.product.toString())
@@ -112,12 +109,27 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
             access_token = SharedPreferenceUtil.getInstance(requireContext()).accessToken,
             language = SharedPreferenceUtil.getInstance(requireContext()).language
         )
+        if (sharedPreference.language == "ar") {
+            binding.language.setImageDrawable(
+                ContextCompat.getDrawable(
+                    requireContext(),
+                    R.drawable.language_flag_arabic
+                )
+            )
+            binding.tvLang.text =getString(R.string.arr)
+        } else {
+            binding.language.setImageDrawable(
+                ContextCompat.getDrawable(
+                    requireContext(),
+                    R.drawable.language_flag_english
+                )
+            )
+            binding.tvLang.text =getString(R.string.eng)
+        }
     }
 
+    @SuppressLint("SetTextI18n")
     override fun initControl() {
-        binding.imglocation.setOnClickListener {
-            myFatoorahPaymentGateway()
-        }
         binding.searchBox.setOnClickListener {
             startActivity(Intent(requireContext(), SearchProductActivity::class.java))
             /*  if (sharedPreference.isLogin)
@@ -128,7 +140,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
             startActivity(
                 Intent(requireContext(), ProductListActivity::class.java)
                     .putExtra(Enums.category.toString(), "")
-                    .putExtra(Enums.redirected_from.toString(), Enums.recommendation.toString()))
+                    .putExtra(Enums.redirected_from.toString(), Enums.recommendation.toString())
+            )
         }
         binding.language.setOnClickListener {
             if (binding.includedLanguage.mainLayout11.isVisible) {
@@ -138,7 +151,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
             }
         }
         binding.includedLanguage.layoutArbic.setOnClickListener {
-           // m2ViewModel.changeLanguage(access_token = sharedPreference.accessToken,language = "ar")
+            // m2ViewModel.changeLanguage(access_token = sharedPreference.accessToken,language = "ar")
 
             sharedPreference.language = "ar"
             startActivity(Intent(requireContext(), HomeActivity::class.java))
@@ -151,11 +164,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
                     R.drawable.language_flag_arabic
                 )
             )
+            binding.tvLang.text = getString(R.string.arr)
             binding.includedLanguage.mainLayout11.visibility = View.GONE
         }
         binding.includedLanguage.layoutEnglish.setOnClickListener {
-          //  m2ViewModel.changeLanguage(access_token = sharedPreference.accessToken,language = "en")
-
+            //  m2ViewModel.changeLanguage(access_token = sharedPreference.accessToken,language = "en")
 
 
             sharedPreference.language = "en"
@@ -169,6 +182,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
                     R.drawable.language_flag_english
                 )
             )
+            binding.tvLang.text = getString(R.string.eng)
             binding.includedLanguage.mainLayout11.visibility = View.GONE
         }
         binding.tvCatViewall.setOnClickListener {
@@ -184,9 +198,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
     }
 
     override fun observer() {
-        m2ViewModel.changeLanguageResponse.observe(this){
-         //   sharedPreference.language = it.response?.language.toString()
-            showToast(requireContext(),it.message.toString())
+        m2ViewModel.changeLanguageResponse.observe(this) {
+            //   sharedPreference.language = it.response?.language.toString()
+            showToast(requireContext(), it.message.toString())
         }
         viewModel.responseNotificationList.observe(this) {
             if (it.response?.is_unread_count != 0) {
@@ -344,63 +358,55 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
     }
 
     override fun onNotifyProduct(id: String) {
-        val params = HashMap<Any?, Any?>()
+        notifyBottomSheett(id)
+       /* val params = HashMap<Any?, Any?>()
         params[Enums.product_id.toString()] = id
         params[Enums.email.toString()] = sharedPreference.email_id
         params[Enums.device_token.toString()] = sharedPreference.deviceToken
-        m2ViewModel.notifyProduct(sharedPreference.accessToken, sharedPreference.language, params)
+        m2ViewModel.notifyProduct(sharedPreference.accessToken, sharedPreference.language, params)*/
     }
 
     override fun showMessage() {
         CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
         messageDialog.show(requireActivity().supportFragmentManager, TAG)
     }
-    private fun myFatoorahPaymentGateway() {
-        val request1 =
-            MFInitiatePaymentRequest(250.0, MFCurrencyISO.SAUDI_ARABIA_SAR)
-        MFSDK.initiatePayment(
-            request1,
-            MFAPILanguage.EN
-        ) { result: MFResult<MFInitiatePaymentResponse> ->
-            when (result) {
-                is MFResult.Success -> {
-                    /*....................................GoneProgressBar..........................................*/
-                   // binding.progressBar1233.visibility = View.GONE
-                    Log.d(ErrorUtil.TAG, "Response: " + Gson().toJson(result.response))
-                }
-                is MFResult.Fail ->
-                    Log.d(ErrorUtil.TAG, "Fail: " + Gson().toJson(result.error))
 
-                else -> {
-                }
+    private fun notifyBottomSheett(id: String) {
+        val customDialog = Dialog(requireContext())
+        customDialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        customDialog.setContentView(R.layout.notify_layout)
+        customDialog?.setCanceledOnTouchOutside(false)
+        customDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        val layoutParams = WindowManager.LayoutParams()
+        layoutParams.copyFrom(customDialog.window?.attributes)
+        layoutParams.width = WindowManager.LayoutParams.MATCH_PARENT
+        customDialog.window?.attributes = layoutParams
+        layoutParams.gravity = Gravity.BOTTOM
+        customDialog.window?.attributes = layoutParams
+        val back = customDialog.findViewById<TextView>(R.id.backNotify)
+        val tvSubmitNoty = customDialog.findViewById<TextView>(R.id.tvSubmitNoty)
+        val etEmailNoty = customDialog.findViewById<TextView>(R.id.etEmailNoty)
+        back?.setOnClickListener {
+            customDialog.dismiss()
+        }
+        tvSubmitNoty.setOnClickListener {
+            if (etEmailNoty.text.isNullOrEmpty()) {
+                showToast(context, "please enter email")
+            } else {
+                val params = HashMap<Any?, Any?>()
+                params[Enums.product_id.toString()] = id
+                params[Enums.email.toString()] = etEmailNoty.text.toString()
+                params[Enums.device_token.toString()] = sharedPreference.deviceToken
+                m2ViewModel.notifyProduct(
+                    sharedPreference.accessToken,
+                    sharedPreference.language,
+                    params
+                )
+                customDialog.dismiss()
             }
         }
-            val request: MFExecutePaymentRequest =
-                MFExecutePaymentRequest(2, 250.0)
-            request.userDefinedField = "CK-123455"
-            MFSDK.executePayment(
-                requireActivity(),
-                request,
-                MFAPILanguage.EN,
-                onInvoiceCreated = { Log.d(ErrorUtil.TAG, "invoiceId: $it") }
-            ) { _: String, result: MFResult<MFGetPaymentStatusResponse> ->
-                when (result) {
-                    is MFResult.Success -> {
-                        /*...............Sucess Api.........Api hit eventPayment..................................*/
-
-
-                        /*............................DialogPayment Sucess.................................*/
-                        Log.d(ErrorUtil.TAG, "Response: " + Gson().toJson(result.response))
-                    }
-                    is MFResult.Fail -> {
-
-                        Log.d(ErrorUtil.TAG, "Fail: " + Gson().toJson(result.error))
-                    }
-                    else -> {}
-                }
-
-        } }
-
+        customDialog.show()
+    }
 
 
 }

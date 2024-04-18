@@ -37,11 +37,13 @@ import java.text.SimpleDateFormat
 import java.util.Date
 
 const val PRODUCT_ID = "order_id"
+const val ratingId="ratingid"
 
 class ReteOrderDialog : BaseDialogFragment<RatingDialogBinding>(),
     ReteImageAdapter.ImageSelectListener, ImagePickerSheet.CameraGalleryListener {
     private val TAG = ReteOrderDialog::class.java.simpleName
     private var productId: String = ""
+    private var ratingId: String = ""
     private var mCurrentPhotoPath: String = ""
     lateinit var viewModel: M2ViewModel
     private val imageList = ArrayList<String>()
@@ -62,12 +64,14 @@ class ReteOrderDialog : BaseDialogFragment<RatingDialogBinding>(),
         super.onCreate(savedInstanceState)
         arguments?.let {
             productId = it.getString(PRODUCT_ID).toString()
+            it.getString(ratingId).toString()
             Log.e(TAG, "${id}")
         }
     }
 
-    fun setId(id: String) {
+    fun setId(id: String ,orderId:String) {
         productId = id
+
     }
 
     override fun initViews() {

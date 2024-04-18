@@ -78,6 +78,7 @@
                 android:ems="1"
                 android:hint="@string/write_review_here"
                 android:inputType="text"
+                android:textSize="12sp"
                 android:padding="@dimen/_8sdp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
