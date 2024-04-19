@@ -1,5 +1,6 @@
 package com.sugerplus.adapter
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.util.Log
 import android.view.LayoutInflater
@@ -39,6 +40,7 @@ class OrderItemAdapter(
         )
     }
 
+    @SuppressLint("SetTextI18n")
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         val formatter: DateFormat = SimpleDateFormat("dd | MMM | yyyy")
         val calendar: Calendar = Calendar.getInstance()
@@ -53,8 +55,10 @@ class OrderItemAdapter(
 
             tvSubTitle.text = "${list[position].subtitle ?: ""} - ${list[position].size}"
 
-            tvSubDiscount.text = "Discount ${list[position].discount ?: 0} %"
-            tvQuantity.text = "Quantity- ${list[position].quantity ?: 0}"
+           // tvSubDiscount.text = "Discount ${list[position].discount ?: 0} %"
+            tvSubDiscount.text="${context.resources.getString(R.string.discount)}${(list[position].discount ?: 0)} %"
+            tvQuantity.text = "${context.resources.getString(R.string.quantity)}${list[position].quantity ?: 0}"
+          //  tvQuantity.text = context.getString(R.string.quantity, list[position].quantity ?: 0)
 
             Glide.with(context).load(list[position].image ?: "").into(imageView10)
             ccOnGoingDet.setOnClickListener {
@@ -120,9 +124,13 @@ class OrderItemAdapter(
     override fun getItemCount(): Int {
         return list.size
     }
+    fun removeId(position: Int){
+        list[position]?.rating_id="null"
+    }
 
     interface OrderItemListener {
         fun rateOrderClick(id: String, position: Int,orderId:String)
+
         fun clickImage(id: String)
 
     }

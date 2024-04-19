@@ -78,6 +78,7 @@ class ReteImageAdapter(val context: Context, private val listener: ImageSelectLi
     interface ImageSelectListener {
         fun onImageSelect()
 
+
         fun onImageDelete(position: Int)
     }
 }

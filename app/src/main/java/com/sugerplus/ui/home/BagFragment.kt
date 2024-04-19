@@ -60,9 +60,12 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
     var delivery_address = ""
     var billing_address = ""
     var total_amount:String?=""
+    var coupon_discount:String?=""
+    var discount_on_mrp:String?=""
+    var total_mrp :String?=""
     var promocode_id = ""
     var texAmount:Int?=0
-    var shipCharge: String? = "0"
+    var shipCharge:String?=null
     var shippingList: Int? = 0
     var totalAmountTest:Float?=0.0f
     lateinit var categoryList: List<String>
@@ -217,12 +220,51 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 messageDialog.show(requireActivity().supportFragmentManager, TAG)
                 return@setOnClickListener
             } else {
-               total_amount = binding.totalFinally.text.toString().trim().replace("SAR", "")
+                val text = binding.totalFinally.text.toString().trim()
+                val containsSAR = text.contains("SAR")
+                if (containsSAR) {
+                    total_amount = binding.totalFinally.text.toString().trim().replace("SAR", "")
+                } else {
+                    total_amount = binding.totalFinally.text.toString().trim().replace("ريال", "")
+                }
+ /*.......................CouponDiscount Calculate without SAR.....................................................................................*/
+                val textCoupon= binding.tvCouponDiscount.text.toString().trim()
+                val CouponSAR=textCoupon.contains("SAR")
+                if (CouponSAR){
+                    coupon_discount = binding.tvCouponDiscount.text.toString().trim().split("-")[1].replace("SAR", "")
+                }else{
+                    coupon_discount = binding.tvCouponDiscount.text.toString().trim().split("-")[1].replace("ريال", "")
+                }
+/*.......................Discount On MRP Calculate without SAR.....................................................................................*/
+                val textDiscountMrp=binding.tvDiscount.text.toString().trim()
+                val discountmrp=textDiscountMrp.contains("SAR")
+                if (discountmrp){
+                    discount_on_mrp = binding.tvDiscount.text.toString().split("-")[1].replace("SAR", "")
+                }else{
+                    discount_on_mrp= binding.tvDiscount.text.toString().split("-")[1].replace("ريال", "")
+                }
+ /*.......................Discount On MRP Calculate without SAR.....................................................................................*/
+                val textTotalmrp=binding.totalMrp.text.toString().trim()
+                val mrpTotal=textTotalmrp.contains("SAR")
+                if (mrpTotal){
+                    total_mrp = binding.totalMrp.text.toString().trim().replace("SAR", "")
+                }else{
+
+                    total_mrp = binding.totalMrp.text.toString().trim().replace("ريال", "")
+
+                }
+                //  total_amount = binding.totalFinally.text.toString().trim().replace("SAR", "")
+/*
                 val coupon_discount =
                     binding.tvCouponDiscount.text.toString().trim().split("-")[1].replace("SAR", "")
+*/
+/*
                 val discount_on_mrp =
                     binding.tvDiscount.text.toString().split("-")[1].replace("SAR", "")
+*/
+/*
                 val total_mrp = binding.totalMrp.text.toString().trim().replace("SAR", "")
+*/
 
                 val tvFrom = binding.tvFrom.text.toString().trim()
                 val tvTo = binding.tvTo.text.toString().trim()
@@ -260,9 +302,9 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                         wish_quote = wishQuote,
                         texAmount.toString(),
                         total_amount = total_amount?:"0",
-                        coupon_discount = coupon_discount,
-                        total_mrp = total_mrp,
-                        discount_on_mrp = discount_on_mrp,
+                        coupon_discount = coupon_discount?:"0",
+                        total_mrp = total_mrp?:"",
+                        discount_on_mrp = discount_on_mrp?:"",
                         varient_id = variant_id,
                         size = size,
                         product_id = product_id,
@@ -331,11 +373,13 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                     total += discountAmount
                     binding.btnApply.text = getString(R.string.apply)
                     binding.edtPromocode.setText("", TextView.BufferType.EDITABLE)
-                    binding.tvCouponDiscount.text = "-SAR 0"
+                   // binding.tvCouponDiscount.text = "-SAR 0"
+                    binding.tvCouponDiscount.text="-${resources.getString(R.string.sarr)}${0}"
                     promocode_id = ""
                     val floatTwo = total
                     val finalfloatValue = String.format("%.02f", floatTwo)
-                    binding.totalFinally.text = "SAR ${finalfloatValue}"
+                    binding.totalFinally.text="${resources.getString(R.string.sarr)}${finalfloatValue}"
+                    //binding.totalFinally.text = "SAR ${finalfloatValue}"
                 } else {
                     CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
                     orderCouponSheet.show(requireActivity().supportFragmentManager, TAG)
@@ -371,10 +415,10 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 shippingList = it?.size
                 if (it?.isNullOrEmpty() != null) {
                     binding.rvShippingCompany.adapter =
-                        ShippingCompanyAdapter(it, object : ShippingCompanyAdapter.ShippingCompany {
+                        ShippingCompanyAdapter(requireContext(),it, object : ShippingCompanyAdapter.ShippingCompany {
                             override fun selectShippingCompany(
                                 shippingName: String,
-                                shippingCharge: Int?,
+                                shippingCharge: String?,
                                 position: Int,
                                 selectShipCompany: shippingCompanyListResponse
                             ) {
@@ -382,12 +426,16 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                                 selectedPossitiom = position
                                 shipCharge = shippingCharge.toString()
                                 binding.tvShippingCom.text = shippingName
-                                if (shippingCharge != null) {
-                                    binding.tvShippingAmt.text = "+SAR$shippingCharge"
+                                if (shippingCharge !=null) {
+                                    binding.tvShippingAmt.text="+${resources.getString(R.string.sarr)}${shippingCharge}"
+                                }else{
+                                    binding.tvShippingAmt.text="+${resources.getString(R.string.sarr)}${0}"
                                 }
-                                binding.totalFinally.text= "SAR"+(totalAmountTest?.toFloat()
+                                binding.totalFinally.text="${resources.getString(R.string.sarr)}${(totalAmountTest?.toFloat()
+                                    ?.plus(shippingCharge?.toInt()?:0)?.plus(texAmount?:0))?.toInt()}"
+                                /*binding.totalFinally.text= "SAR"+(totalAmountTest?.toFloat()
                                     ?.plus(shippingCharge?.toInt()?:0)?.plus(texAmount?:0))?.toInt()
-                               total_amount?.plus(shippingCharge?.toInt()?:0)?.plus(texAmount?.toInt()?:0).toString()
+                              */ total_amount?.plus(shippingCharge?.toInt()?:0)?.plus(texAmount?.toInt()?:0).toString()
                                 binding.tvShippingCom.visibility = View.VISIBLE
                                 sharedPreference.companyName = shippingName
                             }
@@ -516,10 +564,10 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 shippingList = it?.size
                 if (it != null) {
                     binding.rvShippingCompany.adapter =
-                        ShippingCompanyAdapter(it, object : ShippingCompanyAdapter.ShippingCompany {
+                        ShippingCompanyAdapter(requireContext(),it, object : ShippingCompanyAdapter.ShippingCompany {
                             override fun selectShippingCompany(
                                 shippingName: String,
-                                shippingCharge: Int?,
+                                shippingCharge: String?,
                                 position: Int,
                                 selectShipCompany: shippingCompanyListResponse
                             ) {
@@ -527,11 +575,16 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                                 selectedPossitiom = position
                                 shipCharge = shippingCharge.toString()
                                 binding.tvShippingCom.text = shippingName
-                                binding.tvShippingAmt.text = "+SAR $shippingCharge"
+                                if (shippingCharge != null) {
+                                    binding.tvShippingAmt.text="+${resources.getString(R.string.sarr)}${shippingCharge}"
+                                }else{
+                                    binding.tvShippingAmt.text="+${resources.getString(R.string.sarr)}${0}"
+                                }
+                              //  binding.tvShippingAmt.text = "+SAR $shippingCharge"
                                 binding.tvShippingCom.visibility = View.VISIBLE
                                total_amount?.plus(shippingCharge?.toInt()?:0)?.plus(texAmount?.toInt()?:0).toString()
-                                binding.totalFinally.text= "SAR"+(totalAmountTest?.toFloat()
-                                    ?.plus(shippingCharge?.toInt()?:0)?.plus(texAmount?:0)).toString()
+                                binding.totalFinally.text="${resources.getString(R.string.sarr)}${(totalAmountTest?.toFloat()
+                                    ?.plus(shippingCharge?.toInt()?:0)?.plus(texAmount?:0))?.toInt()}"
                             }
                         })
                 } else {
@@ -603,25 +656,33 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             it.response?.let {
                 binding.edtPromocode.setText("", TextView.BufferType.EDITABLE)
 
-                discountAmount = calculatePercentage(it.discount ?: 0, total.toDouble())
+                discountAmount = calculatePercentage( total.toDouble(),it.discount ?: 0,)
 
                 total -= discountAmount
                 binding.btnApply.text = getString(R.string.remove)
-                binding.tvCouponDiscount.text = "-SAR $discountAmount"
+                binding.tvCouponDiscount.text="-${resources.getString(R.string.sarr)}${discountAmount}"
+              //  binding.tvCouponDiscount.text = "-SAR $discountAmount"
               //  binding.totalFinally.text = "SAR $total"
-                binding.totalFinally.text="SAR"+ String.format("%.1f",total.toFloat())
+                binding.totalFinally.text="${resources.getString(R.string.sarr)}${(String.format("%.1f",total.toFloat()))}"
+              //  binding.totalFinally.text="SAR"+ String.format("%.1f",total.toFloat())
                 promocode_id = it._id ?: ""
             }
         }
     }
 
     private fun setPaymentData(it: PaymentDetails) {
-        binding.totalMrp.text = "SAR ${it.totalMrp}"
-        binding.tvDiscount.text = "-SAR ${it.discountOnMrp}"
-        binding.tvCouponDiscount.text = "-SAR ${it.couponDiscount}"
-        binding.totalFinally.text = "SAR ${ it.totalAmount?.toInt()/*?.plus(it.tax?.toInt()?:0)*/?.plus(shipCharge?.toInt()?:0)}"
+        binding.totalMrp.text="${resources.getString(R.string.sarr)}${it.totalMrp}"
+        binding.tvDiscount.text = "-${resources.getString(R.string.sarr)}${it.discountOnMrp}"
+        binding.tvCouponDiscount.text =  "-${resources.getString(R.string.sarr)}${it.couponDiscount}"
+        binding.totalFinally.text = "${resources.getString(R.string.sarr)}${ (it.totalAmount?.toInt()/*?.plus(it.tax?.toInt()?:0)*/?.plus(shipCharge?.toInt()?:0))}"
+
+        // binding.totalMrp.text = "SAR ${it.totalMrp}"
+       // binding.tvDiscount.text = "-SAR ${it.discountOnMrp}"
+       // binding.tvCouponDiscount.text = "-SAR ${it.couponDiscount}"
+       // binding.totalFinally.text = "SAR ${ it.totalAmount?.toInt()/*?.plus(it.tax?.toInt()?:0)*/?.plus(shipCharge?.toInt()?:0)}"
         totalAmountTest=it.totalAmount
-        binding.tvSellingPrice.text = "SAR " + it.totalAmount.toString()
+        binding.tvSellingPrice.text = "${resources.getString(R.string.sarr)}${it.totalAmount.toString()}"
+        //binding.tvSellingPrice.text = "SAR " + it.totalAmount.toString()
      ////   binding.tvTax.text = "+SAR "+it.tax
        // texAmount=it.tax
     }
@@ -685,9 +746,11 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         total += discountAmount
         binding.btnApply.text = getString(R.string.apply)
         binding.edtPromocode.setText("", TextView.BufferType.EDITABLE)
-        binding.tvCouponDiscount.text = "-SAR 0"
+      //  binding.tvCouponDiscount.text = "-SAR 0"
+        binding.tvCouponDiscount.text="-${resources.getString(R.string.sarr)}${0}"
         promocode_id = ""
-        binding.totalFinally.text = "SAR $total"
+      //  binding.totalFinally.text = "SAR $total"
+        binding.totalFinally.text="${resources.getString(R.string.sarr)}${total}"
         if (type == Enums.plus.toString()) {
             if (redirected_from == Enums.buy_now.toString()) {
                 val params = HashMap<Any?, Any?>()
@@ -863,27 +926,40 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
     }
 
     override fun onApply1(discount: Int, code: String, id: String) {
-        var total = 0.0
+        var tAmount=0.0
         if (binding.totalFinally.text.toString().contains("SAR"))
-            total = binding.totalFinally.text.toString().split("SAR")[1].toDouble()
+            tAmount = binding.totalFinally.text.toString().split("SAR")[1].toDouble()
         else {
-            total = binding.totalFinally.text.toString().toDouble()
+            tAmount = binding.totalFinally.text.toString().toDouble()
         }
-        discountAmount = calculatePercentage(discount, total.toDouble())
-        total -= discountAmount
+        var total = 0.0
+        if (binding.tvSellingPrice.text.toString().contains("SAR"))
+            total = binding.tvSellingPrice.text.toString().split("SAR")[1].toDouble()
+        else {
+            total = binding.tvSellingPrice.text.toString().toDouble()
+        }
+        discountAmount = calculatePercentage( total.toDouble(),discount)
+        tAmount -= discountAmount
         binding.edtPromocode.setText(code, TextView.BufferType.EDITABLE)
         binding.btnApply.text = getString(R.string.remove)
-        binding.tvCouponDiscount.text = "-SAR $discountAmount"
+      //  binding.tvCouponDiscount.text = "-SAR $discountAmount"
+        binding.tvCouponDiscount.text="-${resources.getString(R.string.sarr)}${discountAmount}"
        // binding.totalFinally.text = "SAR $total"
-        binding.totalFinally.text="SAR"+ String.format("%.1f",total.toFloat())
+        binding.totalFinally.text="${resources.getString(R.string.sarr)}${(String.format("%.1f",tAmount.toFloat()))}"
+       // binding.totalFinally.text="SAR "+ String.format("%.1f",tAmount.toFloat())
         promocode_id = id
     }
-    private fun calculatePercentage(original: Int, per: Double): Double {
+    private fun calculatePercentage(original: Double, per: Int): Double {
         val originalValue = original
         val percentage = per
         val result = (percentage / 100.0) * originalValue
         val formattedResult = String.format(Locale.US, "%.1f", result)
         return formattedResult.toDouble()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        selectedPossitiom=-1
     }
 
 }

@@ -30,10 +30,10 @@ class MyOrderActivity : BaseActivity<ActivityMyOrderBinding>() {
             WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
         )
         binding.myOrderTableLayout.addTab(
-            binding.myOrderTableLayout.newTab().setText("On-going Orders")
+            binding.myOrderTableLayout.newTab().setText(getString(R.string.on_going_orders))
         )
         binding.myOrderTableLayout.addTab(
-            binding.myOrderTableLayout.newTab().setText("Past Orders")
+            binding.myOrderTableLayout.newTab().setText(getString(R.string.past_orders))
         )
         val viewPagerAdapter = ProductViewPagerAdapter(this)
         viewPagerAdapter.addFragment(OnGoingOrderFragment())

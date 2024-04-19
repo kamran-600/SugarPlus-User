@@ -211,6 +211,9 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
 
         }
         viewModel.loginRes.observe(this@LoginActivity) {
+            if (it.response?.status==1){
+                showToast("Your Id has been blocked")
+            }
             it.response?.let {
                 val jsonString = Gson().toJson(it)
                 if (it.status == 0) {

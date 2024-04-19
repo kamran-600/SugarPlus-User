@@ -48,9 +48,8 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         holder.binding.apply {
             val item = cartList[position]
-            val mrp = "SAR ${item.quantity?.let { item.product_id?.mrp?.times(it)?.toFloat()}}"
-            val selling_price =
-                "SAR ${item.quantity?.let { item.product_id?.selling_price?.times(it)?.toFloat()}}"
+            val mrp = "${context.resources.getString(R.string.sarr)}${(item.quantity?.let { item.product_id?.mrp?.times(it)?.toFloat()})}"
+            val selling_price ="${context.resources.getString(R.string.sarr)}${(item.quantity?.let { item.product_id?.selling_price?.times(it)?.toFloat()})}"
             tvProductName.text = item.product_id?.name
             tvSubTitle.text = item.product_id?.subtitle
             if (mrp!=selling_price) {
@@ -67,10 +66,9 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
 
             }
 
-
-
             tvCount.text = item.quantity.toString()
-            tvSubDiscount.text = "Discount ${item.product_id?.discount} %"
+            tvSubDiscount.text="${context.resources.getString(R.string.discount)}${(item.product_id?.discount)} %"
+           // tvSubDiscount.text = "Discount ${item.product_id?.discount} %"
             Glide.with(context).load(item.varient_id?.image).into(imageView10)
 
             tvMinus.setOnClickListener {

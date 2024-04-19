@@ -70,6 +70,15 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
     @SuppressLint("SetJavaScriptEnabled")
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
+        if (sharedPreference.language == "ar") {
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(
+                null, null, resources.getDrawable(
+                    R.drawable.pink_arrow
+                ), null
+            )
+
+        }
+
         MFSDK.init(AppConstant.tokenTest, MFCountry.SAUDI_ARABIA, MFEnvironment.TEST)
         MFSDK.setUpActionBar("MyFatoorah Payment", R.color.white, R.color.white, true)
         CommonUtils.changeStatusBar(this@PaymentActivity)
@@ -120,10 +129,13 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
         if (data.isNotEmpty() && data != "null") {
             val place = Gson().fromJson(data, PlaceOrderModel::class.java)
             tamaraOrderID = place.product_id.toString()
-            binding.totalMrp.text = "SAR ${place.total_mrp.toFloat()}"
-            binding.totalFinally.text = "SAR ${place.total_amount.toFloat()}"
+            binding.totalMrp.text="${resources.getString(R.string.sarr)}${place.total_mrp.toFloat()}"
+            binding.totalFinally.text = "${resources.getString(R.string.sarr)}${place.total_amount.toFloat()}"
+            binding.tvShippingAmt.text = "+${resources.getString(R.string.sarr)}${place.shipping_price.toFloat()}"
+           // binding.totalMrp.text = "SAR ${place.total_mrp.toFloat()}"
+           // binding.totalFinally.text = "SAR ${place.total_amount.toFloat()}"
           //  binding.tvTax.text = "+SAR " + place.tax
-            binding.tvShippingAmt.text = "+SAR " + place.shipping_price.toFloat()
+           // binding.tvShippingAmt.text = "+SAR " + place.shipping_price.toFloat()
             finalPrice = place.total_amount.toFloat()
             binding.tvShippingCom.text = place.shipping_company_data?.vendor_name
         }
@@ -193,7 +205,8 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
     }
 
     private fun getdata(order: TextView, tvamount: TextView, date: TextView) {
-        tvamount.text = "SAR ${intent.getStringExtra("amount")}"
+        tvamount.text="${resources.getString(R.string.sarr)}${intent.getStringExtra("amount")}"
+        //tvamount.text = "SAR ${intent.getStringExtra("amount")}"
         date.text =
             convertTimestampToFormattedDate(intent.getStringExtra("date").toString().toLong())
     }

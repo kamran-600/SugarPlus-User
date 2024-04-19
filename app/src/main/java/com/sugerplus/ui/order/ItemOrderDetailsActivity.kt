@@ -32,6 +32,7 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
     OrderItemAdapter.OrderItemListener, OrderCancelSheet.CancelOrderListener {
     val TAG = ItemOrderDetailsActivity::class.java.simpleName
     lateinit var dialog: ReteOrderDialog
+
     lateinit var orderId: String
     lateinit var viewModel: M2ViewModel
     lateinit var bindingbottom: FragmentTrackOrderBinding
@@ -39,6 +40,9 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
     private val dialogSuccess: AlertDialog by lazy { AlertDialog.Builder(this).create() }
     override fun getViewBinding(): ActivityItemOrderDetailsBinding {
         return ActivityItemOrderDetailsBinding.inflate(layoutInflater)
+    }
+    companion object{
+         var dposition=-1
     }
 
     private val cancelSheet: OrderCancelSheet by lazy {
@@ -230,11 +234,11 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
     }
 
     override fun rateOrderClick(id: String, position: Int, orderId: String) {
-        dialog = ReteOrderDialog.newInstance(id)
+        dialog = ReteOrderDialog.newInstance(id,position,this)
+        dposition=position
         dialog.setId(id, orderId = orderId)
         CommonUtils.removeFragment(supportFragmentManager, TAG)
         dialog.show(supportFragmentManager, TAG)
-
     }
 
     override fun clickImage(id: String) {
@@ -262,6 +266,11 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
     override fun onCancelSuccess() {
         showDialog()
     }
+    fun removeC(){
+        if (dposition!=-1){
+            ( binding.itemDetailRecyclerView.adapter as OrderItemAdapter).removeId(dposition)
+        }
+    }
 
     private fun showDialog() {
         val v =
@@ -272,6 +281,8 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
             setCancelable(true)
         }.show()
     }
+
+
 
 
 

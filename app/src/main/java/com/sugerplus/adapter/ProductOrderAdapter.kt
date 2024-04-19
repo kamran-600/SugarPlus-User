@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.sugerplus.R
 import com.sugerplus.databinding.ItemviewProductOrderBinding
 import com.sugerplus.response.CartData
 
@@ -38,14 +39,17 @@ class ProductOrderAdapter(val context: Context) :
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         holder.binding.apply {
             val item = cartList[position]
-            val mrp = "SAR ${item.quantity?.let { item.product_id?.mrp?.times(it) }}"
-            val selling_price =
-                "SAR ${item.quantity?.let { item.product_id?.selling_price?.times(it) }}"
+            val mrp = "${context.resources.getString(R.string.sarr)}${(item.quantity?.let { item.product_id?.mrp?.times(it)?.toFloat()})}"
+            val selling_price ="${context.resources.getString(R.string.sarr)}${(item.quantity?.let { item.product_id?.selling_price?.times(it)?.toFloat()})}"
+
+           // val mrp = "SAR ${item.quantity?.let { item.product_id?.mrp?.times(it) }}"
+           // val selling_price = "SAR ${item.quantity?.let { item.product_id?.selling_price?.times(it) }}"
             tvProductName.text = item.product_id?.name
             tvSubTitle.text = item.product_id?.subtitle
             tvMrp.text = mrp
             tvSellingPrice.text = selling_price
-            tvSubDiscount.text = "Discount ${item.product_id?.discount} %"
+           // tvSubDiscount.text = "Discount ${item.product_id?.discount} %"
+            tvSubDiscount.text="${context.resources.getString(R.string.discount)}${(item.product_id?.discount)} %"
             Glide.with(context).load(item.varient_id?.image).into(imageView10)
 
         }

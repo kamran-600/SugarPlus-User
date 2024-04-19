@@ -1,5 +1,6 @@
 package com.sugerplus.ui.other
 
+import android.text.Editable
 import android.text.Html
 import android.view.View
 import androidx.lifecycle.ViewModelProvider
@@ -10,6 +11,9 @@ import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.util.setStatusBarTransparentNew
 import com.sugerplus.viewmodel.M7ViewModel
+import org.checkerframework.checker.guieffect.qual.UI
+import org.xml.sax.XMLReader
+import java.net.URISyntaxException
 
 class LegalActivity : BaseActivity<ActivityLegalBinding>(), View.OnClickListener {
     private lateinit var viewModel: M7ViewModel
@@ -84,7 +88,8 @@ class LegalActivity : BaseActivity<ActivityLegalBinding>(), View.OnClickListener
     override fun observer() {
         viewModel.responsePrvacy.observe(this) {
             if (!it.response?.terms_and_condition.isNullOrEmpty()) {
-                binding.webview.text = Html.fromHtml(it.response?.terms_and_condition)
+               // binding.webview.text = Html.fromHtml(it.response?.terms_and_condition)
+                binding.webview.text=Html.fromHtml(it.response?.terms_and_condition, null, UlTagHandler())
             } else if (!it.response?.privacy_policy.isNullOrEmpty()) {
                 binding.webview.text = Html.fromHtml(it.response?.privacy_policy)
             } else if (!it.response?.legal.isNullOrEmpty()) {
@@ -128,5 +133,12 @@ class LegalActivity : BaseActivity<ActivityLegalBinding>(), View.OnClickListener
         val cleanedHtml = html.replace(Regex("\\s+"), " ")
             .replace(Regex("(\\n|\\r)+"), "")
         return android.text.Html.fromHtml(cleanedHtml).toString()
+    }
+}
+class UlTagHandler : Html.TagHandler {
+    override fun handleTag(opening: Boolean, tag: String, output: Editable, xmlReader: XMLReader) {
+        if (tag.equals("ul", ignoreCase = true) && !opening) {
+            output.append("\n")
+        }
     }
 }

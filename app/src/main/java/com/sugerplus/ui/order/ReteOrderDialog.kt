@@ -1,6 +1,7 @@
 package com.sugerplus.ui.order
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -38,8 +39,9 @@ import java.util.Date
 
 const val PRODUCT_ID = "order_id"
 const val ratingId="ratingid"
+private var pos=0
 
-class ReteOrderDialog : BaseDialogFragment<RatingDialogBinding>(),
+class ReteOrderDialog(var onCross: onCross) : BaseDialogFragment<RatingDialogBinding>(),
     ReteImageAdapter.ImageSelectListener, ImagePickerSheet.CameraGalleryListener {
     private val TAG = ReteOrderDialog::class.java.simpleName
     private var productId: String = ""
@@ -85,7 +87,10 @@ class ReteOrderDialog : BaseDialogFragment<RatingDialogBinding>(),
 
     override fun initControl() {
         binding.ratingCancelIcon.setOnClickListener {
+            onCross.onremove()
+            (context as ItemOrderDetailsActivity).removeC()
             dismiss()
+
         }
 
         binding.reviewSubmitBtn.btnAction.setOnClickListener {
@@ -193,14 +198,20 @@ class ReteOrderDialog : BaseDialogFragment<RatingDialogBinding>(),
         imagePickerSheet.setListener(this)
 
     }
-
     override fun onImageDelete(position: Int) {
         adapter.deleteImage(position)
         imageList.removeAt(position - 1)
     }
 
     companion object {
-        fun newInstance(id: String) = ReteOrderDialog().apply {
+        fun newInstance(id: String,position: Int,context: Context) = ReteOrderDialog(object :onCross{
+            override fun onremove() {
+                ItemOrderDetailsActivity.dposition=position
+            }
+
+        }
+
+        ).apply {
             arguments = Bundle().apply {
                 putString(PRODUCT_ID, id)
             }
@@ -324,4 +335,7 @@ class ReteOrderDialog : BaseDialogFragment<RatingDialogBinding>(),
     }
 
 
+}
+interface onCross{
+    fun onremove()
 }

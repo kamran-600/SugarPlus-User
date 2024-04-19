@@ -36,6 +36,14 @@ class OrderDetailsActivity : BaseActivity<ActivityOrderDetailsBinding>() {
 
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
+        if (sharedPreference.language == "ar") {
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(
+                null, null, resources.getDrawable(
+                    R.drawable.pink_arrow
+                ), null
+            )
+
+        }
         CommonUtils.changeStatusBar(this@OrderDetailsActivity)
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         binding.includedrrr.btnAction.text = getString(R.string.t_continue)

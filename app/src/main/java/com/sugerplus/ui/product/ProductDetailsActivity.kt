@@ -233,16 +233,17 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                             "${product.avg_rating.roundOffDecimalWithOne() ?: 0}"
                     }
                     if (product.mrp!=product.selling_price) {
-                        binding.tvMrp.text = "SAR ${product.mrp?.toInt()}"
+                        binding.tvMrp.text="${resources.getString(R.string.sarr)} ${product.mrp?.toInt()}"
                         binding.tvSelingPrice.text =
-                            getString(R.string.sar, product.selling_price?.toFloat())
+                            "${resources.getString(R.string.sarr)} ${product.selling_price?.toFloat()}"
                     }else{
                         binding.tvSelingPrice.text =
-                            getString(R.string.sar, product.selling_price?.toFloat())
+                            "${resources.getString(R.string.sarr)} ${product.selling_price?.toFloat()}"
                         binding.tvSelingPrice.setTextColor(resources.getColor(R.color.black))
                     }
                     if (product.discount?.toInt()!=0) {
-                        binding.tvDiscount.text = "${product.discount}% OFF"
+                        binding.tvDiscount.text =
+                          "${resources.getString(R.string.offnn )}${product.discount}"
                     }else{
                         binding.tvDiscount.visibility=View.GONE
                     }

@@ -1,10 +1,14 @@
 package com.sugerplus.adapter
 
 import android.annotation.SuppressLint
+import android.content.Context
+import android.content.SharedPreferences
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.google.android.gms.common.util.SharedPreferencesUtils
 import com.sugerplus.R
 import com.sugerplus.databinding.CategoryItemBinding
 import com.sugerplus.databinding.LayoutShippingBinding
@@ -15,9 +19,11 @@ import com.sugerplus.response.CartRes
 import com.sugerplus.response.SubcategoriesDetails
 import com.sugerplus.response.shippingCompanyListResponse
 import com.sugerplus.response.subsubCategoryResponse
+import com.sugerplus.util.SharedPreferenceUtil
 
 
 class ShippingCompanyAdapter(
+    var mcontext:Context,
     val data: ArrayList<shippingCompanyListResponse>,
     private val shippingAddres:ShippingCompany
 ) : RecyclerView.Adapter<ShippingCompanyAdapter.ViewHolder>() {
@@ -35,9 +41,10 @@ class ShippingCompanyAdapter(
             rbDelivery.isChecked = position == selectedPosition
             rbDelivery.text= data[position].vendor_name.toString()
             if (data[position].total_charge!=null) {
-                tvcharge.text = "Shipping Charges SAR " + data[position].total_charge.toString()
+                tvcharge.text="${mcontext.resources.getString(R.string.shipping_charges_sar)}${(data[position].total_charge.toString())}"
+               // tvcharge.text = Context.getString(R.string.shipping_charges_sar) + data[position].total_charge.toString()
             }else{
-                tvcharge.text = "Shipping Charges SAR "+0
+                tvcharge.text ="${mcontext.resources.getString(R.string.shipping_charges_sar)}${+0}"
             }
             rbDelivery.setOnClickListener {
                 if (position != selectedPosition) {
@@ -46,7 +53,7 @@ class ShippingCompanyAdapter(
                 }
                 shippingAddres.selectShippingCompany(
                     shippingName = data[position].vendor_name.toString(),
-                    shippingCharge = data[position].total_charge?.toInt()?:0,
+                    shippingCharge = data[position].total_charge?.toString()?:"",
                     position=selectedPosition,
                     selectShipCompany=data[position])
             }
@@ -56,7 +63,7 @@ class ShippingCompanyAdapter(
         return data.size
     }
     interface ShippingCompany{
-        fun selectShippingCompany(shippingName:String,shippingCharge:Int?=0,position: Int,selectShipCompany:shippingCompanyListResponse)
+        fun selectShippingCompany(shippingName:String,shippingCharge:String?="",position: Int,selectShipCompany:shippingCompanyListResponse)
     }
 }
 

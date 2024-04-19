@@ -41,7 +41,7 @@ class RecommendationsItemAdapter(
         return ViewHolder(binding)
     }
 
-    @SuppressLint("ResourceAsColor")
+    @SuppressLint("ResourceAsColor", "StringFormatInvalid")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
         holder.binding.apply {
@@ -64,11 +64,12 @@ class RecommendationsItemAdapter(
             Glide.with(context).load(list[position].title_image).placeholder(R.drawable.item_img_bg)
                 .into(imglatestItem)
             if ((list[position].mrp!! > list[position].selling_price!!)) {
-                tvpriceFour.text = "SAR ${list[position].mrp?.toInt()}"
-                tvSelingPrice.text = "SAR ${list[position].selling_price?.toFloat()}"
+
+                tvpriceFour.text = "${ context.resources.getString(R.string.sarr)} ${(list[position].mrp?.toInt())}"
+                tvSelingPrice.text ="${ context.resources.getString(R.string.sarr)} ${(list[position].selling_price?.toInt())}"
 
             } else {
-                tvSelingPrice.text = "SAR ${list[position].selling_price?.toFloat()}"
+                tvSelingPrice.text ="${ context.resources.getString(R.string.sarr)} ${(list[position].selling_price?.toInt())}"
                 tvSelingPrice.setTextColor(context.resources.getColor(R.color.black))
 
             }

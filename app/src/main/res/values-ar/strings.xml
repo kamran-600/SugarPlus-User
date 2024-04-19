@@ -388,5 +388,14 @@
     <string name="arr">ع</string>
     <string name="ar">ع</string>
     <string name="en">إن</string>
+    <string name="sarr" translatable="false">ريال</string>
+    <string name="offnn" translatable="false">عن</string>
+    <string name="shipping_charges_sar" tools:ignore="MissingTranslation" >"رسوم الشحن ريال"</string>
+    <string name="on_going_orders" tools:ignore="MissingTranslation" >الطلبات الجارية</string>
+    <string name="past_orders" tools:ignore="MissingTranslation">الطلبات السابقة</string>
+    <string name="quantity" tools:ignore="MissingTranslation">كمية-</string>
+
+
+
 
 </resources>

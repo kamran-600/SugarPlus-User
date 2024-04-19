@@ -97,6 +97,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
                 }
                 R.id.menu_item4 -> {
                     buNow = false
+                    bagFragment = BagFragment.newInstance("", product_id, variant_id, size)
                     replaceFragment(bagFragment)
                 }
 
