@@ -2,18 +2,32 @@ package com.sugerplus.ui.auth
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.content.pm.PackageInfo
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.util.Base64
 import android.util.Log
 import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.dietstationrestaurant.Localization.LocaleHelper
+import com.facebook.CallbackManager
+import com.facebook.FacebookCallback
+import com.facebook.FacebookException
+import com.facebook.FacebookSdk
+import com.facebook.GraphRequest
+import com.facebook.appevents.AppEventsLogger
+import com.facebook.login.LoginManager
+import com.facebook.login.LoginResult
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.tasks.OnCompleteListener
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.OAuthProvider
 import com.google.firebase.messaging.FirebaseMessaging
 import com.google.gson.Gson
 import com.sugerplus.R
@@ -29,17 +43,21 @@ import com.sugerplus.util.setStatusBarTransparentNew
 import com.sugerplus.util.showToast
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
+import com.ticketbee.ticketbee.util.ProgressDialogUtils
+import java.security.MessageDigest
+import java.security.NoSuchAlgorithmException
+
 
 class LoginActivity : BaseActivity<ActivityLoginBinding>() {
     private lateinit var viewModel: M2ViewModel
     private val TAG = LoginActivity::class.java.simpleName
     private var mGoogleSignInClient: GoogleSignInClient? = null
     var socialType: String? = ""
+    private var callbackManager: CallbackManager? = null
 
     override fun getViewBinding(): ActivityLoginBinding {
         return ActivityLoginBinding.inflate(layoutInflater)
     }
-
     @SuppressLint("UseCompatLoadingForDrawables")
     override fun initViews() {
         setStatusBarTransparentNew()
@@ -77,6 +95,33 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
         })
         binding.included.btnAction.text = getString(R.string.login)
 
+        /*...............FacebookCallback......................................*/
+        FacebookSdk.sdkInitialize(applicationContext)
+        AppEventsLogger.activateApp(application)
+        callbackManager = CallbackManager.Factory.create()
+        LoginManager.getInstance()
+            .registerCallback(callbackManager, object : FacebookCallback<LoginResult> {
+                /*................fun Sucess.....................................*/
+                override fun onSuccess(result: LoginResult) {
+                    requestUserProfile(result)
+                    Log.e("####Success", result.toString())
+                    showToast("fb Success")
+                }
+
+                /*................fun Cancel.....................................*/
+                override fun onCancel() {
+                    Log.e("####onCancel", "onCancel")
+                    showToast("fb onCancel")
+                }
+
+                /*................fun Error.....................................*/
+                override fun onError(error: FacebookException) {
+                    Log.e("####onError", "onError    $error")
+                    showToast("fb onCancel")
+
+                }
+            })
+
         /*....................LastSignedInAccount........Google SignIn -----------------------------------------------------*/
         val gso =
             GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN).requestEmail().build()
@@ -86,7 +131,11 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
             /*socialImage = acct.photoUrl.toString()*/
         }
     }
-
+    private fun facebookSignIn() {
+        LoginManager.getInstance()
+            .logInWithReadPermissions(this, listOf("email", "public_profile", "user_friends"))
+    }
+    var pg = ProgressDialogUtils.getInstance()
     override fun initControl() {
         binding.included.btnAction.setOnClickListener { doLogin() }
         binding.tvForgot.setOnClickListener { moveActivity(ForgetPasswordActivity::class.java) }
@@ -99,6 +148,72 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
         binding.google.setOnClickListener {
             socialType = "1"
             signIn()
+        }
+        binding.facebook.setOnClickListener {
+            socialType = "2"
+            facebookSignIn()
+        }
+        binding.apple.setOnClickListener {
+            socialType = "3"
+
+           // pg.showProgress(this, true)
+            socialType = "3"
+            var id = ""
+            var userName = ""
+            var mail = ""
+            val provider = OAuthProvider.newBuilder("apple.com")
+            provider.scopes = arrayOf("email", "name").toMutableList()
+            provider.addCustomParameter("locale", "en")
+
+            val auth: FirebaseAuth = FirebaseAuth.getInstance()
+            val pending = auth.pendingAuthResult
+
+            pending?.addOnSuccessListener { authResult ->
+                authResult.user
+                //success
+            }?.addOnFailureListener { e ->
+                pg.hideProgress()
+                Log.e("Apple addOnFailureListener -> ", e.message.toString())
+            }
+
+            auth.startActivityForSignInWithProvider(this, provider.build())
+                .addOnSuccessListener { authResult ->
+                    pg.hideProgress()
+                    // Sign-in successful!
+
+                    val user = authResult.user
+                    val abc = user!!.providerData[1]
+                    if (abc.uid != "") {
+                        id = abc.uid
+                    }
+                    if (!user!!.displayName.isNullOrEmpty()) {
+                        userName = user!!.displayName!!
+                    } else {
+                        userName = ""
+                    }
+                    if (user!!.email != "") {
+                        mail = user!!.email!!
+                    }
+                    viewModel.socialLogin(
+                        sharedPreference.language,
+                        social_id = user.uid.toString(),
+                        social_type = socialType.toString(),
+                        device_token = SharedPreferenceUtil.getInstance(this).deviceToken,
+                        device_type = "1",
+                        full_name =userName.toString(),
+                        email =user.uid.toString(),
+                        first_name = userName.toString(),
+                        last_name = userName.toString(),
+                        profile_image = user?.photoUrl.toString())
+
+                    // logA("Apple Sign In Success -> “
+                }
+                .addOnFailureListener { e ->
+                    pg.hideProgress()
+                    // logA("Apple Sign In Fail -> " + e.message)
+                    e.printStackTrace()
+                }
+
         }
         binding.imgLanguage.setOnClickListener {
             if (binding.includedLanguage.mainLayout11.isVisible) {
@@ -273,6 +388,38 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
             }
         }
     }
-
-
+    /*...........callBack in .........facebookSignIn............................*/
+    private fun requestUserProfile(loginResult: LoginResult) {
+        val graphRequest = GraphRequest.newMeRequest(
+            loginResult.accessToken
+        ) { me, response ->
+            var socialname = me?.getString("first_name")
+            socialname += " " + me?.getString("last_name")
+            var socialEmail = me?.optString("email")
+            var socialImage = me?.getString("profileImage")
+            if (socialEmail != null) {
+                showToast(socialEmail)
+            }
+            val socialId = me?.getString("id")
+            /*............Api   hit social login .facebook......................*/
+            viewModel.socialLogin(
+                sharedPreference.language,
+                social_id = socialId.toString(),
+                social_type = socialType.toString(),
+                device_token = SharedPreferenceUtil.getInstance(this).deviceToken,
+                device_type = "1",
+                full_name =socialname.toString(),
+                email = socialEmail.toString(),
+                first_name = socialname.toString(),
+                last_name = socialname.toString(),
+                profile_image = socialImage.toString()
+            )
+            Log.e("Facebook", socialId!!)
+            Log.e("SocialEmail", response.toString())
+        }
+        val bundle = Bundle()
+        bundle.putString("fields", "picture.type(large),id, first_name,email,last_name, gender")
+        graphRequest.parameters = bundle
+        graphRequest.executeAsync()
+    }
 }

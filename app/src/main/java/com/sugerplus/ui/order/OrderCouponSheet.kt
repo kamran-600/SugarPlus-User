@@ -71,7 +71,11 @@ class OrderCouponSheet : BaseBottomSheetFragment<FragmentOrderCouponSheetBinding
             if (this::couponData.isInitialized) {
                 couponData.forEach {
                     if (it.promocode.toString() == promocode) {
-                        listener.onApply1(it.discount ?: 0, promocode, promocode_id = it._id ?: "")
+                        listener.onApply1(
+                            it.discount ?: 0,
+                            promocode,
+                            promocode_id = it._id ?: ""
+                        )
                         dismiss()
                         return@setOnClickListener } } }
             requireContext().showToastMessage(getString(R.string.coupon_code_is_not_match))
@@ -81,7 +85,6 @@ class OrderCouponSheet : BaseBottomSheetFragment<FragmentOrderCouponSheetBinding
         viewModel.progress.observe(this) {
             if (it) binding.progressBar2323.visibility = View.VISIBLE
             else binding.progressBar2323.visibility = View.INVISIBLE
-
         }
         viewModel.error.observe(this) {
             ErrorUtil.handlerGeneralError(requireContext(), it)

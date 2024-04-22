@@ -420,6 +420,12 @@ interface ApiInterface {
         @Header("access_token") access_token: String,
         @Header("language") language: String,
     ): Observable<categoryListRespnse>
+
+
+    @GET(AppConstant.stateListAPi)
+    fun stateList(
+        @Header("access_token")access_token:String
+    ):Observable<stateListResponse>
 }
 
 

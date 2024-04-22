@@ -76,23 +76,35 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                 binding.tvShippingCom.visibility = View.VISIBLE
                 binding.tvShippingCom.text = orderHistoryData.shipping_company_data?.vendor_name
             }
-            binding.tvShippingAmt.text = "+SAR " + orderHistoryData?.shipping_price.toString()
-            orderId = orderHistoryData._id ?: ""
-            binding.orderId.text = orderHistoryData.order_id.toString()
+           // binding.tvShippingAmt.text = "+SAR " + orderHistoryData?.shipping_price.toString()
+            /*
             binding.totalAmount.text =
                 "SAR ${orderHistoryData.total_amount?.roundOffDecimalWithTwo()}"
-
-            binding.tvItemTotalNum.text =
+*/
+           /* binding.tvItemTotalNum.text =
                 "SAR ${orderHistoryData.total_mrp?.roundOffDecimalWithTwo()}"
-            binding.tvDiscountAmt.text =
+*/
+           /* binding.tvDiscountAmt.text =
                 "-SAR ${orderHistoryData.discount_on_mrp?.roundOffDecimalWithTwo()}"
+*/
+            binding.tvShippingAmt.text ="+${resources.getString(R.string.sarr)} ${(orderHistoryData?.shipping_price.toString())}"
+            binding.totalAmount.text="${resources.getString(R.string.sarr)}${(orderHistoryData.total_amount?.roundOffDecimalWithTwo())}"
+            binding.tvItemTotalNum.text =
+                "${resources.getString(R.string.sarr)}${(orderHistoryData.total_mrp?.roundOffDecimalWithTwo())}"
+            binding.tvDiscountAmt.text =
+                "-${resources.getString(R.string.sarr)}${(orderHistoryData.discount_on_mrp?.roundOffDecimalWithTwo())}"
+
+            orderId = orderHistoryData._id ?: ""
+            binding.orderId.text = orderHistoryData.order_id.toString()
+
             binding.paymentMethod.text = orderHistoryData.payment_method ?: "Credit Card"
             if (orderHistoryData.order_details?.get(0)?.selling_price != null) {
-                binding.tvSubTotalAmt.text =
-                    "SAR ${orderHistoryData.order_details?.get(0)?.selling_price}"
+                binding.tvSubTotalAmt.text ="${resources.getString(R.string.sarr)}${(orderHistoryData.order_details?.get(0)?.selling_price)}"
+                   /* "SAR ${orderHistoryData.order_details?.get(0)?.selling_price}"*/
             }
-            binding.tvRewardAmt.text =
-                "-SAR ${orderHistoryData.coupon_discount?.roundOffDecimalWithTwo()}"
+            binding.tvRewardAmt.text ="${resources.getString(R.string.sarr)}${(orderHistoryData.coupon_discount?.roundOffDecimalWithTwo())}"
+
+               /* "-SAR ${orderHistoryData.coupon_discount?.roundOffDecimalWithTwo()}"*/
             // binding.tvDutiesTaxesAmt.text = "+SAR ${orderHistoryData.tax}"
             //binding.tvShippingAmt.text = "$0"
 

@@ -65,10 +65,13 @@ class OrderItemAdapter(
                 listener.clickImage(id = list[position].product_id.toString())
             }
             if ((list[position].mrp!! > list[position].selling_price!!)) {
-                tvSellingPrice.text = "SAR ${list[position].selling_price ?: 0}"
-                tvMrp.text = "SAR ${list[position].mrp ?: 0}"
+              //  tvSellingPrice.text = "SAR ${list[position].selling_price ?: 0}"
+                //   tvMrp.text = "SAR ${list[position].mrp ?: 0}"
+                tvSellingPrice.text = "${ context.resources.getString(R.string.sarr)} ${(list[position].selling_price?.toFloat())}"
+                tvMrp.text="${ context.resources.getString(R.string.sarr)} ${(list[position].mrp?.toInt())}"
             } else {
-                tvSellingPrice.text = "SAR ${list[position].selling_price?.toFloat()}"
+                tvSellingPrice.text = "${ context.resources.getString(R.string.sarr)} ${(list[position].selling_price?.toFloat())}"
+               // tvSellingPrice.text = "SAR ${list[position].selling_price?.toFloat()}"
                 tvSellingPrice.setTextColor(context.resources.getColor(R.color.black))
 
             }

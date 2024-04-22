@@ -249,7 +249,6 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 if (mrpTotal){
                     total_mrp = binding.totalMrp.text.toString().trim().replace("SAR", "")
                 }else{
-
                     total_mrp = binding.totalMrp.text.toString().trim().replace("ريال", "")
 
                 }
@@ -650,8 +649,8 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             var total = 0.0
             if (binding.totalFinally.text.toString().contains("SAR"))
                 total = binding.totalFinally.text.toString().split("SAR")[1].toDouble()
-            else {
-                total = binding.totalFinally.text.toString().toDouble()
+            else if (binding.totalFinally.text.toString().contains("ريال")) {
+                total = binding.totalFinally.text.toString().split("ريال")[1].toDouble()
             }
             it.response?.let {
                 binding.edtPromocode.setText("", TextView.BufferType.EDITABLE)
@@ -929,13 +928,17 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         var tAmount=0.0
         if (binding.totalFinally.text.toString().contains("SAR"))
             tAmount = binding.totalFinally.text.toString().split("SAR")[1].toDouble()
-        else {
+        else if (binding.totalFinally.text.toString().contains("ريال")){
+            tAmount = binding.totalFinally.text.toString().split("ريال")[1].toDouble()
+        }else{
             tAmount = binding.totalFinally.text.toString().toDouble()
         }
         var total = 0.0
         if (binding.tvSellingPrice.text.toString().contains("SAR"))
             total = binding.tvSellingPrice.text.toString().split("SAR")[1].toDouble()
-        else {
+        else if (binding.tvSellingPrice.text.toString().contains("ريال")){
+            total = binding.tvSellingPrice.text.toString().split("ريال")[1].toDouble()
+        }else{
             total = binding.tvSellingPrice.text.toString().toDouble()
         }
         discountAmount = calculatePercentage( total.toDouble(),discount)
@@ -945,10 +948,11 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
       //  binding.tvCouponDiscount.text = "-SAR $discountAmount"
         binding.tvCouponDiscount.text="-${resources.getString(R.string.sarr)}${discountAmount}"
        // binding.totalFinally.text = "SAR $total"
-        binding.totalFinally.text="${resources.getString(R.string.sarr)}${(String.format("%.1f",tAmount.toFloat()))}"
+        binding.totalFinally.text="${(resources.getString(R.string.sarr))}${(tAmount.toFloat())}"
        // binding.totalFinally.text="SAR "+ String.format("%.1f",tAmount.toFloat())
         promocode_id = id
     }
+
     private fun calculatePercentage(original: Double, per: Int): Double {
         val originalValue = original
         val percentage = per

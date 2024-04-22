@@ -22,6 +22,7 @@ import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.viewpager2.widget.ViewPager2
 import com.dietstationrestaurant.Localization.LocaleHelper
 import com.google.android.gms.tasks.OnCompleteListener
@@ -52,6 +53,7 @@ import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.viewmodel.M2ViewModel
 import com.sugerplus.viewmodel.M7ViewModel
+
 
 class HomeFragment : BaseFragment<FragmentHomeBinding>(),
     RecommendationsItemAdapter.ProductItemClickListener {
@@ -100,7 +102,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
 
     override fun onResume() {
         super.onResume()
-        binding.rvCourseFeatured.isNestedScrollingEnabled = false
+        val layoutManager
+                = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        binding.rvCourseFeatured.layoutManager = layoutManager
+
 
         m2ViewModel.homePage(sharedPreference.accessToken, language = sharedPreference.language)
         binding.rvCourseFeatured.adapter =

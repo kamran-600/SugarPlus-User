@@ -3,11 +3,13 @@ package com.sugerplus.ui.address
 import android.annotation.SuppressLint
 import android.os.Build
 import android.util.Log
+import android.view.View
 import android.widget.TextView
 import androidx.annotation.RequiresApi
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.Gson
 import com.sugerplus.R
+import com.sugerplus.adapter.stateListAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityAdressBinding
 import com.sugerplus.response.AddressData
@@ -28,12 +30,24 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
         return ActivityAdressBinding.inflate(layoutInflater)
     }
 
+    override fun onResume() {
+        super.onResume()
+        viewModel.stateListTestApi(access_token =sharedPreference.accessToken)
+    }
+
     @SuppressLint("UseCompatLoadingForDrawables")
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
         if (sharedPreference.language=="ar"){
             binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(
                 R.drawable.pink_arrow),null)
+        }
+        binding.edtState.setOnClickListener {
+            if (binding.rvState.visibility==View.VISIBLE){
+                binding.rvState.visibility=View.GONE
+            }else{
+                binding.rvState.visibility=View.VISIBLE
+            }
         }
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         binding.included2.btnAction.text = getString(R.string.add_address)
@@ -132,6 +146,14 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
     }
 
     override fun observer() {
+        viewModel.stateListResponse.observe(this){
+            binding.rvState.adapter=stateListAdapter(it.response,object :stateListAdapter.state{
+                override fun statename(name: String) {
+                    binding.edtState.text=name
+                    binding.rvState.visibility=View.GONE
+                }
+            })
+        }
         viewModel.error.observe(this) {
             ErrorUtil.handlerGeneralError(this, it)
         }

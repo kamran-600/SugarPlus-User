@@ -2,10 +2,19 @@ package com.sugerplus.ui.auth
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.os.Bundle
 import android.util.Log
 import android.util.Patterns
 import android.view.View
 import androidx.lifecycle.ViewModelProvider
+import com.facebook.CallbackManager
+import com.facebook.FacebookCallback
+import com.facebook.FacebookException
+import com.facebook.FacebookSdk
+import com.facebook.GraphRequest
+import com.facebook.appevents.AppEventsLogger
+import com.facebook.login.LoginManager
+import com.facebook.login.LoginResult
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
@@ -24,6 +33,7 @@ import com.sugerplus.util.ErrorUtil
 import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.util.moveActivity
 import com.sugerplus.util.setStatusBarTransparentNew
+import com.sugerplus.util.showToast
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
 
@@ -32,6 +42,8 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>(), View.OnClickListen
     private var mGoogleSignInClient: GoogleSignInClient? = null
     var socialType: String? = ""
     val TAG = SplashActivity::class.java.simpleName
+    private var callbackManager: CallbackManager? = null
+
 
     override fun getViewBinding(): ActivitySignupBinding {
         return ActivitySignupBinding.inflate(layoutInflater)
@@ -70,6 +82,10 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>(), View.OnClickListen
             socialType = "1"
             signIn()
         }
+        binding.facebook.setOnClickListener {
+            socialType = "1"
+            facebookSignIn()
+        }
         binding.tvBack.setOnClickListener { finish() }
         binding.included2.btnAction.setOnClickListener { signup() }
         CommonUtils.showHidePass(binding.imageView15, binding.edtPassword, this)
@@ -104,6 +120,36 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>(), View.OnClickListen
              binding.includedLanguage.mainLayout11.visibility = View.GONE
 
          }*/
+        /*...............FacebookCallback......................................*/
+        FacebookSdk.sdkInitialize(applicationContext)
+        AppEventsLogger.activateApp(application)
+        callbackManager = CallbackManager.Factory.create()
+        LoginManager.getInstance()
+            .registerCallback(callbackManager, object : FacebookCallback<LoginResult> {
+                /*................fun Sucess.....................................*/
+                override fun onSuccess(result: LoginResult) {
+                    requestUserProfile(result)
+                    Log.e("####Success", result.toString())
+                    showToast("fb Success")
+                }
+
+                /*................fun Cancel.....................................*/
+                override fun onCancel() {
+                    Log.e("####onCancel", "onCancel")
+                    showToast("fb onCancel")
+                }
+
+                /*................fun Error.....................................*/
+                override fun onError(error: FacebookException) {
+                    Log.e("####onError", "onError    $error")
+                    showToast("fb onCancel")
+
+                }
+            })
+    }
+    private fun facebookSignIn() {
+        LoginManager.getInstance()
+            .logInWithReadPermissions(this, listOf("email", "public_profile", "user_friends"))
     }
 
     override fun observer() {
@@ -236,5 +282,39 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>(), View.OnClickListen
 
             }
         }
+    }
+    /*...........callBack in .........facebookSignIn............................*/
+    private fun requestUserProfile(loginResult: LoginResult) {
+        val graphRequest = GraphRequest.newMeRequest(
+            loginResult.accessToken
+        ) { me, response ->
+            var socialname = me?.getString("first_name")
+            socialname += " " + me?.getString("last_name")
+            var socialEmail = me?.optString("email")
+            var socialImage = me?.getString("profileImage")
+            if (socialEmail != null) {
+                showToast(socialEmail)
+            }
+            val socialId = me?.getString("id")
+            /*............Api   hit social login .facebook......................*/
+            viewModel.socialLogin(
+                sharedPreference.language,
+                social_id = socialId.toString(),
+                social_type = socialType.toString(),
+                device_token = SharedPreferenceUtil.getInstance(this).deviceToken,
+                device_type = "1",
+                full_name =socialname.toString(),
+                email = socialEmail.toString(),
+                first_name = socialname.toString(),
+                last_name = socialname.toString(),
+                profile_image = socialImage.toString()
+            )
+            Log.e("Facebook", socialId!!)
+            Log.e("SocialEmail", response.toString())
+        }
+        val bundle = Bundle()
+        bundle.putString("fields", "picture.type(large),id, first_name,email,last_name, gender")
+        graphRequest.parameters = bundle
+        graphRequest.executeAsync()
     }
 }

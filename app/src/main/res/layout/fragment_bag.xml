@@ -822,6 +822,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="16dp"
                             android:text=""
+                            android:inputType="number"
                             android:textColor="@color/projectcolor"
                             app:drawableTint="@color/projectcolor"
                             app:layout_constraintBaseline_toBaselineOf="@+id/textView69"

@@ -775,5 +775,21 @@ open class M2ViewModel : ViewModel() {
                 error.value = it
             })
     }
+    val stateListResponse = MutableLiveData<stateListResponse>()
+    fun stateListTestApi(access_token: String) {
+        disposable = api.stateList(
+            access_token = access_token
+        ).subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                stateListResponse.value = it
+            }, {
+                error.value = it
+            })
+    }
 
 }
