@@ -4,6 +4,7 @@ import android.os.Build
 import android.view.WindowInsetsController
 import androidx.annotation.RequiresApi
 import androidx.viewpager2.widget.ViewPager2
+import com.dietstationrestaurant.Localization.LocaleHelper
 import com.google.android.material.tabs.TabLayout
 import com.sugerplus.R
 import com.sugerplus.adapter.ProductViewPagerAdapter
@@ -17,6 +18,11 @@ class MyOrderActivity : BaseActivity<ActivityMyOrderBinding>() {
 
     override fun getViewBinding(): ActivityMyOrderBinding {
         return ActivityMyOrderBinding.inflate(layoutInflater)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        LocaleHelper.setLocale(this, sharedPreference.language)
     }
 
     @RequiresApi(Build.VERSION_CODES.R)

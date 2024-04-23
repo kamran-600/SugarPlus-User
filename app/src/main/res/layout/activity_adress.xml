@@ -204,7 +204,7 @@
                 app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintStart_toEndOf="@+id/textView71" />
 
-            <EditText
+            <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/edt_city"
                 style="@style/_regular"
                 android:layout_width="0dp"
@@ -238,7 +238,7 @@
                 app:layout_constraintTop_toTopOf="@+id/edt_city"
                 app:layout_constraintBottom_toBottomOf="@+id/edt_city"/>
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvState"
+                android:id="@+id/rvcity"
                 android:layout_width="0dp"
                 android:layout_height="120dp"
                 android:elevation="5dp"
@@ -248,9 +248,24 @@
                 tools:listitem="@layout/layout_statelist"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 android:orientation="vertical"
-                app:layout_constraintStart_toStartOf="@+id/edt_state"
+                app:layout_constraintStart_toStartOf="@+id/edt_city"
+                app:layout_constraintEnd_toEndOf="@+id/edt_city"
+                app:layout_constraintTop_toBottomOf="@+id/edt_city"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvRegion"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_marginTop="2dp"
+                android:background="@drawable/rec_bg_10rsp"
+                android:elevation="5dp"
+                android:orientation="vertical"
+                android:visibility="gone"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 app:layout_constraintEnd_toEndOf="@+id/edt_state"
-                app:layout_constraintTop_toBottomOf="@+id/edt_state"/>
+                app:layout_constraintStart_toStartOf="@+id/edt_state"
+                app:layout_constraintTop_toBottomOf="@+id/edt_state"
+                tools:listitem="@layout/layout_statelist" />
 
             <TextView
                 android:id="@+id/textView73"
@@ -301,7 +316,7 @@
                 android:layout_marginTop="12dp"
                 android:text="@string/pin_code"
                 app:layout_constraintStart_toStartOf="@+id/guideline2"
-                app:layout_constraintTop_toBottomOf="@+id/rvState" />
+                app:layout_constraintTop_toBottomOf="@+id/rvcity" />
 
             <EditText
                 android:id="@+id/edt_pincode"

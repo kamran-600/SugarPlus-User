@@ -12,6 +12,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
+import com.dietstationrestaurant.Localization.LocaleHelper
 import com.google.gson.Gson
 import com.sugerplus.R
 import com.sugerplus.adapter.CartAdapter
@@ -116,6 +117,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
     }
     override fun onResume() {
         super.onResume()
+        LocaleHelper.setLocale(requireActivity(), sharedPreference.language)
         if (redirected_from == Enums.buy_now.toString()) {
             val params = HashMap<Any?, Any?>()
             params[Enums.product_id.toString()] = product_id

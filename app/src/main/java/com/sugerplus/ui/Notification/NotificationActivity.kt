@@ -103,7 +103,8 @@ class NotificationActivity : AppCompatActivity(), View.OnClickListener {
                 )
             }
             R.id.tvClearAll -> {
-                viewModel.clearAllNotification(access_token = SharedPreferenceUtil.getInstance(this).accessToken,SharedPreferenceUtil.getInstance(this).language)
+                viewModel.clearAllNotification(access_token = SharedPreferenceUtil.getInstance(this).accessToken,
+                    SharedPreferenceUtil.getInstance(this).language)
             }
         }
     }

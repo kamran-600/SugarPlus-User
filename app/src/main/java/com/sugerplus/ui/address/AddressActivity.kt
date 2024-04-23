@@ -7,12 +7,15 @@ import android.view.View
 import android.widget.TextView
 import androidx.annotation.RequiresApi
 import androidx.lifecycle.ViewModelProvider
+import com.dietstationrestaurant.Localization.LocaleHelper
 import com.google.gson.Gson
 import com.sugerplus.R
+import com.sugerplus.adapter.RegionAdapter
 import com.sugerplus.adapter.stateListAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityAdressBinding
 import com.sugerplus.response.AddressData
+import com.sugerplus.response.regionList
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
@@ -25,6 +28,7 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
     private var redirected_from = ""
     private var _id = ""
     private var TAG = AddressActivity::class.java.simpleName
+    val list = ArrayList<regionList>()
 
     override fun getViewBinding(): ActivityAdressBinding {
         return ActivityAdressBinding.inflate(layoutInflater)
@@ -32,21 +36,43 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
 
     override fun onResume() {
         super.onResume()
-        viewModel.stateListTestApi(access_token =sharedPreference.accessToken)
+        LocaleHelper.setLocale(this, sharedPreference.language)
+        viewModel.stateListTestApi(access_token = sharedPreference.accessToken)
     }
 
     @SuppressLint("UseCompatLoadingForDrawables")
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
-        if (sharedPreference.language=="ar"){
-            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(
-                R.drawable.pink_arrow),null)
+        list.add(regionList(getString(R.string.western_region)))
+        list.add(regionList(getString(R.string.central_region)))
+        list.add(regionList(getString(R.string.northern_region)))
+        list.add(regionList(getString(R.string.eastern_region)))
+        list.add(regionList(getString(R.string.southern_region)))
+        binding.rvRegion.adapter = RegionAdapter(list, object : RegionAdapter.state {
+            override fun statename(name: String) {
+                binding.edtState.text = name
+                binding.rvRegion.visibility=View.GONE
+            }
+        })
+        if (sharedPreference.language == "ar") {
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(
+                null, null, resources.getDrawable(
+                    R.drawable.pink_arrow
+                ), null
+            )
+        }
+        binding.edtCity.setOnClickListener {
+            if (binding.rvcity.visibility == View.VISIBLE) {
+                binding.rvcity.visibility = View.GONE
+            } else {
+                binding.rvcity.visibility = View.VISIBLE
+            }
         }
         binding.edtState.setOnClickListener {
-            if (binding.rvState.visibility==View.VISIBLE){
-                binding.rvState.visibility=View.GONE
-            }else{
-                binding.rvState.visibility=View.VISIBLE
+            if (binding.rvRegion.visibility == View.VISIBLE) {
+                binding.rvRegion.visibility = View.GONE
+            } else {
+                binding.rvRegion.visibility = View.VISIBLE
             }
         }
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
@@ -68,10 +94,9 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
 
             if (data.address_type == 1) {
                 binding.rdbHome.isChecked = true
-            }else if (data.address_type==0){
-                binding.rbdOther.isChecked=true
-            }
-            else {
+            } else if (data.address_type == 0) {
+                binding.rbdOther.isChecked = true
+            } else {
                 binding.rdbWork.isChecked = true
             }
 
@@ -120,11 +145,9 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
             showToastMessage(getString(R.string.plz_enter_city))
         } else if (state.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_region))
-        }
-        else if (pincode.isEmpty()) {
+        } else if (pincode.isEmpty()) {
             showToastMessage(getString(R.string.plz_enter_pincode))
-        }
-        else {
+        } else {
             val params = HashMap<Any?, Any?>()
             params["name"] = name
             params[Enums.mobile_number.toString()] = mobile
@@ -137,20 +160,28 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
             params[Enums._id.toString()] = _id
             Log.e(TAG, "addAddressApi: ${redirected_from} ")
             if (redirected_from == Enums.edit.toString()) {
-                viewModel.editAddress(sharedPreference.accessToken,sharedPreference.language, params)
+                viewModel.editAddress(
+                    sharedPreference.accessToken,
+                    sharedPreference.language,
+                    params
+                )
             } else {
-                viewModel.addAddress(sharedPreference.accessToken,sharedPreference.language, params)
+                viewModel.addAddress(
+                    sharedPreference.accessToken,
+                    sharedPreference.language,
+                    params
+                )
             }
 
         }
     }
 
     override fun observer() {
-        viewModel.stateListResponse.observe(this){
-            binding.rvState.adapter=stateListAdapter(it.response,object :stateListAdapter.state{
+        viewModel.stateListResponse.observe(this) {
+            binding.rvcity.adapter = stateListAdapter(it.response, object : stateListAdapter.state {
                 override fun statename(name: String) {
-                    binding.edtState.text=name
-                    binding.rvState.visibility=View.GONE
+                    binding.edtCity.text = name
+                    binding.rvcity.visibility = View.GONE
                 }
             })
         }

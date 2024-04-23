@@ -22,6 +22,7 @@ import androidx.lifecycle.ViewModelProvider
 import co.tamara.sdk.PaymentResult
 import co.tamara.sdk.TamaraPayment
 import co.tamara.sdk.TamaraPaymentHelper
+import com.dietstationrestaurant.Localization.LocaleHelper
 import com.google.gson.Gson
 import com.myfatoorah.sdk.entity.executepayment.MFExecutePaymentRequest
 import com.myfatoorah.sdk.entity.initiatepayment.MFInitiatePaymentRequest
@@ -65,6 +66,11 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
     var tamarAmount: String? = ""
     override fun getViewBinding(): ActivityPaymentBinding {
         return ActivityPaymentBinding.inflate(layoutInflater)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        LocaleHelper.setLocale(this, sharedPreference.language)
     }
 
     @SuppressLint("SetJavaScriptEnabled")

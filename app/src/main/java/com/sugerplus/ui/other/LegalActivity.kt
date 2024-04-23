@@ -4,6 +4,7 @@ import android.text.Editable
 import android.text.Html
 import android.view.View
 import androidx.lifecycle.ViewModelProvider
+import com.dietstationrestaurant.Localization.LocaleHelper
 import com.sugerplus.R
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityLegalBinding
@@ -23,6 +24,11 @@ class LegalActivity : BaseActivity<ActivityLegalBinding>(), View.OnClickListener
 
     override fun initControl() {
         setStatusBarTransparentNew()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        LocaleHelper.setLocale(this, sharedPreference.language)
     }
 
     override fun initViews() {
@@ -88,33 +94,22 @@ class LegalActivity : BaseActivity<ActivityLegalBinding>(), View.OnClickListener
     override fun observer() {
         viewModel.responsePrvacy.observe(this) {
             if (!it.response?.terms_and_condition.isNullOrEmpty()) {
-               // binding.webview.text = Html.fromHtml(it.response?.terms_and_condition)
-                binding.webview.loadData(it.response?.terms_and_condition.toString(),"text/html","UTF-8")
+                binding.webview.loadData(it.response?.terms_and_condition.toString(), "text/html", "UTF-8")
             } else if (!it.response?.privacy_policy.isNullOrEmpty()) {
                 binding.webview.loadData(it.response?.privacy_policy.toString(),"text/html","UTF-8")
-
-                //  binding.webview.text = Html.fromHtml(it.response?.privacy_policy)
             } else if (!it.response?.legal.isNullOrEmpty()) {
                 binding.webview.loadData(it.response?.legal.toString(),"text/html","UTF-8")
-
-                // binding.webview.text = Html.fromHtml(it.response?.legal)
             } else if (!it.response?.help.isNullOrEmpty()) {
                 binding.webview.loadData(it.response?.help.toString(),"text/html","UTF-8")
-
-                // binding.webview.text = Html.fromHtml(it.response?.help)
             } else if (!it.response?.about_us.isNullOrEmpty()) {
                 binding.webview.loadData(it.response?.about_us.toString(),"text/html","UTF-8")
-
-                // binding.webview.text = Html.fromHtml(it.response?.about_us)
-            }
-        }
+            } }
         viewModel.progress.observe(this) {
             if (it) {
                 binding.progressbar.visibility = View.VISIBLE
             } else {
                 binding.progressbar.visibility = View.GONE
-            }
-        }
+            } }
         viewModel.error.observe(this) {
             ErrorUtil.handlerGeneralError(this, it)
         }
@@ -133,20 +128,6 @@ class LegalActivity : BaseActivity<ActivityLegalBinding>(), View.OnClickListener
                 sharedPreference.termCondition = true
                 finish()
             }
-        }
-    }
-
-    fun htmlToString(html: String): String {
-        // Replace line breaks and extra white spaces with a single space
-        val cleanedHtml = html.replace(Regex("\\s+"), " ")
-            .replace(Regex("(\\n|\\r)+"), "")
-        return android.text.Html.fromHtml(cleanedHtml).toString()
-    }
-}
-class UlTagHandler : Html.TagHandler {
-    override fun handleTag(opening: Boolean, tag: String, output: Editable, xmlReader: XMLReader) {
-        if (tag.equals("ul", ignoreCase = true) && !opening) {
-            output.append("\n")
         }
     }
 }

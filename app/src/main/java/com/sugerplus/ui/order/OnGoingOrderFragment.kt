@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
+import com.dietstationrestaurant.Localization.LocaleHelper
 import com.google.gson.Gson
 import com.sugerplus.R
 import com.sugerplus.adapter.OnGoingOrderHistoryAdapter
@@ -123,5 +124,6 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
     override fun onResume() {
         super.onResume()
         apiCall()
+        LocaleHelper.setLocale(requireContext(), sharedPreference.language)
     }
 }

@@ -2,12 +2,14 @@ package com.sugerplus.util
 
 import android.app.AlertDialog
 import android.content.Context
+import android.content.Intent
 import android.util.Log
 import android.view.LayoutInflater
 import android.widget.TextView
 import android.widget.Toast
 import com.sugerplus.R
 import com.sugerplus.model.ErrorBean
+import com.sugerplus.ui.auth.LoginActivity
 import com.sugerplus.util.GsonUtil.getGsonInstance
 import retrofit2.HttpException
 import java.net.ConnectException

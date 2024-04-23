@@ -11,6 +11,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
+import com.dietstationrestaurant.Localization.LocaleHelper
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.gson.Gson
 import com.sugerplus.R
@@ -43,6 +44,11 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
     }
     companion object{
          var dposition=-1
+    }
+
+    override fun onResume() {
+        super.onResume()
+        LocaleHelper.setLocale(this, sharedPreference.language)
     }
 
     private val cancelSheet: OrderCancelSheet by lazy {

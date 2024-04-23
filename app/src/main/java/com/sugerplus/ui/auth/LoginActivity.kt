@@ -154,8 +154,6 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
             facebookSignIn()
         }
         binding.apple.setOnClickListener {
-            socialType = "3"
-
            // pg.showProgress(this, true)
             socialType = "3"
             var id = ""
@@ -164,10 +162,8 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
             val provider = OAuthProvider.newBuilder("apple.com")
             provider.scopes = arrayOf("email", "name").toMutableList()
             provider.addCustomParameter("locale", "en")
-
             val auth: FirebaseAuth = FirebaseAuth.getInstance()
             val pending = auth.pendingAuthResult
-
             pending?.addOnSuccessListener { authResult ->
                 authResult.user
                 //success
@@ -175,36 +171,34 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
                 pg.hideProgress()
                 Log.e("Apple addOnFailureListener -> ", e.message.toString())
             }
-
             auth.startActivityForSignInWithProvider(this, provider.build())
                 .addOnSuccessListener { authResult ->
                     pg.hideProgress()
                     // Sign-in successful!
-
                     val user = authResult.user
                     val abc = user!!.providerData[1]
                     if (abc.uid != "") {
                         id = abc.uid
                     }
-                    if (!user!!.displayName.isNullOrEmpty()) {
-                        userName = user!!.displayName!!
+                    userName = if (!user.displayName.isNullOrEmpty()) {
+                        user.displayName!!
                     } else {
-                        userName = ""
+                        ""
                     }
-                    if (user!!.email != "") {
-                        mail = user!!.email!!
+                    if (user.email != "") {
+                        mail = user.email!!
                     }
                     viewModel.socialLogin(
                         sharedPreference.language,
-                        social_id = user.uid.toString(),
+                        social_id = user.uid,
                         social_type = socialType.toString(),
                         device_token = SharedPreferenceUtil.getInstance(this).deviceToken,
                         device_type = "1",
-                        full_name =userName.toString(),
-                        email =user.uid.toString(),
-                        first_name = userName.toString(),
-                        last_name = userName.toString(),
-                        profile_image = user?.photoUrl.toString())
+                        full_name =userName,
+                        email =user.uid,
+                        first_name = userName,
+                        last_name = userName,
+                        profile_image = user.photoUrl.toString())
 
                     // logA("Apple Sign In Success -> “
                 }

@@ -18,6 +18,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.bumptech.glide.Glide
+import com.dietstationrestaurant.Localization.LocaleHelper
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.sugerplus.R
@@ -55,6 +56,11 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
     private lateinit var imagesAdapter: ProductImagesAdapter
     override fun getViewBinding(): ActivityProductDetailsBinding {
         return ActivityProductDetailsBinding.inflate(layoutInflater)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        LocaleHelper.setLocale(this, sharedPreference.language)
     }
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {

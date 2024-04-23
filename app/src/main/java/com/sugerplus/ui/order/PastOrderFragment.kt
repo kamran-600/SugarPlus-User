@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
+import com.dietstationrestaurant.Localization.LocaleHelper
 import com.google.gson.Gson
 import com.sugerplus.adapter.OrderPastHistoryAdapter
 import com.sugerplus.base.BaseFragment
@@ -90,8 +91,6 @@ class PastOrderFragment : BaseFragment<FragmentPastOrderBinding>(),
         viewModel.generateInvoice(sharedPreference.accessToken,sharedPreference.language, params)
 
     }
-
-
     companion object {
         fun newInstance() = PastOrderFragment().apply {
             arguments = Bundle().apply {
@@ -99,12 +98,11 @@ class PastOrderFragment : BaseFragment<FragmentPastOrderBinding>(),
             }
         }
     }
-
     override fun onResume() {
         super.onResume()
         callApi()
+        LocaleHelper.setLocale(requireContext(), sharedPreference.language)
     }
-
 
 }
 

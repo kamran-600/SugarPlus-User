@@ -171,6 +171,7 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
     }
     override fun onResume() {
         super.onResume()
+        LocaleHelper.setLocale(requireActivity(), sharedPreference.language)
         if (sharedPreference.profile_image.isNotEmpty()) {
             Glide.with(requireContext()).load(sharedPreference.profile_image)
                 .placeholder(R.drawable.user).into(binding.imgProfile)

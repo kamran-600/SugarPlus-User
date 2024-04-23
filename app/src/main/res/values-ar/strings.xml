@@ -231,7 +231,7 @@
     <string name="write_message">اكتب رسالة</string>
     <string name="type_here">أكتب هنا...</string>
     <string name="faqs">الأسئلة الشائعة</string>
-    <string name="legal">قانوني</string>
+    <string name="legal">كوكيز</string>
     <string name="help">يساعد</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="support_chat">دعم الدردشة</string>
@@ -295,7 +295,7 @@
     <string name="share_app">شارك التطبيق</string>
     <string name="term_amp_conditions"><![CDATA[الشروط والأحكام]]></string>
     <string name="privacy_policy_1">سياسة الخصوصية</string>
-    <string name="legal_1">قانوني</string>
+    <string name="legal_1">كوكيز</string>
     <string name="about_us_">معلومات عنا</string>
     <string name="help_">يساعد</string>
     <string name="faq_s">الأسئلة الشائعة</string>
@@ -394,6 +394,12 @@
     <string name="on_going_orders" tools:ignore="MissingTranslation" >الطلبات الجارية</string>
     <string name="past_orders" tools:ignore="MissingTranslation">الطلبات السابقة</string>
     <string name="quantity" tools:ignore="MissingTranslation">كمية-</string>
+    <string name="google_pay">جوجل الدفع</string>
+    <string name="western_region">المنطقة الغربية</string>
+    <string name="central_region">المنطقة الوسطى</string>
+    <string name="northern_region">المنطقة الشمالية</string>
+    <string name="eastern_region">المنطقة الشرقية</string>
+    <string name="southern_region">المنطقة الجنوبية</string>
 
 
 

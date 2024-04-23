@@ -102,6 +102,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
 
     override fun onResume() {
         super.onResume()
+        LocaleHelper.setLocale(requireActivity(), sharedPreference.language)
         val layoutManager
                 = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         binding.rvCourseFeatured.layoutManager = layoutManager

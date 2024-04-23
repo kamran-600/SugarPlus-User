@@ -20,6 +20,8 @@ import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.OAuthProvider
 import com.google.gson.Gson
 import com.sugerplus.R
 import com.sugerplus.base.BaseActivity
@@ -36,6 +38,7 @@ import com.sugerplus.util.setStatusBarTransparentNew
 import com.sugerplus.util.showToast
 import com.sugerplus.util.showToastMessage
 import com.sugerplus.viewmodel.M2ViewModel
+import com.ticketbee.ticketbee.util.ProgressDialogUtils
 
 class SignupActivity : BaseActivity<ActivitySignupBinding>(), View.OnClickListener {
     private lateinit var viewModel: M2ViewModel
@@ -76,15 +79,68 @@ class SignupActivity : BaseActivity<ActivitySignupBinding>(), View.OnClickListen
     }
 
     override fun initControl() {
-
+        var pg = ProgressDialogUtils.getInstance()
         binding.tvCheckBox.setOnClickListener(this)
         binding.google.setOnClickListener {
             socialType = "1"
             signIn()
         }
         binding.facebook.setOnClickListener {
-            socialType = "1"
+            socialType = "2"
             facebookSignIn()
+        }
+        binding.apple.setOnClickListener {
+            socialType="3"
+            var id = ""
+            var userName = ""
+            var mail = ""
+            val provider = OAuthProvider.newBuilder("apple.com")
+            provider.scopes = arrayOf("email", "name").toMutableList()
+            provider.addCustomParameter("locale", "en")
+            val auth: FirebaseAuth = FirebaseAuth.getInstance()
+            val pending = auth.pendingAuthResult
+            pending?.addOnSuccessListener { authResult ->
+                authResult.user
+                //success
+            }?.addOnFailureListener { e ->
+                pg.hideProgress()
+                Log.e("Apple addOnFailureListener -> ", e.message.toString())
+            }
+            auth.startActivityForSignInWithProvider(this, provider.build())
+                .addOnSuccessListener { authResult ->
+                    pg.hideProgress()
+                    // Sign-in successful!
+                    val user = authResult.user
+                    val abc = user!!.providerData[1]
+                    if (abc.uid != "") {
+                        id = abc.uid
+                    }
+                    if (!user!!.displayName.isNullOrEmpty()) {
+                        userName = user!!.displayName!!
+                    } else {
+                        userName = ""
+                    }
+                    if (user!!.email != "") {
+                        mail = user!!.email!!
+                    }
+                    viewModel.socialLogin(
+                        sharedPreference.language,
+                        social_id = user.uid,
+                        social_type = socialType.toString(),
+                        device_token = SharedPreferenceUtil.getInstance(this).deviceToken,
+                        device_type = "1",
+                        full_name =userName,
+                        email =user.uid,
+                        first_name = userName,
+                        last_name = userName,
+                        profile_image = user.photoUrl.toString())
+                    // logA("Apple Sign In Success -> “
+                }
+                .addOnFailureListener { e ->
+                    pg.hideProgress()
+                    // logA("Apple Sign In Fail -> " + e.message)
+                    e.printStackTrace()
+                }
         }
         binding.tvBack.setOnClickListener { finish() }
         binding.included2.btnAction.setOnClickListener { signup() }
