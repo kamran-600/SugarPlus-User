@@ -226,6 +226,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
         }
 
         m2ViewModel.homePageRes.observe(this) {
+            if (it.response?.banner_list?.size==0){
+                binding.bannerImage.visibility=View.GONE
+                binding.dotsIndicator.visibility=View.GONE
+            }
             it.response?.banner_list?.let {
                 mBannerList.addAll(it)
                 viewPagerPlusIndicator(it)

@@ -114,12 +114,23 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             binding.tvAddAddress2.isVisible = true
             binding.tvChangeAddress.isVisible = false
         }
+        val params = HashMap<Any?, Any?>()
+        params[Enums.product_id.toString()] = product_id
+        params[Enums.varient_id.toString()] = variant_id
+        if ((activity as HomeActivity).buNow) {
+            params[Enums.quantity.toString()] = 1
+        } else {
+            params[Enums.quantity.toString()] = 0
+        }
+        params[Enums.size.toString()] = size
+        /*   params[Enums.device_token.toString()] = sharedPreference.deviceToken*/
+        viewModel.getBuyNow(sharedPreference.accessToken,sharedPreference.language, params)
     }
     override fun onResume() {
         super.onResume()
         LocaleHelper.setLocale(requireActivity(), sharedPreference.language)
         if (redirected_from == Enums.buy_now.toString()) {
-            val params = HashMap<Any?, Any?>()
+          /*  val params = HashMap<Any?, Any?>()
             params[Enums.product_id.toString()] = product_id
             params[Enums.varient_id.toString()] = variant_id
             if ((activity as HomeActivity).buNow) {
@@ -128,8 +139,8 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 params[Enums.quantity.toString()] = 0
             }
             params[Enums.size.toString()] = size
-            /*   params[Enums.device_token.toString()] = sharedPreference.deviceToken*/
-            viewModel.getBuyNow(sharedPreference.accessToken,sharedPreference.language, params)
+            *//*   params[Enums.device_token.toString()] = sharedPreference.deviceToken*//*
+            viewModel.getBuyNow(sharedPreference.accessToken,sharedPreference.language, params)*/
         } else {
             val params = HashMap<Any?, Any?>()
             params[Enums.device_token.toString()] = sharedPreference.deviceToken
