@@ -75,6 +75,7 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
             binding.orderTxt.text = getString(R.string.past_order)
         } else {
             binding.orderTxt.text = getString(R.string.on_going_order)
+
         }
         if (data != "null") {
             val orderHistoryData = Gson().fromJson(data, OrderHistoryData::class.java)
@@ -134,6 +135,13 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                 binding.wishQuoteLayout.visibility = View.GONE
             }
             val typeface = ResourcesCompat.getFont(this, R.font.raleway_semibold)
+            when(orderHistoryData.status){
+                7,8,9->{
+                    binding.btTrack.visibility=View.VISIBLE
+                    binding.llCancelButton.visibility=View.GONE
+
+                }
+            }
             binding.apply {
                 when (orderHistoryData.status) {
                     Status.PACKED_ORDER.value -> {
@@ -141,7 +149,13 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                             this@ItemOrderDetailsActivity,
                             R.drawable.bg_circle_green
                         )
-                        binding.llCancelButton.visibility = View.VISIBLE
+                        if(orderHistoryData.status==7){
+                            binding.btTrack.visibility=View.VISIBLE
+                            binding.btTrack.visibility=View.GONE
+                        }else {
+                            binding.llCancelButton.visibility = View.VISIBLE
+                            binding.btTrack.visibility=View.GONE
+                        }
                         //  binding.downloadCancel.visibility = View.VISIBLE
                         binding.downloadBtn.visibility = View.GONE
                         PackedTxt.typeface = typeface
@@ -157,7 +171,7 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                             this@ItemOrderDetailsActivity,
                             R.drawable.bg_circle_green
                         )
-                        binding.llCancelButton.visibility = View.VISIBLE
+                        binding.llCancelButton.visibility = View.GONE
                         // binding.downloadCancel.visibility = View.VISIBLE
                         binding.downloadBtn.visibility = View.GONE
                         PackedTxt.typeface = typeface
@@ -205,7 +219,6 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                         //   binding.downloadCancel.visibility = View.GONE
                         binding.downloadBtn.visibility = View.GONE
                     }
-
                     Status.ORDER_FAILED.value -> {
                         statusLayout.visibility = View.INVISIBLE
                         tvStatus.visibility = View.VISIBLE
@@ -217,7 +230,7 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                     }
 
                     else -> {
-                        binding.llCancelButton.visibility = View.VISIBLE
+                        binding.llCancelButton.visibility = View.GONE
                         //    binding.downloadCancel.visibility = View.VISIBLE
                         binding.downloadBtn.visibility = View.GONE
                     }
@@ -239,6 +252,9 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
             cancelSheet.show(supportFragmentManager, TAG)
         }
         binding.btTrackOrder.setOnClickListener {
+            DialogtrackOrder()
+        }
+        binding.btTrack.setOnClickListener {
             DialogtrackOrder()
         }
         viewModel.shipmentOrderTrack(access_token = sharedPreference.accessToken, _id = orderId)

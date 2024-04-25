@@ -321,7 +321,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
         }
         viewModel.loginRes.observe(this@LoginActivity) {
             if (it.response?.status==1){
-                showToast("Your Id has been blocked")
+                showToast(getString(R.string.your_access_has_been_restricted_please_contact_admin)+" "+it.response?.contact_us_mail)
             }
             it.response?.let {
                 val jsonString = Gson().toJson(it)

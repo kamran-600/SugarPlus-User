@@ -206,19 +206,21 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
                         this@ProductListActivity,
                         object : SubcategoriesAdapter2.ItemClickListener {
                             override fun onItemClick(subsubCatId: String) {
+
                                 val params = HashMap<Any?, Any?>()
-                                params[Enums.category.toString()] = subsubCatId ?: ""
+                                params[Enums.category.toString()] =catId
                                 params[Enums.discount_upto.toString()] = disUpto
                                 params[Enums.max_price.toString()] = maxPrice
                                 params[Enums.sort_by.toString()] = sortBy
                                 params[Enums.min_price] = minPrice
-                                params[Enums.sub_category] = ""
-                                params[Enums.sub_sub_category] = ""
+                                params[Enums.sub_category] = subCatId
+                                params[Enums.sub_sub_category] =subsubCatId
                                 m2ViewModel.getProductList(
                                     sharedPreference.accessToken,
                                     sharedPreference.language,
                                     params
                                 )
+
                             }
                         },
                         null,

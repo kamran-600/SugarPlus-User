@@ -2,6 +2,7 @@ package com.sugerplus.ui.product
 
 import android.os.Bundle
 import android.view.ViewGroup
+import com.sugerplus.R
 import com.sugerplus.base.BaseBottomSheetFragment
 import com.sugerplus.databinding.FragmentProductSortSheetBinding
 
@@ -35,6 +36,13 @@ class ProductSortSheet : BaseBottomSheetFragment<FragmentProductSortSheetBinding
     }
 
     override fun initControl() {
+        if (sharedPreference.language == "ar") {
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(
+                null, null, resources.getDrawable(
+                    R.drawable.pink_arrow
+                ), null
+            )
+        }
         binding.tvBack.setOnClickListener { dismiss() }
         binding.productSortBy.setOnCheckedChangeListener { radioGroup, i ->
             when (i) {

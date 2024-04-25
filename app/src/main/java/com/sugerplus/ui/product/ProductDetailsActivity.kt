@@ -249,7 +249,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                     }
                     if (product.discount?.toInt()!=0) {
                         binding.tvDiscount.text =
-                          "${resources.getString(R.string.offnn )}${product.discount}"
+                          "${resources.getString(R.string.offnn )}${product.discount} %"
                     }else{
                         binding.tvDiscount.visibility=View.GONE
                     }

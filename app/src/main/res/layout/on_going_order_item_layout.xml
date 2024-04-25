@@ -224,6 +224,21 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="@+id/amount_txt"
             app:layout_constraintTop_toBottomOf="@+id/amount_number" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/trackBtn"
+            style="@style/_semi_bold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/add_bg"
+            android:text="@string/track_order"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/amount_txt"
+            app:layout_constraintTop_toBottomOf="@+id/amount_number" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

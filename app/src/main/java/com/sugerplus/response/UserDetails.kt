@@ -37,5 +37,6 @@ data class UserDetails (
     val access_token:String?,
     val last_login:Long?,
     val status:Int?,
+    val contact_us_mail:String?
 
 )

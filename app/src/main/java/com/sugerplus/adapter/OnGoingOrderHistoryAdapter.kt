@@ -71,7 +71,16 @@ class OnGoingOrderHistoryAdapter(val context: Context, val list: List<OrderHisto
             cancelBtn.setOnClickListener {
                 orderHistoryListener.onCancelClick(list[position]._id ?: "")
             }
+            trackBtn.setOnClickListener {
+                orderHistoryListener.trackOrder(list[position]._id ?: "")
+            }
             val typeface = ResourcesCompat.getFont(context, R.font.raleway_semibold)
+            when (history.status){
+                7,8,9->{
+                    trackBtn.visibility=View.VISIBLE
+                    cancelBtn.visibility=View.GONE
+                }
+            }
             when (history.status) {
                 Status.PACKED_ORDER.ordinal -> {
                     viewPicked.background =
@@ -111,6 +120,7 @@ class OnGoingOrderHistoryAdapter(val context: Context, val list: List<OrderHisto
         fun onCancelClick(orderId: String)
         fun onDetails(data: OrderHistoryData)
         fun onDownLoad()
+        fun trackOrder(orderId: String)
     }
 
 }

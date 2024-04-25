@@ -49,6 +49,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
     private var product_id: String = ""
     private var variant_id: String = ""
     private var size: String = ""
+    var total:Double?=0.0
     var selectedPossitiom: Int? = -1
     lateinit var selectCompany: shippingCompanyListResponse
     private lateinit var cartAdapter: CartAdapter
@@ -114,23 +115,9 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             binding.tvAddAddress2.isVisible = true
             binding.tvChangeAddress.isVisible = false
         }
-        val params = HashMap<Any?, Any?>()
-        params[Enums.product_id.toString()] = product_id
-        params[Enums.varient_id.toString()] = variant_id
-        if ((activity as HomeActivity).buNow) {
-            params[Enums.quantity.toString()] = 1
-        } else {
-            params[Enums.quantity.toString()] = 0
-        }
-        params[Enums.size.toString()] = size
-        /*   params[Enums.device_token.toString()] = sharedPreference.deviceToken*/
-        viewModel.getBuyNow(sharedPreference.accessToken,sharedPreference.language, params)
-    }
-    override fun onResume() {
-        super.onResume()
-        LocaleHelper.setLocale(requireActivity(), sharedPreference.language)
+/*
         if (redirected_from == Enums.buy_now.toString()) {
-          /*  val params = HashMap<Any?, Any?>()
+            val params = HashMap<Any?, Any?>()
             params[Enums.product_id.toString()] = product_id
             params[Enums.varient_id.toString()] = variant_id
             if ((activity as HomeActivity).buNow) {
@@ -139,8 +126,31 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 params[Enums.quantity.toString()] = 0
             }
             params[Enums.size.toString()] = size
-            *//*   params[Enums.device_token.toString()] = sharedPreference.deviceToken*//*
-            viewModel.getBuyNow(sharedPreference.accessToken,sharedPreference.language, params)*/
+            //  params[Enums.device_token.toString()] = sharedPreference.deviceToken
+            viewModel.getBuyNow(sharedPreference.accessToken,sharedPreference.language, params)
+        } else {
+            val params = HashMap<Any?, Any?>()
+            params[Enums.device_token.toString()] = sharedPreference.deviceToken
+            viewModel.getCartItem(sharedPreference.accessToken,sharedPreference.language, params)
+        }
+*/
+
+    }
+    override fun onResume() {
+        super.onResume()
+        LocaleHelper.setLocale(requireActivity(), sharedPreference.language)
+        if (redirected_from == Enums.buy_now.toString()) {
+            val params = HashMap<Any?, Any?>()
+            params[Enums.product_id.toString()] = product_id
+            params[Enums.varient_id.toString()] = variant_id
+            if ((activity as HomeActivity).buNow) {
+                params[Enums.quantity.toString()] = 1
+            } else {
+                params[Enums.quantity.toString()] = 0
+            }
+            params[Enums.size.toString()] = size
+             //  params[Enums.device_token.toString()] = sharedPreference.deviceToken
+            viewModel.getBuyNow(sharedPreference.accessToken,sharedPreference.language, params)
         } else {
             val params = HashMap<Any?, Any?>()
             params[Enums.device_token.toString()] = sharedPreference.deviceToken
@@ -667,9 +677,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
             }
             it.response?.let {
                 binding.edtPromocode.setText("", TextView.BufferType.EDITABLE)
-
                 discountAmount = calculatePercentage( total.toDouble(),it.discount ?: 0,)
-
                 total -= discountAmount
                 binding.btnApply.text = getString(R.string.remove)
                 binding.tvCouponDiscount.text="-${resources.getString(R.string.sarr)}${discountAmount}"
@@ -754,8 +762,15 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
     @SuppressLint("SetTextI18n")
     override fun minusPlusClick(position: Int, quantity: Int, type: String, cartId: String) {
         cartAdapter.updateCount(position, quantity)
-        var total = binding.totalFinally.text.toString().replace("SAR", "").toDouble()
-        total += discountAmount
+
+        if (binding.totalFinally.text.contains("SAR")) {
+             total = binding.totalFinally.text.toString().replace("SAR", "").toDouble()
+            total = total?: + discountAmount
+        }else if (binding.totalFinally.text.contains("ريال")){
+            total = binding.totalFinally.text.toString().replace("ريال", "").toDouble()
+            total = total?: + discountAmount
+        }
+
         binding.btnApply.text = getString(R.string.apply)
         binding.edtPromocode.setText("", TextView.BufferType.EDITABLE)
       //  binding.tvCouponDiscount.text = "-SAR 0"

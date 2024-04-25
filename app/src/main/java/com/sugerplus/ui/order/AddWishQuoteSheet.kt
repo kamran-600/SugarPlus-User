@@ -36,6 +36,15 @@ class AddWishQuoteSheet : BaseBottomSheetFragment<FragmentAddWishQuoteSheetBindi
     }
 
     override fun initControl() {
+        if (sharedPreference.language == "ar") {
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(
+                null, null, resources.getDrawable(
+                    R.drawable.pink_arrow
+                ), null
+            )
+
+        }
+
         binding.included2.btnAction.text = getString(R.string.submit)
         binding.included2.btnAction.setOnClickListener {
             val from = binding.edtFrom.text.toString().trim()

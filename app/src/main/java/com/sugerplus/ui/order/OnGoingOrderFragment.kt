@@ -6,15 +6,20 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.Window
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.dietstationrestaurant.Localization.LocaleHelper
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.gson.Gson
 import com.sugerplus.R
 import com.sugerplus.adapter.OnGoingOrderHistoryAdapter
+import com.sugerplus.adapter.OrderTrackAdapter
 import com.sugerplus.base.BaseFragment
 import com.sugerplus.databinding.FragmentOnGoingOrderBinding
+import com.sugerplus.databinding.FragmentTrackOrderBinding
 import com.sugerplus.response.OrderHistoryData
+import com.sugerplus.response.shipmentOrderTrackResponse
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
@@ -23,7 +28,10 @@ import com.sugerplus.viewmodel.M2ViewModel
 class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
     OnGoingOrderHistoryAdapter.OrderHistoryListener, OrderCancelSheet.CancelOrderListener {
     private val TAG = OnGoingOrderHistoryAdapter::class.java.simpleName
+    var OrderId:String?=""
     private val dialog: AlertDialog by lazy { AlertDialog.Builder(requireContext()).create() }
+    var listTrackOrder=ArrayList<shipmentOrderTrackResponse.Response.TrackEvents.JD014600009918363463>()
+
 
     lateinit var viewModel: M2ViewModel
 
@@ -60,6 +68,10 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
     }
 
     override fun observer() {
+        viewModel.shipmentOrderTrackResponse.observe(this) {
+            listTrackOrder.addAll(it.response?.track_events?.data?: arrayListOf())
+
+        }
         viewModel.error.observe(this) {
             ErrorUtil.handlerGeneralError(requireContext(), it)
         }
@@ -70,6 +82,7 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
 
         viewModel.orderHistoryRes.observe(this) {
             binding.onGoingOrderRecyclerView.visibility = View.VISIBLE
+
             it.response?.let { dataList ->
                 val adapter = OnGoingOrderHistoryAdapter(requireContext(), dataList)
                 binding.onGoingOrderRecyclerView.adapter = adapter
@@ -83,6 +96,24 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
         }
 
     }
+    var dialogBottom:BottomSheetDialog?=null
+    lateinit var bindingbottom: FragmentTrackOrderBinding
+
+    private fun DialogtrackOrder() {
+        bindingbottom = FragmentTrackOrderBinding.inflate(layoutInflater)
+        dialogBottom = BottomSheetDialog(requireContext())
+        dialogBottom?.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialogBottom?.setCancelable(false)
+        dialogBottom?.setContentView(bindingbottom.root)
+        bindingbottom.rvTrackOrder.adapter = OrderTrackAdapter(
+            listTrackOrder
+        )
+        bindingbottom.tvBackTrack.setOnClickListener {
+            dialogBottom?.dismiss()
+        }
+        dialogBottom?.show()
+    }
+
 
     override fun onCancelClick(orderId: String) {
         CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
@@ -102,6 +133,12 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
     }
 
     override fun onDownLoad() {
+
+    }
+
+    override fun trackOrder(orderId: String) {
+        viewModel.shipmentOrderTrack(access_token = sharedPreference.accessToken, _id = orderId)
+        DialogtrackOrder()
 
     }
 
@@ -125,5 +162,7 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
         super.onResume()
         apiCall()
         LocaleHelper.setLocale(requireContext(), sharedPreference.language)
+
+
     }
 }

@@ -3,6 +3,7 @@ package com.sugerplus.ui.product
 import android.os.Bundle
 import android.util.Log
 import android.view.ViewGroup
+import com.sugerplus.R
 import com.sugerplus.adapter.SubcategoryAdapter3
 import com.sugerplus.base.BaseBottomSheetFragment
 import com.sugerplus.databinding.FragmentProductFilterSheetBinding
@@ -49,6 +50,7 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
             }
 
         }
+
     }
 
 
@@ -57,6 +59,15 @@ class ProductFilterSheet : BaseBottomSheetFragment<FragmentProductFilterSheetBin
     }
 
     override fun initViews() {
+        if (sharedPreference.language == "ar") {
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(
+                null, null, resources.getDrawable(
+                    R.drawable.pink_arrow
+                ), null
+            )
+
+        }
+
         if (type==1) {
             subcategoriesAdapter = SubcategoryAdapter3(requireContext(), null, subsubCatList)
         }

@@ -86,9 +86,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
         MFSDK.setUpActionBar("MyFatoorah Payment", R.color.white, R.color.white, true)
         CommonUtils.changeStatusBar(requireActivity())
 
-
-
-        LocaleHelper.setLocale(requireActivity(), sharedPreference.language)
         FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
             if (task.isSuccessful) {
                 val token = task.result
@@ -160,8 +157,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
             // m2ViewModel.changeLanguage(access_token = sharedPreference.accessToken,language = "ar")
 
             sharedPreference.language = "ar"
-            startActivity(Intent(requireContext(), HomeActivity::class.java))
-            (activity as HomeActivity).finish()
             LocaleHelper.setLocale(requireActivity(), sharedPreference.language)
             m2ViewModel.homePage(sharedPreference.accessToken, language = sharedPreference.language)
             binding.language.setImageDrawable(
@@ -172,14 +167,14 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
             )
             binding.tvLang.text = getString(R.string.arr)
             binding.includedLanguage.mainLayout11.visibility = View.GONE
+            startActivity(Intent(requireContext(), HomeActivity::class.java))
+            (activity as HomeActivity).finish()
         }
         binding.includedLanguage.layoutEnglish.setOnClickListener {
             //  m2ViewModel.changeLanguage(access_token = sharedPreference.accessToken,language = "en")
 
 
             sharedPreference.language = "en"
-            startActivity(Intent(requireContext(), HomeActivity::class.java))
-            (activity as HomeActivity).finish()
             LocaleHelper.setLocale(requireActivity(), sharedPreference.language)
             m2ViewModel.homePage(sharedPreference.accessToken, language = sharedPreference.language)
             binding.language.setImageDrawable(
@@ -190,6 +185,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
             )
             binding.tvLang.text = getString(R.string.eng)
             binding.includedLanguage.mainLayout11.visibility = View.GONE
+            startActivity(Intent(requireContext(), HomeActivity::class.java))
+            (activity as HomeActivity).finish()
         }
         binding.tvCatViewall.setOnClickListener {
             (activity as HomeActivity).movetoCat("")

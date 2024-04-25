@@ -57,10 +57,10 @@
     <string name="price_range">نطاق السعر</string>
     <string name="discount">الخصم</string>
     <string name="category">الفئة</string>
-    <string name="upto_50">Upto 50%</string>
-    <string name="upto_40">Upto 40%</string>
-    <string name="upto_30">Upto 30%</string>
-    <string name="upto_20">Upto 20%</string>
+    <string name="upto_50">يصل إلى 50%</string>
+    <string name="upto_40">يصل إلى 40%</string>
+    <string name="upto_30">يصل إلى 30%</string>
+    <string name="upto_20">يصل إلى 20%</string>
     <string name="dollor_0">10 ريال سعودي</string>
     <string name="dollor_1000">SAR1000</string>
     <string name="brand">الماركة</string>
@@ -400,6 +400,8 @@
     <string name="northern_region">المنطقة الشمالية</string>
     <string name="eastern_region">المنطقة الشرقية</string>
     <string name="southern_region">المنطقة الجنوبية</string>
+    <string name="your_access_has_been_restricted_please_contact_admin" tools:ignore="MissingTranslation">تم تقييد وصولك. الرجاء التواصل مع المسؤول.</string>
+
 
 
 

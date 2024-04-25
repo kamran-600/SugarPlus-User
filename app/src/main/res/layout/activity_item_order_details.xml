@@ -545,6 +545,18 @@
             android:textAllCaps="false"
             android:textColor="@color/white"
             app:layout_constraintBottom_toBottomOf="parent" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btTrack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_weight="1"
+            android:visibility="gone"
+            android:background="@drawable/add_bg"
+            android:text="@string/track_order"
+            android:textAllCaps="false"
+            android:textColor="@color/white" />
+
 
         <LinearLayout
             android:id="@+id/llCancelButton"
