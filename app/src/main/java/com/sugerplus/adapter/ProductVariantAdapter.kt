@@ -39,22 +39,21 @@ class ProductVariantAdapter(val context: Context) :
     override fun getItemCount(): Int {
         return variantList.size
     }
+
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         holder.binding.apply {
-            if (variantList[position].color?.length!=0) {
+            if (variantList[position].color?.length != 0) {
                 if (variantList[position].color?.length!! < 8) {
                     viewVariant.setBackgroundColor(Color.parseColor(variantList[position].color))
                 }
             }
-            if (isSelectedItem==-1){
-                if (position==0){
+            if (isSelectedItem == -1) {
+                if (position == 0) {
                     checkedImg.visibility = View.VISIBLE
-                }
-                else{
+                } else {
                     checkedImg.visibility = View.GONE
                 }
-            }
-            else {
+            } else {
                 if (isSelectedItem == position) {
                     checkedImg.visibility = View.VISIBLE
                 } else {
@@ -62,10 +61,13 @@ class ProductVariantAdapter(val context: Context) :
                 }
             }
             mainLayout.setOnClickListener {
-                isSelectedItem = holder.absoluteAdapterPosition
-                variantListener.onVariantClick(variantList[isSelectedItem], isSelectedItem)
-                notifyDataSetChanged()
+                if (variantList[position].color?.length != 0) {
+                    isSelectedItem = holder.absoluteAdapterPosition
+                    variantListener.onVariantClick(variantList[isSelectedItem], isSelectedItem)
+                    notifyDataSetChanged()
+                }
             }
+
 
         }
     }
@@ -73,5 +75,5 @@ class ProductVariantAdapter(val context: Context) :
     interface VariantListener {
         fun onVariantClick(variant: Varient, position: Int)
     }
-
 }
+

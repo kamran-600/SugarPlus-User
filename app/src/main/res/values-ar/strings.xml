@@ -109,7 +109,7 @@
     <string name="user_does_not_exit">بيانات اعتماد غير صالحة</string>
     <string name="my_profile"> ملفي الشخصي</string>
     <string name="save">حفظ</string>
-    <string name="favorites">المفضلة</string>
+    <string name="favorites">قائمة الأمنيات</string>
     <string name="search_product">بحث عن المنتج</string>
     <string name="recommended_suggestions"> اقتراحات موصى بها</string>
     <string name="recent_search">أخر بحث</string>
@@ -123,7 +123,7 @@
     <string name="gallery">المعرض</string>
     <string name="cancel">إلغاء</string>
     <string name="file_provider_name">com.sugerplus</string>
-    <string name="bag">الحقيبة</string>
+    <string name="bag">سلة التسوق</string>
     <string name="address">العنوان</string>
     <string name="payment">الدفع</string>
     <string name="pay_now">ادفع الآن</string>
@@ -383,7 +383,7 @@
     <string name="aboutus" tools:ignore="MissingTranslation">معلومات عنا</string>
     <string name="sar" tools:ignore="MissingTranslation">ريال</string>
     <string name="account" tools:ignore="MissingTranslation">حساب</string>
-    <string name="favorite" tools:ignore="MissingTranslation">مفضل</string>
+    <string name="favorite" tools:ignore="MissingTranslation">قائمة الأمنيات</string>
     <string name="eng">إن</string>
     <string name="arr">ع</string>
     <string name="ar">ع</string>
@@ -401,7 +401,7 @@
     <string name="eastern_region">المنطقة الشرقية</string>
     <string name="southern_region">المنطقة الجنوبية</string>
     <string name="your_access_has_been_restricted_please_contact_admin" tools:ignore="MissingTranslation">تم تقييد وصولك. الرجاء التواصل مع المسؤول.</string>
-
+    <string name="onn" tools:ignore="ExtraTranslation">تم التسليم</string>
 
 
 

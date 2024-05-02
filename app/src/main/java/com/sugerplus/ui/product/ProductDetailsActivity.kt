@@ -15,6 +15,8 @@ import android.widget.TextView
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.core.view.marginLeft
+import androidx.core.view.marginStart
 import androidx.lifecycle.ViewModelProvider
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.bumptech.glide.Glide
@@ -62,11 +64,15 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         super.onResume()
         LocaleHelper.setLocale(this, sharedPreference.language)
     }
+
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
-        if (sharedPreference.language=="ar"){
-            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null,null,resources.getDrawable(
-                R.drawable.pink_arrow),null)
+        if (sharedPreference.language == "ar") {
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(
+                null, null, resources.getDrawable(
+                    R.drawable.pink_arrow
+                ), null
+            )
         }
         binding.imageView5.setOnClickListener {
             val intent = Intent(Intent.ACTION_SEND)
@@ -80,7 +86,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         val params = HashMap<Any?, Any?>()
         params[Enums.product_id.toString()] = product_id
-        viewModel.getProductDetails(sharedPreference.accessToken,sharedPreference.language, params)
+        viewModel.getProductDetails(sharedPreference.accessToken, sharedPreference.language, params)
 
         // todo  viewpager
         val descriptionFragment = ProductDescriptionFragment.newInstance(product_id)
@@ -97,6 +103,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
             override fun onTabSelected(tab: TabLayout.Tab) {
                 binding.viewPager2.currentItem = tab.position
             }
+
             override fun onTabUnselected(tab: TabLayout.Tab) {}
             override fun onTabReselected(tab: TabLayout.Tab) {}
         })
@@ -110,6 +117,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         binding.rvShadeColor.adapter = variantAdapter
 
     }
+
     override fun initControl() {
         binding.tvBack.setOnClickListener {
             finish()
@@ -140,7 +148,11 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
             }
             val params = HashMap<Any?, Any?>()
             params[Enums.product_id.toString()] = product_id
-            viewModel.addRemoveFavorite(sharedPreference.accessToken,sharedPreference.language, params)
+            viewModel.addRemoveFavorite(
+                sharedPreference.accessToken,
+                sharedPreference.language,
+                params
+            )
 
             if (isFavorite) {
                 binding.imgFavorite.setImageDrawable(
@@ -172,8 +184,15 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                 params1[Enums.size] = size
                 params1[Enums.varient_id] = varient_id
                 params1[Enums.device_token.toString()] = sharedPreference.deviceToken
-                viewModel.addToCart(sharedPreference.accessToken,sharedPreference.language, params1)
-            } } }
+                viewModel.addToCart(
+                    sharedPreference.accessToken,
+                    sharedPreference.language,
+                    params1
+                )
+            }
+        }
+    }
+
     @SuppressLint("SuspiciousIndentation", "StringFormatMatches", "StringFormatInvalid")
     override fun observer() {
         viewModel.notifyRes.observe(this@ProductDetailsActivity) {
@@ -209,8 +228,8 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                             binding.btnNotify.setOnClickListener {
                                 if (sharedPreference.accessToken.isEmpty()) {
                                     messageDialog.show(supportFragmentManager, TAG)
-                                }else
-                                notifyBottomSheett()
+                                } else
+                                    notifyBottomSheett()
 
                             }
                         }
@@ -218,46 +237,69 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                     isFavorite = product.is_favourite ?: false
                     Log.e(TAG, "observer: ${product.is_favourite}")
                     if (product.is_favourite == true) {
-                        binding.imgFavorite.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_heartfill_bg_on))
+                        binding.imgFavorite.setImageDrawable(
+                            ContextCompat.getDrawable(
+                                this,
+                                R.drawable.ic_heartfill_bg_on
+                            )
+                        )
                     } else {
-                        binding.imgFavorite.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_heart_bg_off))
+                        binding.imgFavorite.setImageDrawable(
+                            ContextCompat.getDrawable(
+                                this,
+                                R.drawable.ic_heart_bg_off
+                            )
+                        )
                     }
-                    if (sharedPreference.language=="ar"){
+                    if (sharedPreference.language == "ar") {
                         binding.tvName.text = product.name_ar
                         binding.tvSubtitle.text = product.subtitle_ar.toString()
-                    }else {
+                    } else {
                         binding.tvName.text = product.name.toString()
                         binding.tvSubtitle.text = product.subtitle.toString()
                     }
-                    binding.tvShade.text = product.varient?.first()?.shade
+                    if (product.varient?.first()?.shade != "") {
+                        binding.tvShade.text = product.varient?.first()?.shade
+                    } else {
+                        binding.textView31.visibility = View.GONE
+                    }
 
                     if (product.avg_rating != null) {
-                        if (product.avg_rating==0.0){
-                            binding.tvRating.text ="0"
-                        }else
-                        binding.tvRating.text =
-                            "${product.avg_rating.roundOffDecimalWithOne() ?: 0}"
+                        if (product.avg_rating == 0.0) {
+                            binding.tvRating.text = "0"
+                        } else
+                            binding.tvRating.text =
+                                "${product.avg_rating.roundOffDecimalWithOne() ?: 0}"
                     }
-                    if (product.mrp!=product.selling_price) {
-                        binding.tvMrp.text="${resources.getString(R.string.sarr)} ${product.mrp?.toInt()}"
+                    if (product.mrp != product.selling_price) {
+                        binding.tvMrp.text =
+                            "${resources.getString(R.string.sarr)} ${product.mrp?.toInt()}"
                         binding.tvSelingPrice.text =
                             "${resources.getString(R.string.sarr)} ${product.selling_price?.toFloat()}"
-                    }else{
+                    } else {
                         binding.tvSelingPrice.text =
                             "${resources.getString(R.string.sarr)} ${product.selling_price?.toFloat()}"
                         binding.tvSelingPrice.setTextColor(resources.getColor(R.color.black))
                     }
-                    if (product.discount?.toInt()!=0) {
+                    if (product.discount?.toInt() != 0) {
                         binding.tvDiscount.text =
-                          "${resources.getString(R.string.offnn )}${product.discount} %"
-                    }else{
-                        binding.tvDiscount.visibility=View.GONE
+                            "${resources.getString(R.string.offnn)}${product.discount} %"
+                    } else {
+                        binding.tvDiscount.visibility = View.GONE
+                    }
+
+                    var variantColors = product?.varient?.map { it.color }
+                    if (!variantColors.isNullOrEmpty() && variantColors.any { it != "" }) {
+                        binding.rvShadeColor.visibility = View.VISIBLE
+                    } else {
+                        binding.rvShadeColor.visibility = View.GONE
                     }
 
                     product.varient?.let { it1 ->
                         variantAdapter.setData(it1)
                         variantAdapter.setListener(this)
                         it1.first().size?.let { it2 ->
+
                             // size = it2.size.toString()
                             val sizeAdapter = ProductSizeAdapter(this@ProductDetailsActivity)
                             sizeAdapter.setData(it2)
@@ -271,6 +313,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                             getModify(it1)
                         )
                     }
+
                     imagesAdapter?.setListener(this@ProductDetailsActivity)
                     binding.rvImage.adapter = imagesAdapter
                     varient_id = product.varient?.first()?._id ?: ""
@@ -330,6 +373,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         imagesAdapter.updateSelectedPosition(position)
 
     }
+
     private fun notifyBottomSheett() {
         val customDialog = Dialog(this)
         customDialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -356,7 +400,11 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                 params[Enums.product_id.toString()] = product_id
                 params[Enums.email.toString()] = etEmailNoty.text.toString()
                 params[Enums.device_token.toString()] = sharedPreference.deviceToken
-                viewModel.notifyProduct(sharedPreference.accessToken,sharedPreference.language, params)
+                viewModel.notifyProduct(
+                    sharedPreference.accessToken,
+                    sharedPreference.language,
+                    params
+                )
                 customDialog.dismiss()
             }
         }

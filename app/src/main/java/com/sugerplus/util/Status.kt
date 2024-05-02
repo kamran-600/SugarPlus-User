@@ -9,5 +9,6 @@ enum class Status(val value :Int) {
     ACCEPTED_ADMIN(5),
     PACKED_ORDER(6),
     SHIPPED(7),
-    DELIVERED(8)
+    DELIVERED(8),
+    ReadyForShipment(9)
 }

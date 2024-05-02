@@ -63,16 +63,16 @@ class RecommendationsItemAdapter(
             }
             Glide.with(context).load(list[position].title_image).placeholder(R.drawable.item_img_bg)
                 .into(imglatestItem)
-            if ((list[position].mrp!! > list[position].selling_price!!)) {
 
+            if ((list[position].mrp!! > list[position].selling_price!!)) {
                 tvpriceFour.text = "${ context.resources.getString(R.string.sarr)} ${(list[position].mrp?.toInt())}"
                 tvSelingPrice.text ="${ context.resources.getString(R.string.sarr)} ${(list[position].selling_price?.toInt())}"
-
             } else {
                 tvSelingPrice.text ="${ context.resources.getString(R.string.sarr)} ${(list[position].selling_price?.toInt())}"
                 tvSelingPrice.setTextColor(context.resources.getColor(R.color.black))
-
             }
+
+
             if (list[position].avg_rating != null) {
                 if (list[position].avg_rating == 0.0) {
                     tvRating.text = "0"

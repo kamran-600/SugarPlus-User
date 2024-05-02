@@ -8,7 +8,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <androidx.appcompat.widget.AppCompatRadioButton
         android:id="@+id/rbDelivery"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="@string/start_delivery_cold_shiping"
         android:textColor="@color/black"
@@ -19,7 +19,6 @@
         android:drawablePadding="8dp"
         android:fontFamily="@font/raleway_regular"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"/>
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvcharge"

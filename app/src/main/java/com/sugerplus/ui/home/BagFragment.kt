@@ -30,6 +30,7 @@ import com.sugerplus.ui.order.AddWishQuoteSheet
 import com.sugerplus.ui.order.OrderCouponSheet
 import com.sugerplus.ui.order.OrderDetailsActivity
 import com.sugerplus.ui.other.MessageDialog
+import com.sugerplus.ui.product.ProductDetailsActivity
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
@@ -396,11 +397,11 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                     binding.btnApply.text = getString(R.string.apply)
                     binding.edtPromocode.setText("", TextView.BufferType.EDITABLE)
                    // binding.tvCouponDiscount.text = "-SAR 0"
-                    binding.tvCouponDiscount.text="-${resources.getString(R.string.sarr)}${0}"
+                    binding.tvCouponDiscount.text="-${resources.getString(R.string.sarr)+" "}${0}"
                     promocode_id = ""
                     val floatTwo = total
                     val finalfloatValue = String.format("%.02f", floatTwo)
-                    binding.totalFinally.text="${resources.getString(R.string.sarr)}${finalfloatValue}"
+                    binding.totalFinally.text="${resources.getString(R.string.sarr)+" "}${finalfloatValue}"
                     //binding.totalFinally.text = "SAR ${finalfloatValue}"
                 } else {
                     CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
@@ -449,11 +450,11 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                                 shipCharge = shippingCharge.toString()
                                 binding.tvShippingCom.text = shippingName
                                 if (shippingCharge !=null) {
-                                    binding.tvShippingAmt.text="+${resources.getString(R.string.sarr)}${shippingCharge}"
+                                    binding.tvShippingAmt.text="+${resources.getString(R.string.sarr)+" "}${shippingCharge}"
                                 }else{
-                                    binding.tvShippingAmt.text="+${resources.getString(R.string.sarr)}${0}"
+                                    binding.tvShippingAmt.text="+${resources.getString(R.string.sarr)+" "}${0}"
                                 }
-                                binding.totalFinally.text="${resources.getString(R.string.sarr)}${(totalAmountTest?.toFloat()
+                                binding.totalFinally.text="${resources.getString(R.string.sarr)+" "}${(totalAmountTest?.toFloat()
                                     ?.plus(shippingCharge?.toInt()?:0)?.plus(texAmount?:0))?.toInt()}"
                                 /*binding.totalFinally.text= "SAR"+(totalAmountTest?.toFloat()
                                     ?.plus(shippingCharge?.toInt()?:0)?.plus(texAmount?:0))?.toInt()
@@ -598,14 +599,14 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                                 shipCharge = shippingCharge.toString()
                                 binding.tvShippingCom.text = shippingName
                                 if (shippingCharge != null) {
-                                    binding.tvShippingAmt.text="+${resources.getString(R.string.sarr)}${shippingCharge}"
+                                    binding.tvShippingAmt.text="+${resources.getString(R.string.sarr)+" "}${shippingCharge}"
                                 }else{
-                                    binding.tvShippingAmt.text="+${resources.getString(R.string.sarr)}${0}"
+                                    binding.tvShippingAmt.text="+${resources.getString(R.string.sarr)+" "}${0}"
                                 }
                               //  binding.tvShippingAmt.text = "+SAR $shippingCharge"
                                 binding.tvShippingCom.visibility = View.VISIBLE
                                total_amount?.plus(shippingCharge?.toInt()?:0)?.plus(texAmount?.toInt()?:0).toString()
-                                binding.totalFinally.text="${resources.getString(R.string.sarr)}${(totalAmountTest?.toFloat()
+                                binding.totalFinally.text="${resources.getString(R.string.sarr)+" "}${(totalAmountTest?.toFloat()
                                     ?.plus(shippingCharge?.toInt()?:0)?.plus(texAmount?:0))?.toInt()}"
                             }
                         })
@@ -680,10 +681,10 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 discountAmount = calculatePercentage( total.toDouble(),it.discount ?: 0,)
                 total -= discountAmount
                 binding.btnApply.text = getString(R.string.remove)
-                binding.tvCouponDiscount.text="-${resources.getString(R.string.sarr)}${discountAmount}"
+                binding.tvCouponDiscount.text="-${resources.getString(R.string.sarr)+" "}${discountAmount}"
               //  binding.tvCouponDiscount.text = "-SAR $discountAmount"
               //  binding.totalFinally.text = "SAR $total"
-                binding.totalFinally.text="${resources.getString(R.string.sarr)}${(String.format("%.1f",total.toFloat()))}"
+                binding.totalFinally.text="${resources.getString(R.string.sarr)+" "}${(String.format("%.1f",total.toFloat()))}"
               //  binding.totalFinally.text="SAR"+ String.format("%.1f",total.toFloat())
                 promocode_id = it._id ?: ""
             }
@@ -691,17 +692,17 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
     }
 
     private fun setPaymentData(it: PaymentDetails) {
-        binding.totalMrp.text="${resources.getString(R.string.sarr)}${it.totalMrp}"
-        binding.tvDiscount.text = "-${resources.getString(R.string.sarr)}${it.discountOnMrp}"
-        binding.tvCouponDiscount.text =  "-${resources.getString(R.string.sarr)}${it.couponDiscount}"
-        binding.totalFinally.text = "${resources.getString(R.string.sarr)}${ (it.totalAmount?.toInt()/*?.plus(it.tax?.toInt()?:0)*/?.plus(shipCharge?.toInt()?:0))}"
+        binding.totalMrp.text="${resources.getString(R.string.sarr)+" "}${it.totalMrp}"
+        binding.tvDiscount.text = "-${resources.getString(R.string.sarr)+" "}${it.discountOnMrp}"
+        binding.tvCouponDiscount.text =  "-${resources.getString(R.string.sarr)+" "}${it.couponDiscount}"
+        binding.totalFinally.text = "${resources.getString(R.string.sarr)+" "}${ (it.totalAmount?.toInt()/*?.plus(it.tax?.toInt()?:0)*/?.plus(shipCharge?.toInt()?:0))}"
 
         // binding.totalMrp.text = "SAR ${it.totalMrp}"
        // binding.tvDiscount.text = "-SAR ${it.discountOnMrp}"
        // binding.tvCouponDiscount.text = "-SAR ${it.couponDiscount}"
        // binding.totalFinally.text = "SAR ${ it.totalAmount?.toInt()/*?.plus(it.tax?.toInt()?:0)*/?.plus(shipCharge?.toInt()?:0)}"
         totalAmountTest=it.totalAmount
-        binding.tvSellingPrice.text = "${resources.getString(R.string.sarr)}${it.totalAmount.toString()}"
+        binding.tvSellingPrice.text = "${resources.getString(R.string.sarr)+" "}${it.totalAmount.toString()}"
         //binding.tvSellingPrice.text = "SAR " + it.totalAmount.toString()
      ////   binding.tvTax.text = "+SAR "+it.tax
        // texAmount=it.tax
@@ -774,10 +775,10 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         binding.btnApply.text = getString(R.string.apply)
         binding.edtPromocode.setText("", TextView.BufferType.EDITABLE)
       //  binding.tvCouponDiscount.text = "-SAR 0"
-        binding.tvCouponDiscount.text="-${resources.getString(R.string.sarr)}${0}"
+        binding.tvCouponDiscount.text="-${resources.getString(R.string.sarr)+" "}${0}"
         promocode_id = ""
       //  binding.totalFinally.text = "SAR $total"
-        binding.totalFinally.text="${resources.getString(R.string.sarr)}${total}"
+        binding.totalFinally.text="${resources.getString(R.string.sarr)+" "}${total}"
         if (type == Enums.plus.toString()) {
             if (redirected_from == Enums.buy_now.toString()) {
                 val params = HashMap<Any?, Any?>()
@@ -821,6 +822,13 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                 }
             }
         }
+    }
+
+    override fun clickItem(id: String) {
+        startActivity(
+            Intent(requireContext(), ProductDetailsActivity::class.java)
+                .putExtra(Enums.id.toString(), id)
+        )
     }
 
     override fun onSubmit(from: String, to: String, message: String) {
@@ -974,9 +982,9 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         binding.edtPromocode.setText(code, TextView.BufferType.EDITABLE)
         binding.btnApply.text = getString(R.string.remove)
       //  binding.tvCouponDiscount.text = "-SAR $discountAmount"
-        binding.tvCouponDiscount.text="-${resources.getString(R.string.sarr)}${discountAmount}"
+        binding.tvCouponDiscount.text="-${resources.getString(R.string.sarr)+" "}${discountAmount}"
        // binding.totalFinally.text = "SAR $total"
-        binding.totalFinally.text="${(resources.getString(R.string.sarr))}${(tAmount.toFloat())}"
+        binding.totalFinally.text="${(resources.getString(R.string.sarr))+" "}${(tAmount.toFloat())}"
        // binding.totalFinally.text="SAR "+ String.format("%.1f",tAmount.toFloat())
         promocode_id = id
     }

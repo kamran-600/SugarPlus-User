@@ -64,7 +64,7 @@ class OnGoingOrderHistoryAdapter(val context: Context, val list: List<OrderHisto
             deliveryDateNumber.text="${formatDate(list[position].createdAt)}"
             paymentMethodNumber.text = history.payment_method ?: "Credit Card"
            // amountNumber.text = "SAR ${history.total_amount?.roundOffDecimalWithTwo() ?: 0}"
-            amountNumber.text = "${context.resources.getString(R.string.sarr)}${history.total_amount?.roundOffDecimalWithTwo() ?: 0}"
+            amountNumber.text = "${context.resources.getString(R.string.sarr)+" "}${history.total_amount?.roundOffDecimalWithTwo() ?: 0}"
             mainLayout1222.setOnClickListener {
                 orderHistoryListener.onDetails(list[position])
             }
@@ -89,6 +89,15 @@ class OnGoingOrderHistoryAdapter(val context: Context, val list: List<OrderHisto
                 }
 
                 Status.SHIPPED.ordinal -> {
+                    viewPicked.background =
+                        ContextCompat.getDrawable(context, R.drawable.bg_circle_green)
+                    viewPickedOnGoing.setBackgroundColor(context.getColor(R.color.darkGreen))
+                    viewShipped.background =
+                        ContextCompat.getDrawable(context, R.drawable.bg_circle_green)
+                    PackedTxt.setTypeface(typeface)
+                    ShippedTxt.setTypeface(typeface)
+                }
+                Status.ReadyForShipment.ordinal->{
                     viewPicked.background =
                         ContextCompat.getDrawable(context, R.drawable.bg_circle_green)
                     viewPickedOnGoing.setBackgroundColor(context.getColor(R.color.darkGreen))

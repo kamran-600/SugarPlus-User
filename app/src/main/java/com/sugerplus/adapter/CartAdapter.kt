@@ -2,6 +2,7 @@ package com.sugerplus.adapter
 
 import android.content.Context
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
@@ -14,7 +15,6 @@ import com.sugerplus.util.Enums
 class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyViewHolder>() {
     inner class MyViewHolder(val binding: ItemviewCartBinding) :
         RecyclerView.ViewHolder(binding.root)
-
     lateinit var cartListener: CartListener
     private val cartList = ArrayList<CartData>()
     fun setListener(listt: CartListener) {
@@ -41,19 +41,17 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
             ItemviewCartBinding.inflate(
                 LayoutInflater.from(context),
                 parent,
-                false
-            )
-        )
+                false))
+
     }
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         holder.binding.apply {
             val item = cartList[position]
-            val mrp = "${context.resources.getString(R.string.sarr)}${(item.quantity?.let { item.product_id?.mrp?.times(it)?.toFloat()})}"
-            val selling_price ="${context.resources.getString(R.string.sarr)}${(item.quantity?.let { item.product_id?.selling_price?.times(it)?.toFloat()})}"
+            val mrp = "${context.resources.getString(R.string.sarr)+" "}${(item.quantity?.let { item.product_id?.mrp?.times(it)?.toFloat()})}"
+            val selling_price ="${context.resources.getString(R.string.sarr)+" "}${(item.quantity?.let { item.product_id?.selling_price?.times(it)?.toFloat()})}"
             tvProductName.text = item.product_id?.name
             tvSubTitle.text = item.product_id?.subtitle
             if (mrp!=selling_price) {
-
             }
 
             if ((item.product_id?.mrp!! > item.product_id.selling_price!!)) {
@@ -67,24 +65,25 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
             }
 
             tvCount.text = item.quantity.toString()
-            tvSubDiscount.text="${context.resources.getString(R.string.discount)}${(item.product_id?.discount)} %"
-           // tvSubDiscount.text = "Discount ${item.product_id?.discount} %"
+            if (item.product_id.discount !=0) {
+                tvSubDiscount.text =
+                    "${context.resources.getString(R.string.discount) + " "}${(item.product_id?.discount)} %"
+            }else{
+                tvSubDiscount.visibility=View.GONE
+            }
             Glide.with(context).load(item.varient_id?.image).into(imageView10)
 
             tvMinus.setOnClickListener {
                 val selectedPos = holder.absoluteAdapterPosition
                 var quantity = cartList[selectedPos].quantity ?: 0
-
                     quantity--
-
                 cartListener.minusPlusClick(
                     position,
                     quantity,
                     Enums.minus.toString(),
-                    cartList[selectedPos]._id ?: ""
-                )
-
+                    cartList[selectedPos]._id ?: "")
             }
+
             tvPlus.setOnClickListener {
               //  Toast.makeText(context,cartList.size,Toast.LENGTH_SHORT).show()
                 val selectedPos = holder.absoluteAdapterPosition
@@ -94,15 +93,19 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
                     position,
                     quantity,
                     Enums.plus.toString(),
-                    cartList[position]._id ?: ""
-                )
+                    cartList[position]._id ?: "")
             }
 
             imDelete.setOnClickListener {
                 val selectedPos = holder.absoluteAdapterPosition
-                var id = cartList[selectedPos]._id ?: ""
+                val id = cartList[selectedPos]._id ?: ""
                 cartListener.onDeleteClick(selectedPos, id)
             }
+
+            ccbag.setOnClickListener {
+                cartListener.clickItem(item.product_id._id.toString())
+            }
+
         }
     }
 
@@ -111,7 +114,7 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
     }
 
     fun quantity(): Int {
-        return cartList?.first()?.quantity ?: 0
+        return cartList.first().quantity ?: 0
     }
     fun getCartSize():Int{
         return cartList.size
@@ -119,5 +122,6 @@ class CartAdapter(val context: Context) : RecyclerView.Adapter<CartAdapter.MyVie
     interface CartListener {
         fun onDeleteClick(position: Int, cartId: String)
         fun minusPlusClick(position: Int, quantity: Int, type: String, cartId: String)
+        fun clickItem(id:String)
     }
 }

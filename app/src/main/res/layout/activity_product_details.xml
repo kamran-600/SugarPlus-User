@@ -152,7 +152,7 @@
                     style="@style/_regular_12"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="5dp"
                     android:layout_marginEnd="20dp"
                     android:text=""
                     android:textColor="#8A8A8A"
@@ -166,7 +166,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="2dp"
                     android:text=""
                     android:textColor="@color/projectcolor"
                     app:layout_constraintStart_toEndOf="@+id/tv_mrp"
@@ -177,12 +177,11 @@
                     style="@style/_mon_semi_bold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
                     android:background="@drawable/discount_cut_line"
                     tools:text=""
                     android:textColor="@color/black"
                     app:layout_constraintBaseline_toBaselineOf="@+id/tv_seling_price"
-                    app:layout_constraintStart_toStartOf="@+id/tv_subtitle" />
+                    app:layout_constraintStart_toStartOf="@+id/tv_name" />
 
                 <TextView
                     android:id="@+id/tv_discount"
@@ -203,10 +202,10 @@
                     style="@style/_large"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="5dp"
                     android:text="@string/shade"
                     android:textSize="15sp"
-                    app:layout_constraintStart_toStartOf="@+id/tv_mrp"
+                    app:layout_constraintStart_toStartOf="@+id/tv_name"
                     app:layout_constraintTop_toBottomOf="@+id/tv_seling_price" />
 
                 <TextView
@@ -228,7 +227,7 @@
                     android:orientation="horizontal"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     app:layout_constraintEnd_toEndOf="@+id/tv_subtitle"
-                    app:layout_constraintStart_toStartOf="@+id/textView31"
+                    app:layout_constraintStart_toStartOf="@+id/tv_name"
                     app:layout_constraintTop_toBottomOf="@+id/textView31"
                     tools:listitem="@layout/itemview_shade_color" />
 
@@ -240,7 +239,7 @@
                     android:layout_marginTop="16dp"
                     android:text="@string/selected_size"
                     android:textSize="15sp"
-                    app:layout_constraintStart_toStartOf="@+id/rv_shade_color"
+                    app:layout_constraintStart_toStartOf="@+id/tv_name"
                     app:layout_constraintTop_toBottomOf="@+id/rv_shade_color" />
 
                 <androidx.recyclerview.widget.RecyclerView
@@ -299,11 +298,7 @@
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>
-
-
         </androidx.constraintlayout.widget.ConstraintLayout>
-
-
     </ScrollView>
 
 

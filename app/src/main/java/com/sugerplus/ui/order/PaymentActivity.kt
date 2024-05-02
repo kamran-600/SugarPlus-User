@@ -135,9 +135,9 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
         if (data.isNotEmpty() && data != "null") {
             val place = Gson().fromJson(data, PlaceOrderModel::class.java)
             tamaraOrderID = place.product_id.toString()
-            binding.totalMrp.text="${resources.getString(R.string.sarr)}${place.total_mrp.toFloat()}"
-            binding.totalFinally.text = "${resources.getString(R.string.sarr)}${place.total_amount.toFloat()}"
-            binding.tvShippingAmt.text = "+${resources.getString(R.string.sarr)}${place.shipping_price.toFloat()}"
+            binding.totalMrp.text="${resources.getString(R.string.sarr)+" "}${place.total_mrp.toFloat()}"
+            binding.totalFinally.text = "${resources.getString(R.string.sarr)+" "}${place.total_amount.toFloat()}"
+            binding.tvShippingAmt.text = "+${resources.getString(R.string.sarr)+" "}${place.shipping_price.toFloat()}"
            // binding.totalMrp.text = "SAR ${place.total_mrp.toFloat()}"
            // binding.totalFinally.text = "SAR ${place.total_amount.toFloat()}"
           //  binding.tvTax.text = "+SAR " + place.tax
@@ -211,7 +211,7 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
     }
 
     private fun getdata(order: TextView, tvamount: TextView, date: TextView) {
-        tvamount.text="${resources.getString(R.string.sarr)}${intent.getStringExtra("amount")}"
+        tvamount.text="${resources.getString(R.string.sarr)+" "}${intent.getStringExtra("amount")}"
         //tvamount.text = "SAR ${intent.getStringExtra("amount")}"
         date.text =
             convertTimestampToFormattedDate(intent.getStringExtra("date").toString().toLong())

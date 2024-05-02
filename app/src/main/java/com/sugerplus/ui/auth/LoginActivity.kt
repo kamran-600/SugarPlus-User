@@ -75,6 +75,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
                     R.drawable.language_flag_arabic
                 )
             )
+
             binding.tvLang.text =getString(R.string.arr)
         }else{
             binding.imgLanguage.setImageDrawable(
@@ -122,7 +123,8 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
                 }
             })
 
-        /*....................LastSignedInAccount........Google SignIn -----------------------------------------------------*/
+
+/*....................LastSignedInAccount........Google SignIn -----------------------------------------------------*/
         val gso =
             GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN).requestEmail().build()
         mGoogleSignInClient = GoogleSignIn.getClient(this, gso)

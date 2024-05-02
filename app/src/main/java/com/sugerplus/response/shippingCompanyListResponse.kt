@@ -17,4 +17,5 @@ data class shippingCompanyListResponse(
     val is_upon_payment: Boolean?,
     val after_payment: String?,
     val reference: String?,
+    val isSelected:Boolean?=false
 ) : Serializable

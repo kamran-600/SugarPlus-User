@@ -2,6 +2,7 @@ package com.sugerplus.adapter
 
 import android.content.Context
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
@@ -39,17 +40,27 @@ class ProductOrderAdapter(val context: Context) :
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         holder.binding.apply {
             val item = cartList[position]
-            val mrp = "${context.resources.getString(R.string.sarr)}${(item.quantity?.let { item.product_id?.mrp?.times(it)?.toFloat()})}"
-            val selling_price ="${context.resources.getString(R.string.sarr)}${(item.quantity?.let { item.product_id?.selling_price?.times(it)?.toFloat()})}"
+            val mrp = "${context.resources.getString(R.string.sarr)+" "}${(item.quantity?.let { item.product_id?.mrp?.times(it)?.toFloat()})}"
+            val selling_price ="${context.resources.getString(R.string.sarr)+" "}${(item.quantity?.let { item.product_id?.selling_price?.times(it)?.toFloat()})}"
 
            // val mrp = "SAR ${item.quantity?.let { item.product_id?.mrp?.times(it) }}"
            // val selling_price = "SAR ${item.quantity?.let { item.product_id?.selling_price?.times(it) }}"
             tvProductName.text = item.product_id?.name
             tvSubTitle.text = item.product_id?.subtitle
-            tvMrp.text = mrp
-            tvSellingPrice.text = selling_price
            // tvSubDiscount.text = "Discount ${item.product_id?.discount} %"
-            tvSubDiscount.text="${context.resources.getString(R.string.discount)}${(item.product_id?.discount)} %"
+            if (item.product_id?.discount!=0) {
+                tvSubDiscount.text =
+                    "${context.resources.getString(R.string.discount) + " "}${(item.product_id?.discount)} %"
+            }else{
+                tvSubDiscount.visibility=View.GONE
+            }
+            if ((mrp> selling_price)){
+                tvMrp.text = mrp
+                tvSellingPrice.text = selling_price
+            }else{
+                tvSellingPrice.text = selling_price
+                tvSellingPrice.setTextColor(context.resources.getColor(R.color.black))
+            }
             Glide.with(context).load(item.varient_id?.image).into(imageView10)
 
         }

@@ -94,22 +94,22 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
            /* binding.tvDiscountAmt.text =
                 "-SAR ${orderHistoryData.discount_on_mrp?.roundOffDecimalWithTwo()}"
 */
-            binding.tvShippingAmt.text ="+${resources.getString(R.string.sarr)} ${(orderHistoryData?.shipping_price.toString())}"
-            binding.totalAmount.text="${resources.getString(R.string.sarr)}${(orderHistoryData.total_amount?.roundOffDecimalWithTwo())}"
+            binding.tvShippingAmt.text ="+${resources.getString(R.string.sarr)+" "} ${(orderHistoryData?.shipping_price.toString())}"
+            binding.totalAmount.text="${resources.getString(R.string.sarr)+" "}${(orderHistoryData.total_amount?.roundOffDecimalWithTwo())}"
             binding.tvItemTotalNum.text =
-                "${resources.getString(R.string.sarr)}${(orderHistoryData.total_mrp?.roundOffDecimalWithTwo())}"
+                "${resources.getString(R.string.sarr)+" "}${(orderHistoryData.total_mrp?.roundOffDecimalWithTwo())}"
             binding.tvDiscountAmt.text =
-                "-${resources.getString(R.string.sarr)}${(orderHistoryData.discount_on_mrp?.roundOffDecimalWithTwo())}"
+                "-${resources.getString(R.string.sarr)+" "}${(orderHistoryData.discount_on_mrp?.roundOffDecimalWithTwo())}"
 
             orderId = orderHistoryData._id ?: ""
             binding.orderId.text = orderHistoryData.order_id.toString()
 
             binding.paymentMethod.text = orderHistoryData.payment_method ?: "Credit Card"
             if (orderHistoryData.order_details?.get(0)?.selling_price != null) {
-                binding.tvSubTotalAmt.text ="${resources.getString(R.string.sarr)}${(orderHistoryData.order_details?.get(0)?.selling_price)}"
+                binding.tvSubTotalAmt.text ="${resources.getString(R.string.sarr)+" "}${(orderHistoryData.order_details?.get(0)?.selling_price)}"
                    /* "SAR ${orderHistoryData.order_details?.get(0)?.selling_price}"*/
             }
-            binding.tvRewardAmt.text ="${resources.getString(R.string.sarr)}${(orderHistoryData.coupon_discount?.roundOffDecimalWithTwo())}"
+            binding.tvRewardAmt.text ="${resources.getString(R.string.sarr)+" "}${(orderHistoryData.coupon_discount?.roundOffDecimalWithTwo())}"
 
                /* "-SAR ${orderHistoryData.coupon_discount?.roundOffDecimalWithTwo()}"*/
             // binding.tvDutiesTaxesAmt.text = "+SAR ${orderHistoryData.tax}"
@@ -135,13 +135,15 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                 binding.wishQuoteLayout.visibility = View.GONE
             }
             val typeface = ResourcesCompat.getFont(this, R.font.raleway_semibold)
+/*
             when(orderHistoryData.status){
-                7,8,9->{
+                7,9->{
                     binding.btTrack.visibility=View.VISIBLE
                     binding.llCancelButton.visibility=View.GONE
 
                 }
             }
+*/
             binding.apply {
                 when (orderHistoryData.status) {
                     Status.PACKED_ORDER.value -> {
@@ -149,13 +151,7 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                             this@ItemOrderDetailsActivity,
                             R.drawable.bg_circle_green
                         )
-                        if(orderHistoryData.status==7){
-                            binding.btTrack.visibility=View.VISIBLE
-                            binding.btTrack.visibility=View.GONE
-                        }else {
-                            binding.llCancelButton.visibility = View.VISIBLE
-                            binding.btTrack.visibility=View.GONE
-                        }
+                        binding.llCancelButton.visibility = View.VISIBLE
                         //  binding.downloadCancel.visibility = View.VISIBLE
                         binding.downloadBtn.visibility = View.GONE
                         PackedTxt.typeface = typeface
@@ -174,6 +170,7 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                         binding.llCancelButton.visibility = View.GONE
                         // binding.downloadCancel.visibility = View.VISIBLE
                         binding.downloadBtn.visibility = View.GONE
+                        binding.btTrack.visibility=View.VISIBLE
                         PackedTxt.typeface = typeface
                         ShippedTxt.typeface = typeface
                     }
@@ -192,9 +189,15 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                             this@ItemOrderDetailsActivity,
                             R.drawable.bg_circle_green
                         )
+                        if (redierected_from == Enums.past.toString()) {
+                            binding.downloadBtn.visibility = View.VISIBLE
+                        }else{
+                            binding.btTrack.visibility=View.VISIBLE
+                        }
                         binding.llCancelButton.visibility = View.GONE
                         // binding.downloadCancel.visibility = View.GONE
-                        binding.downloadBtn.visibility = View.GONE
+
+
                         PackedTxt.typeface = typeface
                         ShippedTxt.typeface = typeface
                         DeliveredTxt.typeface = typeface
@@ -228,11 +231,29 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                         binding.llCancelButton.visibility = View.GONE
                         binding.downloadBtn.visibility = View.GONE
                     }
+                    Status.ReadyForShipment.value->{
+                        viewPicked.background = ContextCompat.getDrawable(
+                            this@ItemOrderDetailsActivity,
+                            R.drawable.bg_circle_green
+                        )
+                        viewPickedOnGoing.setBackgroundColor(getColor(R.color.darkGreen))
+                        viewShipped.background = ContextCompat.getDrawable(
+                            this@ItemOrderDetailsActivity,
+                            R.drawable.bg_circle_green
+                        )
+                        PackedTxt.typeface = typeface
+                        ShippedTxt.typeface = typeface
 
-                    else -> {
-                        binding.llCancelButton.visibility = View.GONE
-                        //    binding.downloadCancel.visibility = View.VISIBLE
+
+                        binding.btTrack.visibility=View.VISIBLE
+                        binding.llCancelButton.visibility=View.GONE
                         binding.downloadBtn.visibility = View.GONE
+                    }
+                    else -> {
+                        binding.llCancelButton.visibility = View.VISIBLE
+                         //  binding.downloadCancel.visibility = View.VISIBLE
+                        binding.downloadBtn.visibility = View.GONE
+
                     }
 
                 }
@@ -251,20 +272,26 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
             cancelSheet.setListener(this)
             cancelSheet.show(supportFragmentManager, TAG)
         }
-        binding.btTrackOrder.setOnClickListener {
-            DialogtrackOrder()
-        }
+        /*binding.btTrackOrder.setOnClickListener {
+            viewModel.shipmentOrderTrack(access_token = sharedPreference.accessToken, _id = orderId)
+        }*/
         binding.btTrack.setOnClickListener {
-            DialogtrackOrder()
+            viewModel.shipmentOrderTrack(access_token = sharedPreference.accessToken, _id = orderId)
         }
-        viewModel.shipmentOrderTrack(access_token = sharedPreference.accessToken, _id = orderId)
     }
 
     override fun observer() {
         viewModel.shipmentOrderTrackResponse.observe(this) {
             listTrackOrder.addAll(it.response?.track_events?.data?: arrayListOf())
-
+            DialogtrackOrder()
         }
+        viewModel.progress.observe(this) {
+            if (it) {
+                binding.progressbar.visibility = View.VISIBLE
+            } else {
+                binding.progressbar.visibility = View.GONE
+            } }
+
     }
 
     override fun rateOrderClick(id: String, position: Int, orderId: String) {

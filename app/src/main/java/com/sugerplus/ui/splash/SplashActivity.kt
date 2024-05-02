@@ -14,7 +14,6 @@ import com.sugerplus.util.setStatusBarTransparentNew
 @SuppressLint("CustomSplashScreen")
 class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     private val TAG = SplashActivity::class.java.simpleName
-
     override fun getViewBinding(): ActivitySplashBinding {
         return ActivitySplashBinding.inflate(layoutInflater)
     }

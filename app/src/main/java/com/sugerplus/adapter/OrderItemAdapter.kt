@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.util.Log
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
@@ -56,7 +57,12 @@ class OrderItemAdapter(
             tvSubTitle.text = "${list[position].subtitle ?: ""} - ${list[position].size}"
 
            // tvSubDiscount.text = "Discount ${list[position].discount ?: 0} %"
-            tvSubDiscount.text="${context.resources.getString(R.string.discount)}${(list[position].discount ?: 0)} %"
+            if (list[position].discount!=0) {
+                tvSubDiscount.text =
+                    "${context.resources.getString(R.string.discount)+" "}${(list[position].discount ?: 0)} %"
+            }else{
+                tvSubDiscount.visibility=View.GONE
+            }
             tvQuantity.text = "${context.resources.getString(R.string.quantity)}${list[position].quantity ?: 0}"
           //  tvQuantity.text = context.getString(R.string.quantity, list[position].quantity ?: 0)
 
@@ -67,10 +73,10 @@ class OrderItemAdapter(
             if ((list[position].mrp!! > list[position].selling_price!!)) {
               //  tvSellingPrice.text = "SAR ${list[position].selling_price ?: 0}"
                 //   tvMrp.text = "SAR ${list[position].mrp ?: 0}"
-                tvSellingPrice.text = "${ context.resources.getString(R.string.sarr)} ${(list[position].selling_price?.toFloat())}"
-                tvMrp.text="${ context.resources.getString(R.string.sarr)} ${(list[position].mrp?.toInt())}"
+                tvSellingPrice.text = "${ context.resources.getString(R.string.sarr)+" "} ${(list[position].selling_price?.toFloat())}"
+                tvMrp.text="${ context.resources.getString(R.string.sarr)+" "} ${(list[position].mrp?.toInt())}"
             } else {
-                tvSellingPrice.text = "${ context.resources.getString(R.string.sarr)} ${(list[position].selling_price?.toFloat())}"
+                tvSellingPrice.text = "${ context.resources.getString(R.string.sarr)+" "} ${(list[position].selling_price?.toFloat())}"
                // tvSellingPrice.text = "SAR ${list[position].selling_price?.toFloat()}"
                 tvSellingPrice.setTextColor(context.resources.getColor(R.color.black))
 
@@ -99,7 +105,7 @@ class OrderItemAdapter(
 
                 Status.DELIVERED.value -> {
                     rateProduct.text = "Rate Product"
-                    deliveredOnTxt.text = context.getString(R.string.delivered_on)
+                    deliveredOnTxt.text = context.getString(R.string.onn)
                     deliveredOnTxt.setTextColor(context.getColor(R.color.darkGreen))
                 }
 

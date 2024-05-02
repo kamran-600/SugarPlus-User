@@ -5,6 +5,19 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.order.ItemOrderDetailsActivity">
+    <ProgressBar
+        android:id="@+id/progressbar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:elevation="@dimen/_4sdp"
+        android:indeterminate="true"
+        android:indeterminateTint="@color/projectcolor"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        />
 
     <TextView
         android:id="@+id/tv_back"
@@ -550,6 +563,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="20dp"
+            android:layout_marginBottom="15dp"
             android:layout_weight="1"
             android:visibility="gone"
             android:background="@drawable/add_bg"
@@ -564,7 +578,7 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="20dp"
             android:layout_marginBottom="15dp"
-            android:weightSum="2">
+            android:weightSum="1">
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/download_cancel"
@@ -577,7 +591,7 @@
                 android:textAllCaps="false"
                 android:textColor="@color/projectcolor" />
 
-            <androidx.appcompat.widget.AppCompatButton
+           <!-- <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btTrackOrder"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -586,7 +600,7 @@
                 android:background="@drawable/add_bg"
                 android:text="@string/track_order"
                 android:textAllCaps="false"
-                android:textColor="@color/white" />
+                android:textColor="@color/white" />-->
         </LinearLayout>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

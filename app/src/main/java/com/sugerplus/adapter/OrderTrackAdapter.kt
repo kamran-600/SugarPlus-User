@@ -11,7 +11,8 @@ import com.sugerplus.response.shipmentOrderTrackResponse
 import java.text.SimpleDateFormat
 import java.util.TimeZone
 
-class OrderTrackAdapter(var list: ArrayList<shipmentOrderTrackResponse.Response.TrackEvents.JD014600009918363463>) :
+class OrderTrackAdapter(
+    var list: ArrayList<shipmentOrderTrackResponse.Response.TrackEvents.JD014600009918363463>) :
     RecyclerView.Adapter<OrderTrackAdapter.ViewHolder>() {
 
     inner class ViewHolder(val binding: LayoutTrackOrderBinding) :

@@ -31,25 +31,18 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
     var OrderId:String?=""
     private val dialog: AlertDialog by lazy { AlertDialog.Builder(requireContext()).create() }
     var listTrackOrder=ArrayList<shipmentOrderTrackResponse.Response.TrackEvents.JD014600009918363463>()
-
-
     lateinit var viewModel: M2ViewModel
-
     /*val adapter: OnGoingOrderHistoryAdapter by lazy {
         OnGoingOrderHistoryAdapter(requireContext())
     }*/
     private val cancelSheet: OrderCancelSheet by lazy {
         OrderCancelSheet.newInstance()
     }
-
     override fun getViewBinding(container: ViewGroup?): FragmentOnGoingOrderBinding {
         return FragmentOnGoingOrderBinding.inflate(layoutInflater, container, false)
     }
-
     override fun initViews() {
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
-
-
     }
 
     override fun initControl() {
@@ -58,6 +51,7 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
         }
 
     }
+
 
     private fun apiCall() {
         binding.onGoingOrderRecyclerView.visibility = View.GONE
@@ -70,19 +64,16 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
     override fun observer() {
         viewModel.shipmentOrderTrackResponse.observe(this) {
             listTrackOrder.addAll(it.response?.track_events?.data?: arrayListOf())
-
+            DialogtrackOrder()
         }
         viewModel.error.observe(this) {
             ErrorUtil.handlerGeneralError(requireContext(), it)
         }
-
         viewModel.progress.observe(this) {
             binding.progressBar123.isVisible = it
         }
-
         viewModel.orderHistoryRes.observe(this) {
             binding.onGoingOrderRecyclerView.visibility = View.VISIBLE
-
             it.response?.let { dataList ->
                 val adapter = OnGoingOrderHistoryAdapter(requireContext(), dataList)
                 binding.onGoingOrderRecyclerView.adapter = adapter
@@ -90,11 +81,9 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
                 adapter.setListener(this)
             }
         }
-
         viewModel.cancelOrderRes.observe(this) {
             Log.e(TAG, "observer: ")
         }
-
     }
     var dialogBottom:BottomSheetDialog?=null
     lateinit var bindingbottom: FragmentTrackOrderBinding
@@ -105,14 +94,15 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
         dialogBottom?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialogBottom?.setCancelable(false)
         dialogBottom?.setContentView(bindingbottom.root)
-        bindingbottom.rvTrackOrder.adapter = OrderTrackAdapter(
-            listTrackOrder
-        )
+        bindingbottom.rvTrackOrder.adapter = OrderTrackAdapter(listTrackOrder)
         bindingbottom.tvBackTrack.setOnClickListener {
             dialogBottom?.dismiss()
         }
         dialogBottom?.show()
     }
+
+
+
 
 
     override fun onCancelClick(orderId: String) {
@@ -127,9 +117,7 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
         startActivity(
             Intent(requireContext(), ItemOrderDetailsActivity::class.java)
                 .putExtra(Enums.redirected_from.toString(), Enums.ongoing.toString())
-                .putExtra(Enums.data.toString(), stringData)
-
-        )
+                .putExtra(Enums.data.toString(), stringData))
     }
 
     override fun onDownLoad() {
@@ -138,8 +126,6 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
 
     override fun trackOrder(orderId: String) {
         viewModel.shipmentOrderTrack(access_token = sharedPreference.accessToken, _id = orderId)
-        DialogtrackOrder()
-
     }
 
     override fun onCancelSuccess() {
@@ -149,8 +135,7 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
     }
 
     private fun showDialog() {
-        val v =
-            LayoutInflater.from(requireContext()).inflate(R.layout.cancel_successfully_dialog, null)
+        val v = LayoutInflater.from(requireContext()).inflate(R.layout.cancel_successfully_dialog, null)
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
         dialog.apply {
             dialog.setView(v)
@@ -162,7 +147,6 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
         super.onResume()
         apiCall()
         LocaleHelper.setLocale(requireContext(), sharedPreference.language)
-
 
     }
 }
