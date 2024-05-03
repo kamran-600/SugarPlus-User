@@ -425,7 +425,7 @@ interface ApiInterface {
     @GET(AppConstant.stateListAPi)
     fun stateList(
         @Header("access_token")access_token:String
-    ):Observable<stateListResponse>
+    ):Observable<CityListResponse>
 }
 
 

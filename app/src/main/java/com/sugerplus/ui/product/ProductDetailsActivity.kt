@@ -258,10 +258,11 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                         binding.tvName.text = product.name.toString()
                         binding.tvSubtitle.text = product.subtitle.toString()
                     }
-                    if (product.varient?.first()?.shade != "") {
+                    if (product.varient?.first()?.shade != "" && product.varient?.first()?.shade!="0") {
                         binding.tvShade.text = product.varient?.first()?.shade
                     } else {
                         binding.textView31.visibility = View.GONE
+
                     }
 
                     if (product.avg_rating != null) {
@@ -283,12 +284,12 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                     }
                     if (product.discount?.toInt() != 0) {
                         binding.tvDiscount.text =
-                            "${resources.getString(R.string.offnn)}${product.discount} %"
+                            "${resources.getString(R.string.offnn)+" "}${product.discount} %"
                     } else {
                         binding.tvDiscount.visibility = View.GONE
                     }
 
-                    var variantColors = product?.varient?.map { it.color }
+                    val variantColors = product.varient?.map { it.color }
                     if (!variantColors.isNullOrEmpty() && variantColors.any { it != "" }) {
                         binding.rvShadeColor.visibility = View.VISIBLE
                     } else {

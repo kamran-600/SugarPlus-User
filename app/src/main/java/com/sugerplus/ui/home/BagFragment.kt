@@ -455,10 +455,10 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
                                     binding.tvShippingAmt.text="+${resources.getString(R.string.sarr)+" "}${0}"
                                 }
                                 binding.totalFinally.text="${resources.getString(R.string.sarr)+" "}${(totalAmountTest?.toFloat()
-                                    ?.plus(shippingCharge?.toInt()?:0)?.plus(texAmount?:0))?.toInt()}"
+                                    ?.plus(shippingCharge?.toFloat()?:0.0f)?.plus(texAmount?:0))?.toInt()}"
                                 /*binding.totalFinally.text= "SAR"+(totalAmountTest?.toFloat()
                                     ?.plus(shippingCharge?.toInt()?:0)?.plus(texAmount?:0))?.toInt()
-                              */ total_amount?.plus(shippingCharge?.toInt()?:0)?.plus(texAmount?.toInt()?:0).toString()
+                              */ total_amount?.plus(shippingCharge?.toFloat()?:0)?.plus(texAmount?.toInt()?:0).toString()
                                 binding.tvShippingCom.visibility = View.VISIBLE
                                 sharedPreference.companyName = shippingName
                             }

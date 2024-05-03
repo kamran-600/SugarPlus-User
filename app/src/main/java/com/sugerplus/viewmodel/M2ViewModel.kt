@@ -775,7 +775,7 @@ open class M2ViewModel : ViewModel() {
                 error.value = it
             })
     }
-    val stateListResponse = MutableLiveData<stateListResponse>()
+    val stateListResponse = MutableLiveData<CityListResponse>()
     fun stateListTestApi(access_token: String) {
         disposable = api.stateList(
             access_token = access_token

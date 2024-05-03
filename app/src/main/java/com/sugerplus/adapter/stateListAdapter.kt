@@ -5,9 +5,8 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.sugerplus.databinding.LayoutStatelistBinding
-import com.sugerplus.response.stateListResponse
-
-class stateListAdapter(var list: ArrayList<stateListResponse.Response>,val nameS:state) :
+import com.sugerplus.response.CityListResponse
+class stateListAdapter(var list: ArrayList<String>,val nameS:state) :
     RecyclerView.Adapter<stateListAdapter.ViewHolder>() {
 
 
@@ -23,9 +22,9 @@ class stateListAdapter(var list: ArrayList<stateListResponse.Response>,val nameS
     @SuppressLint("ResourceAsColor")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.binding.apply {
-            tvstateText.text = list[position].name
+            tvstateText.text = list[position].toString()
             cc.setOnClickListener {
-                nameS.statename(list[position].name.toString())
+                nameS.statename(list[position].toString())
             }
         }
     }

@@ -6,7 +6,6 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.sugerplus.databinding.LayoutStatelistBinding
 import com.sugerplus.response.regionList
-import com.sugerplus.response.stateListResponse
 
 class RegionAdapter(var list: ArrayList<regionList>, val nameS:state) :
     RecyclerView.Adapter<RegionAdapter.ViewHolder>() {

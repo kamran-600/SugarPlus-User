@@ -75,7 +75,6 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
                     R.drawable.language_flag_arabic
                 )
             )
-
             binding.tvLang.text =getString(R.string.arr)
         }else{
             binding.imgLanguage.setImageDrawable(

@@ -14,6 +14,7 @@
         android:paddingVertical="3dp"
         android:gravity="center"
         android:text=""
+        android:fontFamily="@font/montserrat_medium"
         android:background="@drawable/profile_bg"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"/>
