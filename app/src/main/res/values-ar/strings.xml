@@ -402,6 +402,8 @@
     <string name="southern_region">المنطقة الجنوبية</string>
     <string name="your_access_has_been_restricted_please_contact_admin" tools:ignore="MissingTranslation">تم تقييد وصولك. الرجاء التواصل مع المسؤول.</string>
     <string name="onn" tools:ignore="ExtraTranslation">تم التسليم</string>
+    <string name="rate_product" tools:ignore="MissingTranslation">معدل المنتج</string>
+
 
 
 

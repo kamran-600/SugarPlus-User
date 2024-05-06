@@ -408,7 +408,8 @@
     <string name="eastern_region">Eastern Region</string>
     <string name="southern_region">Southern region</string>
     <string name="your_access_has_been_restricted_please_contact_admin" tools:ignore="MissingTranslation">your access has been restricted. Please contact admin.</string>
-    <string name="oo">Track Order</string>
+    <string name="oo" translatable="false">Track Order</string>
+    <string name="rate_product" tools:ignore="MissingTranslation">Rate Product</string>
 
 
 </resources>

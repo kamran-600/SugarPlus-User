@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:id="@+id/ccbag"
@@ -14,7 +13,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/white">
-
 
         <ImageView
             android:id="@+id/imageView10"
@@ -58,9 +56,11 @@
                 android:layout_marginTop="4dp"
                 android:maxLines="1"
                 android:text=""
+                android:textSize="10sp"
                 app:layout_constraintEnd_toEndOf="@+id/tv_product_name"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tv_product_name" />
+                app:layout_constraintTop_toBottomOf="@+id/tv_product_name"
+                />
 
             <TextView
                 android:id="@+id/tv_sub_discount"

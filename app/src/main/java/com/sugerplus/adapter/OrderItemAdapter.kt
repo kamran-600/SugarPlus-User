@@ -104,7 +104,7 @@ class OrderItemAdapter(
                 }
 
                 Status.DELIVERED.value -> {
-                    rateProduct.text = "Rate Product"
+                    rateProduct.text = context.getString(R.string.rate_product)
                     deliveredOnTxt.text = context.getString(R.string.onn)
                     deliveredOnTxt.setTextColor(context.getColor(R.color.darkGreen))
                 }

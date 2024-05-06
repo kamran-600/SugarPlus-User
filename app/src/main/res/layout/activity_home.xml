@@ -20,7 +20,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:elevation="5dp"
-
         app:menu="@menu/bottom_navigation_menu"
         style="@style/AppBottomNavigationStyle"
         android:background="@drawable/bottom_nav_bg"

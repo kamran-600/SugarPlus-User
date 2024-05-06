@@ -95,11 +95,11 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                 "-SAR ${orderHistoryData.discount_on_mrp?.roundOffDecimalWithTwo()}"
 */
             binding.tvShippingAmt.text ="+${resources.getString(R.string.sarr)+" "} ${(orderHistoryData?.shipping_price.toString())}"
-            binding.totalAmount.text="${resources.getString(R.string.sarr)+" "}${(orderHistoryData.total_amount?.roundOffDecimalWithTwo())}"
+            binding.totalAmount.text="${resources.getString(R.string.sarr)+" "}${(String.format("%.1f",orderHistoryData.total_amount))}"
             binding.tvItemTotalNum.text =
-                "${resources.getString(R.string.sarr)+" "}${(orderHistoryData.total_mrp?.roundOffDecimalWithTwo())}"
+                "${resources.getString(R.string.sarr)+" "}${(String.format("%.1f",orderHistoryData.total_mrp))}"
             binding.tvDiscountAmt.text =
-                "-${resources.getString(R.string.sarr)+" "}${(orderHistoryData.discount_on_mrp?.roundOffDecimalWithTwo())}"
+                "-${resources.getString(R.string.sarr)+" "}${(String.format("%.1f",orderHistoryData.discount_on_mrp))}"
 
             orderId = orderHistoryData._id ?: ""
             binding.orderId.text = orderHistoryData.order_id.toString()
@@ -109,7 +109,7 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
                 binding.tvSubTotalAmt.text ="${resources.getString(R.string.sarr)+" "}${(orderHistoryData.order_details?.get(0)?.selling_price)}"
                    /* "SAR ${orderHistoryData.order_details?.get(0)?.selling_price}"*/
             }
-            binding.tvRewardAmt.text ="${resources.getString(R.string.sarr)+" "}${(orderHistoryData.coupon_discount?.roundOffDecimalWithTwo())}"
+            binding.tvRewardAmt.text ="${resources.getString(R.string.sarr)+" "}${(String.format("%.1f",orderHistoryData.coupon_discount))}"
 
                /* "-SAR ${orderHistoryData.coupon_discount?.roundOffDecimalWithTwo()}"*/
             // binding.tvDutiesTaxesAmt.text = "+SAR ${orderHistoryData.tax}"

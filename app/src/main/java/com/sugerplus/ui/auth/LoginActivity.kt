@@ -58,17 +58,23 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
     override fun getViewBinding(): ActivityLoginBinding {
         return ActivityLoginBinding.inflate(layoutInflater)
     }
+
+    @SuppressLint("UseCompatLoadingForDrawables")
+    override fun onResume() {
+        super.onResume()
+        binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(
+            null, null, resources.getDrawable(
+                R.drawable.pink_arrow
+            ), null
+        )
+
+    }
     @SuppressLint("UseCompatLoadingForDrawables")
     override fun initViews() {
         setStatusBarTransparentNew()
         viewModel = ViewModelProvider(this@LoginActivity)[M2ViewModel::class.java]
         SharedPreferenceUtil.getInstance(this)
         if (sharedPreference.language == "ar") {
-            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(
-                null, null, resources.getDrawable(
-                    R.drawable.pink_arrow
-                ), null
-            )
             binding.imgLanguage.setImageDrawable(
                 ContextCompat.getDrawable(
                     this,

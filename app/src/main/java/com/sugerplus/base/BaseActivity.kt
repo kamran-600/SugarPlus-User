@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.viewbinding.ViewBinding
+import com.dietstationrestaurant.Localization.LocaleHelper
 import com.sugerplus.util.Const
 import com.sugerplus.util.ConvertLanguage
 import com.sugerplus.util.SharedPreferenceUtil
@@ -22,6 +23,7 @@ abstract class BaseActivity<T : ViewBinding> : AppCompatActivity() {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
 
         sharedPreference = SharedPreferenceUtil.getInstance(this)
+        LocaleHelper.setLocale(this, sharedPreference.language)
         binding = getViewBinding()
         if (this::binding.isInitialized) {
             statusBarTransparentWithWhite()
@@ -31,10 +33,6 @@ abstract class BaseActivity<T : ViewBinding> : AppCompatActivity() {
 
         }
         setContentView(binding.root)
-
-
-
-
     }
     //for change Language (Arabic||English)
     override fun attachBaseContext(newBase: Context?) {

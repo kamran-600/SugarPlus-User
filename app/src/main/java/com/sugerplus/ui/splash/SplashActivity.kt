@@ -18,9 +18,13 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         return ActivitySplashBinding.inflate(layoutInflater)
     }
 
+    override fun onResume() {
+        super.onResume()
+        LocaleHelper.setLocale(this, sharedPreference.language)
+    }
+
     override fun initViews() {
         setStatusBarTransparentNew()
-        LocaleHelper.setLocale(this, sharedPreference.language)
         try {
             val video =
                 Uri.parse("android.resource://" + packageName + "/" + R.raw.splashv_video)

@@ -31,14 +31,12 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
     private val messageDialog: MessageDialog by lazy {
         MessageDialog.newInstance(Enums.recommendation.toString(), getString(R.string.login_first))
     }
-
     override fun getViewBinding(): ActivityHomeBinding {
         return ActivityHomeBinding.inflate(layoutInflater)
     }
-
     override fun initViews() {
         setStatusBarTransparentNew()
-        LocaleHelper.setLocale(this, sharedPreference.language)
+      LocaleHelper.setLocale(this, sharedPreference.language)
         binding.bottomNavigationView.itemIconTintList = null
         redirected_from = intent.getStringExtra(Enums.redirected_from.toString()).toString()
         if (redirected_from == Enums.buy_now.toString() || redirected_from == Enums.add_to_bag.toString()) {
@@ -72,6 +70,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
     }
 
     override fun initControl() {
+        LocaleHelper.setLocale(this, sharedPreference.language)
         binding.bottomNavigationView.setOnNavigationItemSelectedListener {
             when (it.itemId) {
                 R.id.menu_item1 -> {
