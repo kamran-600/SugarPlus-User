@@ -63,7 +63,7 @@ class OnGoingOrderHistoryAdapter(val context: Context, val list: List<OrderHisto
            // deliveryDateNumber.text = "${formatter.format(calendar.getTime())}"
             deliveryDateNumber.text="${formatDate(list[position].createdAt)}"
             paymentMethodNumber.text = history.payment_method ?: "Credit Card"
-           // amountNumber.text = "SAR ${history.total_amount?.roundOffDecimalWithTwo() ?: 0}"
+           //amountNumber.text = "SAR ${history.total_amount?.roundOffDecimalWithTwo() ?: 0}"
             amountNumber.text = "${context.resources.getString(R.string.sarr)+" "}${String.format("%.1f",history.total_amount)}"
             mainLayout1222.setOnClickListener {
                 orderHistoryListener.onDetails(list[position])

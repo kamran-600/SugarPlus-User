@@ -2,6 +2,8 @@ package com.sugerplus.ui.address
 
 import android.annotation.SuppressLint
 import android.os.Build
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.Log
 import android.view.View
 import android.widget.TextView
@@ -15,6 +17,7 @@ import com.sugerplus.adapter.stateListAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityAdressBinding
 import com.sugerplus.response.AddressData
+import com.sugerplus.response.CityListResponse
 import com.sugerplus.response.regionList
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
@@ -29,6 +32,7 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
     private var _id = ""
     private var TAG = AddressActivity::class.java.simpleName
     val list = ArrayList<regionList>()
+    val cityList=ArrayList<String>()
 
     override fun getViewBinding(): ActivityAdressBinding {
         return ActivityAdressBinding.inflate(layoutInflater)
@@ -61,13 +65,35 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
                 ), null
             )
         }
-        binding.edtCity.setOnClickListener {
-            if (binding.rvcity.visibility == View.VISIBLE) {
-                binding.rvcity.visibility = View.GONE
-            } else {
-                binding.rvcity.visibility = View.VISIBLE
+        binding.edtCity.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {}
+            @SuppressLint("DefaultLocale")
+            override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                val searchText = p0.toString().toLowerCase().trim()
+                if (searchText.isEmpty()) {
+                    cityList.clear()
+                    viewModel.stateListTestApi(access_token = sharedPreference.accessToken)
+                    binding.rvcity.visibility = View.GONE
+                }else{
+                    val filteredList = cityList.filter { city ->
+                        city.toLowerCase().startsWith(searchText)
+                    }
+                    updateRecyclerView(filteredList)
+                }
             }
-        }
+            override fun afterTextChanged(p0: Editable?) {
+            }
+        })
+
+        /*
+         binding.edtCity.setOnClickListener {
+                    if (binding.rvcity.visibility == View.VISIBLE) {
+                        binding.rvcity.visibility = View.GONE
+                    } else {
+                        binding.rvcity.visibility = View.VISIBLE
+                    }
+                }
+        */
         binding.edtState.setOnClickListener {
             if (binding.rvRegion.visibility == View.VISIBLE) {
                 binding.rvRegion.visibility = View.GONE
@@ -119,6 +145,17 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
 
         binding.included2.btnAction.setOnClickListener {
             addAddressApi()
+        }
+    }
+    private fun updateRecyclerView(filteredList: List<String>) {
+        if (filteredList.isEmpty()) {
+            binding.rvcity.visibility = View.GONE
+        } else {
+            binding.rvcity.visibility = View.VISIBLE
+            cityList.clear()
+            cityList.addAll(filteredList)
+            (binding.rvcity.adapter as? stateListAdapter)?.notifyDataSetChanged()
+
         }
     }
 
@@ -178,9 +215,11 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
 
     override fun observer() {
         viewModel.stateListResponse.observe(this) {
-            binding.rvcity.adapter = stateListAdapter(it.response, object : stateListAdapter.state {
+            cityList.addAll(it.response)
+           // (binding.rvcity.adapter as stateListAdapter).notifyDataSetChanged()
+            binding.rvcity.adapter = stateListAdapter(cityList, object : stateListAdapter.state {
                 override fun statename(name: String) {
-                    binding.edtCity.text = name
+                    binding.edtCity.setText(name)
                     binding.rvcity.visibility = View.GONE
                 }
             })

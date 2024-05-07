@@ -68,8 +68,7 @@ object CommonUtils {
         )
     }
     fun showHidePass(img: ImageView, edit_password: EditText, context: Context) {
-        if (edit_password.transformationMethod.equals(PasswordTransformationMethod.getInstance())
-        ) {
+        if (edit_password.transformationMethod.equals(PasswordTransformationMethod.getInstance())) {
             //show password
             img.setImageDrawable(ContextCompat.getDrawable(context, R.drawable.ic_eye_on))
             edit_password.transformationMethod = (HideReturnsTransformationMethod.getInstance())

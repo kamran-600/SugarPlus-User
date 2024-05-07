@@ -48,6 +48,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintBottom_toTopOf="@+id/included2"
+        android:layout_marginBottom="@dimen/_50sdp"
         app:layout_constraintTop_toBottomOf="@+id/view2">
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -204,7 +205,7 @@
                 app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintStart_toEndOf="@+id/textView71" />
 
-            <androidx.appcompat.widget.AppCompatTextView
+            <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/edt_city"
                 style="@style/_regular"
                 android:layout_width="0dp"

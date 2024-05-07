@@ -60,7 +60,6 @@ object ErrorUtil {
                             CommonUtils.logoutUser(context)
                             Toast.makeText(context, "Your Id has been blocked", Toast.LENGTH_LONG).show()
                         }
-
                         else -> {
                             displayError(context, throwable)
                         }
