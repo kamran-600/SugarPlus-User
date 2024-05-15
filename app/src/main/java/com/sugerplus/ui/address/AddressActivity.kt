@@ -84,6 +84,7 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
             override fun afterTextChanged(p0: Editable?) {
             }
         })
+        
 
         /*
          binding.edtCity.setOnClickListener {

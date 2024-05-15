@@ -316,9 +316,9 @@
     <string name="upload_images">تحميل الصور</string>
     <string name="password_changed_successfully">تم تغيير الرقم السري بنجاح!</string>
     <string name="login_again">تسجيل الدخول مرة أخرى</string>
-    <string name="packed_">معباه</string>
-    <string name="shipped_">شحنها</string>
-    <string name="delivered_">تم التوصيل</string>
+    <string name="packed_">التعبئة</string>
+    <string name="shipped_">الشحن</string>
+    <string name="delivered_">التوصيل</string>
     <string name="order_id_">رقم الطلب</string>
     <string name="expected_delivery_date_">اطلب على</string>
     <string name="payment_method_">طريقة الدفع او السداد</string>

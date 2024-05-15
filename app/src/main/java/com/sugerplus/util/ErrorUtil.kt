@@ -54,7 +54,6 @@ object ErrorUtil {
                             displayError(context, throwable)
 
                         }
-
                         405 -> {
                             displayError(context, throwable)
                             CommonUtils.logoutUser(context)

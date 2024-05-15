@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -13,7 +14,6 @@
         android:layout_height="match_parent"
         android:padding="@dimen/_8sdp"
         android:id="@+id/main_layout1222">
-
         <TextView
             android:id="@+id/txt_order_detail"
             style="@style/_semi_bold"
@@ -224,6 +224,8 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="@+id/amount_txt"
             app:layout_constraintTop_toBottomOf="@+id/amount_number" />
+
+
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/trackBtn"
             style="@style/_semi_bold"
@@ -241,6 +243,4 @@
             app:layout_constraintTop_toBottomOf="@+id/amount_number" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-
 </androidx.constraintlayout.widget.ConstraintLayout>

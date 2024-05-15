@@ -94,15 +94,23 @@ class LegalActivity : BaseActivity<ActivityLegalBinding>(), View.OnClickListener
     override fun observer() {
         viewModel.responsePrvacy.observe(this) {
             if (!it.response?.terms_and_condition.isNullOrEmpty()) {
-                binding.webview.loadData(it.response?.terms_and_condition.toString(), "text/html", "UTF-8")
+                binding.webview.text=Html.fromHtml(it.response?.terms_and_condition)
+                // binding.webview.loadData(it.response?.terms_and_condition.toString(), "text/html", "UTF-8")
             } else if (!it.response?.privacy_policy.isNullOrEmpty()) {
-                binding.webview.loadData(it.response?.privacy_policy.toString(),"text/html","UTF-8")
+                binding.webview.text=Html.fromHtml(it.response?.privacy_policy)
+              //  binding.webview.text=it.response?.privacy_policy
+               // binding.webview.(it.response?.privacy_policy.toString(),"text/html","UTF-8")
             } else if (!it.response?.legal.isNullOrEmpty()) {
-                binding.webview.loadData(it.response?.legal.toString(),"text/html","UTF-8")
+                binding.webview.text=Html.fromHtml(it.response?.legal)
+                //  binding.webview.loadData(it.response?.legal.toString(),"text/html","UTF-8")
             } else if (!it.response?.help.isNullOrEmpty()) {
-                binding.webview.loadData(it.response?.help.toString(),"text/html","UTF-8")
+                binding.webview.text=Html.fromHtml(it.response?.help)
+
+                //  binding.webview.loadData(it.response?.help.toString(),"text/html","UTF-8")
             } else if (!it.response?.about_us.isNullOrEmpty()) {
-                binding.webview.loadData(it.response?.about_us.toString(),"text/html","UTF-8")
+                binding.webview.text=Html.fromHtml(it.response?.about_us)
+
+                // binding.webview.loadData(it.response?.about_us.toString(),"text/html","UTF-8")
             } }
         viewModel.progress.observe(this) {
             if (it) {

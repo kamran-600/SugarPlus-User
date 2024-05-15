@@ -7,6 +7,7 @@
     <color name="colorSelectedLabel">#CE5476</color>
     <color name="colorUnselectedLabel">#E18DA4</color>
     <color name="tabBar">#FFF3F4</color>
+    <color name="top">#B65A23</color>
 
     <color name="lightPink">#FACFD3</color>
     <color name="lightGray">#EDFAF8F8</color>

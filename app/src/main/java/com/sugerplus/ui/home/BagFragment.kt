@@ -101,6 +101,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
         cartAdapter = CartAdapter(requireContext())
         binding.included122.btnAction.text = getString(R.string.place_Order)
+        binding.textView43.setTextColor(resources.getColor(R.color.top))
         val uncheckedDrawable =
             ContextCompat.getDrawable(requireContext(), R.drawable.ic_checked_false)
         binding.tvBillingAddress.setCompoundDrawablesRelativeWithIntrinsicBounds(
