@@ -25,7 +25,7 @@
         android:layout_height="wrap_content"
         android:text="@string/my_order"
         android:textSize="16sp"
-        android:textStyle="bold"
+        android:fontFamily="@font/sitka_regular"
         android:textColor="#B65A23"
         app:layout_constraintBottom_toBottomOf="@id/back_btn"
         app:layout_constraintEnd_toEndOf="parent"

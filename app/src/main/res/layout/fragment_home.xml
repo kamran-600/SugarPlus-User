@@ -177,7 +177,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:fontFamily="@font/raleway_bold"
+                android:fontFamily="@font/sitka_regular"
                 android:text="@string/latest"
                 android:textColor="#B65A23"
                 android:textSize="20sp"
@@ -201,7 +201,7 @@
 
             <TextView
                 android:id="@+id/tvRecommendations"
-                style="@style/_semi_bold"
+               android:fontFamily="@font/sitka_regular"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="15dp"
@@ -246,7 +246,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:fontFamily="@font/raleway_bold"
+                android:fontFamily="@font/sitka_regular"
                 android:text="@string/categories_"
                 android:textColor="#B65A23"
                 android:textSize="20sp"

@@ -42,9 +42,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/support_chat"
+        android:fontFamily="@font/sitka_regular"
         android:textSize="16sp"
         android:textColor="#B65A23"
-        android:fontFamily="@font/raleway_semibold"
         app:layout_constraintBaseline_toBaselineOf="@+id/tvSupportBack"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

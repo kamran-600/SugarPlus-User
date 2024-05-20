@@ -50,7 +50,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/_15sdp"
-                android:fontFamily="@font/raleway_bold"
+                android:fontFamily="@font/sitka_regular"
                 android:text="@string/bag"
                 android:textColor="#B65A23"
                 android:textSize="20sp"

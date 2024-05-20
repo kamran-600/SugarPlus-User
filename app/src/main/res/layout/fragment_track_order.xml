@@ -27,10 +27,10 @@
     <androidx.appcompat.widget.AppCompatTextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/raleway_semibold"
         android:gravity="fill"
         android:text="@string/track_order"
         android:textColor="@color/black"
+        android:fontFamily="@font/sitka_regular"
         android:textSize="14sp"
         app:layout_constraintBottom_toBottomOf="@+id/tvBackTrack"
         app:layout_constraintEnd_toEndOf="parent"

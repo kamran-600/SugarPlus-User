@@ -43,6 +43,7 @@
         android:layout_height="wrap_content"
         android:text="@string/address_a"
         android:textColor="#B65A23"
+        android:fontFamily="@font/sitka_regular"
         app:layout_constraintBaseline_toBaselineOf="@+id/tv_back"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>

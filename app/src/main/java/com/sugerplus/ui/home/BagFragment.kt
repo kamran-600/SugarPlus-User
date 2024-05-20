@@ -3,12 +3,14 @@ package com.sugerplus.ui.home
 import android.annotation.SuppressLint
 import android.app.Activity.RESULT_OK
 import android.content.Intent
+import android.graphics.Typeface
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
@@ -102,11 +104,13 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         cartAdapter = CartAdapter(requireContext())
         binding.included122.btnAction.text = getString(R.string.place_Order)
         binding.textView43.setTextColor(resources.getColor(R.color.top))
+        val customFont: Typeface? = ResourcesCompat.getFont(requireContext(), R.font.sitka_regular)
+        binding.textView43.typeface = customFont
+
         val uncheckedDrawable =
             ContextCompat.getDrawable(requireContext(), R.drawable.ic_checked_false)
-        binding.tvBillingAddress.setCompoundDrawablesRelativeWithIntrinsicBounds(
-            uncheckedDrawable, null, null, null
-        )
+        binding.tvBillingAddress.
+        setCompoundDrawablesRelativeWithIntrinsicBounds(uncheckedDrawable, null, null, null)
         binding.tvAddAddress.visibility = View.GONE
         binding.tvChangeA.isVisible = false
         binding.tvAddAddress.isVisible = true

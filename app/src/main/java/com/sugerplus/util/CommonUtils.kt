@@ -67,6 +67,7 @@ object CommonUtils {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         )
     }
+
     fun showHidePass(img: ImageView, edit_password: EditText, context: Context) {
         if (edit_password.transformationMethod.equals(PasswordTransformationMethod.getInstance())) {
             //show password

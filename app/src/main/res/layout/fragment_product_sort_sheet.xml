@@ -31,6 +31,8 @@
         android:layout_height="wrap_content"
         android:text="@string/sort_by"
         android:textColor="@color/top"
+        android:fontFamily="@font/sitka_regular"
+
         app:layout_constraintBaseline_toBaselineOf="@+id/tvBack"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

@@ -27,7 +27,7 @@
         android:layout_marginTop="6dp"
         android:text="@string/orderid_"
         android:textColor="@color/black"
-        android:textStyle="bold"
+        android:fontFamily="@font/sitka_regular"
         app:layout_constraintBaseline_toBaselineOf="@+id/orderId_number"
         app:layout_constraintEnd_toStartOf="@+id/orderId_number"
         app:layout_constraintHorizontal_bias="0.5"

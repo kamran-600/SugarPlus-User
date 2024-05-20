@@ -24,7 +24,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="15dp"
-                android:fontFamily="@font/raleway_bold"
+                android:fontFamily="@font/sitka_regular"
                 android:text="@string/app_settings"
                 android:textColor="#B65A23"
                 android:textSize="20sp"

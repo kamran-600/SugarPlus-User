@@ -40,6 +40,7 @@
     <TextView
         android:id="@+id/textView2"
         style="@style/_large"
+        android:fontFamily="@font/sitka_regular"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/manage_addresses"
