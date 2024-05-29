@@ -100,8 +100,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
     override fun onResume() {
         super.onResume()
         LocaleHelper.setLocale(requireActivity(), sharedPreference.language)
-        val layoutManager
-                = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        val layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         binding.rvCourseFeatured.layoutManager = layoutManager
 
 
@@ -119,7 +119,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
                     R.drawable.language_flag_arabic
                 )
             )
-            binding.tvLang.text =getString(R.string.arr)
+            binding.tvLang.text = getString(R.string.arr)
         } else {
             binding.language.setImageDrawable(
                 ContextCompat.getDrawable(
@@ -127,7 +127,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
                     R.drawable.language_flag_english
                 )
             )
-            binding.tvLang.text =getString(R.string.eng)
+            binding.tvLang.text = getString(R.string.eng)
         }
     }
 
@@ -223,18 +223,21 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
         }
 
         m2ViewModel.homePageRes.observe(this) {
-            if (it.response?.banner_list?.size==0){
-                binding.bannerImage.visibility=View.GONE
-                binding.dotsIndicator.visibility=View.GONE
+            if (it.response?.banner_list?.size == 0) {
+                binding.bannerImage.visibility = View.GONE
+                binding.dotsIndicator.visibility = View.GONE
             }
             it.response?.banner_list?.let {
                 mBannerList.addAll(it)
                 viewPagerPlusIndicator(it)
             }
             it.response?.latest_product_list?.let {
+                val filteredList = it.filter {
+                    it.is_available == true
+                } as ArrayList
                 binding.rvCourse.adapter = LatestItemAdapter(
                     requireContext(),
-                    it,
+                    filteredList,
                     object : LatestItemAdapter.onSelect {
                         override fun onClick(id: String) {
                             /*  (activity as HomeActivity).catId = id
@@ -366,11 +369,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
 
     override fun onNotifyProduct(id: String) {
         notifyBottomSheett(id)
-       /* val params = HashMap<Any?, Any?>()
-        params[Enums.product_id.toString()] = id
-        params[Enums.email.toString()] = sharedPreference.email_id
-        params[Enums.device_token.toString()] = sharedPreference.deviceToken
-        m2ViewModel.notifyProduct(sharedPreference.accessToken, sharedPreference.language, params)*/
+        /* val params = HashMap<Any?, Any?>()
+         params[Enums.product_id.toString()] = id
+         params[Enums.email.toString()] = sharedPreference.email_id
+         params[Enums.device_token.toString()] = sharedPreference.deviceToken
+         m2ViewModel.notifyProduct(sharedPreference.accessToken, sharedPreference.language, params)*/
     }
 
     override fun showMessage() {

@@ -110,7 +110,7 @@
     <string name="my_profile"> ملفي الشخصي</string>
     <string name="save">حفظ</string>
     <string name="favorites">قائمة الأمنيات</string>
-    <string name="search_product">بحث عن المنتج</string>
+    <string name="search_product">البحث عن المنتج</string>
     <string name="recommended_suggestions"> اقتراحات موصى بها</string>
     <string name="recent_search">أخر بحث</string>
     <string name="clear">مسح</string>
@@ -131,7 +131,7 @@
     <string name="change_address">تغيير العنوان</string>
     <string name="add_address"> إضافة عنوان</string>
     <string name="billing_address">عنوان الفواتير</string>
-    <string name="same_as_delivery_address">نفس عنوان التسليم</string>
+    <string name="same_as_delivery_address">مطابق لعنوان التوصيل</string>
     <string name="apply_promocode">تطبيق رمز الخصم</string>
     <string name="enter_promocode">إدخال رمز الخصم</string>
     <string name="add_wish_quote">إضافة اقتباس مفضل</string>
@@ -149,7 +149,8 @@
     <string name="pin_code">شفرة البريد</string>
     <string name="region">المنطقة</string>
     <string name="work">العمل</string>
-    <string name="home">المنزل</string>
+<!--    <string name="home">المنزل</string>-->
+    <string name="home">الرئيسية</string>
     <string name="address_type">نوع العنوان</string>
     <string name="items">العناصر</string>
     <string name="t_continue">استمرار</string>
@@ -297,15 +298,15 @@
     <string name="privacy_policy_1">سياسة الخصوصية</string>
     <string name="legal_1">كوكيز</string>
     <string name="about_us_">معلومات عنا</string>
-    <string name="help_">يساعد</string>
+    <string name="help_">المساعدة</string>
     <string name="faq_s">الأسئلة الشائعة</string>
     <string name="support_chat_">دعم الدردشة</string>
     <string name="contact_us_">اتصل بنا</string>
     <string name="contact_us_form_">نموذج الاتصال بنا</string>
     <string name="change_language_">تغيير اللغة</string>
     <string name="add_wish_quote_">إضافة اقتباس الرغبات</string>
-    <string name="latest">أحدث</string>
-    <string name="categories_">فئات</string>
+    <string name="latest">احدث المنتجات</string>
+    <string name="categories_">الفئات</string>
     <string name="sugar_plus">Sugar Plus</string>
     <string name="ok">نعم</string>
     <string name="no_specification_found">لم يتم العثور على المواصفات</string>
@@ -382,7 +383,8 @@
     <string name="help_c" tools:ignore="MissingTranslation">يساعد</string>
     <string name="aboutus" tools:ignore="MissingTranslation">معلومات عنا</string>
     <string name="sar" tools:ignore="MissingTranslation">ريال</string>
-    <string name="account" tools:ignore="MissingTranslation">حساب</string>
+<!--    <string name="account" tools:ignore="MissingTranslation">حساب</string>-->
+    <string name="account" tools:ignore="MissingTranslation">حسابي</string>
     <string name="favorite" tools:ignore="MissingTranslation">قائمة الأمنيات</string>
     <string name="eng">إن</string>
     <string name="arr">ع</string>

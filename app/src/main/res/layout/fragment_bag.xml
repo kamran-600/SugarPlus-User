@@ -176,6 +176,7 @@
                         android:layout_marginTop="12dp"
                         android:layout_marginEnd="16dp"
                         android:orientation="vertical"
+                        tools:itemCount="1"
                         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintHorizontal_bias="0.0"
@@ -710,6 +711,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:text="@string/rewards_credit"
+                            android:visibility="gone"
                             app:layout_constraintStart_toStartOf="@+id/tvShippingExp"
                             app:layout_constraintTop_toBottomOf="@+id/tvShippingCom" />
 
@@ -789,6 +791,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text=""
+                            android:visibility="gone"
                             app:drawableTint="@color/lightBlack"
                             app:layout_constraintBottom_toBottomOf="@+id/textView65"
                             app:layout_constraintEnd_toEndOf="@+id/tv_selling_price"

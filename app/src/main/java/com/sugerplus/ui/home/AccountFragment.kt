@@ -51,6 +51,7 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
             binding.imgManage.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
             binding.imgTerms.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
             binding.imgPrivacy.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
+            binding.imgLegal.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
             binding.imgAbout.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
             binding.imgHelp.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
             binding.imgFaq.setImageDrawable(resources.getDrawable(R.drawable.forward_arrow))
