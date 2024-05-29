@@ -73,7 +73,7 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>() {
                 if (it.isNotEmpty()) {
                     val userDetails: UserDetails = Gson().fromJson(it, UserDetails::class.java)
                     binding.tvEmail.text = userDetails.email
-                    binding.tvName.text = "Hey \n${userDetails.first_name} ${userDetails.last_name}"
+                    binding.tvName.text = "${userDetails.first_name} ${userDetails.last_name}"
                 }
             }
         } else {

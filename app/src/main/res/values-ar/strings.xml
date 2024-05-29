@@ -103,7 +103,7 @@
     <string name="match_password">كلمة المرور وتأكيد كلمة المرور يجب أن تكونا متطابقتين</string>
     <string name="plz_upload_profile_image"> يرجى تحميل صورة الملف الشخصي</string>
     <string name="pl_double_click">يرجى النقر مرتين على زر الرجوع للخروج</string>
-    <string name="edit"> تعديل</string>
+    <string name="edit"> تعديل الملف الشخصي</string>
     <string name="log_out"> تسجيل الخروج</string>
     <string name="your_id_is_blocked"> تم حظر حسابك</string>
     <string name="user_does_not_exit">بيانات اعتماد غير صالحة</string>
@@ -292,6 +292,7 @@
     <string name="no">لا</string>
     <string name="app_settings">إعدادات التطبيقات</string>
     <string name="hey_ntest_user">يا \اختبار المستخدمة</string>
+    <string name="hey">مرحبًا</string>
     <string name="rate_app">قيم التطبيق</string>
     <string name="share_app">شارك التطبيق</string>
     <string name="term_amp_conditions"><![CDATA[الشروط والأحكام]]></string>

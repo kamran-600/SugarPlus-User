@@ -102,15 +102,27 @@
                     android:padding="@dimen/_10sdp"
                     app:layout_constraintTop_toBottomOf="@+id/constraint_layout1">
 
+                    <TextView
+                        android:id="@+id/tvHey"
+                        style="@style/_large"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/hey"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        />
+
 
                     <TextView
                         android:id="@+id/tv_name"
                         style="@style/_large"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/hey_ntest_user"
+                        android:text=""
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toBottomOf="@id/tvHey" />
+
+
 
                     <de.hdodenhof.circleimageview.CircleImageView
                         android:id="@+id/img_profile"

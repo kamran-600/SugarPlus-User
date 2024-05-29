@@ -293,6 +293,7 @@
     <string name="no">No</string>
     <string name="app_settings">App Settings</string>
     <string name="hey_ntest_user">Hey \nTest User</string>
+    <string name="hey">Hey</string>
     <string name="rate_app">Rate App</string>
     <string name="share_app">Share App</string>
     <string name="term_amp_conditions"><![CDATA[Term & Conditions]]></string>
