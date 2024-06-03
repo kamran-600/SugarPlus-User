@@ -388,8 +388,8 @@
     <string name="account" tools:ignore="MissingTranslation">حسابي</string>
     <string name="favorite" tools:ignore="MissingTranslation">قائمة الأمنيات</string>
     <string name="eng">إن</string>
-    <string name="arr">ع</string>
-    <string name="ar">ع</string>
+    <string name="arr">العربية</string>
+    <string name="ar">العربية</string>
     <string name="en">إن</string>
     <string name="sarr" translatable="false">ريال</string>
     <string name="offnn" translatable="false">عن</string>
