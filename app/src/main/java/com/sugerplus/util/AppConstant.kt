@@ -96,5 +96,6 @@ object AppConstant {
     const val shipmentOrderTrack="api/user/shipment_order_track"
     const val tamaraPaymentSucess="api/user/tamara_payent_authorise_order"
     const val stateListAPi="api/user/shipment_city_list"
+    const val delete="api/user/delete_account"
 
 }

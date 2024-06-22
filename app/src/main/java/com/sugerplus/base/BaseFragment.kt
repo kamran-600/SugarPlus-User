@@ -28,7 +28,6 @@ abstract class BaseFragment<T : ViewBinding> : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-
         initViews()
         initControl()
         observer()

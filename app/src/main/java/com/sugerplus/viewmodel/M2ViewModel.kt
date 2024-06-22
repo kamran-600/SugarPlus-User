@@ -792,4 +792,21 @@ open class M2ViewModel : ViewModel() {
             })
     }
 
+    val deleteAccResponse = MutableLiveData<DeleteAccountResponse>()
+fun deleteAccount(access_token: String) {
+        disposable = api.deleteAccount(
+            access_token = access_token
+        ).subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }.subscribe({
+                deleteAccResponse.value = it
+            }, {
+                error.value = it
+            })
+    }
+
 }

@@ -11,6 +11,7 @@ import com.sugerplus.util.AppConstant
 import io.reactivex.Observable
 import okhttp3.MultipartBody
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
@@ -426,6 +427,12 @@ interface ApiInterface {
     fun stateList(
         @Header("access_token")access_token:String
     ):Observable<CityListResponse>
+
+    @DELETE(AppConstant.delete)
+    fun deleteAccount(
+        @Header("access_token")access_token:String
+    ):Observable<DeleteAccountResponse>
+
 }
 
 

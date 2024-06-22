@@ -787,11 +787,45 @@
                 android:text="@string/log_out"
                 android:fontFamily="@font/raleway_medium"
                 app:drawableStartCompat="@drawable/ic_logout"
-                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="@+id/lay_three"
                 app:layout_constraintStart_toStartOf="@+id/lay_three"
                 app:layout_constraintTop_toBottomOf="@+id/lay_three" />
 
+            <TextView
+                android:id="@+id/btnDeleteMyAccount"
+                style="@style/_medium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="@dimen/_20sdp"
+                android:background="@drawable/item_bg"
+                android:drawablePadding="@dimen/_6sdp"
+                android:elevation="5dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="@dimen/_12sdp"
+                android:text="@string/delete_my_account"
+                android:fontFamily="@font/raleway_medium"
+                app:drawableStartCompat="@drawable/ic_logout"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@+id/lay_three"
+                app:layout_constraintStart_toStartOf="@+id/lay_three"
+                app:layout_constraintTop_toBottomOf="@+id/logout" />
+
+
+            <ProgressBar
+                android:id="@+id/progress_bar11"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:elevation="30dp"
+                android:indeterminate="true"
+                android:indeterminateTint="@color/projectcolor"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                 />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.core.widget.NestedScrollView>
