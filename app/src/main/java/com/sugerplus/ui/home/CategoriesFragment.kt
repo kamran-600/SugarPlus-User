@@ -113,6 +113,13 @@ class CategoriesFragment : BaseFragment<FragmentCategoriesBinding>(),
                 },(activity as HomeActivity).position)
         }
         m2ViewModel.subcategoryResponse.observe(viewLifecycleOwner) {
+            if (it.response?.size==0){
+                binding.rvSubcategories.visibility=View.GONE
+                binding.rvSubSubCategory.visibility=View.GONE
+            }else{
+                binding.rvSubcategories.visibility=View.VISIBLE
+                binding.rvSubSubCategory.visibility=View.VISIBLE
+            }
             if (it.response?.size!=0){
                 subCatId= it.response?.get(0)?._id
             it.response?.let { subCateList ->
