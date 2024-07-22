@@ -1,16 +1,21 @@
 package com.sugerplus.ui.product
 
 import android.annotation.SuppressLint
+import android.app.AlertDialog
 import android.app.Dialog
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.util.Log
 import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
+import android.webkit.WebView
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
@@ -21,21 +26,26 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.bumptech.glide.Glide
 import com.dietstationrestaurant.Localization.LocaleHelper
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.sugerplus.R
+import com.sugerplus.R.id.productImageWebView
 import com.sugerplus.adapter.ProductImagesAdapter
 import com.sugerplus.adapter.ProductSizeAdapter
 import com.sugerplus.adapter.ProductVariantAdapter
 import com.sugerplus.adapter.ProductViewPagerAdapter
 import com.sugerplus.base.BaseActivity
 import com.sugerplus.databinding.ActivityProductDetailsBinding
+import com.sugerplus.databinding.ProductImageLayoutBinding
 import com.sugerplus.response.Varient
 import com.sugerplus.ui.home.HomeActivity
 import com.sugerplus.ui.other.MessageDialog
+import com.sugerplus.ui.webView.WebViewActivity
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
+import com.sugerplus.util.moveActivity
 import com.sugerplus.util.roundOffDecimalWithOne
 import com.sugerplus.util.showToast
 import com.sugerplus.util.showToastMessage
@@ -51,6 +61,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
     private var product_id = ""
     private var size: String = ""
     private var varient_id: String = ""
+    var productImage  = ""
     private lateinit var variantAdapter: ProductVariantAdapter
     private val messageDialog: MessageDialog by lazy {
         MessageDialog.newInstance(Enums.recommendation.toString(), getString(R.string.login_first))
@@ -59,15 +70,56 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
     override fun getViewBinding(): ActivityProductDetailsBinding {
         return ActivityProductDetailsBinding.inflate(layoutInflater)
     }
+    var bottomSheetFilterDialog: BottomSheetDialog? = null
 
     override fun onResume() {
         super.onResume()
         LocaleHelper.setLocale(this, sharedPreference.language)
     }
 
+    fun showDialog(context: Context,url:String)
+    {
+        val binding = ProductImageLayoutBinding.inflate(LayoutInflater.from(context))
+        val mBuilder = AlertDialog.Builder(context)
+            .setView(binding.root)
+            .create()
+        mBuilder.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        mBuilder.setCancelable(true)
+        mBuilder.show()
+
+
+    }
+
+
+    private fun bottomSheetFilterDialog(url: String) {
+        val bottomSheetFilterDialog = BottomSheetDialog(this)
+        val view = layoutInflater.inflate(R.layout.product_image_layout, null)
+        bottomSheetFilterDialog.setContentView(view)
+
+        val btnClosed = view.findViewById<ImageView>(R.id.btnClosed)
+        val webView = view.findViewById<WebView>(productImageWebView)
+        webView.settings.javaScriptEnabled = true
+        webView.loadUrl("https://sugarplusbucket.s3.me-central-1.amazonaws.com/Uploads/Admin/2024/7/12/1720798212786_1-500x500.jpg")
+
+        btnClosed.setOnClickListener {
+            bottomSheetFilterDialog.dismiss()
+        }
+
+        bottomSheetFilterDialog.show()
+    }
+
+
+
+
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
-        if (sharedPreference.language == "ar") {
+        binding.imageView6.setOnClickListener {
+            WebViewActivity.productImage = productImage
+            moveActivity(WebViewActivity::class.java)
+        }
+
+        if (sharedPreference.language == "ar")
+        {
             binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(
                 null, null, resources.getDrawable(
                     R.drawable.pink_arrow
@@ -77,8 +129,8 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         binding.imageView5.setOnClickListener {
             val intent = Intent(Intent.ACTION_SEND)
             intent.setType("text/plain")
-            intent.putExtra(Intent.EXTRA_SUBJECT, "My application name")
-            intent.putExtra(Intent.EXTRA_TEXT, "This is my text")
+            intent.putExtra(Intent.EXTRA_SUBJECT, R.string.app_name)
+            intent.putExtra(Intent.EXTRA_TEXT, "https://play.google.com/store/apps/details?id=com.sugerplus")
             startActivity(Intent.createChooser(intent, "choose one"))
         }
         CommonUtils.changeStatusBar(this@ProductDetailsActivity)
@@ -318,7 +370,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                     imagesAdapter?.setListener(this@ProductDetailsActivity)
                     binding.rvImage.adapter = imagesAdapter
                     varient_id = product.varient?.first()?._id ?: ""
-
+                     productImage  = product.varient?.first()?.image.toString()
                     Glide.with(this@ProductDetailsActivity).load(product.varient?.first()?.image)
                         .into(binding.imageView6)
                     binding.tvShade.setTextColor(Color.parseColor(product.varient?.first()?.color))

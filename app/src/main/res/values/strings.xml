@@ -386,17 +386,17 @@
     <string name="help_c" tools:ignore="MissingTranslation">Help</string>
     <string name="aboutus" tools:ignore="MissingTranslation">AboutUs</string>
     <string name="sar" tools:ignore="MissingTranslation">SAR  %1$s</string>
-    <string name="sar_1" tools:ignore="MissingTranslation" >SAR %1$s</string>
-    <string name="title_activity_testing_compose" tools:ignore="MissingTranslation" >testingActivityCompose</string>
-    <string name="title_activity_main" tools:ignore="MissingTranslation" >MainActivity</string>
+    <string name="sar_1" tools:ignore="MissingTranslation">SAR %1$s</string>
+    <string name="title_activity_testing_compose" tools:ignore="MissingTranslation">testingActivityCompose</string>
+    <string name="title_activity_main" tools:ignore="MissingTranslation">MainActivity</string>
     <string name="account" tools:ignore="MissingTranslation">Account</string>
     <string name="favorite" tools:ignore="MissingTranslation">Favorite</string>
     <string name="eng">EN</string>
     <string name="arr">AR</string>
-    <string name="sarr" tools:ignore="MissingTranslation" >SAR </string>
-    <string name="offnn" tools:ignore="MissingTranslation" >OFF</string>
-    <string name="shipping_charges_sar" tools:ignore="MissingTranslation" >"Shipping Charges SAR "</string>
-    <string name="on_going_orders" tools:ignore="MissingTranslation" >On-going Orders</string>
+    <string name="sarr" tools:ignore="MissingTranslation">SAR </string>
+    <string name="offnn" tools:ignore="MissingTranslation">OFF</string>
+    <string name="shipping_charges_sar" tools:ignore="MissingTranslation">"Shipping Charges SAR "</string>
+    <string name="on_going_orders" tools:ignore="MissingTranslation">On-going Orders</string>
     <string name="past_orders" tools:ignore="MissingTranslation">Past Orders</string>
     <string name="quantity" tools:ignore="MissingTranslation">Quantity-</string>
     <string name="facebook_app_id" tools:ignore="MissingTranslation">977534147048309</string>

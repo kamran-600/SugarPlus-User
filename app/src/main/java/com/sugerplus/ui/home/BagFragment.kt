@@ -164,6 +164,7 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         }
     }
     override fun initControl() {
+
         binding.tvAddAddress.setOnClickListener {
             addAddressClick = true
             if (sharedPreference.isLogin) {
@@ -392,26 +393,38 @@ class BagFragment : BaseFragment<FragmentBagBinding>(), CartAdapter.CartListener
         }
         if (binding.edtPromocode!=null) {
             binding.btnApply.setOnClickListener {
-                val text = binding.btnApply.text.toString().trim().lowercase()
-                val promocode = binding.edtPromocode.text.toString().trim()
-                if (promocode.isNotEmpty() && text == Enums.apply.toString()) {
-                    applyPromocodeApi(promocode)
-                } else if (text == Enums.remove.toString()) {
-                    var total = binding.totalFinally.text.toString().replace("SAR", "").toDouble()
-                    total += discountAmount
-                    binding.btnApply.text = getString(R.string.apply)
-                    binding.edtPromocode.setText("", TextView.BufferType.EDITABLE)
-                   // binding.tvCouponDiscount.text = "-SAR 0"
-                    binding.tvCouponDiscount.text="-${resources.getString(R.string.sarr)+" "}${0}"
-                    promocode_id = ""
-                    val floatTwo = total
-                    val finalfloatValue = String.format("%.02f", floatTwo)
-                    binding.totalFinally.text="${resources.getString(R.string.sarr)+" "}${finalfloatValue}"
-                    //binding.totalFinally.text = "SAR ${finalfloatValue}"
-                } else {
-                    CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
-                    orderCouponSheet.show(requireActivity().supportFragmentManager, TAG)
+                if (sharedPreference.isLogin)
+                {
+                    val text = binding.btnApply.text.toString().trim().lowercase()
+                    val promocode = binding.edtPromocode.text.toString().trim()
+                    if (promocode.isNotEmpty() && text == Enums.apply.toString())
+                    {
+                        applyPromocodeApi(promocode)
+                    } else if (text == Enums.remove.toString())
+                    {
+                        var total = binding.totalFinally.text.toString().replace("SAR", "").toDouble()
+                        total += discountAmount
+                        binding.btnApply.text = getString(R.string.apply)
+                        binding.edtPromocode.setText("", TextView.BufferType.EDITABLE)
+                        // binding.tvCouponDiscount.text = "-SAR 0"
+                        binding.tvCouponDiscount.text="-${resources.getString(R.string.sarr)+" "}${0}"
+                        promocode_id = ""
+                        val floatTwo = total
+                        val finalfloatValue = String.format("%.02f", floatTwo)
+                        binding.totalFinally.text="${resources.getString(R.string.sarr)+" "}${finalfloatValue}"
+                        //binding.totalFinally.text = "SAR ${finalfloatValue}"
+                    } else
+                    {
+                        CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
+                        orderCouponSheet.show(requireActivity().supportFragmentManager, TAG)
+                    }
                 }
+                else
+                {
+                    CommonUtils.removeFragment(requireActivity().supportFragmentManager, TAG)
+                    messageDialog.show(requireActivity().supportFragmentManager, TAG)
+                }
+
             }
         }
         binding.tvAddWish.setOnClickListener {

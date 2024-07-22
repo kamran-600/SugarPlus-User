@@ -112,6 +112,7 @@ open class M2ViewModel : ViewModel() {
     }
 
     val productDetailsRes = MutableLiveData<BaseReponse2<ProductDetails>>()
+
     fun getProductDetails(token: String,language: String, params: HashMap<Any?, Any?>) {
         disposable = api.getProductDetails(token,language, params)
             .subscribeOn(Schedulers.io())

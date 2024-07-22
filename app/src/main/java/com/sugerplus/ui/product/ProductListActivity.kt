@@ -123,6 +123,7 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
 
                         }
             */
+
             /*.....SUB-SUB CATEGORY..........................................................................*/
             m2ViewModel.subsubCategoryAPi(
                 access_token = SharedPreferenceUtil.getInstance(this).accessToken,
@@ -237,7 +238,7 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
                         sub_sub_category ?: "",subCatList
                     )
                 binding.rvSubcategories.adapter = subcategoriesAdapter
-                    filterSheet = ProductFilterSheet.newInstance(null,subCatList?: arrayListOf(), "hffhh")
+                   filterSheet = ProductFilterSheet.newInstance(null,subCatList?: arrayListOf(), "hffhh")
                    filterSheet.setListener(this@ProductListActivity)
             }
 
