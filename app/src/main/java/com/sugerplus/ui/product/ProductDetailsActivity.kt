@@ -62,6 +62,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
     private var size: String = ""
     private var varient_id: String = ""
     var productImage  = ""
+    var productName  = ""
     private lateinit var variantAdapter: ProductVariantAdapter
     private val messageDialog: MessageDialog by lazy {
         MessageDialog.newInstance(Enums.recommendation.toString(), getString(R.string.login_first))
@@ -71,67 +72,40 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         return ActivityProductDetailsBinding.inflate(layoutInflater)
     }
     var bottomSheetFilterDialog: BottomSheetDialog? = null
-
     override fun onResume() {
         super.onResume()
         LocaleHelper.setLocale(this, sharedPreference.language)
     }
-
-    fun showDialog(context: Context,url:String)
-    {
-        val binding = ProductImageLayoutBinding.inflate(LayoutInflater.from(context))
-        val mBuilder = AlertDialog.Builder(context)
-            .setView(binding.root)
-            .create()
-        mBuilder.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        mBuilder.setCancelable(true)
-        mBuilder.show()
-
-
-    }
-
-
-    private fun bottomSheetFilterDialog(url: String) {
-        val bottomSheetFilterDialog = BottomSheetDialog(this)
-        val view = layoutInflater.inflate(R.layout.product_image_layout, null)
-        bottomSheetFilterDialog.setContentView(view)
-
-        val btnClosed = view.findViewById<ImageView>(R.id.btnClosed)
-        val webView = view.findViewById<WebView>(productImageWebView)
-        webView.settings.javaScriptEnabled = true
-        webView.loadUrl("https://sugarplusbucket.s3.me-central-1.amazonaws.com/Uploads/Admin/2024/7/12/1720798212786_1-500x500.jpg")
-
-        btnClosed.setOnClickListener {
-            bottomSheetFilterDialog.dismiss()
-        }
-
-        bottomSheetFilterDialog.show()
-    }
-
-
-
-
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
         binding.imageView6.setOnClickListener {
             WebViewActivity.productImage = productImage
             moveActivity(WebViewActivity::class.java)
         }
-
         if (sharedPreference.language == "ar")
         {
-            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(
-                null, null, resources.getDrawable(
-                    R.drawable.pink_arrow
-                ), null
-            )
+            binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(null, null, resources.getDrawable(R.drawable.pink_arrow), null)
         }
         binding.imageView5.setOnClickListener {
-            val intent = Intent(Intent.ACTION_SEND)
-            intent.setType("text/plain")
-            intent.putExtra(Intent.EXTRA_SUBJECT, R.string.app_name)
-            intent.putExtra(Intent.EXTRA_TEXT, "https://play.google.com/store/apps/details?id=com.sugerplus")
-            startActivity(Intent.createChooser(intent, "choose one"))
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name))
+                putExtra(Intent.EXTRA_TEXT,
+                    """
+        Check out this awesome product: 
+        $productName
+        $productImage
+        
+        Download App From
+        Play Store: 
+        https://play.google.com/store/apps/details?id=com.sugerplus
+
+        App Store:
+        https://apps.apple.com/app/sugar-plus/id6504992030
+    """.trimIndent())
+            }
+            startActivity(Intent.createChooser(intent, "Choose one"))
+
         }
         CommonUtils.changeStatusBar(this@ProductDetailsActivity)
         product_id = intent.getStringExtra(Enums.id.toString()).toString()
@@ -305,9 +279,11 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                     }
                     if (sharedPreference.language == "ar") {
                         binding.tvName.text = product.name_ar
+                        productName   = product.name_ar
                         binding.tvSubtitle.text = product.subtitle_ar.toString()
                     } else {
                         binding.tvName.text = product.name.toString()
+                        productName   = product.name.toString()
                         binding.tvSubtitle.text = product.subtitle.toString()
                     }
                     if (product.varient?.first()?.shade != "" && product.varient?.first()?.shade!="0") {
