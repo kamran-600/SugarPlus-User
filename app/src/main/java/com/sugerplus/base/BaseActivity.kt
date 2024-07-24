@@ -21,7 +21,6 @@ abstract class BaseActivity<T : ViewBinding> : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-
         sharedPreference = SharedPreferenceUtil.getInstance(this)
         LocaleHelper.setLocale(this, sharedPreference.language)
         binding = getViewBinding()

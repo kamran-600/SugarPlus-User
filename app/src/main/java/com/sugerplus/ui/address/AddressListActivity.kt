@@ -23,6 +23,23 @@ class AddressListActivity : BaseActivity<ActivityAddressListBinding>(),
     lateinit var viewModel: M2ViewModel
     lateinit var adapter: AddressListAdapter
     private var redirected_from = ""
+    var aaaaa = """
+        Hello Developer This is the moment, dayanand khatik ham us desh ke wasi hai,
+        Hello Developer Daya how are you, i am fine, what about, you, i am fine too,
+        This is me, I am feeling, klklklkx   
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        """.trimIndent()
+
+
 
     override fun getViewBinding(): ActivityAddressListBinding {
         return ActivityAddressListBinding.inflate(layoutInflater)

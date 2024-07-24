@@ -6,6 +6,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
@@ -74,6 +75,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
         )
     }
 
+
     override fun getViewBinding(container: ViewGroup?): FragmentHomeBinding {
         return FragmentHomeBinding.inflate(layoutInflater, container, false)
     }
@@ -100,11 +102,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
     override fun onResume() {
         super.onResume()
         LocaleHelper.setLocale(requireActivity(), sharedPreference.language)
-        val layoutManager =
-            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        val layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         binding.rvCourseFeatured.layoutManager = layoutManager
-
-
         m2ViewModel.homePage(sharedPreference.accessToken, language = sharedPreference.language)
         binding.rvCourseFeatured.adapter =
             RecommendationsItemAdapter(requireContext(), list, Enums.product.toString())
@@ -112,7 +111,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
             access_token = SharedPreferenceUtil.getInstance(requireContext()).accessToken,
             language = SharedPreferenceUtil.getInstance(requireContext()).language
         )
-        if (sharedPreference.language == "ar") {
+        if (sharedPreference.language == "ar")
+        {
             binding.language.setImageDrawable(
                 ContextCompat.getDrawable(
                     requireContext(),
@@ -200,18 +200,36 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
         }
     }
 
-    override fun observer() {
-        m2ViewModel.changeLanguageResponse.observe(this) {
+    override fun observer() {}
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val activity = activity
+        if (activity != null)
+        {
+            observer2()
+        }
+
+    }
+
+
+    fun observer2() {
+        m2ViewModel.changeLanguageResponse.observe(requireActivity())
+        {
             //   sharedPreference.language = it.response?.language.toString()
             showToast(requireContext(), it.message.toString())
+
         }
-        viewModel.responseNotificationList.observe(this) {
-            if (it.response?.is_unread_count != 0) {
+        viewModel.responseNotificationList.observe(requireActivity())
+        {
+            if (it.response?.is_unread_count != 0)
+            {
                 binding.tvCount.visibility = View.VISIBLE
                 binding.tvCount.text = (it.response?.is_unread_count ?: "").toString()
             }
         }
         m2ViewModel.error.observe(requireActivity()) {
+
             ErrorUtil.handlerGeneralError(requireContext(), it)
         }
         m2ViewModel.addFavoritesRes.observe(viewLifecycleOwner) {
@@ -222,7 +240,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
                 View.VISIBLE else binding.progressBar11.visibility = View.INVISIBLE
         }
 
-        m2ViewModel.homePageRes.observe(this) {
+        m2ViewModel.homePageRes.observe(requireActivity()) {
             if (it.response?.banner_list?.size == 0) {
                 binding.bannerImage.visibility = View.GONE
                 binding.dotsIndicator.visibility = View.GONE
@@ -274,7 +292,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
         }
 
 
-        m2ViewModel.notifyRes.observe(this) {
+        m2ViewModel.notifyRes.observe(requireActivity()) {
             //  requireContext().showToastMessage(it.message ?: "")
         }
 

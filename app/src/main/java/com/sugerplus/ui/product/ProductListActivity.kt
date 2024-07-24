@@ -59,7 +59,8 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
     @SuppressLint("UseCompatLoadingForDrawables")
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
-        if (sharedPreference.language == "ar") {
+        if (sharedPreference.language == "ar")
+        {
             binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(
                 null, null, resources.getDrawable(
                     R.drawable.pink_arrow
@@ -158,8 +159,12 @@ class ProductListActivity : BaseActivity<ActivityProductListBinding>(),
         }
 
         binding.constraintFilter.setOnClickListener {
-            CommonUtils.removeFragment(supportFragmentManager, TAG)
-            filterSheet.show(supportFragmentManager, TAG)
+            if (::filterSheet.isInitialized)
+            {
+                CommonUtils.removeFragment(supportFragmentManager, TAG)
+                filterSheet.show(supportFragmentManager, TAG)
+            }
+
         }
         binding.edtSearch.setOnClickListener {
             startActivity(Intent(this, SearchProductActivity::class.java))
