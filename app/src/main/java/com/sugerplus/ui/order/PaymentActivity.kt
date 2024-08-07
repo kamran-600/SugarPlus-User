@@ -85,7 +85,7 @@ class PaymentActivity : BaseActivity<ActivityPaymentBinding>() {
 
         }
 
-        MFSDK.init(AppConstant.tokenTest, MFCountry.SAUDI_ARABIA, MFEnvironment.TEST)
+        MFSDK.init(AppConstant.tokenTest, MFCountry.SAUDI_ARABIA, MFEnvironment.LIVE)
         MFSDK.setUpActionBar("MyFatoorah Payment", R.color.white, R.color.white, true)
         CommonUtils.changeStatusBar(this@PaymentActivity)
         viewModel = ViewModelProvider(this)[M2ViewModel::class.java]
