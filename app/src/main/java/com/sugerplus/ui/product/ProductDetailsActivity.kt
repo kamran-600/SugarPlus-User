@@ -348,7 +348,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                     imagesAdapter?.setListener(this@ProductDetailsActivity)
                     binding.rvImage.adapter = imagesAdapter
                     varient_id = product.varient?.first()?._id ?: ""
-
+                     productImage  = product.varient?.first()?.image.toString()
                     Glide.with(this@ProductDetailsActivity).load(product.varient?.first()?.image)
                         .into(binding.imageView6)
                     binding.tvShade.setTextColor(Color.parseColor(product.varient?.first()?.color))

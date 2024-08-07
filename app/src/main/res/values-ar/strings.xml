@@ -116,6 +116,7 @@
     <string name="clear">مسح</string>
     <string name="view_all">عرض الكل</string>
     <string name="recommendations">الاقتراحات</string>
+    <string name="delete_my_account" >احذف حسابي</string>
     <string name="notify">إشعار</string>
     <string name="unavailable">إنتهى من المخزن</string>
     <string name="choose_option">اختر الخيار</string>

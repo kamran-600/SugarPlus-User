@@ -62,6 +62,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
     @SuppressLint("UseCompatLoadingForDrawables")
     override fun onResume() {
         super.onResume()
+        LocaleHelper.setLocale(this, sharedPreference.language)
         binding.tvBack.setCompoundDrawablesWithIntrinsicBounds(
             null, null, resources.getDrawable(
                 R.drawable.pink_arrow

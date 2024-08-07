@@ -411,7 +411,7 @@
     <string name="your_access_has_been_restricted_please_contact_admin" tools:ignore="MissingTranslation">your access has been restricted. Please contact admin.</string>
     <string name="oo" translatable="false">Track Order</string>
     <string name="rate_product" tools:ignore="MissingTranslation">Rate Product</string>
-    <string name="delete_my_account" translatable="false">Delete My Account</string>
+    <string name="delete_my_account" >Delete My Account</string>
     <string name="sugarplus" translatable="false">SugarPlus</string>
     <string name="are_you_sure_to_delete_account" translatable="false">Are You Sure To Delete Account?</string>
 

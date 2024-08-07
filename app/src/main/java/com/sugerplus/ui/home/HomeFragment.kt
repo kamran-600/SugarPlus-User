@@ -84,7 +84,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(),
     @RequiresApi(Build.VERSION_CODES.R)
     override fun initViews() {
         val tokenTest =
-            MFSDK.init(AppConstant.tokenTest, MFCountry.SAUDI_ARABIA, MFEnvironment.TEST)
+            MFSDK.init(AppConstant.tokenTest, MFCountry.SAUDI_ARABIA, MFEnvironment.LIVE)
         MFSDK.setUpActionBar("MyFatoorah Payment", R.color.white, R.color.white, true)
         CommonUtils.changeStatusBar(requireActivity())
 

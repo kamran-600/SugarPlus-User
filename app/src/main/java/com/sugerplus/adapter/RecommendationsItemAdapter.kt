@@ -61,7 +61,7 @@ class RecommendationsItemAdapter(
                 tvProductname.text = list[position].name ?: ""
                 tvLorem.text = list[position].subtitle
             }
-            Glide.with(context).load(list[position].title_image).placeholder(R.drawable.item_img_bg)
+            Glide.with(context).load(list[position].title_image)
                 .into(imglatestItem)
 
             if ((list[position].mrp!! > list[position].selling_price!!)) {

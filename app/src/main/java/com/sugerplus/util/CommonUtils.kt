@@ -48,7 +48,7 @@ object CommonUtils {
 
     fun logoutUser(context: Context) {
         // context.showToastMessage(context.getString(R.string.your_id_is_blocked))
-        SharedPreferenceUtil.getInstance(context).clearPreferences()
+
         context.startActivity(
             Intent(context, LoginActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
