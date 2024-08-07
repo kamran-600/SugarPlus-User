@@ -38,9 +38,9 @@ class ProductImagesAdapter(val context: Context, val list: List<String>) :
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         holder.binding.apply {
             if (selectedPosition == position) {
-                mainLayout.background = ContextCompat.getDrawable(context, R.drawable.rec_8rbw)
+                mainLayout.setBackgroundResource(R.drawable.rec_8rbw)
             } else {
-                mainLayout.background = ContextCompat.getDrawable(context, R.drawable.rec_8rb)
+                mainLayout.background = null
             }
 
             Glide.with(context).load(list[position]).into(imageView9)

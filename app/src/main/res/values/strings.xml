@@ -118,7 +118,7 @@
     <string name="view_all">View all</string>
     <string name="recommendations">Recommendations</string>
     <string name="notify">Notify</string>
-    <string name="unavailable">Unavailable</string>
+    <string name="unavailable">Out of stock</string>
     <string name="choose_option">Choose Option</string>
     <string name="camera">Camera</string>
     <string name="gallery">Gallery</string>
