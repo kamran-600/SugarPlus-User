@@ -25,7 +25,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
+    <WebView
         android:id="@+id/tv_description"
         style="@style/_regular_12"
         android:layout_width="0dp"

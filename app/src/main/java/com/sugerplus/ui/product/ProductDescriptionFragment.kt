@@ -2,9 +2,9 @@ package com.sugerplus.ui.product
 
 import android.content.Intent
 import android.os.Bundle
-import android.text.Html
 import android.view.ViewGroup
-import android.widget.Toast
+import android.webkit.WebSettings
+import android.webkit.WebSettings.PluginState
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.sugerplus.R
@@ -15,6 +15,7 @@ import com.sugerplus.databinding.FragmentProductDescriptionBinding
 import com.sugerplus.ui.other.MessageDialog
 import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
+import com.sugerplus.util.SharedPreferenceUtil
 import com.sugerplus.viewmodel.M2ViewModel
 
 
@@ -59,8 +60,28 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
         }
         viewModel.productDetailsRes.observe(this@ProductDescriptionFragment) {
             it.response?.let {
-                binding.tvDescription.text =
-                    Html.fromHtml(it.description, Html.FROM_HTML_MODE_COMPACT)
+                binding.tvDescription.settings.loadWithOverviewMode = true
+                binding.tvDescription.settings.useWideViewPort = true
+                binding.tvDescription.settings.builtInZoomControls = true
+                binding.tvDescription.settings.domStorageEnabled = true;
+                binding.tvDescription.settings.textZoom = 200
+                binding.tvDescription.settings.pluginState = PluginState.ON
+                binding.tvDescription.settings.builtInZoomControls = false
+                binding.tvDescription.settings.displayZoomControls = false
+                binding.tvDescription.settings.javaScriptEnabled=true
+                if (SharedPreferenceUtil.getInstance(requireContext()).language=="ar") {
+                    binding.tvDescription.loadDataWithBaseURL(
+                        it.description.toString(),
+                        "<html dir=\"rtl\" lang=\"\"><body>" + it.description + "</body></html>",
+                        "text/html",
+                        "UTF-8",
+                        null
+                    )
+                }
+                else{
+                    binding.tvDescription.loadData(it.description.toString() , "text/html", "UTF-8");
+
+                }
                 if (it.specification.isNullOrEmpty()){
                     binding.noSpe.isVisible=true
                 }
@@ -127,6 +148,10 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
         super.onResume()
         val parms = HashMap<Any?, Any?>()
         parms[Enums.product_id.toString()] = product_id
-        viewModel.getProductDetails(token = sharedPreference.accessToken,sharedPreference.language, parms,)
+        viewModel.getProductDetails(
+            token = sharedPreference.accessToken,
+            sharedPreference.language,
+            parms
+        )
     }
 }

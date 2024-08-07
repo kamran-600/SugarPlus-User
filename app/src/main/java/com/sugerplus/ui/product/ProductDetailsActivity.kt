@@ -336,17 +336,19 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
                             binding.rvSize.adapter = sizeAdapter
                         }
                     }
-                    product.varient?.let { it1 ->
-                        imagesAdapter = ProductImagesAdapter(
-                            this@ProductDetailsActivity,
-                            getModify(it1)
-                        )
+                    if (!product.varient.isNullOrEmpty()) {
+                        product.varient?.get(0)?.images.let { it1 ->
+                            imagesAdapter = ProductImagesAdapter(
+                                this@ProductDetailsActivity,
+                                getModify(it1 ?: arrayListOf())
+                            )
+                        }
                     }
 
                     imagesAdapter?.setListener(this@ProductDetailsActivity)
                     binding.rvImage.adapter = imagesAdapter
                     varient_id = product.varient?.first()?._id ?: ""
-                     productImage  = product.varient?.first()?.image.toString()
+
                     Glide.with(this@ProductDetailsActivity).load(product.varient?.first()?.image)
                         .into(binding.imageView6)
                     binding.tvShade.setTextColor(Color.parseColor(product.varient?.first()?.color))
@@ -368,10 +370,10 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
         }
     }
 
-    private fun getModify(it1: List<Varient>): List<String> {
+    private fun getModify(it1: List<String>): List<String> {
         val lis = ArrayList<String>()
         it1.forEach {
-            lis.add(it.image ?: "")
+            lis.add(it ?: "")
         }
         return lis
     }
@@ -379,6 +381,7 @@ class ProductDetailsActivity : BaseActivity<ActivityProductDetailsBinding>(),
     override fun onItemClickListener(image: String) {
         Glide.with(this@ProductDetailsActivity).load(image)
             .into(binding.imageView6)
+        productImage  = image
     }
 
 
