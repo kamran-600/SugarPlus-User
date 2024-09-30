@@ -63,6 +63,7 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
                 binding.tvDescription.settings.loadWithOverviewMode = true
                 binding.tvDescription.settings.useWideViewPort = true
                 binding.tvDescription.settings.builtInZoomControls = true
+
                 binding.tvDescription.settings.domStorageEnabled = true;
                 binding.tvDescription.settings.textZoom = 200
                 binding.tvDescription.settings.pluginState = PluginState.ON
@@ -79,7 +80,7 @@ class ProductDescriptionFragment : BaseFragment<FragmentProductDescriptionBindin
                     )
                 }
                 else{
-                    binding.tvDescription.loadData(it.description.toString() , "text/html", "UTF-8");
+                    binding.tvDescription.loadDataWithBaseURL(null,it.description.toString() , "text/html", "UTF-8",null);
 
                 }
                 if (it.specification.isNullOrEmpty()){

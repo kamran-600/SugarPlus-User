@@ -251,7 +251,7 @@
                     android:orientation="horizontal"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     app:layout_constraintBottom_toBottomOf="@+id/textView33"
-                    app:layout_constraintEnd_toEndOf="@+id/rv_shade_color"
+                    app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/textView33"
                     app:layout_constraintTop_toTopOf="@+id/textView33"
                     tools:listitem="@layout/itemview_size" />
