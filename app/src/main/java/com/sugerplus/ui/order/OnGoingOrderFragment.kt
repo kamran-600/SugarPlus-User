@@ -24,13 +24,14 @@ import com.sugerplus.util.CommonUtils
 import com.sugerplus.util.Enums
 import com.sugerplus.util.ErrorUtil
 import com.sugerplus.viewmodel.M2ViewModel
+import kotlin.math.log
 
 class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
     OnGoingOrderHistoryAdapter.OrderHistoryListener, OrderCancelSheet.CancelOrderListener {
     private val TAG = OnGoingOrderHistoryAdapter::class.java.simpleName
     var OrderId:String?=""
     private val dialog: AlertDialog by lazy { AlertDialog.Builder(requireContext()).create() }
-    var listTrackOrder=ArrayList<shipmentOrderTrackResponse.Response.TrackEvents.JD014600009918363463>()
+    lateinit var listTrackOrder : shipmentOrderTrackResponse.Response
     lateinit var viewModel: M2ViewModel
     /*val adapter: OnGoingOrderHistoryAdapter by lazy {
         OnGoingOrderHistoryAdapter(requireContext())
@@ -63,8 +64,11 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
 
     override fun observer() {
         viewModel.shipmentOrderTrackResponse.observe(this) {
-            listTrackOrder.addAll(it.response?.track_events?.data?: arrayListOf())
-            DialogtrackOrder()
+            if (it.response!= null){
+                listTrackOrder  = it.response
+                DialogtrackOrder()
+            }
+
         }
         viewModel.error.observe(this) {
             ErrorUtil.handlerGeneralError(requireContext(), it)
@@ -94,7 +98,11 @@ class OnGoingOrderFragment : BaseFragment<FragmentOnGoingOrderBinding>(),
         dialogBottom?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialogBottom?.setCancelable(false)
         dialogBottom?.setContentView(bindingbottom.root)
-        bindingbottom.rvTrackOrder.adapter = OrderTrackAdapter(listTrackOrder)
+        bindingbottom.tvTrackHere.apply {
+            isVisible = listTrackOrder.trackingURL != null
+            text = context.getString(R.string.track_here)+ listTrackOrder.trackingURL
+        }
+        bindingbottom.rvTrackOrder.adapter = OrderTrackAdapter(null, listTrackOrder)
         bindingbottom.tvBackTrack.setOnClickListener {
             dialogBottom?.dismiss()
         }

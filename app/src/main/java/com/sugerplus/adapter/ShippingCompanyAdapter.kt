@@ -2,29 +2,18 @@ package com.sugerplus.adapter
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.content.SharedPreferences
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
-import com.google.android.gms.common.util.SharedPreferencesUtils
 import com.sugerplus.R
-import com.sugerplus.databinding.CategoryItemBinding
 import com.sugerplus.databinding.LayoutShippingBinding
-import com.sugerplus.databinding.SubSubCategoryLayoutBinding
-import com.sugerplus.databinding.SubcategiesItemBinding
-import com.sugerplus.response.BaseReponse2
 import com.sugerplus.response.CartRes
-import com.sugerplus.response.SubcategoriesDetails
 import com.sugerplus.response.shippingCompanyListResponse
-import com.sugerplus.response.subsubCategoryResponse
-import com.sugerplus.util.SharedPreferenceUtil
 
 
 class ShippingCompanyAdapter(
     var mcontext:Context,
-    val data: ArrayList<shippingCompanyListResponse>,
+    val data: ArrayList<CartRes.shippingCompanyListResponsedata>?,
     private val shippingAddres:ShippingCompany
 ) : RecyclerView.Adapter<ShippingCompanyAdapter.ViewHolder>() {
     inner class ViewHolder(val binding: LayoutShippingBinding) :
@@ -39,9 +28,9 @@ class ShippingCompanyAdapter(
     override fun onBindViewHolder(holder: ViewHolder, @SuppressLint("RecyclerView") position: Int) {
         holder.binding.apply {
             rbDelivery.isChecked = position == selectedPosition
-            rbDelivery.text= data[position].vendor_name.toString()
-            if (data[position].total_charge!=null) {
-                tvcharge.text="${mcontext.resources.getString(R.string.shipping_charges_sar)}${(data[position].total_charge.toString())}"
+            rbDelivery.text= data?.get(position)?.deliveryCompanyName
+            if (data?.get(position)?.price !=null) {
+                tvcharge.text="${mcontext.resources.getString(R.string.shipping_charges_sar)}${(data[position].price.toString())}\n${data?.get(position)?.avgDeliveryTime}"
                // tvcharge.text = Context.getString(R.string.shipping_charges_sar) + data[position].total_charge.toString()
             }else{
                 tvcharge.text ="${mcontext.resources.getString(R.string.shipping_charges_sar)}${+0}"
@@ -52,18 +41,39 @@ class ShippingCompanyAdapter(
                     notifyDataSetChanged()
                 }
                 shippingAddres.selectShippingCompany(
-                    shippingName = data[position].vendor_name.toString(),
-                    shippingCharge = data[position].total_charge?.toString()?:"",
+                    shippingName = data?.get(position)?.deliveryCompanyName.toString(),
+                    shippingCharge = data?.get(position)?.price?.toString()?:"",
                     position=selectedPosition,
-                    selectShipCompany=data[position])
+                    selectShipCompany= data!!.get(position).toShippingCompanyListResponse()
+                )
             }
         }
     }
     override fun getItemCount(): Int {
-        return data.size
+        return data?.size ?: 0
     }
     interface ShippingCompany{
         fun selectShippingCompany(shippingName:String,shippingCharge:String?="",position: Int,selectShipCompany:shippingCompanyListResponse)
+    }
+
+    fun CartRes.shippingCompanyListResponsedata.toShippingCompanyListResponse() : shippingCompanyListResponse{
+            return shippingCompanyListResponse(
+                vendor_id = null,
+                vendor_logo = this.logo,
+                vendor_name = null,
+                service_type = this.serviceType,
+                service_name = null,
+                total_charge = null,
+                currency = this.currency,
+                delivery_date = this.avgDeliveryTime,
+                total_weight = null,
+                save_amount = null,
+                vat_amount = null,
+                is_upon_payment = null,
+                after_payment = null,
+                reference = null,
+                isSelected = null
+            )
     }
 }
 

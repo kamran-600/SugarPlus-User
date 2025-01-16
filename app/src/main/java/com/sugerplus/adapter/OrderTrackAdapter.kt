@@ -1,6 +1,6 @@
 package com.sugerplus.adapter
 
-import android.annotation.SuppressLint
+
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,7 +12,8 @@ import java.text.SimpleDateFormat
 import java.util.TimeZone
 
 class OrderTrackAdapter(
-    var list: ArrayList<shipmentOrderTrackResponse.Response.TrackEvents.JD014600009918363463>) :
+    var list: ArrayList<shipmentOrderTrackResponse.Response.TrackEvents.JD014600009918363463>?,
+    val data : shipmentOrderTrackResponse.Response? = null) :
     RecyclerView.Adapter<OrderTrackAdapter.ViewHolder>() {
 
     inner class ViewHolder(val binding: LayoutTrackOrderBinding) :
@@ -26,19 +27,19 @@ class OrderTrackAdapter(
         return ViewHolder(binding)
     }
 
-    @SuppressLint("ResourceAsColor")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.binding.apply {
-            tvOrderConfirm.text = list[position].status
-            tvOrderConfirmDate.text = getUtcTime2(list[position].time.toString())
-            if (list[position].is_picked_up == true) {
+            tvOrderConfirm.text = data?.statusHistory?.get(position)?.description
+            tvOrderConfirmDate.text = getUtcTime2(data?.statusHistory?.get(position)?.date.toString())
+            /*if (list[position].is_picked_up == true) {
                 viewOrderConfirm.setBackgroundResource(R.drawable.selected)
                 lineOrderConfirm.setBackgroundResource(R.color.darkGreen)
             } else {
                 viewOrderConfirm.setBackgroundResource(R.drawable.profile_bg2)
                 lineOrderConfirm.setBackgroundResource(R.color.lightGray1)
-            }
-            if (list.size - 1 != position) {
+            }*/
+            val size = data?.statusHistory?.size ?: 0
+            if (size - 1 != position) {
                 lineOrderConfirm.visibility = View.VISIBLE
             } else {
                 lineOrderConfirm.visibility = View.GONE
@@ -46,7 +47,7 @@ class OrderTrackAdapter(
         }
     }
     override fun getItemCount(): Int {
-        return list.size
+        return data?.statusHistory?.size ?: 0
     }
 }
 

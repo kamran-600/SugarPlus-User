@@ -37,7 +37,7 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
     lateinit var orderId: String
     lateinit var viewModel: M2ViewModel
     lateinit var bindingbottom: FragmentTrackOrderBinding
-    var listTrackOrder=ArrayList<shipmentOrderTrackResponse.Response.TrackEvents.JD014600009918363463>()
+    lateinit var listTrackOrder : shipmentOrderTrackResponse.Response
     private val dialogSuccess: AlertDialog by lazy { AlertDialog.Builder(this).create() }
     override fun getViewBinding(): ActivityItemOrderDetailsBinding {
         return ActivityItemOrderDetailsBinding.inflate(layoutInflater)
@@ -282,8 +282,11 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
 
     override fun observer() {
         viewModel.shipmentOrderTrackResponse.observe(this) {
-            listTrackOrder.addAll(it.response?.track_events?.data?: arrayListOf())
-            DialogtrackOrder()
+            if (it.response != null) {
+                listTrackOrder= it.response
+                DialogtrackOrder()
+            }
+
         }
         viewModel.progress.observe(this) {
             if (it) {
@@ -315,7 +318,11 @@ class ItemOrderDetailsActivity : BaseActivity<ActivityItemOrderDetailsBinding>()
         dialogBottom?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialogBottom?.setCancelable(false)
         dialogBottom?.setContentView(bindingbottom.root)
-        bindingbottom.rvTrackOrder.adapter = OrderTrackAdapter(
+        bindingbottom.tvTrackHere.apply {
+            isVisible = listTrackOrder.trackingURL != null
+            text = context.getString(R.string.track_here)+ listTrackOrder.trackingURL
+        }
+        bindingbottom.rvTrackOrder.adapter = OrderTrackAdapter(null,
             listTrackOrder
         )
         bindingbottom.tvBackTrack.setOnClickListener {

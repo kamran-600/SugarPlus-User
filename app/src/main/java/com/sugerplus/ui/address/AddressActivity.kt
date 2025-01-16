@@ -216,11 +216,12 @@ class AddressActivity : BaseActivity<ActivityAdressBinding>() {
 
     override fun observer() {
         viewModel.stateListResponse.observe(this) {
-            cityList.addAll(it.response)
+            cityList.addAll(it.response.map { it.name })
            // (binding.rvcity.adapter as stateListAdapter).notifyDataSetChanged()
             binding.rvcity.adapter = stateListAdapter(cityList, object : stateListAdapter.state {
                 override fun statename(name: String) {
                     binding.edtCity.setText(name)
+                    binding.edtCity.setSelection(name.length)
                     binding.rvcity.visibility = View.GONE
                 }
             })

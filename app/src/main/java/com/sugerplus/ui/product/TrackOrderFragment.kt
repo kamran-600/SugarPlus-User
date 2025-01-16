@@ -22,10 +22,16 @@ class TrackOrderFragment : BottomSheetDialogFragment() {
         binding = FragmentTrackOrderBinding.inflate(inflater, container, false)
         return binding.root
     }
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         initview()
+
+    }
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
+
     }
     private fun initview() {
         binding.tvBackTrack.setOnClickListener {
